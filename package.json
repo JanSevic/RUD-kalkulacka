@@ -10,11 +10,12 @@
     "data:monitor": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-monitor.ts",
     "data:ozv": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-ozv.ts",
     "data:cpi": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-cpi.ts",
-    "dev": "npm run data:build && vite",
     "build": "npm run data:build && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:export": "vitest run tests/export-libreoffice.test.ts"
+    "test:export": "vitest run tests/export-libreoffice.test.ts",
+    "data:ciselnik": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-ciselnik.ts",
+    "dev": "npm run data:build && vite"
   },
   "dependencies": {
     "exceljs": "^4.4.0",
