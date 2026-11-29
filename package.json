@@ -8,6 +8,7 @@
     "data:build": "tsx scripts/build-data.ts",
     "data:vyhlasky": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-vyhlaska.ts",
     "data:monitor": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-monitor.ts",
+    "data:ozv": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-ozv.ts",
     "data:cpi": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-cpi.ts",
     "dev": "npm run data:build && vite",
     "build": "npm run data:build && tsc --noEmit && vite build",

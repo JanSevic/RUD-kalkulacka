@@ -44,14 +44,14 @@ describe('rozpočtový výhled Dřínova', () => {
     expect(j).not.toContain('5163');
   });
 
-  it('pravidelná splátka = max(medián 902 256 Kč, 5 % dluhu), dluh se nikdy nepřečerpá', () => {
+  it('pravidelná splátka = max(medián 902 256 Kč, 5 % dluhu), dluh se nikdy nepřečerpá, bez upozornění na úvěr', () => {
+    expect(r.upozorneni.some((u) => /úvěr/i.test(u.text))).toBe(false);
     expect(f.medianSplatek).toBe(902256);
     expect(f.dluhPocatek).toBeCloseTo(21386809.78, 2);
     expect(f.splatky[2026]).toBeCloseTo(0.05 * 21386809.78, 2);
     expect(f.splatky[2027]).toBeCloseTo(0.05 * (21386809.78 - 0.05 * 21386809.78), 2);
     for (const y of r.rozpocet.roky) expect(f.splatky[y]).toBeGreaterThanOrEqual(902256 - 1e-6);
     expect(f.poHorizontu.splacenoVRoce).toBeGreaterThan(2030);
-    expect(f.varovani.join(' ')).toMatch(/mimo rozpočet/);
   });
 
   it('bilance: zbývá dorovnat = příjmy − výdaje + financování a nic se neschovává', () => {

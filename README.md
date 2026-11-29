@@ -28,7 +28,8 @@ data/                    zdrojová data (v gitu) – kurátorovaná + stažená 
   mf-makro.json          inflace, mzdy (makro predikce MF), index cen za květen (ČSÚ)
   vyhlasky/*.json        vyhlášky MF o podílu obcí – všechny obce (e-Sbírka)
   monitor/<IČO>.json     skutečnost rozpočtu obce po položkách + ukazatele rozvahy
-  obce/<kód>.json        IČO, výchozí vstupy a podrobná data daně z nemovitostí obce
+  obce/<kód>.json        IČO, výchozí vstupy a podíly skupin daně z nemovitostí obce
+  ozv/<IČO>.json         vyhlášky obce o koeficientech DNV (Sbírka předpisů ÚSC) + vyčtené koeficienty
 scripts/                 stahování dat (šetrné, s mezipamětí) a sestavení public/data
 src/core/                výpočetní jádro – čisté funkce bez DOM, sdílí ho web i export
   rud.ts                 sdílené daně, procento obce, kalibrace
@@ -70,6 +71,7 @@ Každý krok končí `npm test` a kontrolou rozdílů v PR (`git diff data/`).
 | **leden, duben, srpen, listopad** | makro predikce MF | Do `data/mf-makro.json` opište růst CPI (tab. 3.2.1) a průměrné nominální mzdy (tab. 3.3.1). |
 | **červen–červenec** | index cen za květen (inflační koeficient DNV) | Spusťte `npm run data:cpi`. Pokud MF vyhlásí sdělením nový inflační koeficient, zapište ho do `zakon.json → dnv.inflacniKoef.znamy`. |
 | **měsíčně / čtvrtletně** | Monitor (skutečnost obce) | `npm run data:monitor -- <IČO>`, případně `--all` (etapa 2). Skript navazuje po přerušení (hotové obce za posledních 20 dní přeskočí) a stahuje 1 požadavek za ~0,7 s. |
+| **průběžně (vyhláška obce účinná od 1. 1.)** | místní koeficienty DNV | `npm run data:ozv -- <IČO>` (PDF potřebuje `pdftotext` z balíku poppler-utils). Skript najde obec ve Sbírce právních předpisů ÚSC podle IČO, vybere vyhlášky o dani z nemovitých věcí, přečte jejich text a vyčte koeficient velikosti obce (§ 11 odst. 5), koeficient pro obec a koeficienty skupin (§ 10a, § 5a), včetně toho, kterou dřívější vyhlášku ruší. Co nerozpozná, vypíše jako varování. Výsledek je v `data/ozv/<IČO>.json` i s textem vyhlášky ke kontrole. |
 | **změna zákona** | podíl obcí, váhy, sazby DNV | Upravte `data/zakon.json` (podíl obcí po letech, váhy, postupné přechody, sazby, `indexZmenyZakona`). Přidejte test a doplňte zdroj. |
 
 Všechny požadavky jdou přes `scripts/http.ts`, které zajišťuje šetrné tempo stahování:
@@ -83,6 +85,7 @@ Všechny požadavky jdou přes `scripts/http.ts`, které zajišťuje šetrné te
   - Největší odchylka od referenčního Excelu je 0,00006 Kč; se skutečností přímo z Monitoru 0,04 Kč.
   - Model procenta 2026 = 0,0030653 %, kalibrace 0,995884, poměry 0,9901 / 0,9986 / 0,9995 / 0,9953.
 - `tests/rozpocet.test.ts` – třídy 1–6 z položek Monitoru = souhrnné ukazatele MF. Příjmy 2025 = 34 054 698,29 Kč, bilance 2025 vychází na nulu.
+- `tests/ozv.test.ts` – koeficienty vyčtené z vyhlášek Dřínova 2/2024 a 2/2026 = list DNV_detail referenčního Excelu (všech 18 skupin).
 - `tests/dnv.test.ts` – režim „jako Excel“ dává hodnoty referenčního Excelu ±1 Kč; dále inflační koeficient a dolní odhad.
 - `tests/export-libreoffice.test.ts` – export se uloží bez hodnot. LibreOffice ho přepočítá a všech ~1 000 buněk se vzorcem musí sedět na jádro (relativně 1e-9).
 

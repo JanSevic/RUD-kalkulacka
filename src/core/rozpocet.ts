@@ -175,14 +175,6 @@ export function vypocetRozpoctu(args: {
   const medianSplatek = median(posledni3.map(splatkyRok));
   const uk = O(posledniRok)?.u ?? {};
   const dluhPocatek = uk.dluh ?? 0;
-  const dluhPred = O(posledniRok - 1)?.u?.dluh;
-  const cerpaniPosledni = sum(CERPANI.map((c) => val(O(posledniRok), 'f', c)));
-  if (dluhPred != null && dluhPocatek - dluhPred > 1000 && dluhPocatek - dluhPred > cerpaniPosledni - splatkyRok(posledniRok) + 1000) {
-    varovani.push(
-      `Dluh v rozvaze vzrostl v roce ${posledniRok} z ${fmt(dluhPred)} na ${fmt(dluhPocatek)} Kč, ale rozpočet čerpání úvěru (${CERPANI.slice(2, 4).join(', ')}) ` +
-        `vykazuje jen ${fmt(cerpaniPosledni)} Kč. Úvěr byl nejspíš načerpán mimo rozpočet (např. předfinancování dotace). Ověřte splátkový kalendář.`,
-    );
-  }
   const letosSplaceno = cur ? -sum(SPLATKY_DLOUHODOBE.map((c) => val(cur, 'f', c))) : null;
   const splatky: RadekRoky = {};
   const splatkyPravidlo: RadekRoky = {};
