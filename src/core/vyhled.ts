@@ -156,6 +156,6 @@ export function skutecnostRoku(obec: ObecData, rozpocet: RozpocetVysledek, y: nu
     rok: y, sdilene: h.sdilene, dnv: h['1511'], ostatniDanove: h['1o'], trida1: h['1'] ?? 0, trida2: h['2'] ?? 0, trida3: h['3'] ?? 0,
     trida4: h['4'] ?? 0, prijmy, bezne: h['5'] ?? 0, kapitalove: h['6'] ?? 0, vydaje, saldo: prijmy - vydaje, noveUvery, splatky,
     zmenaStavuUctu: financovani - noveUvery + splatky, zmenaStavuUctuPrepsana: false, financovani, rozdil: prijmy - vydaje + financovani,
-    stavUctu: o?.u?.stav_bu_celkem ?? null, dluh: o?.u?.dluh ?? 0,
+    stavUctu: o?.u?.stav_bu ?? null, dluh: o?.u?.dluh ?? 0,
   };
 }

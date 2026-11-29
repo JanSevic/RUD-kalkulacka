@@ -55,6 +55,22 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn:disabled { opacity: 0.6; cursor: progress; }
 .zdroje { background: var(--surface-2); padding: 7px 20px; font-size: 12.5px; color: var(--muted); }
 
+/* ---------- výběr obce */
+.obec-vyber { position: relative; }
+button.obec { border: 1px solid transparent; background: none; color: inherit; font-weight: 600; padding: 4px 6px; cursor: pointer; display: inline-flex; gap: 6px; align-items: baseline; }
+button.obec:hover, button.obec[aria-expanded='true'] { border-color: var(--top-line, var(--line)); }
+.sipka-dolu { font-size: 11px; }
+.obec-popover { position: absolute; top: calc(100% + 6px); left: 0; z-index: 40; background: var(--surface); color: var(--text); border: 1px solid var(--line-strong); padding: 10px; width: min(380px, calc(100vw - 24px)); box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.hledani { position: relative; }
+.hledani input.in { width: 100%; padding: 8px 10px; font-size: 16px; }
+.hledani-seznam { list-style: none; margin: 4px 0 0; padding: 0; border: 1px solid var(--line); max-height: 320px; overflow-y: auto; background: var(--surface); }
+.hledani-seznam li { padding: 7px 10px; cursor: pointer; display: flex; justify-content: space-between; gap: 10px; }
+.hledani-seznam li[aria-selected='true'] { background: var(--surface-2); }
+.hledani-nic { margin: 6px 0 0; }
+.uvod { max-width: 560px; margin: 12vh auto 0; padding: 0 20px; display: flex; flex-direction: column; gap: 10px; }
+.uvod-popis { font-family: var(--font-head); font-size: 28px; font-weight: 600; }
+.uvod .hledani-seznam { max-height: 50vh; }
+
 /* ---------- rozvržení Přehledu */
 .layout { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: minmax(220px, 290px) minmax(0, 1fr); align-items: start; gap: 24px; padding: 20px; }
 .aside { min-width: 0; display: flex; flex-direction: column; gap: 14px; }

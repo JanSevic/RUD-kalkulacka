@@ -105,7 +105,7 @@ export interface MonitorObdobi {
   p: Record<string, MonitorHodnota>; // příjmy (položky 1xxx–4xxx), konsolidované
   v: Record<string, MonitorHodnota>; // výdaje (5xxx–6xxx)
   f: Record<string, MonitorHodnota>; // financování (8xxx), + = zdroj
-  u: Record<string, number>; // ukazatele (dluh, stav_bu_celkem, …)
+  u: Record<string, number>; // ukazatele z rozvahy: dluh, stav_bu (bankovní účty, vklady a pokladna obce bez příspěvkových organizací)
 }
 
 export interface MonitorObec {

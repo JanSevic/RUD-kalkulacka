@@ -1,10 +1,14 @@
 # Testy při každém pushi a pull requestu; nasazení na GitHub Pages z větve main.
+# Na main se před buildem zpracují extrakty Monitoru pro všechny obce (asi minuta, ~250 MB stahování,
+# mezipaměť v actions/cache). Jednou týdně se web sestaví znovu s čerstvými daty Monitoru.
 name: Testy a nasazení
 
 on:
   push:
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 1' # pondělí 4:17 UTC
 
 permissions:
   contents: read
@@ -28,6 +32,16 @@ jobs:
       - name: LibreOffice (ověření vzorců exportu do Excelu)
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-calc
       - run: npm test
+      - name: Mezipaměť extraktů Monitoru
+        if: github.ref == 'refs/heads/main'
+        uses: actions/cache@v4
+        with:
+          path: .tmp/soubory
+          key: monitor-${{ github.run_id }}
+          restore-keys: monitor-
+      - name: Monitor pro všechny obce (extrakty FIN 2-12 M a rozvaha)
+        if: github.ref == 'refs/heads/main'
+        run: npm run data:monitor-hromadne -- --overit --jen-uzavrene
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'

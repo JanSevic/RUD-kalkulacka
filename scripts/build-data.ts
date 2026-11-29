@@ -1,6 +1,6 @@
 // Sestaví z ručně kurátorovaných a stažených dat v data/ statické balíčky pro web (public/data).
 // Stejné funkce používají testy, takže web i testy počítají ze stejných dat.
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { DnvObec, ObecData, SpolecnaData, Vyhlaska } from '../src/core/types.ts';
 import { koeficientSkupiny, koeficientVelikosti, type OzvPredpis } from '../src/core/ozv.ts';
@@ -12,6 +12,24 @@ export function loadSpolecna(): SpolecnaData {
   return { zakon: read('zakon.json'), predikce: read('mf-predikce.json'), makro: read('mf-makro.json') };
 }
 
+/** Hromadně zpracovaný Monitor (monitor-extrakty.ts); přednost mají data z API v data/monitor. */
+const MONITOR_HROMADNE = process.env.MONITOR_OUT ?? join(import.meta.dirname, '..', '.tmp', 'monitor');
+
+export function monitorSoubor(ico: string): string | null {
+  for (const dir of [join(DATA, 'monitor'), MONITOR_HROMADNE]) {
+    const f = join(dir, `${ico}.json`);
+    if (existsSync(f)) return f;
+  }
+  return null;
+}
+
+interface CiselnikObec { kod: string; ico: string; nazev: string; okres: string; kraj: string }
+let ciselnikCache: Map<string, CiselnikObec> | null = null;
+export function ciselnik(): Map<string, CiselnikObec> {
+  if (!ciselnikCache) ciselnikCache = new Map((read('obce/ico.json').obce as CiselnikObec[]).map((o) => [o.kod, o]));
+  return ciselnikCache;
+}
+
 let vyhlaskyCache: Vyhlaska[] | null = null;
 export function loadVyhlasky(): Vyhlaska[] {
   if (!vyhlaskyCache) {
@@ -21,6 +39,8 @@ export function loadVyhlasky(): Vyhlaska[] {
   }
   return vyhlaskyCache;
 }
+
+let obceSeZvysenimCache: { jiste: number; nejiste: number } | null = null;
 
 /** Počet obcí, jejichž přepočtený počet žáků obsahuje zvýšení +10 (NV 427/2025 § 2). */
 export function obceSeZvysenim(v: Vyhlaska): { jiste: number; nejiste: number } {
@@ -36,21 +56,38 @@ export function obceSeZvysenim(v: Vyhlaska): { jiste: number; nejiste: number } 
   return { jiste, nejiste };
 }
 
+let vyhlaskyPodleKodu: { v: Vyhlaska; obce: Map<string, Vyhlaska['obce'][number]> }[] | null = null;
+function vyhlaskyIndex() {
+  if (!vyhlaskyPodleKodu) {
+    vyhlaskyPodleKodu = loadVyhlasky()
+      .filter((v) => v.rokPrijmu != null)
+      .sort((a, b) => a.rokPrijmu! - b.rokPrijmu!)
+      .map((v) => ({ v, obce: new Map(v.obce.map((o) => [o.kod, o])) }));
+  }
+  return vyhlaskyPodleKodu;
+}
+
+/**
+ * Data obce pro výpočet. Ručně připravená konfigurace (data/obce/<kód>.json: výchozí vstupy, podíly
+ * skupin DNV) je volitelná; jinak se IČO vezme z číselníku a DNV se drží na skutečnosti.
+ */
 export function loadObec(kod: string): ObecData {
-  const cfg = read(`obce/${kod}.json`);
-  const vyhl = loadVyhlasky().filter((v) => v.rokPrijmu != null).sort((a, b) => a.rokPrijmu! - b.rokPrijmu!);
+  const cfgFile = join(DATA, 'obce', `${kod}.json`);
+  const cfg = existsSync(cfgFile) ? read(`obce/${kod}.json`) : { kod, ico: ciselnik().get(kod)?.ico };
+  if (!cfg.ico) throw new Error(`Obec ${kod} není v číselníku data/obce/ico.json`);
+  const idx = vyhlaskyIndex();
   const vyhlasky: ObecData['vyhlasky'] = {};
-  for (const v of vyhl) {
-    const o = v.obce.find((x) => x.kod === kod);
+  for (const { v, obce } of idx) {
+    const o = obce.get(kod);
     if (o) vyhlasky[v.rokPrijmu!] = { cislo: v.cislo, url: v.url, ucinnostOd: v.ucinnostOd, obec: o };
   }
-  const base = vyhl[vyhl.length - 1];
+  const base = idx[idx.length - 1].v;
   const row = vyhlasky[base.rokPrijmu!]?.obec;
   if (!row) throw new Error(`Obec ${kod} chybí ve vyhlášce ${base.cislo}`);
   if (base.cpo == null || base.sumPPostatni == null) throw new Error(`Vyhláška ${base.cislo} nemá CPO nebo ΣPP`);
-  const zv = obceSeZvysenim(base);
-  const monitorFile = join(DATA, 'monitor', `${cfg.ico}.json`);
-  if (!existsSync(monitorFile)) throw new Error(`Chybí data Monitoru pro IČO ${cfg.ico} – spusťte npm run data:monitor -- ${cfg.ico}`);
+  const zv = obceSeZvysenimCache ??= obceSeZvysenim(base);
+  const monitorFile = monitorSoubor(cfg.ico);
+  if (!monitorFile) throw new Error(`Chybí data Monitoru pro IČO ${cfg.ico} – spusťte npm run data:monitor-hromadne (nebo data:monitor -- ${cfg.ico})`);
   return {
     kod,
     ico: cfg.ico,
@@ -102,22 +139,24 @@ export function dnvSKoeficienty(cfg: any, ico: string, obyv: number): DnvObec {
   return { ...cfg, zdroj, skupiny, dum: { ...cfg.dum, koefVelikosti } };
 }
 
+/** Obce, pro které jsou data Monitoru (z API nebo z hromadného zpracování). */
 export function dostupneObce(): string[] {
-  return readdirSync(join(DATA, 'obce'))
-    .filter((f) => /^\d{6}\.json$/.test(f))
-    .map((f) => f.slice(0, 6));
+  return [...ciselnik().values()].filter((o) => monitorSoubor(o.ico)).map((o) => o.kod);
 }
 
 if (process.argv[1]?.endsWith('build-data.ts')) {
   const out = join(import.meta.dirname, '..', 'public', 'data');
+  rmSync(join(out, 'obce'), { recursive: true, force: true });
   mkdirSync(join(out, 'obce'), { recursive: true });
   writeFileSync(join(out, 'spolecna.json'), JSON.stringify(loadSpolecna()));
-  const index = [];
+  // Index pro vyhledávání: [kód, název, okres] – kompaktní, načítá se při startu webu.
+  const index: [string, string, string][] = [];
   for (const kod of dostupneObce()) {
     const o = loadObec(kod);
     writeFileSync(join(out, 'obce', `${kod}.json`), JSON.stringify(o));
-    index.push({ kod, ico: o.ico, nazev: o.nazev, okres: o.okres, kraj: o.kraj });
+    index.push([kod, o.nazev, o.okres]);
   }
+  index.sort((a, b) => a[1].localeCompare(b[1], 'cs') || a[2].localeCompare(b[2], 'cs'));
   writeFileSync(join(out, 'obce.json'), JSON.stringify(index));
-  console.log(`public/data: ${index.length} obcí (${index.map((o) => o.nazev).join(', ')})`);
+  console.log(`public/data: ${index.length} obcí`);
 }

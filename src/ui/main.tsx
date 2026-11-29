@@ -1,7 +1,9 @@
 import { render } from 'preact';
-import type { ObecData, SpolecnaData } from '../core/types';
+import { useEffect, useMemo, useState } from 'preact/hooks';
+import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
 import { App } from './App';
-import { ctiZUrl } from './stav';
+import { HledaniObce, type IndexObci } from './HledaniObce';
+import { ctiZUrl, type Pohled } from './stav';
 // Písma z vlastního webu (žádné požadavky na cizí servery); jen latinka a latinka s diakritikou.
 import '@fontsource/source-sans-3/latin-400.css';
 import '@fontsource/source-sans-3/latin-ext-400.css';
@@ -13,20 +15,72 @@ import '@fontsource/source-serif-4/latin-600.css';
 import '@fontsource/source-serif-4/latin-ext-600.css';
 import './styles.css';
 
-const DEFAULT_OBEC = '534773'; // Dřínov – etapa 1
+// Bez obce v odkazu se ukáže úvodní výběr obce. Stav (obec, vstupy, pohled) je v části URL za #.
+function Root(props: { sp: SpolecnaData; index: IndexObci }) {
+  const prvni = useMemo(() => ctiZUrl(), []);
+  const platny = (k: string | null) => (k && props.index.some((o) => o[0] === k) ? k : null);
+  const [kod, setKod] = useState<string | null>(platny(prvni.kod));
+  const [stav, setStav] = useState<{ obec: ObecData; zmeny: Partial<Vstupy>; pohled: Pohled } | null>(null);
+  const [chyba, setChyba] = useState<string | null>(null);
+  const [zmeny, setZmeny] = useState<{ zmeny: Partial<Vstupy>; pohled: Pohled }>({ zmeny: prvni.zmeny, pohled: prvni.pohled });
+
+  useEffect(() => {
+    if (!kod) { setStav(null); return; }
+    let zruseno = false;
+    setChyba(null);
+    fetch(`./data/obce/${kod}.json`)
+      .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json() as Promise<ObecData>; })
+      .then((obec) => { if (!zruseno) setStav({ obec, ...zmeny }); })
+      .catch((e) => !zruseno && setChyba((e as Error).message));
+    return () => { zruseno = true; };
+  }, [kod]);
+
+  // Ruční změna obce v adrese (zpět / vpřed v prohlížeči).
+  useEffect(() => {
+    const h = () => {
+      const u = ctiZUrl();
+      const k = platny(u.kod);
+      if (k !== kod) { setZmeny({ zmeny: u.zmeny, pohled: u.pohled }); setKod(k); }
+    };
+    addEventListener('hashchange', h);
+    return () => removeEventListener('hashchange', h);
+  }, [kod]);
+
+  const zmenitObec = (k: string) => {
+    // Vstupy patří k obci – u jiné obce se začíná od výchozích hodnot.
+    setZmeny({ zmeny: {}, pohled: stav?.pohled ?? 'prehled' });
+    history.pushState(null, '', `#obec=${k}`);
+    setKod(k);
+  };
+
+  if (!kod) return <Uvod index={props.index} onVyber={zmenitObec} />;
+  if (chyba) return <p style="padding:16px">Data obce se nepodařilo načíst: {chyba}</p>;
+  if (!stav || stav.obec.kod !== kod) return <p style="padding:16px">Načítám data obce…</p>;
+  return <App key={kod} sp={props.sp} obec={stav.obec} zmeny={stav.zmeny} pohled={stav.pohled} index={props.index} zmenitObec={zmenitObec} />;
+}
+
+function Uvod(props: { index: IndexObci; onVyber: (kod: string) => void }) {
+  return (
+    <>
+      <header class="top"><span class="brand">Kalkulačka RUD</span></header>
+      <main class="uvod">
+        <label for="uvod-obec" class="uvod-popis">Obec</label>
+        <HledaniObce id="uvod-obec" index={props.index} onVyber={props.onVyber} autoFocus />
+        <p class="small muted">Výhled rozpočtu obce: sdílené daně podle zákona č. 243/2000 Sb. a predikce MF, daň z nemovitých věcí, výdaje a financování podle Monitoru státní pokladny. {props.index.length.toLocaleString('cs-CZ')} obcí.</p>
+      </main>
+    </>
+  );
+}
 
 async function start() {
   const el = document.getElementById('app')!;
   try {
     const [sp, index] = await Promise.all([
       fetch('./data/spolecna.json').then((r) => r.json() as Promise<SpolecnaData>),
-      fetch('./data/obce.json').then((r) => r.json() as Promise<{ kod: string }[]>),
+      fetch('./data/obce.json').then((r) => r.json() as Promise<IndexObci>),
     ]);
-    const { kod, zmeny, pohled } = ctiZUrl();
-    const k = kod && index.some((o) => o.kod === kod) ? kod : DEFAULT_OBEC;
-    const obec = (await fetch(`./data/obce/${k}.json`).then((r) => r.json())) as ObecData;
     el.textContent = '';
-    render(<App sp={sp} obec={obec} zmeny={zmeny} pohled={pohled} />, el);
+    render(<Root sp={sp} index={index} />, el);
   } catch (e) {
     el.innerHTML = `<p style="padding:16px">Data se nepodařilo načíst: ${(e as Error).message}</p>`;
   }

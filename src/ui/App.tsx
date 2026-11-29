@@ -4,6 +4,7 @@ import { vypocet } from '../core/vyhled';
 import { vychoziVstupy } from '../core/vstupy';
 import type { Jednotka } from '../core/vykaz';
 import { Zdroje } from './components';
+import { HledaniObce, type IndexObci } from './HledaniObce';
 import { datum } from './format';
 import { ExportDialog, Nastaveni, Pruvodce } from './Okna';
 import { Prehled, type Nastav } from './Prehled';
@@ -13,7 +14,7 @@ import { Zprava } from './Zprava';
 /** Web autora v patičce. */
 const AUTOR_WEB = 'https://jansevic.cz/';
 
-export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vstupy>; pohled: Pohled }) {
+export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vstupy>; pohled: Pohled; index: IndexObci; zmenitObec: (kod: string) => void }) {
   const { sp, obec } = props;
   const base = useMemo(() => vychoziVstupy(obec), [obec]);
   const [v, setV] = useState<Vstupy>({ ...base, ...props.zmeny });
@@ -21,6 +22,7 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
   const [okno, setOkno] = useState<null | 'pruvodce' | 'nastaveni' | 'export'>(null);
   const [exportVolby, setExportVolby] = useState<{ jednotka?: Jednotka; odRoku?: number } | undefined>();
   const [zkopirovano, setZkopirovano] = useState(false);
+  const [hledat, setHledat] = useState(false);
   const set: Nastav = (k, val) => setV((s) => ({ ...s, [k]: val }));
   useEffect(() => zapisDoUrl(obec.kod, v, base, pohled), [v, pohled]);
   const r = useMemo(() => vypocet(sp, obec, v), [sp, obec, v]);
@@ -30,8 +32,16 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
     <>
       <header class="top">
         <span class="brand">Kalkulačka RUD</span>
-        <span class="obec">{obec.nazev}</span>
-        <span class="muted small">okres {obec.okres}</span>
+        <div class="obec-vyber">
+          <button type="button" class="obec" aria-expanded={hledat} onClick={() => setHledat(!hledat)} title="Změnit obec">
+            {obec.nazev} <span class="muted small">okres {obec.okres}</span> <span aria-hidden="true" class="sipka-dolu">▾</span>
+          </button>
+          {hledat && (
+            <div class="obec-popover">
+              <HledaniObce id="zmena-obce" index={props.index} autoFocus onZavrit={() => setHledat(false)} onVyber={(k) => { setHledat(false); if (k !== obec.kod) props.zmenitObec(k); }} />
+            </div>
+          )}
+        </div>
         <div class="seg" role="group" aria-label="Pohled">
           <button type="button" aria-pressed={pohled === 'prehled'} onClick={() => setPohled('prehled')}>Přehled</button>
           <button type="button" aria-pressed={pohled === 'zprava'} onClick={() => setPohled('zprava')}>Zpráva</button>

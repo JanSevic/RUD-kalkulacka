@@ -20,7 +20,7 @@ export function vychoziVstupy(obec: ObecData): Vstupy {
     scenar: 'MF',
     kalibrace: true,
     kalibraceRoky: null,
-    prepocetSumyZaku: false,
+    prepocetSumyZaku: true,
     detiMS: odhadDetiMS(base.zaci),
     zaciZS: 0,
     detiMSRoky: {},
