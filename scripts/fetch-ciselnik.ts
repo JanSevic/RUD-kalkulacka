@@ -16,6 +16,7 @@ const file = await downloadFile(URL);
 const rl = createInterface({ input: createReadStream(file, 'utf8'), crlfDelay: Infinity });
 const dnes = new Date().toISOString().slice(0, 10);
 const icoPodleKodu = new Map<string, Set<string>>();
+const ucjedPodleIco = new Map<string, Set<string>>();
 let row: Record<string, string> = {};
 let export_ = '';
 for await (const line of rl) {
@@ -25,6 +26,8 @@ for await (const line of rl) {
     if (row.druhuj_id === DRUH_OBEC && row.zuj_id && row.end_date >= dnes && row.start_date <= dnes) {
       if (!icoPodleKodu.has(row.zuj_id)) icoPodleKodu.set(row.zuj_id, new Set());
       icoPodleKodu.get(row.zuj_id)!.add(row.ico);
+      if (!ucjedPodleIco.has(row.ico)) ucjedPodleIco.set(row.ico, new Set());
+      ucjedPodleIco.get(row.ico)!.add(row.csuis_ucjed_id);
     }
   } else {
     const m = line.match(/^<(\w+)>(.*)<\/\1>$/);
@@ -37,7 +40,10 @@ const chyby: string[] = [];
 const obce = vyhl.obce.map((o) => {
   const ico = [...(icoPodleKodu.get(o.kod) ?? [])];
   if (ico.length !== 1) chyby.push(`${o.kod} ${o.nazev} (${o.okres}): IČO ${ico.join(', ') || 'chybí'}`);
-  return { kod: o.kod, ico: ico[0] ?? null, nazev: o.nazev, okres: o.okres, kraj: o.kraj };
+  // Identifikátor účetní jednotky v extraktech (ZC_UCJED): Praha má pod stejným IČO i řádky kraje.
+  const ucjed = [...(ucjedPodleIco.get(ico[0]) ?? [])];
+  if (ucjed.length !== 1) chyby.push(`${o.kod} ${o.nazev}: účetní jednotka ${ucjed.join(', ') || 'chybí'}`);
+  return { kod: o.kod, ico: ico[0] ?? null, ucjed: ucjed[0] ?? null, nazev: o.nazev, okres: o.okres, kraj: o.kraj };
 });
 if (chyby.length) throw new Error(`Obce bez jednoznačného IČO (${chyby.length}):\n${chyby.join('\n')}`);
 writeFileSync(

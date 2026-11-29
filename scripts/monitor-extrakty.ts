@@ -94,7 +94,7 @@ function vycisti(m: Record<string, MonitorHodnota>): Record<string, MonitorHodno
   return out;
 }
 
-async function finm(s: Sada, ico: Set<string>): Promise<Map<string, MonitorObdobi>> {
+async function finm(s: Sada, ico: Map<string, string>): Promise<Map<string, MonitorObdobi>> {
   const z = await zip(s);
   const res = new Map<string, MonitorObdobi>();
   const get = (i: string) => {
@@ -106,7 +106,7 @@ async function finm(s: Sada, ico: Set<string>): Promise<Map<string, MonitorObdob
     // Formát od roku 2026: příjmy, výdaje i financování v jednom souboru (FINM01_UJ),
     // sloupce: 9 položka, 15 schválený, 16 po změnách, 17 výsledek; navíc partner (14).
     for await (const c of radky(z, 'FINM01_UJ')) {
-      if (c.length < 18 || !ico.has(c[4])) continue;
+      if (c.length < 18 || ico.get(c[4]) !== c[3]) continue;
       const pol = c[9];
       if (!/^[1-68]\d{3}$/.test(pol) || KONSOLIDACE.has(pol)) continue;
       const o = get(c[4]);
@@ -117,14 +117,14 @@ async function finm(s: Sada, ico: Set<string>): Promise<Map<string, MonitorObdob
   }
   // Formát do roku 2025. FINM201: příjmy a výdaje po paragrafech a položkách → součet po položkách.
   for await (const c of radky(z, 'FINM201')) {
-    if (c.length < 13 || !ico.has(c[4])) continue;
+    if (c.length < 13 || ico.get(c[4]) !== c[3]) continue;
     const pol = c[9];
     if (!/^[1-6]\d{3}$/.test(pol) || KONSOLIDACE.has(pol)) continue;
     pridej(pol < '5' ? get(c[4]).p : get(c[4]).v, pol, [num(c[12]), num(c[10]), num(c[11])]);
   }
   // FINM202: financování (řádek 8000 je součet).
   for await (const c of radky(z, 'FINM202')) {
-    if (c.length < 11 || !ico.has(c[4])) continue;
+    if (c.length < 11 || ico.get(c[4]) !== c[3]) continue;
     const pol = c[7];
     if (!/^8\d{3}$/.test(pol) || pol === '8000') continue;
     pridej(get(c[4]).f, pol, [num(c[10]), num(c[8]), num(c[9])]);
@@ -133,13 +133,13 @@ async function finm(s: Sada, ico: Set<string>): Promise<Map<string, MonitorObdob
   return res;
 }
 
-async function rozvaha(s: Sada, ico: Set<string>): Promise<Map<string, Record<string, number>>> {
+async function rozvaha(s: Sada, ico: Map<string, string>): Promise<Map<string, Record<string, number>>> {
   const z = await zip(s);
   const res = new Map<string, Record<string, number>>();
   const dl = new Set(UCTY_DLUH);
   const bu = new Set(UCTY_STAV_BU);
   for await (const c of radky(z, 'ROZV')) {
-    if (c.length < 14 || !ico.has(c[4])) continue;
+    if (c.length < 14 || ico.get(c[4]) !== c[3]) continue;
     const ucet = c[9];
     if (!dl.has(ucet) && !bu.has(ucet)) continue;
     if (!res.has(c[4])) res.set(c[4], { dluh: 0, stav_bu: 0 });
@@ -181,8 +181,9 @@ export function porovnej(ext: MonitorObec, api: MonitorObec, jenUzavrene = false
 
 if (process.argv[1]?.endsWith('monitor-extrakty.ts')) {
   const args = process.argv.slice(2);
-  const ciselnik: { obce: { kod: string; ico: string; nazev: string }[] } = JSON.parse(readFileSync('data/obce/ico.json', 'utf8'));
-  const ico = new Set(ciselnik.obce.map((o) => o.ico));
+  const ciselnik: { obce: { kod: string; ico: string; ucjed: string; nazev: string }[] } = JSON.parse(readFileSync('data/obce/ico.json', 'utf8'));
+  // IČO → identifikátor účetní jednotky (ZC_UCJED); řádky jiných jednotek se stejným IČO se vynechají.
+  const ico = new Map(ciselnik.obce.map((o) => [o.ico, o.ucjed]));
   const vse = await sady();
   const fin = vse.filter((s) => s.druh === 'FinM');
   const roz = vse.filter((s) => s.druh === 'Rozvaha');

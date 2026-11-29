@@ -101,7 +101,7 @@ async function obec(ico: string): Promise<MonitorObec> {
 const args = process.argv.slice(2);
 const force = args.includes('--force');
 let icos = args.filter((a) => /^\d{8}$/.test(a));
-if (args.includes('--all')) icos = JSON.parse(readFileSync('data/obce/ico.json', 'utf8')).map((x: any) => x.ico);
+if (args.includes('--all')) icos = JSON.parse(readFileSync('data/obce/ico.json', 'utf8')).obce.map((x: any) => x.ico);
 if (!icos.length) throw new Error('Zadejte IČO obce nebo --all');
 let n = 0;
 for (const ico of icos) {
