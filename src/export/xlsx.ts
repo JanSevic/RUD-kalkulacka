@@ -359,7 +359,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     [36, 'Ostatní daňové příjmy – přepsat', 'Kč', (y) => input(v.prijmyPrepis['1o'], y), B, KC],
     [37, 'Nedaňové příjmy (tř. 2) – přepsat', 'Kč', (y) => input(v.prijmyPrepis['2'], y), B, KC],
     [38, 'Kapitálové příjmy (tř. 3) – přepsat', 'Kč', (y) => input(v.prijmyPrepis['3'], y), B, KC],
-    [39, 'Přijaté transfery (tř. 4) – přepsat (dotace na akce)', 'Kč', (y) => input(v.prijmyPrepis['4'], y), B, KC],
+    [39, 'Přijaté transfery (tř. 4) – přepsat celkem', 'Kč', (y) => input(v.prijmyPrepis['4'], y), B, KC],
     [40, 'Splátky úvěrů – vlastní kalendář', 'Kč', (y) => input(v.splatkyPrepis, y), B, KC],
     [41, 'Nový úvěr – čerpání (8123)', 'Kč', (y) => input(v.noveUvery, y), B, KC],
     [42, 'Změna stavu účtů 8115 – přepsat (+ zapojení / − uložení)', 'Kč', (y) => input(v.zmenaStavuUctu, y), B, KC],
@@ -370,22 +370,26 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     for (const y of range(from, H)) b.inp(wsV, `${YC(y)}${row}`, fn(y) ?? null, fmt);
   }
   b.note(wsV, `${noteCol}32`, 'Dům dokončený v roce t se daní od 1. 1. t+1; jeho obyvatelé se počítají k 1. 1. t+1.');
-  // Investiční akce: kapitálový výdaj (třída 6) a dotace (třída 4) v roce akce.
-  b.section(wsV, AKCE_HLAVICKA - 1, '4. Investiční akce a dotace', 9);
-  b.put(wsV, `A${AKCE_HLAVICKA}`, 'Název akce', { font: fBold, fill: FILL_HEAD });
-  b.put(wsV, `C${AKCE_HLAVICKA}`, 'Rok', { font: fBold, fill: FILL_HEAD });
-  b.put(wsV, `D${AKCE_HLAVICKA}`, 'Výdaj (Kč)', { font: fBold, fill: FILL_HEAD });
-  b.put(wsV, `E${AKCE_HLAVICKA}`, 'Dotace (Kč)', { font: fBold, fill: FILL_HEAD });
-  const nAkci = Math.max(v.akce.length + 5, 8);
-  for (let i = 0; i < nAkci; i++) {
-    const a = v.akce[i];
-    const row = AKCE_HLAVICKA + 1 + i;
-    b.inp(wsV, `A${row}`, a?.nazev ?? null);
-    b.inp(wsV, `C${row}`, a?.rok ?? null, '0');
-    b.inp(wsV, `D${row}`, a?.vydaj ?? null, KC);
-    b.inp(wsV, `E${row}`, a?.dotace ?? null, KC);
-  }
-  const akceRng = (c: string) => `${V}!$${c}$${AKCE_HLAVICKA + 1}:$${c}$${AKCE_HLAVICKA + nAkci}`;
+  // Investiční akce (kapitálový výdaj, třída 6) a dotace (přijaté transfery, třída 4) – dva samostatné seznamy.
+  const seznam = (hlavicka: number, titulek: string, sloupec: string, castka: string, polozky: Vstupy['akce']) => {
+    b.section(wsV, hlavicka - 1, titulek, 9);
+    b.put(wsV, `A${hlavicka}`, sloupec, { font: fBold, fill: FILL_HEAD });
+    b.put(wsV, `C${hlavicka}`, 'Rok', { font: fBold, fill: FILL_HEAD });
+    b.put(wsV, `D${hlavicka}`, castka, { font: fBold, fill: FILL_HEAD });
+    const n = Math.max(polozky.length + 5, 8);
+    for (let i = 0; i < n; i++) {
+      const a = polozky[i];
+      const row = hlavicka + 1 + i;
+      b.inp(wsV, `A${row}`, a?.nazev ?? null);
+      b.inp(wsV, `C${row}`, a?.rok ?? null, '0');
+      b.inp(wsV, `D${row}`, a?.castka ?? null, KC);
+    }
+    return { rng: (c: string) => `${V}!$${c}$${hlavicka + 1}:$${c}$${hlavicka + n}`, konec: hlavicka + n };
+  };
+  const akceS = seznam(AKCE_HLAVICKA, '4. Investiční akce (kapitálové výdaje v roce výdaje)', 'Název akce', 'Výdaj (Kč)', v.akce);
+  const dotaceS = seznam(akceS.konec + 3, '5. Dotace (přijaté transfery v roce přijetí)', 'Dotace', 'Částka (Kč)', v.dotace);
+  const akceRng = akceS.rng;
+  const dotaceRng = dotaceS.rng;
   b.note(wsV, `${noteCol}30`, 'Děti k 30. 9. roku t se promítnou do zářijové vyhlášky roku t+1.');
   wsV.views = [{ state: 'frozen', xSplit: 0, ySplit: 3 }];
 
@@ -749,7 +753,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     b.put(wsRZ, `${c}${rr.t1}`, { f: `=${c}${rr.sdil}+${c}${rr.dnv}+${c}${rr.o1}`, v: bl.trida1 }, { font: fBold, fmt: KC });
     b.put(wsRZ, `${c}${rr.t2}`, { f: `=IF(${V}!${c}37="",${sumifs('2')},${V}!${c}37)`, v: bl.trida2 }, { fmt: KC });
     b.put(wsRZ, `${c}${rr.t3}`, { f: `=IF(${V}!${c}38="",${sumifs('3')},${V}!${c}38)`, v: bl.trida3 }, { fmt: KC });
-    b.put(wsRZ, `${c}${rr.t4}`, { f: `=IF(${V}!${c}39="",${sumifs('4')}+SUMIFS(${akceRng('E')},${akceRng('C')},${y}),${V}!${c}39)`, v: bl.trida4 }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.t4}`, { f: `=IF(${V}!${c}39="",${sumifs('4')}+SUMIFS(${dotaceRng('D')},${dotaceRng('C')},${y}),${V}!${c}39)`, v: bl.trida4 }, { fmt: KC });
     b.put(wsRZ, `${c}${rr.prijmy}`, { f: `=${c}${rr.t1}+${c}${rr.t2}+${c}${rr.t3}+${c}${rr.t4}`, v: bl.prijmy }, { font: fBold, fmt: KC });
     b.put(wsRZ, `${c}${rr.im}`, { f: y === B ? `=1+${Z}!${zc}44` : `=${pc}${rr.im}*(1+${Z}!${zc}44)`, v: r.rozpocet.indexMzdy[y] }, { fmt: '0.0000' });
     b.put(wsRZ, `${c}${rr.ic}`, { f: y === B ? `=1+${Z}!${zc}43` : `=${pc}${rr.ic}*(1+${Z}!${zc}43)`, v: r.rozpocet.indexCeny[y] }, { fmt: '0.0000' });

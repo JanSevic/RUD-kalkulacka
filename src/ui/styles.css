@@ -48,9 +48,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .zdroje { background: var(--surface-2); padding: 7px 20px; font-size: 12.5px; color: var(--muted); }
 
 /* ---------- rozvržení Přehledu */
-.layout { max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 28px; padding: 20px; }
-.aside { flex: 1 1 260px; min-width: 0; max-width: 340px; display: flex; flex-direction: column; gap: 14px; }
-.main { flex: 999 1 720px; min-width: 0; }
+.layout { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: minmax(220px, 290px) minmax(0, 1fr); align-items: start; gap: 24px; padding: 20px; }
+.aside { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.aside .nastaveni { align-self: flex-start; }
+.main { min-width: 0; }
+.aside-mobil { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
+.aside-mobil > summary { cursor: pointer; font-weight: 700; }
+.aside-mobil > .aside { margin-top: 12px; }
 .blok { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
 .blok:first-of-type { border-top: 0; padding-top: 0; }
 .blok h3, .aside h2 { margin: 0; font-size: 14px; }
@@ -118,7 +122,15 @@ table.vykaz { border-collapse: collapse; width: 100%; min-width: 720px; }
 .krokovac button { width: 34px; height: 34px; border: 1px solid var(--line-strong); background: var(--surface); border-radius: var(--radius); cursor: pointer; }
 .krokovac input { width: 52px !important; height: 34px; text-align: center; }
 .radek-dopad { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; }
-.akce { display: grid; grid-template-columns: minmax(120px, 2fr) 84px minmax(90px, 1fr) minmax(90px, 1fr) 32px; gap: 6px; align-items: center; }
+.seznam { display: flex; flex-direction: column; gap: 6px; }
+.akce { display: grid; grid-template-columns: minmax(0, 2fr) 72px minmax(84px, 1fr) 32px; gap: 6px; align-items: center; }
+.mezinadpis { margin: 6px 0 0; font-size: 14px; }
+/* v úzkém levém panelu: název na celý řádek, pod ním rok, částka a smazání */
+.aside .akce { grid-template-columns: 76px minmax(0, 1fr) 32px; row-gap: 4px; }
+.aside .akce > :first-child { grid-column: 1 / -1; }
+.aside .akce + .akce { border-top: 1px solid var(--line); padding-top: 6px; }
+.aside .akce.hlavicka { display: none; }
+.vykaz .seznam { max-width: 620px; margin-top: 4px; }
 .akce input.in { width: 100%; }
 .akce .hl { font-size: 12px; color: var(--muted); }
 
@@ -139,12 +151,11 @@ footer.paticka { max-width: 1320px; margin: 0 auto; padding: 16px 20px 40px; fon
 
 @media (max-width: 720px) {
   .top { padding: 8px 12px; }
-  .layout { padding: 12px; gap: 16px; }
-  .aside { max-width: none; }
+  .layout { grid-template-columns: minmax(0, 1fr); padding: 12px; gap: 12px; }
   table.vykaz { min-width: 0; }
   .vykaz th:first-child, .vykaz td:first-child { min-width: 0; }
   .rokovky { display: flex; }
-  .akce { grid-template-columns: 1fr 1fr; }
+  .akce { grid-template-columns: minmax(0, 1fr) 72px minmax(84px, 1fr) 32px; }
   .overlay { padding: 0; }
   .dialog { min-height: 100vh; border-radius: 0; border: 0; }
 }

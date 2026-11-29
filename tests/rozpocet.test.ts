@@ -69,7 +69,7 @@ describe('rozpočtový výhled Dřínova', () => {
   });
 
   it('schodek se kryje ze zůstatku jen do jeho výše, zbytek ukáže rozdíl (chybí)', () => {
-    const s = vypocet(spolecna, drinov, { ...v, akce: [{ nazev: 'Chodník', rok: 2027, vydaj: 6_000_000, dotace: 1_000_000 }] });
+    const s = vypocet(spolecna, drinov, { ...v, akce: [{ nazev: 'Chodník', rok: 2027, castka: 6_000_000 }], dotace: [{ nazev: 'Chodník', rok: 2027, castka: 1_000_000 }] });
     const b27 = s.bilance.find((b) => b.rok === 2027)!;
     const b26 = s.bilance.find((b) => b.rok === 2026)!;
     expect(b27.kapitalove).toBe(6_000_000);
@@ -80,7 +80,7 @@ describe('rozpočtový výhled Dřínova', () => {
     expect(b27.rozdil).toBeCloseTo(b27.saldo - b27.splatky + b27.zmenaStavuUctu, 6);
     expect(s.upozorneni.some((u) => u.text.includes('V roce 2027 chybí'))).toBe(true);
     // Úvěr 3 mil. schodek pokryje
-    const u = vypocet(spolecna, drinov, { ...v, akce: [{ nazev: 'Chodník', rok: 2027, vydaj: 6_000_000, dotace: 1_000_000 }], noveUvery: { 2027: 3_000_000 } });
+    const u = vypocet(spolecna, drinov, { ...v, akce: [{ nazev: 'Chodník', rok: 2027, castka: 6_000_000 }], dotace: [{ nazev: 'Chodník', rok: 2027, castka: 1_000_000 }], noveUvery: { 2027: 3_000_000 } });
     expect(u.bilance.find((b) => b.rok === 2027)!.rozdil).toBeCloseTo(0, 6);
   });
 

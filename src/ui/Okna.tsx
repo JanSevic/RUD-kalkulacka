@@ -5,7 +5,7 @@ import { vypocet, type Vysledek } from '../core/vyhled';
 import { HORIZONT_MAX, HORIZONT_MIN } from '../core/vstupy';
 import { JEDNOTKY, type Jednotka } from '../core/vykaz';
 import { range } from '../core/util';
-import { AkceEditor, RokyVstup, type Nastav } from './Prehled';
+import { RokyVstup, SeznamEditor, type Nastav } from './Prehled';
 import { Check, Krokovac, NumIn, Pole } from './components';
 import { kc, num } from './format';
 
@@ -123,8 +123,11 @@ export function Pruvodce(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; s
           {krok === 2 && (
             <>
               <h3>Jaké investice plánujete?</h3>
-              <p class="muted" style="margin:0">Kalkulačka investice sama neodhaduje. Zadejte akce a očekávané dotace.</p>
-              <AkceEditor akce={v.akce} roky={range(B, H)} onChange={(a) => set('akce', a)} />
+              <p class="muted" style="margin:0">Kalkulačka investice sama neodhaduje. Zadejte akce v roce výdaje a dotace v roce, kdy přijdou na účet – často to bývá až rok po akci.</p>
+              <h4 class="mezinadpis">Investiční akce</h4>
+              <SeznamEditor druh="akce" polozky={v.akce} roky={range(B, H)} onChange={(a) => set('akce', a)} />
+              <h4 class="mezinadpis">Dotace</h4>
+              <SeznamEditor druh="dotace" polozky={v.dotace} roky={range(B, H)} onChange={(a) => set('dotace', a)} />
             </>
           )}
           {krok === 3 && (
@@ -171,6 +174,7 @@ function popisZmen(a: Vstupy, b: Vstupy): string[] {
   }
   if (a.obyvatelNaDum !== b.obyvatelNaDum) out.push(`Obyvatel na dům: ${a.obyvatelNaDum} → ${b.obyvatelNaDum}`);
   if (JSON.stringify(a.akce) !== JSON.stringify(b.akce)) out.push(`Investiční akce: ${a.akce.length} → ${b.akce.length}`);
+  if (JSON.stringify(a.dotace) !== JSON.stringify(b.dotace)) out.push(`Dotace: ${a.dotace.length} → ${b.dotace.length}`);
   if (JSON.stringify(a.noveUvery) !== JSON.stringify(b.noveUvery)) out.push('Nové úvěry');
   return out;
 }

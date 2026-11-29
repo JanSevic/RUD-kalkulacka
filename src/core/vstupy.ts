@@ -38,6 +38,7 @@ export function vychoziVstupy(obec: ObecData): Vstupy {
     beznePrepis: {},
     kapitalove: {},
     akce: [],
+    dotace: [],
     splatkyPrepis: {},
     noveUvery: {},
     zmenaStavuUctu: {},

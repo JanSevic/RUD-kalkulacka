@@ -1,10 +1,11 @@
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import type { InvesticniAkce, ObecData, RokMapa, SpolecnaData, Vstupy } from '../core/types';
+import type { ObecData, PolozkaSeznamu, RokMapa, SpolecnaData, Vstupy } from '../core/types';
 import type { BilanceRok, Vysledek } from '../core/vyhled';
 import { hodnotyVykazu, POZNAMKA_SKLADBA, RADKY_VYKAZU, type KlicRadku } from '../core/vykaz';
 import { range } from '../core/util';
 import { Check, NumIn, Pole, useUzky } from './components';
+import { soucetRoku } from '../core/rozpocet';
 import { kc, num, pct, proc } from './format';
 
 export type Nastav = <K extends keyof Vstupy>(k: K, val: Vstupy[K]) => void;
@@ -24,9 +25,9 @@ interface Sloupec { rok: number; hist: boolean; b: BilanceRok }
 export function CoVite(props: { obec: ObecData; v: Vstupy; set: Nastav; r: Vysledek; otevriNastaveni?: () => void }) {
   const { v, set, r } = props;
   const B = r.rud.vychoziRok;
-  return (
-    <aside class="aside" aria-label="Co víte jen vy">
-      <h2>Co víte jen vy</h2>
+  const uzky = useUzky();
+  const obsah = (
+    <>
       <div class="blok">
         <h3>Školka a škola</h3>
         <Pole label={`Děti v MŠ k 30. 9. ${B - 1}`} id="ms"><NumIn id="ms" label="Děti v MŠ" value={v.detiMS} onChange={(x) => set('detiMS', x ?? 0)} /></Pole>
@@ -47,12 +48,28 @@ export function CoVite(props: { obec: ObecData; v: Vstupy; set: Nastav; r: Vysle
         <p class="small muted" style="margin:0">Dům dokončený v roce t se daní a jeho obyvatelé se počítají od 1. 1. t+1.</p>
       </div>
       <div class="blok">
-        <h3>Investice a dotace</h3>
-        <AkceEditor akce={v.akce} roky={range(B, v.horizont)} onChange={(a) => set('akce', a)} />
+        <h3>Investiční akce</h3>
+        <SeznamEditor druh="akce" polozky={v.akce} roky={range(B, v.horizont)} onChange={(a) => set('akce', a)} />
+      </div>
+      <div class="blok">
+        <h3>Dotace</h3>
+        <SeznamEditor druh="dotace" polozky={v.dotace} roky={range(B, v.horizont)} onChange={(a) => set('dotace', a)} />
       </div>
       {props.otevriNastaveni && (
-        <button type="button" class="btn ghost" style="align-self:flex-start" onClick={props.otevriNastaveni}>⚙ Nastavení výpočtu</button>
+        <button type="button" class="btn ghost nastaveni" onClick={props.otevriNastaveni}>⚙ Nastavení výpočtu</button>
       )}
+    </>
+  );
+  // Na mobilu jsou vstupy sbalené nad výkazem (jako v drátěném modelu), jinak panel vedle výkazu.
+  return uzky ? (
+    <details class="aside-mobil">
+      <summary>Co víte jen vy (školka, výstavba, investice, dotace)</summary>
+      <div class="aside">{obsah}</div>
+    </details>
+  ) : (
+    <aside class="aside" aria-label="Co víte jen vy">
+      <h2>Co víte jen vy</h2>
+      {obsah}
     </aside>
   );
 }
@@ -71,26 +88,32 @@ export function RokyVstup(props: { label: string; roky: number[]; mapa: RokMapa;
   );
 }
 
-export function AkceEditor(props: { akce: InvesticniAkce[]; roky: number[]; onChange: (a: InvesticniAkce[]) => void }) {
-  const upd = (i: number, p: Partial<InvesticniAkce>) => props.onChange(props.akce.map((a, j) => (j === i ? { ...a, ...p } : a)));
+const DRUH = {
+  akce: { sloupec: 'Název', castka: 'Výdaj Kč', prazdne: 'Zatím žádná akce. Investice kalkulačka sama neodhaduje.', pridat: '+ Přidat akci', aria: 'akce' },
+  dotace: { sloupec: 'Název', castka: 'Částka Kč', prazdne: 'Zatím žádná dotace. Zadejte rok, kdy peníze přijdou na účet.', pridat: '+ Přidat dotaci', aria: 'dotace' },
+};
+
+/** Seznam investičních akcí (třída 6) nebo dotací (třída 4): název, rok, částka. */
+export function SeznamEditor(props: { druh: 'akce' | 'dotace'; polozky: PolozkaSeznamu[]; roky: number[]; onChange: (a: PolozkaSeznamu[]) => void }) {
+  const d = DRUH[props.druh];
+  const upd = (i: number, p: Partial<PolozkaSeznamu>) => props.onChange(props.polozky.map((a, j) => (j === i ? { ...a, ...p } : a)));
   return (
-    <div style="display:flex;flex-direction:column;gap:6px">
-      {props.akce.length === 0 && <span class="small muted">Zatím žádná akce. Investice kalkulačka sama neodhaduje.</span>}
-      {props.akce.length > 0 && (
-        <div class="akce"><span class="hl">Akce</span><span class="hl">Rok</span><span class="hl">Výdaj Kč</span><span class="hl">Dotace Kč</span><span /></div>
+    <div class="seznam">
+      {props.polozky.length === 0 && <span class="small muted">{d.prazdne}</span>}
+      {props.polozky.length > 0 && (
+        <div class="akce hlavicka"><span class="hl">{d.sloupec}</span><span class="hl">Rok</span><span class="hl">{d.castka}</span><span /></div>
       )}
-      {props.akce.map((a, i) => (
+      {props.polozky.map((a, i) => (
         <div class="akce" key={i}>
-          <input class="in" aria-label="Název akce" value={a.nazev} placeholder="název" onInput={(e) => upd(i, { nazev: (e.target as HTMLInputElement).value })} />
-          <select class="in" aria-label="Rok akce" value={a.rok} onChange={(e) => upd(i, { rok: Number((e.target as HTMLSelectElement).value) })}>
+          <input class="in" aria-label={`Název – ${d.aria}`} value={a.nazev} placeholder="název" onInput={(e) => upd(i, { nazev: (e.target as HTMLInputElement).value })} />
+          <select class="in" aria-label={`Rok – ${d.aria}`} value={a.rok} onChange={(e) => upd(i, { rok: Number((e.target as HTMLSelectElement).value) })}>
             {props.roky.map((y) => <option key={y} value={y}>{y}</option>)}
           </select>
-          <NumIn label="Výdaj akce" value={a.vydaj} onChange={(x) => upd(i, { vydaj: x ?? 0 })} />
-          <NumIn label="Dotace na akci" value={a.dotace} onChange={(x) => upd(i, { dotace: x ?? 0 })} />
-          <button type="button" class="btn" aria-label={`Smazat akci ${a.nazev}`} onClick={() => props.onChange(props.akce.filter((_, j) => j !== i))}>✕</button>
+          <NumIn label={`Částka – ${d.aria}`} placeholder="Kč" value={a.castka} onChange={(x) => upd(i, { castka: x ?? 0 })} />
+          <button type="button" class="btn" aria-label={`Smazat ${a.nazev || d.aria}`} onClick={() => props.onChange(props.polozky.filter((_, j) => j !== i))}>✕</button>
         </div>
       ))}
-      <button type="button" class="btn" style="align-self:flex-start" onClick={() => props.onChange([...props.akce, { nazev: '', rok: props.roky[1] ?? props.roky[0], vydaj: 0, dotace: 0 }])}>+ Přidat akci</button>
+      <button type="button" class="btn" style="align-self:flex-start" onClick={() => props.onChange([...props.polozky, { nazev: '', rok: props.roky[1] ?? props.roky[0], castka: 0 }])}>{d.pridat}</button>
     </div>
   );
 }
@@ -155,8 +178,10 @@ export function Prehled(props: Props) {
     trida3: () => <Polozky {...props} trida="3" Vstup={Vstup} Text={Text} />,
     trida4: () => (
       <>
+        <Det label="zadané dotace" f={(s) => (s.hist || v.prijmyPrepis['4']?.[s.rok] != null ? null : soucetRoku(v.dotace, s.rok))} />
+        <Det label="ostatní transfery" f={(s) => (s.hist || v.prijmyPrepis['4']?.[s.rok] != null ? null : s.b.trida4 - soucetRoku(v.dotace, s.rok))} />
+        <Text><b>Dotace</b><SeznamEditor druh="dotace" polozky={v.dotace} roky={range(B, v.horizont)} onChange={(a) => set('dotace', a)} /></Text>
         <Polozky {...props} trida="4" Vstup={Vstup} Text={Text} />
-        {v.akce.some((a) => a.dotace) && <Text>Včetně dotací na investiční akce zadaných vlevo.</Text>}
       </>
     ),
     bezne: () => (
@@ -171,7 +196,8 @@ export function Prehled(props: Props) {
     ),
     kapitalove: () => (
       <>
-        <Text><AkceEditor akce={v.akce} roky={range(B, v.horizont)} onChange={(a) => set('akce', a)} /></Text>
+        <Det label="investiční akce" f={(s) => (s.hist || v.kapitalove[s.rok] != null ? null : soucetRoku(v.akce, s.rok))} />
+        <Text><b>Investiční akce</b><SeznamEditor druh="akce" polozky={v.akce} roky={range(B, v.horizont)} onChange={(a) => set('akce', a)} /></Text>
         <Vstup label="přepsat celkem" mapa={v.kapitalove} onChange={(m) => set('kapitalove', m)} />
       </>
     ),
@@ -307,7 +333,7 @@ function Polozky(props: Props & { trida: string; Vstup: any; Text: any; bezPrepi
   const hist = Object.keys(r.rozpocet.historieTrid).map(Number).sort();
   return (
     <>
-      {!props.bezPrepisu && <Vstup label="přepsat (např. dotace na akci)" mapa={v.prijmyPrepis[trida] ?? {}} onChange={(m: RokMapa) => set('prijmyPrepis', { ...v.prijmyPrepis, [trida]: m })} />}
+      {!props.bezPrepisu && <Vstup label="přepsat celkem" mapa={v.prijmyPrepis[trida] ?? {}} onChange={(m: RokMapa) => set('prijmyPrepis', { ...v.prijmyPrepis, [trida]: m })} />}
       <Text>
         <details>
           <summary style="cursor:pointer">Položky ({pol.length}) a jednorázové výkyvy ({pol.filter((p) => p.jednorazova).length})</summary>

@@ -68,7 +68,8 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
           <NumIn label="Žáci ZŠ" value={v.zaciZS} onChange={(x) => set('zaciZS', x ?? 0)} /> žáků.{' '}
           {domyCelkem > 0 ? `Dokončí se ${domyCelkem} rodinných domů (${domy.join(', ')}), ` : 'Nepočítá se s novými rodinnými domy, '}
           v každém bydlí v průměru <NumIn label="Obyvatel na dům" decimals={1} value={v.obyvatelNaDum} onChange={(x) => set('obyvatelNaDum', x ?? 0)} /> obyvatelé.{' '}
-          {v.akce.length ? `Plánované investice: ${v.akce.map((a) => `${a.nazev || 'akce'} (${a.rok}, ${kc(a.vydaj)} Kč${a.dotace ? `, dotace ${kc(a.dotace)} Kč` : ''})`).join('; ')}.` : 'Investiční akce zatím nejsou zadané.'}
+          {v.akce.length ? `Plánované investice: ${v.akce.map((a) => `${a.nazev || 'akce'} (${a.rok}, ${kc(a.castka)} Kč)`).join('; ')}.` : 'Investiční akce zatím nejsou zadané.'}{' '}
+          {v.dotace.length ? `Očekávané dotace: ${v.dotace.map((a) => `${a.nazev || 'dotace'} (${a.rok}, ${kc(a.castka)} Kč)`).join('; ')}.` : ''}
         </p>
         <p class="muted" style="margin-top:8px;font-size:14px">
           Sdílené daně vycházejí z predikce Ministerstva financí ({datum(sp.predikce.zdroj[0].datum)}) a z procenta obce podle vyhlášky MF č. {obec.vychoziVyhlaska.cislo} Sb.

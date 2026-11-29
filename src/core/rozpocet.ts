@@ -1,7 +1,7 @@
 // Rozpočtový výhled mimo sdílené daně a DNV: ostatní daňové, nedaňové a kapitálové příjmy,
 // transfery, běžné a kapitálové výdaje, financování a bilance. Výchozí bod = skutečnost
 // posledního celého roku z Monitoru.
-import type { MfMakro, MonitorHodnota, MonitorObec, MonitorObdobi, Vstupy } from './types';
+import type { MfMakro, MonitorHodnota, MonitorObec, MonitorObdobi, PolozkaSeznamu, Vstupy } from './types';
 import { input, median, range, sum } from './util';
 import { SDILENE } from './rud';
 
@@ -131,8 +131,8 @@ export function vypocetRozpoctu(args: {
   for (const t of ['1o', '2', '3', '4'] as const) {
     const z = sum(polozky.filter((p) => p.trida === t).map((p) => p.zaklad));
     for (const y of roky) {
-      // Dotace na investiční akce se přičtou k přijatým transferům (pokud třídu 4 uživatel nepřepsal).
-      const dotace = t === '4' ? sum(v.akce.filter((a) => a.rok === y).map((a) => a.dotace || 0)) : 0;
+      // Zadané dotace se přičtou k přijatým transferům (pokud třídu 4 uživatel nepřepsal).
+      const dotace = t === '4' ? soucetRoku(v.dotace, y) : 0;
       prijmy[t][y] = input(v.prijmyPrepis[t], y) ?? z + dotace;
     }
   }
@@ -167,7 +167,7 @@ export function vypocetRozpoctu(args: {
       : null;
 
   const kapitalove: RadekRoky = {};
-  for (const y of roky) kapitalove[y] = input(v.kapitalove, y) ?? sum(v.akce.filter((a) => a.rok === y).map((a) => a.vydaj || 0));
+  for (const y of roky) kapitalove[y] = input(v.kapitalove, y) ?? soucetRoku(v.akce, y);
 
   // Financování: pravidelná splátka = max(medián splátek dlouhodobých úvěrů za poslední 3 roky, 5 % dluhu).
   const posledni3 = full.filter((y) => y > posledniRok - 3);
@@ -230,4 +230,9 @@ export function vypocetRozpoctu(args: {
       stavUctuPocatek,
     },
   };
+}
+
+/** Součet položek seznamu (akce, dotace) v roce. */
+export function soucetRoku(seznam: PolozkaSeznamu[] | undefined, y: number): number {
+  return sum((seznam ?? []).filter((a) => a.rok === y).map((a) => a.castka || 0));
 }

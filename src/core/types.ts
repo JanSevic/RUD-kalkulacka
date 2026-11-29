@@ -180,11 +180,11 @@ export interface SpolecnaData {
 // ---------------------------------------------------------------- vstupy uživatele
 export type RokMapa = Record<string, number | null | undefined>;
 
-export interface InvesticniAkce {
+/** Položka seznamu zadaného obcí: investiční akce (výdaj, třída 6) nebo dotace (příjem, třída 4). */
+export interface PolozkaSeznamu {
   nazev: string;
   rok: number;
-  vydaj: number; // kapitálový výdaj (třída 6), Kč
-  dotace: number; // očekávaná dotace (třída 4), Kč
+  castka: number; // Kč
 }
 
 export interface Vstupy {
@@ -217,7 +217,10 @@ export interface Vstupy {
   bezneZmeny: RokMapa; // známé změny běžných výdajů (+/−)
   beznePrepis: RokMapa; // přepis běžných výdajů celkem
   kapitalove: RokMapa; // přepis kapitálových výdajů celkem (jinak součet akcí)
-  akce: InvesticniAkce[];
+  /** Investiční akce – kapitálové výdaje (třída 6) v roce výdaje. */
+  akce: PolozkaSeznamu[];
+  /** Očekávané dotace – přijaté transfery (třída 4) v roce přijetí; nezávisle na akcích. */
+  dotace: PolozkaSeznamu[];
   splatkyPrepis: RokMapa;
   noveUvery: RokMapa;
   /** Přepis 8115 (změna stavu prostředků na účtech): + zapojení zůstatku, − uložení. Prázdné = dopočítá se. */

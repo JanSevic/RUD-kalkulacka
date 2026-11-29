@@ -20,6 +20,17 @@ export function diff(v: Vstupy, base: Vstupy): Partial<Vstupy> {
   return out as Partial<Vstupy>;
 }
 
+/** Starší odkazy měly u akce výdaj i dotaci v jednom řádku – rozdělí se na akci a dotaci. */
+function migruj(z: Partial<Vstupy>): Partial<Vstupy> {
+  const stare = z.akce as unknown as { nazev: string; rok: number; vydaj?: number; dotace?: number; castka?: number }[] | undefined;
+  if (!Array.isArray(stare) || !stare.some((a) => 'vydaj' in a || 'dotace' in a)) return z;
+  return {
+    ...z,
+    akce: stare.map((a) => ({ nazev: a.nazev, rok: a.rok, castka: a.castka ?? a.vydaj ?? 0 })),
+    dotace: [...(z.dotace ?? []), ...stare.filter((a) => a.dotace).map((a) => ({ nazev: a.nazev, rok: a.rok, castka: a.dotace! }))],
+  };
+}
+
 export type Pohled = 'prehled' | 'zprava';
 
 export function zapisDoUrl(kod: string, v: Vstupy, base: Vstupy, pohled: Pohled = 'prehled') {
@@ -39,5 +50,5 @@ export function ctiZUrl(): { kod: string | null; zmeny: Partial<Vstupy>; pohled:
       zmeny = {};
     }
   }
-  return { kod: p.get('obec'), zmeny, pohled: p.get('p') === 'zprava' ? 'zprava' : 'prehled' };
+  return { kod: p.get('obec'), zmeny: migruj(zmeny), pohled: p.get('p') === 'zprava' ? 'zprava' : 'prehled' };
 }
