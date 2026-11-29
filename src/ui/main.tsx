@@ -2,6 +2,15 @@ import { render } from 'preact';
 import type { ObecData, SpolecnaData } from '../core/types';
 import { App } from './App';
 import { ctiZUrl } from './stav';
+// Písma z vlastního webu (žádné požadavky na cizí servery); jen latinka a latinka s diakritikou.
+import '@fontsource/source-sans-3/latin-400.css';
+import '@fontsource/source-sans-3/latin-ext-400.css';
+import '@fontsource/source-sans-3/latin-600.css';
+import '@fontsource/source-sans-3/latin-ext-600.css';
+import '@fontsource/source-sans-3/latin-700.css';
+import '@fontsource/source-sans-3/latin-ext-700.css';
+import '@fontsource/source-serif-4/latin-600.css';
+import '@fontsource/source-serif-4/latin-ext-600.css';
 import './styles.css';
 
 const DEFAULT_OBEC = '534773'; // Dřínov – etapa 1

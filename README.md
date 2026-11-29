@@ -37,7 +37,7 @@ src/core/                výpočetní jádro – čisté funkce bez DOM, sdílí
   rozpocet.ts            ostatní příjmy, výdaje, jednorázové výkyvy, financování
   vyhled.ts              celý výhled, výkaz s vyrovnáním přes 8115, kontroly
   vykaz.ts               řádky výkazu podle rozpočtové skladby, zaokrouhlený výkaz
-src/ui/                  Preact UI: Přehled, Průvodce, Zpráva, Export (grafika jen v proměnných CSS)
+src/ui/                  Preact UI: Přehled, Průvodce, Zpráva, Export; styl E1 v proměnných CSS (styles.css)
 src/export/xlsx.ts       Excel se vzorci + výhled pro zastupitelstvo (ExcelJS)
 tests/                   orákulum (referenční Excel), Monitor, DNV, export přepočtený v LibreOffice
 ```
@@ -69,6 +69,8 @@ Monitor ani e-Sbírka nepovolují čtení z cizí domény (CORS). Prohlížeč p
 - **Zpráva**: dokument pro zastupitelstvo, zaokrouhlený výkaz (Kč / tis. / 100 tis.), vstupy a třídy 3, 4, 6 jde přepsat přímo v textu a tabulce, komentář, tisk.
 - **Export**: výhled pro zastupitelstvo (jeden list, volby jednotek, let, historie, komentáře a zdrojů) nebo pracovní sešit se vzorci.
 - Stav (obec, vstupy, pohled) je v odkazu za `#`.
+
+**Grafický styl (E1):** hranaté tvary a linky jako v tištěném výkazu, písmo Source Sans 3 a nadpisy Source Serif 4, grafit a ocelová modrá. Písma jsou součástí webu (balíčky `@fontsource`, jen latinka s diakritikou), web nic nenačítá z cizích serverů. Barvy a písma jsou v proměnných na začátku `src/ui/styles.css`.
 
 ## Roční aktualizace dat
 

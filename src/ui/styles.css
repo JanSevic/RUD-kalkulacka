@@ -1,32 +1,36 @@
 /* Grafický styl je jen v proměnných níže – rozvržení na nich nezávisí (styl lze později vyměnit). */
 :root {
-  --font: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  /* Styl E1: hranaté tvary, linky jako v tištěném výkazu, Source Sans 3 + Source Serif 4, grafit a ocelová modrá. */
+  --font: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --font-num: var(--font);
-  --font-head: var(--font); /* značka a nadpisy */
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #f3f4f5; /* oddíly výkazu, načtené údaje */
-  --det-bg: #fafafa; /* rozbalené řádky výkazu */
-  --top-bg: var(--surface);
-  --text: #1d1f22;
-  --muted: #5a5f66;
-  --line: #dfe2e6;
-  --line-strong: #1d1f22;
-  --accent: #1d1f22;
-  --accent-text: #ffffff;
-  --input-bg: #ffffff;
-  --input-line: #1d1f22; /* rámeček = vyplní obec */
-  --input-changed: #fff5cc; /* přepsaná hodnota */
-  --neg: #b3261e;
-  --warn-bg: #fff1e6;
-  --warn-line: #d9822b;
-  --radius: 4px;
+  --font-head: 'Source Serif 4', Georgia, serif; /* značka a nadpisy */
+  --bg: #F6F6F5;
+  --surface: #FFFFFF;
+  --surface-2: #ECECEA; /* levý panel, podklad Zprávy */
+  --det-bg: #F6F6F5; /* rozbalené řádky výkazu */
+  --text: #17191C;
+  --muted: #50545A;
+  --line: #D6D6D3;
+  --line-strong: #17191C;
+  --accent: #33465F; /* ocelová modrá – jen drobnosti: nadpisky, odkazy, proužky */
+  --accent-text: #FFFFFF;
+  --input-bg: #FFFFFF;
+  --input-line: #7C8087; /* rámeček = vyplní obec */
+  --input-changed: #FFF3C4; /* přepsaná hodnota */
+  --neg: #A3231B;
+  --warn-bg: #F3EEE4;
+  --warn-line: #9A6B1F;
+  --radius: 0px;
   --overlay: rgba(0, 0, 0, 0.45);
+  /* lišta a patička */
+  --top-bg: #1B1D21; --top-text: #E8E8E6; --top-muted: #A3A6AB; --top-line: #4A4E55;
+  --cta: #B8C6DA; --cta-text: #17191C; /* hlavní tlačítko na tmavé liště */
+  --foot-bg: #1B1D21; --foot-text: #E8E8E6; --foot-muted: #A3A6AB; --foot-link: #B8C6DA;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 var(--font); }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15.5px/1.45 var(--font); }
 a { color: var(--accent); }
 button, input, select, textarea { font: inherit; color: inherit; }
 .sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -108,7 +112,7 @@ table.vykaz { border-collapse: collapse; width: 100%; min-width: 720px; }
 
 /* ---------- okna a panely */
 .overlay { position: fixed; inset: 0; background: var(--overlay); z-index: 50; display: flex; justify-content: center; align-items: flex-start; padding: 40px 16px; overflow-y: auto; }
-.dialog { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; width: min(960px, 100%); }
+.dialog { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); width: min(960px, 100%); }
 .dialog > header, .dialog > footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 18px; }
 .dialog > header { border-bottom: 1px solid var(--line); }
 .dialog > footer { border-top: 1px solid var(--line); flex-wrap: wrap; }
@@ -153,6 +157,41 @@ table.vykaz { border-collapse: collapse; width: 100%; min-width: 720px; }
 
 footer.paticka { max-width: 1320px; margin: 0 auto; padding: 16px 20px 40px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); }
 footer.paticka .autor { margin: 0 0 8px; font-size: 13px; color: var(--text); }
+
+/* ---------- styl E1 (tvary, linky, lišta, patička) */
+.top { color: var(--top-text); border-bottom: 0; }
+.top .muted { color: var(--top-muted); }
+.brand { font-size: 20px; font-weight: 600; }
+.seg { border-color: var(--top-line); }
+.seg button { background: transparent; color: var(--top-text); }
+.seg button + button { border-color: var(--top-line); }
+.seg button[aria-pressed='true'] { background: var(--top-text); color: var(--top-bg); }
+.top .btn { background: transparent; color: var(--top-text); border-color: var(--top-line); }
+.top .btn.primary { background: var(--cta); color: var(--cta-text); border-color: var(--cta); font-weight: 600; }
+.zdroje { border-bottom: 1px solid var(--line); }
+.layout { gap: 32px; }
+.main { background: var(--surface); }
+.aside { background: var(--surface-2); border-top: 3px solid var(--accent); padding: 18px; }
+.aside-mobil .aside { border-top: 0; padding: 0; background: transparent; }
+.aside h2 { font-size: 21px; font-weight: 600; }
+.blok h3 { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.blok { border-top-color: var(--line); }
+.vykaz th, .vykaz td { padding-top: 7px; padding-bottom: 7px; }
+.vykaz thead th { font-size: 13px; color: var(--text); border-bottom: 1px solid var(--line-strong); border-top: 1px solid var(--line-strong); }
+.vykaz tr.oddil td { background: transparent; color: var(--accent); font-size: 12.5px; letter-spacing: .1em; padding-top: 18px; border-bottom: 1px solid var(--line-strong); }
+.vykaz tr.soucet td { border-top: 1px solid var(--line-strong); }
+.vykaz tr.saldo td { border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+.vykaz tr.rozdil td { border-top: 1px solid var(--line-strong); border-bottom: 3px double var(--line-strong); font-size: 16px; }
+.alert { border-left-width: 4px; }
+footer.paticka { max-width: none; background: var(--foot-bg); color: var(--foot-muted); border-top: 0; padding: 28px max(20px, calc((100% - 1280px) / 2)) 44px; line-height: 1.6; }
+footer.paticka a, footer.paticka .btn.link { color: var(--foot-link); }
+footer.paticka .autor { color: var(--foot-text); font-size: 15px; margin-bottom: 12px; }
+footer.paticka .autor b { font-family: var(--font-head); font-weight: 600; font-size: 17px; }
+.zprava-bg { background: var(--surface-2); }
+.dokument { border: 0; border-top: 3px solid var(--accent); }
+.dokument h1 { font-weight: 600; }
+.dokument h1::before { content: ''; display: block; width: 56px; height: 4px; background: var(--accent); margin-bottom: 16px; }
+.dokument h2 { font-weight: 600; font-size: 21px; }
 
 /* Panel vedle výkazu jen tehdy, když se výkaz vejde v plné šířce (panel 290 + mezera + výkaz 720 + okraje).
    Jinak jde panel nad výkaz a jeho bloky se řadí vedle sebe do řádku, ne pod sebe. */
