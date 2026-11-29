@@ -137,7 +137,9 @@ export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string
     ...cfg.zdroj,
     ...(pred.length
       ? pred.map((p) => ({ nazev: `Vyhláška obce č. ${p.cislo} ${p.nazev} (účinnost od ${p.ucinnostOd})`, url: p.url, datum: ozv.zdroj.datum }))
-      : [{ nazev: 'Obec nemá vyhlášku o koeficientech DNV – místní koeficient 1,0 (§ 12 odst. 3), koeficient velikosti dle § 11 odst. 4', datum: new Date().toISOString().slice(0, 10) }]),
+      : ozv
+        ? [{ nazev: 'Obec nemá vyhlášku o koeficientech DNV – místní koeficient 1,0 (§ 12 odst. 3), koeficient velikosti dle § 11 odst. 4', url: ozv.zdroj?.url, datum: ozv.zdroj?.datum }]
+        : [{ nazev: 'Vyhlášky obce o koeficientech DNV zatím nebyly načteny – koeficienty se drží na úrovni výchozího roku; zkontrolujte ve Sbírce právních předpisů ÚSC', url: 'https://sbirkapp.gov.cz', datum: new Date().toISOString().slice(0, 10) }]),
   ];
   // Jen platné nebo budoucí vyhlášky – u zrušených varování nevadí.
   const varovani = pred
