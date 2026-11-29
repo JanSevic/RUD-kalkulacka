@@ -1,0 +1,33 @@
+{
+ "ico": "00665100",
+ "datovaSchranka": "nswbwwa",
+ "vydavatel": "Obec Hradešín, Středočeský kraj (ID DS: nswbwwa, IČO: 00665100)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/nswbwwa",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška ze dne 18. června 2024 kterou se stanoví místní koeficient daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEXBKCVD6FFBJY",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-dani-z-nemovitych-veci-hradesin-2025-v1-1-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

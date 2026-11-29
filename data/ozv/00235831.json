@@ -1,0 +1,35 @@
+{
+ "ico": "00235831",
+ "datovaSchranka": "927baun",
+ "vydavatel": "Město Týnec nad Labem, Středočeský kraj (ID DS: 927baun, IČO: 00235831)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/927baun",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí a o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4O2Z4KX5DPV3S",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Zrušeno k 02.01.2025",
+   "soubor": "ozv-zruseni-ozv-1-2008-ve-zneni-1-2009-tynec-nad-labem.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

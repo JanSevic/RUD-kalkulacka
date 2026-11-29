@@ -1,0 +1,33 @@
+{
+ "ico": "00235822",
+ "datovaSchranka": "nszbkj8",
+ "vydavatel": "Obec Tuklaty, Středočeský kraj (ID DS: nszbkj8, IČO: 00235822)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/nszbkj8",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2023",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBA3OXTF46KSWM",
+   "ucinnostOd": "2023-10-10",
+   "platnost": "Platné",
+   "soubor": "ozv-2023-koeficient-1.3-dan-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

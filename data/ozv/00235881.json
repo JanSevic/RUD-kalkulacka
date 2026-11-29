@@ -1,0 +1,54 @@
+{
+ "ico": "00235881",
+ "datovaSchranka": "v68bn6r",
+ "vydavatel": "Obec Veltruby, Středočeský kraj (ID DS: v68bn6r, IČO: 00235881)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/v68bn6r",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2023",
+   "nazev": "Obecně závazná vyhláška obce Veltruby o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4AASV5YNVCMXK",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-veltruby.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "5/2021"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Veltruby stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcíí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJOVREB2MJQLEK",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-veltruby-stanoveni-mistniho-koeficientu-pro-jednotlive-skupiny-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2023"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

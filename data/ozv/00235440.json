@@ -1,0 +1,52 @@
+{
+ "ico": "00235440",
+ "datovaSchranka": "9kkbs46",
+ "vydavatel": "Město Kolín, Středočeský kraj (ID DS: 9kkbs46, IČO: 00235440)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/9kkbs46",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "9/2011",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIITX6PSV5AKRQ",
+   "ucinnostOd": "2012-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-9-2011-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "7/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2LQGITNUVXGM6",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-xx-2024-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "9/2011"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

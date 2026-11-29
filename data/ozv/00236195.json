@@ -1,0 +1,60 @@
+{
+ "ico": "00236195",
+ "datovaSchranka": "b65bfx3",
+ "vydavatel": "Město Kutná Hora, Středočeský kraj (ID DS: b65bfx3, IČO: 00236195)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/b65bfx3",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "7/2024",
+   "nazev": "města Kutná Hora o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFH5HJRISMZJKY",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-dzn-kutna-hora.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "po_c": 2,
+     "po_d": 2,
+     "po_e": 2,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 2,
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 2,
+     "st_e": 2,
+     "st_f": 2,
+     "st_g": 2
+    },
+    "zrusuje": [
+     "4/2015"
+    ],
+    "varovani": [
+     "Koeficient 2 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec.",
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 2 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec.",
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

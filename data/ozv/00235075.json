@@ -1,0 +1,31 @@
+{
+ "ico": "00235075",
+ "datovaSchranka": "8gvbv5z",
+ "vydavatel": "Město Unhošť, Středočeský kraj (ID DS: 8gvbv5z, IČO: 00235075)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/8gvbv5z",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška obce města Unhoště o stanovení místního koeficientu pro jednotlivé skupiny movitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCLAHNNCVN33GQ",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-nemovite-veci-od-1.1.2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

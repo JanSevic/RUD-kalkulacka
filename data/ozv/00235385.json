@@ -1,0 +1,25 @@
+{
+ "ico": "00235385",
+ "datovaSchranka": "hzeaufk",
+ "vydavatel": "Obec Horní Kruty, Středočeský kraj (ID DS: hzeaufk, IČO: 00235385)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hzeaufk",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "Obecně závazná vyhláška obce Horní Kruty o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPE43NNUTHHJNLM",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

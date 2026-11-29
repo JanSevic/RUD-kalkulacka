@@ -1,0 +1,31 @@
+{
+ "ico": "00235504",
+ "datovaSchranka": "6dtbna9",
+ "vydavatel": "Obec Krakovany, Středočeský kraj (ID DS: 6dtbna9, IČO: 00235504)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6dtbna9",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Ustanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJDOWC3Y3H6GXA",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti-krakovany-1-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "6/2011"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

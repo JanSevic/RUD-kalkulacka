@@ -1,0 +1,25 @@
+{
+ "ico": "00473723",
+ "datovaSchranka": "dxaa782",
+ "vydavatel": "Obec Mrzky, Středočeský kraj (ID DS: dxaa782, IČO: 00473723)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/dxaa782",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2020",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí na území obce",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPU6IEYGP5JGRG",
+   "ucinnostOd": "2021-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-1-2020-s-podpisem.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

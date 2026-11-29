@@ -1,0 +1,25 @@
+{
+ "ico": "00235628",
+ "datovaSchranka": "6tcbvh6",
+ "vydavatel": "Obec Ovčáry, Středočeský kraj (PSČ 28002, ID DS: 6tcbvh6, IČO: 00235628)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6tcbvh6",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "8/2009",
+   "nazev": "OZV o stanovení koeficientu pro výpočet daně z nemovitostí u staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWODZOERWDRSMC",
+   "ucinnostOd": "2009-11-02",
+   "platnost": "Platné",
+   "soubor": "stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti-u-staveb.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

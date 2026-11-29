@@ -1,0 +1,60 @@
+{
+ "ico": "00235334",
+ "datovaSchranka": "jgqbsve",
+ "vydavatel": "Město Český Brod, Středočeský kraj (ID DS: jgqbsve, IČO: 00235334)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/jgqbsve",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPR5PABLOAWH3YS",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-dan-z-nemovitosti-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "5/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJ7JA6TZEAHFLA",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti-2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2.5,
+    "skupiny": {
+     "st_b": 3.7,
+     "st_c": 3.7,
+     "st_d": 3.7,
+     "st_e": 3.7,
+     "st_f": 3.7
+    },
+    "zrusuje": [
+     "1/2023",
+     "5/2000"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

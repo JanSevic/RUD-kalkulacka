@@ -1,0 +1,32 @@
+{
+ "ico": "00235300",
+ "datovaSchranka": "eerak7a",
+ "vydavatel": "Městys Cerhenice, Středočeský kraj (ID DS: eerak7a, IČO: 00235300)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/eerak7a",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška městyse Cerhenice o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPT56KS3ENDC2CC",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "cerhenice-ozv-koeficienty-v.r..docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "5/2004"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

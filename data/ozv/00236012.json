@@ -1,0 +1,43 @@
+{
+ "ico": "00236012",
+ "datovaSchranka": "puybn4x",
+ "vydavatel": "Obec Církvice, Středočeský kraj (PSČ 28533, ID DS: puybn4x, IČO: 00236012)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/puybn4x",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "01/2008",
+   "nazev": "OZV o stanovení koeficientu daně z nemovitosí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPV25UTTWSBKNV6",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Zrušeno k 11.10.2024",
+   "soubor": "1-2008o-stanoveni-koeficientu-pro-vypocet-dane-s-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/1995"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "ico": "00639664",
+ "datovaSchranka": "jm6amhn",
+ "vydavatel": "Obec Adamov, Středočeský kraj (PSČ 28601, ID DS: jm6amhn, IČO: 00639664)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/jm6amhn",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/1999",
+   "nazev": "o výši koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHF7J46HKIGNLA",
+   "ucinnostOd": "1999-07-01",
+   "platnost": "Zrušeno k 28.10.2025",
+   "soubor": "vyhlaska-o-vysi-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

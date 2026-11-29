@@ -1,0 +1,34 @@
+{
+ "ico": "00235393",
+ "datovaSchranka": "arybuvt",
+ "vydavatel": "Obec Chotutice, Středočeský kraj (ID DS: arybuvt, IČO: 00235393)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/arybuvt",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Chotutice o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNTV5XBNKSP4QU",
+   "ucinnostOd": "2024-09-28",
+   "platnost": "Platné",
+   "soubor": "obene-zavazna-vyhlaska-koeficient-dane-z-nemovitych-veci-logo.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

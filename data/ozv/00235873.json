@@ -1,0 +1,33 @@
+{
+ "ico": "00235873",
+ "datovaSchranka": "a52bam3",
+ "vydavatel": "Obec Velký Osek, Středočeský kraj (ID DS: a52bam3, IČO: 00235873)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/a52bam3",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2011",
+   "nazev": "Obecně závazná vyhláška č. 1/2011, o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQTYPAZAPQTQM6",
+   "ucinnostOd": "2012-01-01",
+   "platnost": "Platné",
+   "soubor": "vo-vyhlaska-c.1-2011-jh-27.10.2011.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

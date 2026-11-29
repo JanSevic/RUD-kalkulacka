@@ -1,0 +1,32 @@
+{
+ "ico": "00640336",
+ "datovaSchranka": "f6taptb",
+ "vydavatel": "Obec Hlízov, Středočeský kraj (ID DS: f6taptb, IČO: 00640336)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/f6taptb",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "Obecně závazná vyhláška o výpočtu koeficientů pro daň z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCRLTA2PQEK3DO",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Platné",
+   "soubor": "hlizov-ozv-1-2021-mk-dan-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "katastralniUzemi": {
+     "obce stanoví": 2
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

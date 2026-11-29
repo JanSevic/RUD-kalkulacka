@@ -1,0 +1,37 @@
+{
+ "ico": "00235091",
+ "datovaSchranka": "himbzd9",
+ "vydavatel": "Obec Velké Přítočno, Středočeský kraj (ID DS: himbzd9, IČO: 00235091)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/himbzd9",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPD4BMXKKOCU76E",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-c.1-2024-o-stanoveni-koeficientu-dane-z-nemovitych-veci-sbpp.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "po_e": 4,
+     "po_h": 4,
+     "po_i": 4,
+     "st_e": 5,
+     "st_f": 5
+    },
+    "zrusuje": [
+     "1/2018"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "ico": "00239607",
+ "datovaSchranka": "8zwbr8t",
+ "vydavatel": "Město Pečky, Středočeský kraj (ID DS: 8zwbr8t, IČO: 00239607)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/8zwbr8t",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPB2GF6HZDWFDF2",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_a": 1.4,
+     "st_b": 2.1,
+     "st_c": 2.1,
+     "st_d": 2.1,
+     "st_e": 2.1,
+     "st_f": 2.1,
+     "st_g": 1.4,
+     "st_h": 1.4,
+     "po_a": 1.2,
+     "po_c": 1.2,
+     "po_d": 1.2,
+     "po_e": 1.2,
+     "po_f": 1.2,
+     "po_g": 1.2,
+     "po_h": 1.2,
+     "po_i": 1.2,
+     "po_j": 1.2
+    },
+    "zrusuje": [
+     "2/2004"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,2 – zkontrolujte ručně."
+    ],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,2 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

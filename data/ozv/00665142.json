@@ -1,0 +1,29 @@
+{
+ "ico": "00665142",
+ "datovaSchranka": "zvnaj9q",
+ "vydavatel": "Obec Kšely, Středočeský kraj (ID DS: zvnaj9q, IČO: 00665142)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/zvnaj9q",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2018",
+   "nazev": "Obecně závazná vyhláška obce Kšely č. 1/2018, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí na území obce Kšely",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSGSSFAVCGFA4A",
+   "ucinnostOd": "2019-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2018-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci-na-uzemi-obce-ksely.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "ico": "00640620",
+ "datovaSchranka": "um7j2un",
+ "vydavatel": "Obec Černíky, Středočeský kraj (ID DS: um7j2un, IČO: 00640620)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/um7j2un",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Černíky o stanovení místního koeficientu pro obec Černíky",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLIUDXY527S53W",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficient-cerniky-29.4.2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2021"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "ico": "00235202",
+ "datovaSchranka": "jy6asqc",
+ "vydavatel": "Obec Žilina, Středočeský kraj (ID DS: jy6asqc, IČO: 00235202)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/jy6asqc",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2009",
+   "nazev": "Obecně závazná vyhláška obce Žiliny č. 1/2009 o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3MJVBUYQLKDE4",
+   "ucinnostOd": "2010-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nem..doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}
