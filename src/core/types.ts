@@ -171,10 +171,18 @@ export interface ObecData {
   vychoziVstupy?: Partial<Vstupy>;
 }
 
+/** Rozpočtová skladba (vyhláška č. 412/2021 Sb., příloha č. 2): názvy a upřesnění položek a skupin. */
+export interface RozpoctovaSkladba {
+  zdroj: Zdroj;
+  skupiny: Record<string, { nazev: string; pozn: string[] }>; // třída (1 číslice), seskupení (2), podseskupení (3)
+  polozky: Record<string, { nazev: string; pozn: string[] }>;
+}
+
 export interface SpolecnaData {
   zakon: Zakon;
   predikce: MfPredikce;
   makro: MfMakro;
+  polozky?: RozpoctovaSkladba;
 }
 
 // ---------------------------------------------------------------- vstupy uživatele

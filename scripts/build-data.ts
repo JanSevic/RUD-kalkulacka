@@ -9,7 +9,8 @@ const DATA = join(import.meta.dirname, '..', 'data');
 const read = (p: string) => JSON.parse(readFileSync(join(DATA, p), 'utf8'));
 
 export function loadSpolecna(): SpolecnaData {
-  return { zakon: read('zakon.json'), predikce: read('mf-predikce.json'), makro: read('mf-makro.json') };
+  const polozky = existsSync(join(DATA, 'polozky.json')) ? read('polozky.json') : undefined;
+  return { zakon: read('zakon.json'), predikce: read('mf-predikce.json'), makro: read('mf-makro.json'), polozky };
 }
 
 let vyhlaskyCache: Vyhlaska[] | null = null;

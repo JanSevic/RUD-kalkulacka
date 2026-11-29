@@ -14,7 +14,8 @@
     "build": "npm run data:build && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:export": "vitest run tests/export-libreoffice.test.ts"
+    "test:export": "vitest run tests/export-libreoffice.test.ts",
+    "data:polozky": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-polozky.ts"
   },
   "dependencies": {
     "exceljs": "^4.4.0",
