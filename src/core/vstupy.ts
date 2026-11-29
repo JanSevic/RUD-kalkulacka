@@ -37,9 +37,11 @@ export function vychoziVstupy(obec: ObecData): Vstupy {
     bezneZmeny: {},
     beznePrepis: {},
     kapitalove: {},
+    akce: [],
     splatkyPrepis: {},
     noveUvery: {},
-    zapojeniZustatku: {},
+    zmenaStavuUctu: {},
+    komentar: '',
     schvalenyRozpocet: {},
   };
   return { ...v, ...(obec.vychoziVstupy ?? {}) };

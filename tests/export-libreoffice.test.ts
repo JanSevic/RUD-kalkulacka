@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import ExcelJS from 'exceljs';
 import JSZip from 'jszip';
 import { describe, expect, it } from 'vitest';
-import { vytvorExcel, podkladovyList } from '../src/export/xlsx';
+import { vytvorExcel, vyhledProZastupitelstvo } from '../src/export/xlsx';
 import { vypocet } from '../src/core/vyhled';
 import { vychoziVstupy } from '../src/core/vstupy';
 import type { Vstupy } from '../src/core/types';
@@ -96,7 +96,8 @@ const varianty: [string, Partial<Vstupy>][] = [
     {
       scenar: 'konzervativni', horizont: 2032, prepocetSumyZaku: true, kalibraceRoky: [2023, 2024, 2025], dnvDolniOdhad: true,
       detiMSRoky: { 2027: 22 }, zaciZSRoky: { 2028: 30 }, kapitalove: { 2027: 4_000_000 }, bezneZmeny: { 2028: 250_000 },
-      splatkyPrepis: { 2027: 1_800_000 }, noveUvery: { 2028: 3_000_000 }, zapojeniZustatku: { 2027: 1_000_000 },
+      splatkyPrepis: { 2027: 1_800_000 }, noveUvery: { 2028: 3_000_000 }, zmenaStavuUctu: { 2027: 1_000_000 },
+      akce: [{ nazev: 'Chodník', rok: 2028, vydaj: 9_000_000, dotace: 2_000_000 }, { nazev: 'Hřiště', rok: 2029, vydaj: 500_000, dotace: 0 }],
       prijmyPrepis: { '4': { 2027: 2_500_000 } }, jednorazoveVypnute: ['5339'], dnvKoef: { st_a: { 2029: 4.0 } }, dnvDum: { dalsichPodlazi: 1 },
     },
   ],
@@ -127,23 +128,28 @@ describe.skipIf(!soffice)('export do Excelu – přepočet v LibreOffice = výpo
     const ws = wb.getWorksheet('Vysledek')!;
     const vals = ['E', 'F', 'G', 'H', 'I'].map((c) => Math.round((ws.getCell(`${c}10`).value as any).result));
     expect(vals).toEqual([10678961, 10762622, 11549818, 12546375, 13689445]);
-    expect(wb.worksheets.map((w) => w.name)).toEqual(['Navod', 'Vstupy', 'Vysledek', 'Rozpocet', 'Podklad', 'Overeni', 'DNV_detail', 'Polozky', 'Zakon_a_data']);
+    expect(wb.worksheets.map((w) => w.name)).toEqual(['Navod', 'Vstupy', 'Vysledek', 'Rozpocet', 'Vyhled', 'Overeni', 'DNV_detail', 'Polozky', 'Zakon_a_data']);
   });
 
-  it('podkladový list: jeden list, částky v tis. Kč zaokrouhlené na stovky', async () => {
-    const v = vychoziVstupy(drinov);
+  it('výhled pro zastupitelstvo: jeden list, 100 tis. Kč, rozdíl 0; volby jednotek a historie', async () => {
+    const v = { ...vychoziVstupy(drinov), komentar: 'Priorita: chodník k MŠ.' } as Vstupy;
     const r = vypocet(spolecna, drinov, v);
     const wb = new ExcelJS.Workbook();
-    await wb.xlsx.load(await podkladovyList(spolecna, drinov, v, r));
+    await wb.xlsx.load(await vyhledProZastupitelstvo(spolecna, drinov, v, r));
     expect(wb.worksheets.length).toBe(1);
     const ws = wb.worksheets[0];
-    let cisel = 0;
-    ws.eachRow((row) => row.eachCell((c) => {
-      if (typeof c.value === 'number') {
-        cisel++;
-        expect(Math.abs(c.value % 100)).toBe(0);
-      }
-    }));
-    expect(cisel).toBeGreaterThan(50);
+    const radek = (nazev: string) => { let n = 0; ws.eachRow((row, i) => { if (String(row.getCell(1).value).trim().startsWith(nazev)) n = i; }); return n; };
+    const rozdil = ws.getRow(radek('Rozdíl'));
+    for (let c = 3; c <= 7; c++) expect(rozdil.getCell(c).value).toBe(0);
+    expect(ws.getRow(radek('Příjmy celkem')).getCell(4).value).toBe(14400); // 2027
+    let komentar = false;
+    ws.eachRow((row) => { if (row.getCell(1).value === 'Priorita: chodník k MŠ.') komentar = true; });
+    expect(komentar).toBe(true);
+    const wb2 = new ExcelJS.Workbook();
+    await wb2.xlsx.load(await vyhledProZastupitelstvo(spolecna, drinov, v, r, { jednotka: 'Kc', historie: true }));
+    const ws2 = wb2.worksheets[0];
+    expect(ws2.getRow(4).getCell(3).value).toBe('2022 skut.');
+    let n = 0; ws2.eachRow((row, i) => { if (String(row.getCell(1).value).startsWith('Příjmy celkem')) n = i; });
+    expect(ws2.getRow(n).getCell(6).value).toBe(34054698); // 2025 skutečnost
   });
 });

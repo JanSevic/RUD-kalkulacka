@@ -1,0 +1,245 @@
+import type { ComponentChildren } from 'preact';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
+import { vypocet, type Vysledek } from '../core/vyhled';
+import { HORIZONT_MAX, HORIZONT_MIN } from '../core/vstupy';
+import { JEDNOTKY, type Jednotka } from '../core/vykaz';
+import { range } from '../core/util';
+import { AkceEditor, RokyVstup, type Nastav } from './Prehled';
+import { Check, Krokovac, NumIn, Pole } from './components';
+import { kc, num } from './format';
+
+function useEsc(zavrit: () => void) {
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => e.key === 'Escape' && zavrit();
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  }, []);
+}
+
+function Dialog(props: { titulek: string; zavrit: () => void; children: ComponentChildren; paticka?: ComponentChildren; sirka?: string }) {
+  useEsc(props.zavrit);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => ref.current?.querySelector<HTMLElement>('input,select,button')?.focus(), []);
+  return (
+    <div class="overlay" onClick={(e) => e.target === e.currentTarget && props.zavrit()}>
+      <div class="dialog" role="dialog" aria-modal="true" aria-label={props.titulek} ref={ref} style={props.sirka ? `width:min(${props.sirka},100%)` : undefined}>
+        <header><h2>{props.titulek}</h2><button type="button" class="btn" onClick={props.zavrit} aria-label="Zavřít">✕</button></header>
+        {props.children}
+        {props.paticka && <footer>{props.paticka}</footer>}
+      </div>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ nastavení výpočtu
+export function Nastaveni(props: { v: Vstupy; set: Nastav; r: Vysledek; zavrit: () => void }) {
+  const { v, set, r } = props;
+  useEsc(props.zavrit);
+  return (
+    <>
+      <div class="overlay" style="z-index:55" onClick={props.zavrit} />
+      <div class="drawer" role="dialog" aria-modal="true" aria-label="Nastavení výpočtu">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:17px">Nastavení výpočtu</h2><button type="button" class="btn" onClick={props.zavrit} aria-label="Zavřít">✕</button></div>
+        <Pole label="Scénář celostátních daní" id="n-sc">
+          <select id="n-sc" class="in" value={v.scenar} onChange={(e) => set('scenar', (e.target as HTMLSelectElement).value as Vstupy['scenar'])}>
+            <option value="MF">Predikce MF</option>
+            <option value="konzervativni">Konzervativní (−1,5 p. b. ročně)</option>
+          </select>
+        </Pole>
+        <Pole label="Výhled do roku" id="n-hz">
+          <select id="n-hz" class="in" value={v.horizont} onChange={(e) => set('horizont', Number((e.target as HTMLSelectElement).value))}>
+            {range(HORIZONT_MIN, HORIZONT_MAX).map((y) => <option key={y} value={y}>{y}</option>)}
+          </select>
+        </Pole>
+        <p class="pozn" style="margin-top:-8px">Zákon č. 250/2000 Sb., § 3: zpravidla 2 až 5 let po rozpočtovém roce.</p>
+        <Check checked={v.kalibrace} onChange={(x) => set('kalibrace', x)}>Zpřesnit sdílené daně podle skutečnosti minulých let (koeficient {num(r.rud.backtest.koeficient, 4)})</Check>
+        <Check checked={v.prepocetSumyZaku} onChange={(x) => set('prepocetSumyZaku', x)}>Přepočítat celostátní počet žáků po skončení zvýšení +10 (od vyhlášky 2027)</Check>
+        <Check checked={v.bezJednorazovych} onChange={(x) => set('bezJednorazovych', x)}>Výhled bez jednorázových výkyvů v příjmech a výdajích</Check>
+        <Check checked={v.dnvInflacniKoef} onChange={(x) => set('dnvInflacniKoef', x)}>Daň z nemovitých věcí: inflační koeficient podle predikce cen (§ 11f)</Check>
+        <p class="pozn">Další přepisy (splátky, změna stavu účtů, třídy příjmů a výdajů, koeficienty daně z nemovitostí) jsou v rozbalených řádcích výkazu.</p>
+      </div>
+    </>
+  );
+}
+
+// ------------------------------------------------------------------ průvodce
+const KROKY = ['Školka a škola', 'Výstavba', 'Investice a dotace', 'Úvěry', 'Shrnutí'];
+
+export function Pruvodce(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; setV: (v: Vstupy) => void; zavrit: () => void }) {
+  const { v, setV } = props;
+  const pocatek = useMemo(() => v, []);
+  const [krok, setKrok] = useState(0);
+  const r = useMemo(() => vypocet(props.sp, props.obec, v), [v]);
+  const set: Nastav = (k, val) => setV({ ...v, [k]: val });
+  const B = r.rud.vychoziRok;
+  const H = v.horizont;
+  const posl = r.bilance[r.bilance.length - 1];
+  const zmeny = popisZmen(pocatek, v);
+  return (
+    <Dialog
+      titulek="Vyplnit průvodcem"
+      zavrit={props.zavrit}
+      paticka={
+        <>
+          <button type="button" class="btn" disabled={krok === 0} onClick={() => setKrok(krok - 1)}>← Zpět</button>
+          <div style="display:flex;gap:8px">
+            {krok < KROKY.length - 1 && <button type="button" class="btn" onClick={() => setKrok(krok + 1)}>Přeskočit</button>}
+            {krok < KROKY.length - 1
+              ? <button type="button" class="btn primary" onClick={() => setKrok(krok + 1)}>Další →</button>
+              : <button type="button" class="btn primary" onClick={props.zavrit}>Hotovo</button>}
+          </div>
+        </>
+      }
+    >
+      <ol class="kroky" aria-label="Kroky">
+        {KROKY.map((k, i) => (
+          <li key={k}><button type="button" aria-current={i === krok ? 'step' : undefined} onClick={() => setKrok(i)}>{i < krok ? '✓ ' : ''}{i + 1} {k}</button></li>
+        ))}
+      </ol>
+      <div class="telo pruvodce-telo">
+        <div>
+          {krok === 0 && (
+            <>
+              <h3>Kolik dětí chodí do školy a školky obce?</h3>
+              <p class="muted" style="margin:0">Stav k 30. září {B - 1} z výkazu S 1-01. Děti a žáci zvyšují podíl obce na daních.</p>
+              <Pole label="Děti v mateřské škole" id="p-ms"><Krokovac id="p-ms" label="Děti v MŠ" value={v.detiMS} onChange={(x) => set('detiMS', x)} /></Pole>
+              <Pole label="Žáci základní školy" id="p-zs"><Krokovac id="p-zs" label="Žáci ZŠ" value={v.zaciZS} onChange={(x) => set('zaciZS', x)} /></Pole>
+              <details><summary style="cursor:pointer">Změní se počet dětí v dalších letech?</summary>
+                <RokyVstup label="Děti v MŠ k 30. 9." roky={range(B, H - 1)} mapa={v.detiMSRoky} onChange={(m) => set('detiMSRoky', m)} />
+              </details>
+            </>
+          )}
+          {krok === 1 && (
+            <>
+              <h3>Kolik rodinných domů se v obci dokončí?</h3>
+              <p class="muted" style="margin:0">Dům dokončený v roce t přinese daň z nemovitosti a nové obyvatele od 1. ledna t+1.</p>
+              {range(B - 1, H - 1).map((y) => (
+                <Pole key={y} label={String(y)} id={`p-d${y}`}><Krokovac id={`p-d${y}`} label={`Domy ${y}`} value={v.domyDokoncene[y] ?? 0} onChange={(x) => set('domyDokoncene', { ...v.domyDokoncene, [y]: x })} /></Pole>
+              ))}
+              <Pole label="Obyvatel na jeden dům" id="p-ob"><NumIn id="p-ob" label="Obyvatel na dům" decimals={1} value={v.obyvatelNaDum} onChange={(x) => set('obyvatelNaDum', x ?? 0)} /></Pole>
+            </>
+          )}
+          {krok === 2 && (
+            <>
+              <h3>Jaké investice plánujete?</h3>
+              <p class="muted" style="margin:0">Kalkulačka investice sama neodhaduje. Zadejte akce a očekávané dotace.</p>
+              <AkceEditor akce={v.akce} roky={range(B, H)} onChange={(a) => set('akce', a)} />
+            </>
+          )}
+          {krok === 3 && (
+            <>
+              <h3>Plánujete nový úvěr?</h3>
+              <p class="muted" style="margin:0">Dluh k 31. 12. {r.rozpocet.posledniRok}: {kc(r.rozpocet.financovani.dluhPocatek)} Kč. Stávající úvěry se splácejí podle pravidla (vyšší z mediánu splátek a 5 % dluhu); vlastní splátkový kalendář lze zadat v Přehledu.</p>
+              <RokyVstup label="Čerpání nového úvěru" roky={range(B, H)} mapa={v.noveUvery} onChange={(m) => set('noveUvery', m)} placeholder="0" />
+            </>
+          )}
+          {krok === 4 && (
+            <>
+              <h3>Shrnutí</h3>
+              {zmeny.length ? (
+                <ul style="margin:0;padding-left:18px">{zmeny.map((z) => <li key={z}>{z}</li>)}</ul>
+              ) : <p class="muted" style="margin:0">Nic jste nezměnili.</p>}
+              <p class="muted" style="margin:0">Změny se už promítly do Přehledu i Zprávy.</p>
+              {zmeny.length > 0 && <button type="button" class="btn" style="align-self:flex-start" onClick={() => setV(pocatek)}>Vrátit změny</button>}
+            </>
+          )}
+        </div>
+        <aside aria-label="Dopad na výsledek">
+          <b>Dopad na výsledek</b>
+          <div class="radek-dopad"><span>Obyvatelé {H}</span><span class="n">{kc(r.rud.roky.at(-1)!.obyv)}</span></div>
+          <div class="radek-dopad"><span>Sdílené daně {H}</span><span class="n">{kc(r.rud.roky.at(-1)!.celkem)} Kč</span></div>
+          <div class="radek-dopad"><span>Investice {B}–{H}</span><span class="n">{kc(r.bilance.reduce((s, b) => s + b.kapitalove, 0))} Kč</span></div>
+          <div class="radek-dopad"><span>Stav účtů k 31. 12. {H}</span><span class="n">{posl.stavUctu == null ? '–' : `${kc(posl.stavUctu)} Kč`}</span></div>
+          {r.bilance.some((b) => b.rozdil < -0.5) && (
+            <div class="radek-dopad" style="color:var(--neg);font-weight:700"><span>Chybí zdroje</span><span>{r.bilance.filter((b) => b.rozdil < -0.5).map((b) => b.rok).join(', ')}</span></div>
+          )}
+        </aside>
+      </div>
+    </Dialog>
+  );
+}
+
+function popisZmen(a: Vstupy, b: Vstupy): string[] {
+  const out: string[] = [];
+  if (a.detiMS !== b.detiMS) out.push(`Děti v MŠ: ${a.detiMS} → ${b.detiMS}`);
+  if (a.zaciZS !== b.zaciZS) out.push(`Žáci ZŠ: ${a.zaciZS} → ${b.zaciZS}`);
+  if (JSON.stringify(a.detiMSRoky) !== JSON.stringify(b.detiMSRoky)) out.push('Výhled dětí v MŠ po letech');
+  if (JSON.stringify(a.domyDokoncene) !== JSON.stringify(b.domyDokoncene)) {
+    const s = (m: Vstupy['domyDokoncene']) => Object.values(m).reduce<number>((x, y) => x + (y ?? 0), 0);
+    out.push(`Dokončené domy celkem: ${s(a.domyDokoncene)} → ${s(b.domyDokoncene)}`);
+  }
+  if (a.obyvatelNaDum !== b.obyvatelNaDum) out.push(`Obyvatel na dům: ${a.obyvatelNaDum} → ${b.obyvatelNaDum}`);
+  if (JSON.stringify(a.akce) !== JSON.stringify(b.akce)) out.push(`Investiční akce: ${a.akce.length} → ${b.akce.length}`);
+  if (JSON.stringify(a.noveUvery) !== JSON.stringify(b.noveUvery)) out.push('Nové úvěry');
+  return out;
+}
+
+// ------------------------------------------------------------------ export
+export function ExportDialog(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; r: Vysledek; zavrit: () => void; vychozi?: { jednotka?: Jednotka; odRoku?: number } }) {
+  const { r } = props;
+  const B = r.rud.vychoziRok;
+  const [co, setCo] = useState<'vyhled' | 'sesit'>('vyhled');
+  const [jednotka, setJednotka] = useState<Jednotka>(props.vychozi?.jednotka ?? '100tis');
+  const [odRoku, setOdRoku] = useState(props.vychozi?.odRoku ?? B);
+  const [historie, setHistorie] = useState(false);
+  const [komentar, setKomentar] = useState(true);
+  const [zdroje, setZdroje] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const ascii = props.obec.nazev.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_');
+  async function stahni() {
+    setBusy(true);
+    try {
+      const m = await import('../export/xlsx');
+      const buf = co === 'vyhled'
+        ? await m.vyhledProZastupitelstvo(props.sp, props.obec, props.v, r, { jednotka, odRoku, historie, komentar, zdroje })
+        : await m.excelSeVzorci(props.sp, props.obec, props.v, r);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+      a.download = co === 'vyhled' ? `vyhled_rozpoctu_${ascii}_${B + 1}-${props.v.horizont}.xlsx` : `kalkulacka_RUD_${ascii}_${B}.xlsx`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      props.zavrit();
+    } catch (e) {
+      alert('Export se nepovedl: ' + (e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <Dialog titulek="Export do Excelu" zavrit={props.zavrit}
+      paticka={<><span /><div style="display:flex;gap:8px"><button type="button" class="btn" onClick={props.zavrit}>Zrušit</button><button type="button" class="btn primary" disabled={busy} onClick={stahni}>{busy ? 'Připravuji…' : 'Stáhnout .xlsx'}</button></div></>}>
+      <div class="telo" style="display:flex;flex-direction:column;gap:16px">
+        <fieldset style="border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">
+          <legend style="font-weight:700;margin-bottom:8px">Co chcete stáhnout</legend>
+          {([['vyhled', 'Výhled pro zastupitelstvo', 'Jeden list: rozpočtový výkaz po třídách, zaokrouhlený, připravený k tisku. Stejný obsah jako Zpráva.'],
+            ['sesit', 'Pracovní sešit se vzorci', 'Celý výpočet; vyplněná pole (Vstupy) jde měnit a vše se přepočítá. Pro účetní a kontrolu.']] as const).map(([k, t, p]) => (
+            <label key={k} style={`display:flex;gap:10px;border:${co === k ? '2px' : '1px'} solid var(--line-strong);border-radius:var(--radius);padding:12px;cursor:pointer`}>
+              <input type="radio" name="exp-co" checked={co === k} onChange={() => setCo(k)} />
+              <span><b>{t}</b><br /><span class="small muted">{p}</span></span>
+            </label>
+          ))}
+        </fieldset>
+        <fieldset disabled={co !== 'vyhled'} style="border:1px solid var(--line);border-radius:var(--radius);margin:0;padding:12px;display:flex;flex-direction:column;gap:8px">
+          <legend style="font-weight:700;padding:0 6px">Volby výhledu</legend>
+          <Pole label="Jednotky a zaokrouhlení" id="e-j">
+            <select id="e-j" class="in" value={jednotka} onChange={(e) => setJednotka((e.target as HTMLSelectElement).value as Jednotka)}>
+              {(Object.keys(JEDNOTKY) as Jednotka[]).map((j) => <option key={j} value={j}>{JEDNOTKY[j].popis}</option>)}
+            </select>
+          </Pole>
+          <Pole label="Roky" id="e-r">
+            <select id="e-r" class="in" value={odRoku} onChange={(e) => setOdRoku(Number((e.target as HTMLSelectElement).value))}>
+              <option value={B}>{B} (očekávaná skutečnost) – {props.v.horizont}</option>
+              <option value={B + 1}>{B + 1} (rozpočet) – {props.v.horizont}</option>
+            </select>
+          </Pole>
+          <Check checked={historie} onChange={setHistorie}>Přidat skutečnost {r.skutecnost[0]?.rok}–{r.skutecnost.at(-1)?.rok}</Check>
+          <Check checked={komentar} onChange={setKomentar}>Přidat komentář ze Zprávy</Check>
+          <Check checked={zdroje} onChange={setZdroje}>Přidat zdroje dat a datum</Check>
+        </fieldset>
+      </div>
+    </Dialog>
+  );
+}

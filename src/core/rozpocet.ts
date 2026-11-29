@@ -47,12 +47,9 @@ export interface RozpocetVysledek {
     splatkyPravidlo: RadekRoky;
     letosSplaceno: number | null;
     noveUvery: RadekRoky;
-    zapojeni: RadekRoky;
     dluhKonec: RadekRoky;
     poHorizontu: { zbyva: number; splacenoVRoce: number | null; splatkyCelkem: number };
     stavUctuPocatek: number | null;
-    stavUctu: RadekRoky;
-    varovani: string[];
   };
 }
 
@@ -133,7 +130,11 @@ export function vypocetRozpoctu(args: {
   const prijmy = { '1o': {}, '2': {}, '3': {}, '4': {} } as RozpocetVysledek['prijmy'];
   for (const t of ['1o', '2', '3', '4'] as const) {
     const z = sum(polozky.filter((p) => p.trida === t).map((p) => p.zaklad));
-    for (const y of roky) prijmy[t][y] = input(v.prijmyPrepis[t], y) ?? z;
+    for (const y of roky) {
+      // Dotace na investiční akce se přičtou k přijatým transferům (pokud třídu 4 uživatel nepřepsal).
+      const dotace = t === '4' ? sum(v.akce.filter((a) => a.rok === y).map((a) => a.dotace || 0)) : 0;
+      prijmy[t][y] = input(v.prijmyPrepis[t], y) ?? z + dotace;
+    }
   }
 
   // Běžné výdaje: platy (seskupení 50) × růst mezd, ostatní × CPI (predikce MF; za horizontem 2 % + reálný růst mezd).
@@ -166,10 +167,9 @@ export function vypocetRozpoctu(args: {
       : null;
 
   const kapitalove: RadekRoky = {};
-  for (const y of roky) kapitalove[y] = input(v.kapitalove, y) ?? 0;
+  for (const y of roky) kapitalove[y] = input(v.kapitalove, y) ?? sum(v.akce.filter((a) => a.rok === y).map((a) => a.vydaj || 0));
 
   // Financování: pravidelná splátka = max(medián splátek dlouhodobých úvěrů za poslední 3 roky, 5 % dluhu).
-  const varovani: string[] = [];
   const posledni3 = full.filter((y) => y > posledniRok - 3);
   const splatkyRok = (y: number) => -sum(SPLATKY_DLOUHODOBE.map((c) => val(O(y), 'f', c)));
   const medianSplatek = median(posledni3.map(splatkyRok));
@@ -179,12 +179,9 @@ export function vypocetRozpoctu(args: {
   const splatky: RadekRoky = {};
   const splatkyPravidlo: RadekRoky = {};
   const noveUvery: RadekRoky = {};
-  const zapojeni: RadekRoky = {};
   const dluhKonec: RadekRoky = {};
-  const stavUctu: RadekRoky = {};
   const stavUctuPocatek = uk.stav_bu_celkem ?? null;
   let dluh = dluhPocatek;
-  let bu = stavUctuPocatek ?? 0;
   const pravidlo = (d: number) => Math.min(d, Math.max(medianSplatek, 0.05 * d));
   for (const y of roky) {
     noveUvery[y] = input(v.noveUvery, y) ?? 0;
@@ -194,10 +191,6 @@ export function vypocetRozpoctu(args: {
     splatky[y] = input(v.splatkyPrepis, y) ?? splatkyPravidlo[y];
     dluh = Math.max(0, dluh + noveUvery[y] - splatky[y]);
     dluhKonec[y] = dluh;
-    zapojeni[y] = input(v.zapojeniZustatku, y) ?? 0;
-    bu -= zapojeni[y];
-    stavUctu[y] = bu;
-    if (stavUctuPocatek != null && bu < 0) varovani.push(`V roce ${y} by zapojení zůstatků překročilo stav účtů (${fmt(bu)} Kč).`);
   }
   // § 3 odst. 2 zákona 250/2000: dopady dlouhodobých závazků po celou dobu trvání.
   let zbyva = dluh;
@@ -232,16 +225,9 @@ export function vypocetRozpoctu(args: {
       splatkyPravidlo,
       letosSplaceno,
       noveUvery,
-      zapojeni,
       dluhKonec,
       poHorizontu: { zbyva: dluh, splacenoVRoce, splatkyCelkem },
       stavUctuPocatek,
-      stavUctu,
-      varovani,
     },
   };
-}
-
-function fmt(x: number): string {
-  return Math.round(x).toLocaleString('cs-CZ');
 }

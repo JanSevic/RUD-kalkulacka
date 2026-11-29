@@ -1,7 +1,7 @@
 // Celý výhled obce: sdílené daně + DNV + rozpočet + bilance + kontroly. Jediný vstupní bod jádra
 // pro UI i export do Excelu.
 import { vypocetDnv, type DnvVysledek } from './dnv';
-import { vypocetRozpoctu, type RozpocetVysledek } from './rozpocet';
+import { CERPANI, SPLATKY_VSE, vypocetRozpoctu, type RozpocetVysledek } from './rozpocet';
 import { sdileneSkutecnost, vypocetRud, type RudVysledek } from './rud';
 import type { ObecData, SpolecnaData, Vstupy } from './types';
 import { input, range } from './util';
@@ -20,12 +20,16 @@ export interface BilanceRok {
   kapitalove: number;
   vydaje: number;
   saldo: number;
-  noveUvery: number;
-  splatky: number;
-  zapojeni: number;
-  financovani: number;
-  /** Příjmy − výdaje + financování. ≠ 0 → zbývá dorovnat (záporné = chybí, kladné = nezařazený přebytek). */
-  zbyvaDorovnat: number;
+  noveUvery: number; // 8123
+  splatky: number; // 8124 (kladné číslo = splaceno)
+  /** 8115 změna stavu prostředků na účtech: + zapojení zůstatku, − uložení přebytku. */
+  zmenaStavuUctu: number;
+  zmenaStavuUctuPrepsana: boolean;
+  financovani: number; // 8123 − 8124 + 8115
+  /** Příjmy − výdaje + financování. Má být 0; záporné = chybí zdroje (zůstatek na účtech nestačí). */
+  rozdil: number;
+  stavUctu: number | null; // prostředky na účtech k 31. 12.
+  dluh: number; // úvěry k 31. 12.
 }
 
 export interface Upozorneni { uroven: 'info' | 'varovani'; text: string }
@@ -35,6 +39,8 @@ export interface Vysledek {
   dnv: DnvVysledek | null;
   rozpocet: RozpocetVysledek;
   bilance: BilanceRok[];
+  /** Skutečnost celých let z Monitoru ve stejném členění (pro srovnání a historii v exportu). */
+  skutecnost: BilanceRok[];
   prubezna: { rok: number; mesic: number; skutecnost: number; ocekavano: number; pomer: number } | null;
   srovnaniSchvaleny: { trida: string; schvaleno: number; vyhled: number; rozdil: number; velky: boolean }[];
   upozorneni: Upozorneni[];
@@ -55,6 +61,8 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v: Vstupy): Vysledek {
   }
 
   const bilance: BilanceRok[] = [];
+  const f = rozpocet.financovani;
+  let bu = f.stavUctuPocatek;
   for (const y of range(B, v.horizont)) {
     const r = rud.roky.find((x) => x.rok === y)!;
     const dnvY = dnv?.roky.find((x) => x.rok === y)?.celkem ?? rozpocet.historieTrid[rozpocet.posledniRok]['1511'] ?? 0;
@@ -65,14 +73,28 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v: Vstupy): Vysledek {
     const bezne = rozpocet.bezne[y];
     const kapitalove = rozpocet.kapitalove[y];
     const vydaje = bezne + kapitalove;
-    const f = rozpocet.financovani;
-    const financovani = f.noveUvery[y] - f.splatky[y] + f.zapojeni[y];
     const saldo = prijmy - vydaje;
+    // 8115 jako vyrovnávací položka: přebytek se uloží na účet, schodek se kryje ze zůstatku – nejvýš do jeho výše.
+    const automaticky = -(saldo + f.noveUvery[y] - f.splatky[y]);
+    const prepis = input(v.zmenaStavuUctu, y);
+    const zmenaStavuUctu = prepis ?? (bu == null ? automaticky : Math.min(automaticky, Math.max(bu, 0)));
+    const financovani = f.noveUvery[y] - f.splatky[y] + zmenaStavuUctu;
+    if (bu != null) bu = bu - zmenaStavuUctu;
     bilance.push({
       rok: y, sdilene: r.celkem, dnv: dnvY, ostatniDanove, trida1, trida2: p['2'][y], trida3: p['3'][y], trida4: p['4'][y], prijmy,
-      bezne, kapitalove, vydaje, saldo, noveUvery: f.noveUvery[y], splatky: f.splatky[y], zapojeni: f.zapojeni[y], financovani,
-      zbyvaDorovnat: saldo + financovani,
+      bezne, kapitalove, vydaje, saldo, noveUvery: f.noveUvery[y], splatky: f.splatky[y], zmenaStavuUctu, zmenaStavuUctuPrepsana: prepis != null,
+      financovani, rozdil: saldo + financovani, stavUctu: bu, dluh: f.dluhKonec[y],
     });
+  }
+  for (const b of bilance) {
+    if (b.rozdil < -0.5) {
+      upozorneni.push({
+        uroven: 'varovani',
+        text: `V roce ${b.rok} chybí ${Math.round(-b.rozdil).toLocaleString('cs-CZ')} Kč – zůstatek na účtech nestačí. Doplňte úvěr (8123), dotaci nebo snižte výdaje.`,
+      });
+    } else if (b.rozdil > 0.5) {
+      upozorneni.push({ uroven: 'varovani', text: `V roce ${b.rok} je nezařazený přebytek ${Math.round(b.rozdil).toLocaleString('cs-CZ')} Kč (ruční změna stavu účtů 8115).` });
+    }
   }
 
   // Průběžná kontrola letošního roku: skutečnost leden–m proti modelu × loňský podíl stejného období.
@@ -106,7 +128,6 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v: Vstupy): Vysledek {
     }
   }
 
-  for (const t of rozpocet.financovani.varovani) upozorneni.push({ uroven: 'varovani', text: t });
   if (Math.abs(rud.odchylkaModelu) > 0.001) {
     upozorneni.push({
       uroven: 'varovani',
@@ -114,8 +135,27 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v: Vstupy): Vysledek {
     });
   }
   // Inflační koeficient DNV se jako upozornění nezobrazuje (obec ho neovlivní); je vidět v podrobnostech DNV.
-  if (rozpocet.prijmy && input(v.kapitalove, B + 1) == null) {
-    upozorneni.push({ uroven: 'info', text: 'Kapitálové výdaje (investice) se neodhadují – zadejte plánované akce po letech.' });
-  }
-  return { rud, dnv, rozpocet, bilance, prubezna, srovnaniSchvaleny, upozorneni };
+  const skutecnost = Object.keys(rozpocet.historieTrid).map(Number).sort().map((y) => skutecnostRoku(obec, rozpocet, y));
+  return { rud, dnv, rozpocet, bilance, skutecnost, prubezna, srovnaniSchvaleny, upozorneni };
+}
+
+/**
+ * Skutečnost celého roku z Monitoru ve členění výkazu. Financování: čerpání úvěrů a dluhopisů (81x1, 81x3),
+ * jejich splátky a zbytek třídy 8 jako změna stavu na účtech (převážně 8115; operace řízení likvidity se v roce vyruší).
+ */
+export function skutecnostRoku(obec: ObecData, rozpocet: RozpocetVysledek, y: number): BilanceRok {
+  const o = obec.monitor.obdobi[`${y}-12`];
+  const h = rozpocet.historieTrid[y];
+  const f = (c: string) => o?.f[c]?.[0] ?? 0;
+  const noveUvery = CERPANI.reduce((a, c) => a + f(c), 0);
+  const splatky = -SPLATKY_VSE.reduce((a, c) => a + f(c), 0);
+  const financovani = h['8'] ?? 0;
+  const prijmy = (h['1'] ?? 0) + (h['2'] ?? 0) + (h['3'] ?? 0) + (h['4'] ?? 0);
+  const vydaje = (h['5'] ?? 0) + (h['6'] ?? 0);
+  return {
+    rok: y, sdilene: h.sdilene, dnv: h['1511'], ostatniDanove: h['1o'], trida1: h['1'] ?? 0, trida2: h['2'] ?? 0, trida3: h['3'] ?? 0,
+    trida4: h['4'] ?? 0, prijmy, bezne: h['5'] ?? 0, kapitalove: h['6'] ?? 0, vydaje, saldo: prijmy - vydaje, noveUvery, splatky,
+    zmenaStavuUctu: financovani - noveUvery + splatky, zmenaStavuUctuPrepsana: false, financovani, rozdil: prijmy - vydaje + financovani,
+    stavUctu: o?.u?.stav_bu_celkem ?? null, dluh: o?.u?.dluh ?? 0,
+  };
 }

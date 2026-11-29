@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { vypocet } from '../src/core/vyhled';
 import { vychoziVstupy } from '../src/core/vstupy';
+import { zaokrouhlenyVykaz } from '../src/core/vykaz';
 import { drinov, spolecna } from './helpers';
 
 const o2025 = drinov.monitor.obdobi['2025-12'];
@@ -54,15 +55,44 @@ describe('rozpočtový výhled Dřínova', () => {
     expect(f.poHorizontu.splacenoVRoce).toBeGreaterThan(2030);
   });
 
-  it('bilance: zbývá dorovnat = příjmy − výdaje + financování a nic se neschovává', () => {
+  it('výkaz: 8115 vyrovná přebytek uložením na účet, rozdíl = 0, stav účtů roste', () => {
+    let bu = f.stavUctuPocatek!;
     for (const b of r.bilance) {
       expect(b.prijmy).toBeCloseTo(b.sdilene + b.dnv + b.ostatniDanove + b.trida2 + b.trida3 + b.trida4, 6);
-      expect(b.zbyvaDorovnat).toBeCloseTo(b.prijmy - b.vydaje + b.noveUvery - b.splatky + b.zapojeni, 6);
+      expect(b.zmenaStavuUctu).toBeCloseTo(-(b.saldo + b.noveUvery - b.splatky), 6);
+      expect(b.rozdil).toBeCloseTo(0, 6);
+      bu -= b.zmenaStavuUctu;
+      expect(b.stavUctu).toBeCloseTo(bu, 6);
     }
-    const s = vypocet(spolecna, drinov, { ...v, kapitalove: { 2027: 5_000_000 } });
+    expect(r.bilance[0].zmenaStavuUctu).toBeCloseTo(-992627, 0); // 2026: uložení přebytku
+    expect(r.bilance.at(-1)!.stavUctu).toBeCloseTo(8592305, 0);
+  });
+
+  it('schodek se kryje ze zůstatku jen do jeho výše, zbytek ukáže rozdíl (chybí)', () => {
+    const s = vypocet(spolecna, drinov, { ...v, akce: [{ nazev: 'Chodník', rok: 2027, vydaj: 6_000_000, dotace: 1_000_000 }] });
     const b27 = s.bilance.find((b) => b.rok === 2027)!;
-    const a27 = r.bilance.find((b) => b.rok === 2027)!;
-    expect(b27.zbyvaDorovnat).toBeCloseTo(a27.zbyvaDorovnat - 5_000_000, 6);
+    const b26 = s.bilance.find((b) => b.rok === 2026)!;
+    expect(b27.kapitalove).toBe(6_000_000);
+    expect(b27.trida4).toBeCloseTo(r.bilance[1].trida4 + 1_000_000, 6);
+    expect(b27.zmenaStavuUctu).toBeCloseTo(b26.stavUctu!, 6); // zapojí celý zůstatek
+    expect(b27.stavUctu).toBeCloseTo(0, 6);
+    expect(b27.rozdil).toBeLessThan(0);
+    expect(b27.rozdil).toBeCloseTo(b27.saldo - b27.splatky + b27.zmenaStavuUctu, 6);
+    expect(s.upozorneni.some((u) => u.text.includes('V roce 2027 chybí'))).toBe(true);
+    // Úvěr 3 mil. schodek pokryje
+    const u = vypocet(spolecna, drinov, { ...v, akce: [{ nazev: 'Chodník', rok: 2027, vydaj: 6_000_000, dotace: 1_000_000 }], noveUvery: { 2027: 3_000_000 } });
+    expect(u.bilance.find((b) => b.rok === 2027)!.rozdil).toBeCloseTo(0, 6);
+  });
+
+  it('zaokrouhlený výkaz (100 tis.) dává rozdíl 0 a součty sedí', () => {
+    for (const b of r.bilance) {
+      const z = zaokrouhlenyVykaz(b, '100tis');
+      expect(z.rozdil).toBe(0);
+      expect(z.prijmy).toBe(z.trida1! + z.trida2! + z.trida3! + z.trida4!);
+      expect(z.financovani).toBe(z.noveUvery! + z.splatky! + z.zmenaStavuUctu!);
+      for (const k of ['trida1', 'bezne', 'splatky'] as const) expect(Math.abs(z[k]! % 100)).toBe(0);
+    }
+    expect(zaokrouhlenyVykaz(r.bilance[1], '100tis').zmenaStavuUctu).toBe(-600); // 2027: 1 600 saldo − 1 000 splátky
   });
 
   it('běžné výdaje: platy × růst mezd, ostatní × CPI (predikce MF listopad 2026)', () => {

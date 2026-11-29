@@ -20,13 +20,15 @@ export function diff(v: Vstupy, base: Vstupy): Partial<Vstupy> {
   return out as Partial<Vstupy>;
 }
 
-export function zapisDoUrl(kod: string, v: Vstupy, base: Vstupy) {
+export type Pohled = 'prehled' | 'zprava';
+
+export function zapisDoUrl(kod: string, v: Vstupy, base: Vstupy, pohled: Pohled = 'prehled') {
   const d = diff(v, base);
-  const hash = `#obec=${kod}` + (Object.keys(d).length ? `&v=${b64urlEncode(JSON.stringify(d))}` : '');
+  const hash = `#obec=${kod}` + (pohled !== 'prehled' ? `&p=${pohled}` : '') + (Object.keys(d).length ? `&v=${b64urlEncode(JSON.stringify(d))}` : '');
   if (location.hash !== hash) history.replaceState(null, '', hash);
 }
 
-export function ctiZUrl(): { kod: string | null; zmeny: Partial<Vstupy> } {
+export function ctiZUrl(): { kod: string | null; zmeny: Partial<Vstupy>; pohled: Pohled } {
   const p = new URLSearchParams(location.hash.replace(/^#/, ''));
   let zmeny: Partial<Vstupy> = {};
   const v = p.get('v');
@@ -37,5 +39,5 @@ export function ctiZUrl(): { kod: string | null; zmeny: Partial<Vstupy> } {
       zmeny = {};
     }
   }
-  return { kod: p.get('obec'), zmeny };
+  return { kod: p.get('obec'), zmeny, pohled: p.get('p') === 'zprava' ? 'zprava' : 'prehled' };
 }

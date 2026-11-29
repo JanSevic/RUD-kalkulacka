@@ -35,9 +35,10 @@ src/core/                výpočetní jádro – čisté funkce bez DOM, sdílí
   rud.ts                 sdílené daně, procento obce, kalibrace
   dnv.ts                 daň z nemovitých věcí, inflační koeficient § 11f
   rozpocet.ts            ostatní příjmy, výdaje, jednorázové výkyvy, financování
-  vyhled.ts              celý výhled, bilance, kontroly a upozornění
-src/ui/                  Preact UI (česky, mobil, stav výpočtu v URL za #)
-src/export/xlsx.ts       Excel se vzorci + podkladový list (ExcelJS)
+  vyhled.ts              celý výhled, výkaz s vyrovnáním přes 8115, kontroly
+  vykaz.ts               řádky výkazu podle rozpočtové skladby, zaokrouhlený výkaz
+src/ui/                  Preact UI: Přehled, Průvodce, Zpráva, Export (grafika jen v proměnných CSS)
+src/export/xlsx.ts       Excel se vzorci + výhled pro zastupitelstvo (ExcelJS)
 tests/                   orákulum (referenční Excel), Monitor, DNV, export přepočtený v LibreOffice
 ```
 
@@ -58,7 +59,16 @@ Monitor ani e-Sbírka nepovolují čtení z cizí domény (CORS). Prohlížeč p
   - Za horizontem predikce: 2 % (cíl ČNB) + reálný růst mezd.
 - **Jednorázový výkyv:** poslední rok je víc než 1,5× nad mediánem předchozích let, rozdíl přesahuje max(100 tis. Kč; 1 % příjmů/výdajů) a letošní schválený rozpočet ani čerpání ho nepotvrzují.
 - **Splátky úvěrů:** vyšší z mediánu splátek za poslední 3 roky a 5 % dluhu na začátku roku. Po horizontu se ukáže zbytek dluhu a rok splacení (§ 3 odst. 2 zákona 250/2000).
-- **Bilance:** zbývá dorovnat = příjmy − výdaje + financování. Rozdíl se nikam neschovává.
+- **Výkaz:** členění podle vyhlášky č. 412/2021 Sb., o rozpočtové skladbě (třídy 1–6 a 8). Změna stavu prostředků na účtech (8115) je vyrovnávací položka: přebytek se uloží na účet, schodek se kryje ze zůstatku nejvýš do jeho výše. Rozdíl (příjmy − výdaje + financování) je proto 0; záporný jen tehdy, když prostředky na účtech nestačí. 8115 lze po letech přepsat.
+- **Investiční akce:** výdaj (třída 6) a dotace (třída 4) v roce akce; investice se neodhadují.
+
+## Pohledy webu
+
+- **Přehled** (výchozí): vlevo jen to, co obec ví (školka a škola, výstavba, investiční akce), vpravo rozpočtový výkaz. Řádky s ▸ se rozbalí do položek, výpočtu a polí k přepsání; globální volby jsou v Nastavení výpočtu. Na mobilu výkaz ukazuje jeden rok.
+- **Vyplnit průvodcem** (volitelné): 5 kroků s živým dopadem, změny se hned propisují.
+- **Zpráva**: dokument pro zastupitelstvo, zaokrouhlený výkaz (Kč / tis. / 100 tis.), vstupy a třídy 3, 4, 6 jde přepsat přímo v textu a tabulce, komentář, tisk.
+- **Export**: výhled pro zastupitelstvo (jeden list, volby jednotek, let, historie, komentáře a zdrojů) nebo pracovní sešit se vzorci.
+- Stav (obec, vstupy, pohled) je v odkazu za `#`.
 
 ## Roční aktualizace dat
 

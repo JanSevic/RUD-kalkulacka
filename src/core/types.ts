@@ -180,6 +180,13 @@ export interface SpolecnaData {
 // ---------------------------------------------------------------- vstupy uživatele
 export type RokMapa = Record<string, number | null | undefined>;
 
+export interface InvesticniAkce {
+  nazev: string;
+  rok: number;
+  vydaj: number; // kapitálový výdaj (třída 6), Kč
+  dotace: number; // očekávaná dotace (třída 4), Kč
+}
+
 export interface Vstupy {
   /** Poslední rok výhledu (2028–2032). */
   horizont: number;
@@ -209,9 +216,12 @@ export interface Vstupy {
   prijmyPrepis: Record<string, RokMapa>; // třídy "1o" (ostatní daňové), "2", "3", "4"
   bezneZmeny: RokMapa; // známé změny běžných výdajů (+/−)
   beznePrepis: RokMapa; // přepis běžných výdajů celkem
-  kapitalove: RokMapa;
+  kapitalove: RokMapa; // přepis kapitálových výdajů celkem (jinak součet akcí)
+  akce: InvesticniAkce[];
   splatkyPrepis: RokMapa;
   noveUvery: RokMapa;
-  zapojeniZustatku: RokMapa;
+  /** Přepis 8115 (změna stavu prostředků na účtech): + zapojení zůstatku, − uložení. Prázdné = dopočítá se. */
+  zmenaStavuUctu: RokMapa;
+  komentar: string;
   schvalenyRozpocet: Record<string, number | null>; // třída → Kč (první rok výhledu)
 }
