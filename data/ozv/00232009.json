@@ -1,0 +1,33 @@
+{
+ "ico": "00232009",
+ "datovaSchranka": "bqwanta",
+ "vydavatel": "Obec Kondrac, Středočeský kraj (ID DS: bqwanta, IČO: 00232009)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/bqwanta",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Kondrac o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNCQD7ATWEHIVW",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "20240901-ozv-dan-z-nemovitosti-web.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [
+     "4/2009"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

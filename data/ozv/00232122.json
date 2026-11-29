@@ -1,0 +1,48 @@
+{
+ "ico": "00232122",
+ "datovaSchranka": "bnvbte3",
+ "vydavatel": "Obec Lešany, Středočeský kraj (PSČ 25744, ID DS: bnvbte3, IČO: 00232122)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/bnvbte3",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/1996",
+   "nazev": "o úpravě koeficientů pro výpočet daně z nemovitostí na rok 1997 a roky následující",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLP45VPMMVAUCG",
+   "ucinnostOd": "1997-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-c.-2-1996.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "stanovení místního koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVERET2V5CJG6Q",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-stanoveni-mistniho-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/1996"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "ico": "00509612",
+ "datovaSchranka": "qeaaj6i",
+ "vydavatel": "Obec Bavoryně, Středočeský kraj (ID DS: qeaaj6i, IČO: 00509612)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/qeaaj6i",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "Obecně závazná vyhláška obce Bavoryně č.1/2026 o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZ7W3DZOQUANOY",
+   "ucinnostOd": "2027-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-12026.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2.5,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

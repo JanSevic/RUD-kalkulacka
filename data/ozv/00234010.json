@@ -1,0 +1,78 @@
+{
+ "ico": "00234010",
+ "datovaSchranka": "9ftap3g",
+ "vydavatel": "Obec Vysoký Újezd, Středočeský kraj (PSČ 26716, ID DS: 9ftap3g, IČO: 00234010)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/9ftap3g",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2021",
+   "nazev": "Obecně závazná vyhláška obce Vysoký Újezd č. 5/2021 o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7QUAHXE3VGJ5M",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "ozv-koeficient-dane-z-nemovit-vysoky-ujezd.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.1,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2023",
+   "nazev": "Obecně závazná vyhláška obce Vysoký Újezd, o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4UADF3ZZSUA6S",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-koeficienty-dane-z-nemovistosti-2023-fin.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "5/2021"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Vysoký Újezd se stanovuje místní koeficient 5, Kozolupy a Kuchař se stanovuje místní koeficient 3) – použit koeficient hlavního k. ú.; zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Vysoký Újezd se stanovuje místní koeficient": 5,
+     "Kozolupy a Kuchař se stanovuje místní koeficient": 3
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Vysoký Újezd se stanovuje místní koeficient 5, Kozolupy a Kuchař se stanovuje místní koeficient 3) – použit koeficient hlavního k. ú.; zkontrolujte."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška obce Vysoký Újezd, o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYK5N2XVFE3I6U",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitosti-06-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.6,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2023"
+    ],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Kozolupy a Kuchař se stanovuje místní koeficient": 2.5
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "ico": "00234346",
+ "datovaSchranka": "55jj2xs",
+ "vydavatel": "Obec Dřínov, Středočeský kraj (PSČ 27371, ID DS: 55jj2xs, IČO: 00234346)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/55jj2xs",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2019",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQOJSFKL37CHMS",
+   "ucinnostOd": "2020-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-c.1-o-stanoveni-koeficientu-pro-vypocet-dane-z-nem.-veci.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

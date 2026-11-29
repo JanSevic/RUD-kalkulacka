@@ -1,0 +1,29 @@
+{
+ "ico": "00233382",
+ "datovaSchranka": "chcbdkx",
+ "vydavatel": "Městys Komárov, Středočeský kraj (PSČ 26762, ID DS: chcbdkx, IČO: 00233382)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/chcbdkx",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2025",
+   "nazev": "Obecně závazná vyhláška městyse Komárova o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5DYSIRJE5YYAM",
+   "ucinnostOd": "2026-01-01",
+   "platnost": "Platné",
+   "soubor": "stanoveni-koeficientu-pro-vypocet-dane-znemovitych-veci-1-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

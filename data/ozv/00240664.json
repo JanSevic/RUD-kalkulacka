@@ -1,0 +1,74 @@
+{
+ "ico": "00240664",
+ "datovaSchranka": "pctbp8u",
+ "vydavatel": "Město Pyšely, Středočeský kraj (ID DS: pctbp8u, IČO: 00240664)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/pctbp8u",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "OZV o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMQMTSLDNRYY76",
+   "ucinnostOd": "2023-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-dan-nemovitost-2022.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {
+     "po_f": 1.6,
+     "st_h": 1.5
+    },
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2,2 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně.",
+     "Koeficient 3,0 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2,2 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně.",
+    "Koeficient 3,0 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "OZV města Pyšely o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPF5ACOKGECEOX2",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-nemovitosti-2025.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2.8,
+    "skupiny": {
+     "st_b": 4.2,
+     "st_c": 4.2,
+     "st_e": 4.2,
+     "st_f": 4.2,
+     "st_g": 4.2,
+     "st_h": 4.2
+    },
+    "zrusuje": [
+     "1/2022"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

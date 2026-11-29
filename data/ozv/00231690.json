@@ -1,0 +1,77 @@
+{
+ "ico": "00231690",
+ "datovaSchranka": "qmpbeue",
+ "vydavatel": "Městys Divišov, Středočeský kraj (ID DS: qmpbeue, IČO: 00231690)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/qmpbeue",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2009",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4HWDXHGEYWSF4",
+   "ucinnostOd": "2010-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-4-2009.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška městyse Divišov o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPR7IQZUREEE7QY",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Bude zrušeno k 01.01.2027",
+   "soubor": "ozv-mestyse-o-stanoveni-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "4/2009"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2026",
+   "nazev": "Obecně závazná vyhláška městyse Divišov o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBVHH4YUW2P4QG",
+   "ucinnostOd": "2027-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-mestyse-o-stanoveni-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_d": 3,
+     "po_e": 3,
+     "st_b": 1.5,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "1/2024"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

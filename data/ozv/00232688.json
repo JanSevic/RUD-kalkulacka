@@ -1,0 +1,29 @@
+{
+ "ico": "00232688",
+ "datovaSchranka": "drca6zu",
+ "vydavatel": "Obec Smilkov, Středočeský kraj (ID DS: drca6zu, IČO: 00232688)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/drca6zu",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "obecně závazná vyhláška obce Smilkov o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZJKDTT5NHURCG",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-nemovitostni.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

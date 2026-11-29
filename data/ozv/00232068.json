@@ -1,0 +1,134 @@
+{
+ "ico": "00232068",
+ "datovaSchranka": "hspajnk",
+ "vydavatel": "Obec Křečovice, Středočeský kraj (ID DS: hspajnk, IČO: 00232068)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hspajnk",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2022",
+   "nazev": "Obecně závazná vyhláška obce Křečovice, kterou se mění obecně závazná vyhláška č.3/2022 o stanovení koeficientu pro výpočet daně z nemovitých věcí ze dne 22.9.2022",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRHPVQWHZU25M4",
+   "ucinnostOd": "2023-01-01",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "ozv-obce-krecovice-koeficient-zmena-1.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2022",
+   "nazev": "OZV o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRUYFAAKTPORZM",
+   "ucinnostOd": "2023-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-obce-krecovice-koeficient-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2022"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2022",
+   "nazev": "OZV o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMOU5GNVJ7WF34",
+   "ucinnostOd": "2023-01-01",
+   "platnost": "Zrušeno k 01.01.2023",
+   "soubor": "ozv-obce-krecovice-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "7/2023",
+   "nazev": "Obecně závazná vyhláška obce Křečovice o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7SPF6X66ZZFMO",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "ozv-koef.-dane-krecovice.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": 5,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2022"
+    ],
+    "varovani": [
+     "Koeficient 5 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 5 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Křečovice o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZF235R7W34AT6",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti-krecovice.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2
+    },
+    "zrusuje": [],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Živohošť -": 2
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

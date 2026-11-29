@@ -1,0 +1,50 @@
+{
+ "ico": "00233234",
+ "datovaSchranka": "m5va7ck",
+ "vydavatel": "Obec Hlásná Třebaň, Středočeský kraj (ID DS: m5va7ck, IČO: 00233234)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/m5va7ck",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2026",
+   "nazev": "Obecně závazná vyhláška obce Hlásná Třebaň číslo 4/2026 o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFDLM57MMLRSGI",
+   "ucinnostOd": "2026-07-01",
+   "platnost": "Platné",
+   "soubor": "ht-ozv-42026-o-mistnim-koeficientu-pro-vypocet-dane-z-nemovitosti.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2026",
+   "nazev": "Obecně závazná vyhláška obce Hlásná Třebaň 1/2026 o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPU7CSDQZV5JDTA",
+   "ucinnostOd": "2027-01-01",
+   "platnost": "Zrušeno k 03.10.2026",
+   "soubor": "ozv-c.-12026-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitosti.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

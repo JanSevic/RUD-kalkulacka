@@ -1,0 +1,64 @@
+{
+ "ico": "00240699",
+ "datovaSchranka": "zn9b6ry",
+ "vydavatel": "OBEC ŘEHENICE, Středočeský kraj (ID DS: zn9b6ry, IČO: 00240699)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/zn9b6ry",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí zákon 338/1992 Sb. § 11, odst. 3 písm. b)",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLKP7L33XVBIXE",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-1-2008-rehenice.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2018",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZORJJ6WRD4FXE",
+   "ucinnostOd": "2019-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-2018-dan-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3WHH5CYBR3SG6",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2024-dan-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3
+    },
+    "zrusuje": [
+     "1/2008",
+     "1/2018"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

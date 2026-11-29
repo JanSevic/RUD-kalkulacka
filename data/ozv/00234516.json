@@ -1,0 +1,39 @@
+{
+ "ico": "00234516",
+ "datovaSchranka": "dyubpcm",
+ "vydavatel": "Statutární město Kladno, Středočeský kraj (PSČ 27201, ID DS: dyubpcm, IČO: 00234516)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/dyubpcm",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "15/1993",
+   "nazev": "kterou se určují územní zóny ve městě Kladně pro účel výpočtu daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUNT2O5P3ORYIW",
+   "ucinnostOd": "1994-01-01",
+   "platnost": "Zrušeno k 03.07.2025",
+   "soubor": "4-ozv-c.-15-93-kterou-se-urcuji-uzemni-zony-pro-ucel-vypoctu-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

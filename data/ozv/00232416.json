@@ -1,0 +1,33 @@
+{
+ "ico": "00232416",
+ "datovaSchranka": "8btbr5h",
+ "vydavatel": "Obec Olbramovice, Středočeský kraj (PSČ 25901, ID DS: 8btbr5h, IČO: 00232416)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/8btbr5h",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYRH4BXRGG6KEW",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Platné",
+   "soubor": "img-0003.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

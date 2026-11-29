@@ -1,0 +1,29 @@
+{
+ "ico": "00233811",
+ "datovaSchranka": "9hda673",
+ "vydavatel": "Obec Stašov, Středočeský kraj (PSČ 26751, ID DS: 9hda673, IČO: 00233811)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/9hda673",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSDXY7WB7TNEZE",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-stasov-o-stanoveni-mistniho-koeficientu-pro-obec.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

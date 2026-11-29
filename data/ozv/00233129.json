@@ -1,0 +1,33 @@
+{
+ "ico": "00233129",
+ "datovaSchranka": "2gubtq5",
+ "vydavatel": "Město Beroun, Středočeský kraj (ID DS: 2gubtq5, IČO: 00233129)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/2gubtq5",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "6/2011",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientu daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP66Z7NWPKR7R2A",
+   "ucinnostOd": "2012-01-01",
+   "platnost": "Platné",
+   "soubor": "6-2011-obecne-zavazna-vyhlaska-o-stanoveni-koeficientu-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": 2.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

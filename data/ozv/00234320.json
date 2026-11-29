@@ -1,0 +1,33 @@
+{
+ "ico": "00234320",
+ "datovaSchranka": "sm8bkpy",
+ "vydavatel": "Obec Družec, Středočeský kraj (ID DS: sm8bkpy, IČO: 00234320)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/sm8bkpy",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Družec o stanovení místního koeficientu pro výpočet daně z nemovitosti rekreačních budov v obci Družec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPH24FM4FPIRAYG",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-druzec-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitosti-rekreacnich-budov-v-obci-druzec.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [
+     "10/1999"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

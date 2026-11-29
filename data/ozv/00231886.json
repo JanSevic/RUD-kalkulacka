@@ -1,0 +1,50 @@
+{
+ "ico": "00231886",
+ "datovaSchranka": "fmkbgem",
+ "vydavatel": "Obec Chotýšany, Středočeský kraj (ID DS: fmkbgem, IČO: 00231886)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/fmkbgem",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2022",
+   "nazev": "Obecně závazná vyhláška obce Chotýšany kterou se zrušuje obecně závazná vyhláška obce Chotýšany č. 3/2022 o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOM6IZ2QBQ6PIK",
+   "ucinnostOd": "2022-12-21",
+   "platnost": "Platné",
+   "soubor": "ozv-zruseni-ozv-3-2022-1-chotysany.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2022",
+   "nazev": "Obecně závazná vyhláška obce Chotýšany č. 3/2022, o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPICXXM75SC7KXE",
+   "ucinnostOd": "2023-01-01",
+   "platnost": "Zrušeno k 21.12.2022",
+   "soubor": "ozv-3-2022-dan.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

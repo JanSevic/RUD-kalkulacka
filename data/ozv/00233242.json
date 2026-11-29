@@ -1,0 +1,87 @@
+{
+ "ico": "00233242",
+ "datovaSchranka": "yjmbxfn",
+ "vydavatel": "Město Hořovice, Středočeský kraj (ID DS: yjmbxfn, IČO: 00233242)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/yjmbxfn",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "7/2021",
+   "nazev": "kterou se stanoví místní koeficient pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLVZUVFTW3DT5M",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Zrušeno k 01.01.2023",
+   "soubor": "ozv-07-2021-koeficient-dane-z-nemovitosti-002.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2009"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ],
+    "katastralniUzemi": {
+     "Hořovice": 4
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2022",
+   "nazev": "Obecně závazná vyhláška města Hořovice, kterou se stanoví místní koeficient pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPY425TE3AO5HX2",
+   "ucinnostOd": "2023-01-01",
+   "platnost": "Zrušeno k 11.02.2023",
+   "soubor": "ozv-mistni-koeficient-kterou-se-stanovi-mistni-koeficient-pro-vypocet-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "7/2021"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ],
+    "katastralniUzemi": {
+     "Hořovice": 4
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2023",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMRLCX5TDW7SW4",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci-ke-zverejneni-ve-spp.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

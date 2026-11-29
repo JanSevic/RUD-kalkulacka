@@ -1,0 +1,29 @@
+{
+ "ico": "00234583",
+ "datovaSchranka": "vfdbumy",
+ "vydavatel": "Obec Kyšice, Středočeský kraj (PSČ 27351, ID DS: vfdbumy, IČO: 00234583)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/vfdbumy",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška obce Kyšice č. 1/2024 o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEXIXFP6JQVD7Q",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficienty.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

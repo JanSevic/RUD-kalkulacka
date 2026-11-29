@@ -1,0 +1,29 @@
+{
+ "ico": "00231401",
+ "datovaSchranka": "cb4bwan",
+ "vydavatel": "Město Benešov, Středočeský kraj (PSČ 25601, ID DS: cb4bwan, IČO: 00231401)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/cb4bwan",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2024",
+   "nazev": "kterou se zvyšuje koeficient, jímž se násobí sazba daně u skupiny stavebních pozemků, a o stanovení místního koeficientu pro město Benešov",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSNDJXCAM2CQR2",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-stanoveni-mistniho-koeficientu-pro-mesto-benesov.docx",
+   "koeficienty": {
+    "koefVelikosti": 2,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

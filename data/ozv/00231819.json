@@ -1,0 +1,29 @@
+{
+ "ico": "00231819",
+ "datovaSchranka": "9araj3y",
+ "vydavatel": "Obec Hvězdonice, Středočeský kraj (ID DS: 9araj3y, IČO: 00231819)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/9araj3y",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "O STANOVENÍ MÍSTNÍHO KOEFICIENTU PRO VÝPOČET DANĚ Z NEMOVITOSTÍ",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQQS5SXSFZLMCO",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-c.1-2008.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

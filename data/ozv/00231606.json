@@ -1,0 +1,38 @@
+{
+ "ico": "00231606",
+ "datovaSchranka": "e8ubgrh",
+ "vydavatel": "Obec Červený Újezd, Středočeský kraj (PSČ 25788, ID DS: e8ubgrh, IČO: 00231606)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/e8ubgrh",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2025",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCTKNSLRUZTGT4",
+   "ucinnostOd": "2026-01-01",
+   "platnost": "Platné",
+   "soubor": "obec-cerveny-ujezd-ozv-stanoveni-mistniho-koeficientu-pro-jednotlive-skupiny-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_j": 1.5,
+     "st_a": 1.5,
+     "st_b": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5,
+     "st_g": 1.5,
+     "st_h": 1.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

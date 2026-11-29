@@ -1,0 +1,33 @@
+{
+ "ico": "00234079",
+ "datovaSchranka": "5wmbaar",
+ "vydavatel": "Město Žebrák, Středočeský kraj (ID DS: 5wmbaar, IČO: 00234079)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5wmbaar",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška města Žebrák o stanovení místního koeficientu pro město",
+   "url": "https://sbirkapp.gov.cz/detail/SPPV65ZTTSGNSGPS",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "mesto-zebrak-ozv-o-stanoveni-mistniho-koeficientu-pro-mesto-2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

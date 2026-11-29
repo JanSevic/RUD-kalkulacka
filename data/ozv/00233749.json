@@ -1,0 +1,29 @@
+{
+ "ico": "00233749",
+ "datovaSchranka": "g7ta7gf",
+ "vydavatel": "Obec Praskolesy, Středočeský kraj (ID DS: g7ta7gf, IČO: 00233749)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/g7ta7gf",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "6/2008",
+   "nazev": "OZV č. 6/2008 o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP52JIUAMATFBWM",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

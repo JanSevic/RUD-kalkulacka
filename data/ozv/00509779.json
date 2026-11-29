@@ -1,0 +1,48 @@
+{
+ "ico": "00509779",
+ "datovaSchranka": "s3xa68r",
+ "vydavatel": "Obec Nenačovice, Středočeský kraj (ID DS: s3xa68r, IČO: 00509779)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/s3xa68r",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientu pro výpočet daně z neovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJWIKRNBQGTWFW",
+   "ucinnostOd": "2025-04-29",
+   "platnost": "Zrušeno k 07.07.2025",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "5/2025",
+   "nazev": "Obecně závazná vyhláška obce Nenačovice o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOWNL2QQOSC3IM",
+   "ucinnostOd": "2025-07-07",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2025"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

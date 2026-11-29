@@ -1,0 +1,33 @@
+{
+ "ico": "00233285",
+ "datovaSchranka": "m84bs9p",
+ "vydavatel": "Obec Hudlice, Středočeský kraj (ID DS: m84bs9p, IČO: 00233285)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/m84bs9p",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2016",
+   "nazev": "o stanovení koeficientu a místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMUHWDJNICPVKY",
+   "ucinnostOd": "2017-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-2016-5-koeficient-redigovano.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.6,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

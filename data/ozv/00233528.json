@@ -1,0 +1,39 @@
+{
+ "ico": "00233528",
+ "datovaSchranka": "k7zbmxn",
+ "vydavatel": "Obec Lochovice, Středočeský kraj (ID DS: k7zbmxn, IČO: 00233528)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/k7zbmxn",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2022",
+   "nazev": "Obecně závazná vyhláška obce Lochovice č. 4/2022, o stanovení koeficientu daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFCNPG2Q46CTSM",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-4-2022-o-stanoveni-koeficientu-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "4/2022"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

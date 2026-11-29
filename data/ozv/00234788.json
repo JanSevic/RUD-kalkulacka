@@ -1,0 +1,29 @@
+{
+ "ico": "00234788",
+ "datovaSchranka": "ue3bwvs",
+ "vydavatel": "Obec Pchery, Středočeský kraj (ID DS: ue3bwvs, IČO: 00234788)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ue3bwvs",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2019",
+   "nazev": "O stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZKNJPELKTHUGU",
+   "ucinnostOd": "2020-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-3-2019-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci-a.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

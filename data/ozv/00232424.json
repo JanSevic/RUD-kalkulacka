@@ -1,0 +1,29 @@
+{
+ "ico": "00232424",
+ "datovaSchranka": "rs3bgk5",
+ "vydavatel": "Obec Ostředek, Středočeský kraj (ID DS: rs3bgk5, IČO: 00232424)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/rs3bgk5",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2019",
+   "nazev": "Obecně závazná vyhláška č. 2/2019 o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZ6GQQVR2NFDWM",
+   "ucinnostOd": "2020-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv2-2019-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

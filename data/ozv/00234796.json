@@ -1,0 +1,25 @@
+{
+ "ico": "00234796",
+ "datovaSchranka": "ar9avum",
+ "vydavatel": "Obec Pletený Újezd, Středočeský kraj (ID DS: ar9avum, IČO: 00234796)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ar9avum",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2019",
+   "nazev": "Obecně závazná vyhláška č. 1/2019 o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6Z3PYQRDS2IMS",
+   "ucinnostOd": "2020-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2019-koef-dan-nemovit-sejmuta.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

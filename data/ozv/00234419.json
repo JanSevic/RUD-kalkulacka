@@ -1,0 +1,44 @@
+{
+ "ico": "00234419",
+ "datovaSchranka": "w2nat8b",
+ "vydavatel": "Obec Hrdlív, Středočeský kraj (ID DS: w2nat8b, IČO: 00234419)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/w2nat8b",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "01/2008",
+   "nazev": "Obecně závazná vyhláška č 01/2008 kterou se stanovuje místní koeficient daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPW4IZNWUBMJDAY",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "s22c-122012512380.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Hrdlív o stanovení místního koeficientu pro obec Hrdlív",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVSKLIFHBISKSU",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "hrdliv-mistni-koef.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

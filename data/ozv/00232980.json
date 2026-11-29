@@ -1,0 +1,25 @@
+{
+ "ico": "00232980",
+ "datovaSchranka": "fv6a9a3",
+ "vydavatel": "Obec Vranov, Středočeský kraj (PSČ 25722, ID DS: fv6a9a3, IČO: 00232980)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/fv6a9a3",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2019",
+   "nazev": "Obecně závazná vyhláška obce č.1/2019 o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRGM7K377RIOQ4",
+   "ucinnostOd": "2021-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2019-2.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

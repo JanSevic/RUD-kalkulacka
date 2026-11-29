@@ -1,0 +1,33 @@
+{
+ "ico": "00234168",
+ "datovaSchranka": "nfzbfci",
+ "vydavatel": "Obec Brandýsek, Středočeský kraj (ID DS: nfzbfci, IČO: 00234168)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/nfzbfci",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "8/2024",
+   "nazev": "Obecně závazná vyhláška obce Brandýsek o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYKC7PK2AU3JPY",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-brandysek-o-stanoveni-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [
+     "1/2013"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

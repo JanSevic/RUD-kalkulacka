@@ -1,0 +1,25 @@
+{
+ "ico": "00234915",
+ "datovaSchranka": "n6vbnzm",
+ "vydavatel": "Obec Stehelčeves, Středočeský kraj (ID DS: n6vbnzm, IČO: 00234915)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/n6vbnzm",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2016",
+   "nazev": "O stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPI57C66ULSEL4A",
+   "ucinnostOd": "2017-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-2-2016-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

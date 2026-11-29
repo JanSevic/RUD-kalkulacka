@@ -1,0 +1,44 @@
+{
+ "ico": "00233790",
+ "datovaSchranka": "ewwaj3d",
+ "vydavatel": "Obec Skuhrov, Středočeský kraj (PSČ 26727, ID DS: ewwaj3d, IČO: 00233790)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ewwaj3d",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/1994",
+   "nazev": "o stanovení koeficientu pro násobení daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMOGCYVK6T7KKE",
+   "ucinnostOd": "1994-01-17",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "1-94-o-stanoveni-koeficientu-pro-nasobeni-z-dane-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWIRPVUE3J3VDI",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ovz-1-2024-o-stanoveni-mistniho-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

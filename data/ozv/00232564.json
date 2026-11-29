@@ -1,0 +1,50 @@
+{
+ "ico": "00232564",
+ "datovaSchranka": "rsgakc6",
+ "vydavatel": "Obec Přestavlky u Čerčan, Středočeský kraj (ID DS: rsgakc6, IČO: 00232564)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/rsgakc6",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2020",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFFRTIKRWGF4QW",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Bude zrušeno k 01.01.2027",
+   "soubor": "ozv-4-2020-stanoveni-mistniho-koeficientu-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2026",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIXSPC5ABDEAPG",
+   "ucinnostOd": "2027-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-1-26-koeficienty-dane-z-nemovitych-veci-prestavlky-u-cercan.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3
+    },
+    "zrusuje": [
+     "4/2020"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

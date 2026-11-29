@@ -1,0 +1,33 @@
+{
+ "ico": "00234028",
+ "datovaSchranka": "qigasxb",
+ "vydavatel": "Obec Zadní Třebaň, Středočeský kraj (ID DS: qigasxb, IČO: 00234028)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/qigasxb",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2016",
+   "nazev": "Obecně závazná vyhláška obce Zadní Třebaň č. 2/2016 o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPF6GOKTL4H7TR2",
+   "ucinnostOd": "2017-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-koef.-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

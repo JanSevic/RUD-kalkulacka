@@ -1,0 +1,50 @@
+{
+ "ico": "00234338",
+ "datovaSchranka": "tp7bn8p",
+ "vydavatel": "Obec Dřetovice, Středočeský kraj (ID DS: tp7bn8p, IČO: 00234338)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/tp7bn8p",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "6/2023",
+   "nazev": "Obecně závazná vyhláška, kterou s mění obecně závazná vyhláška obce Dřetovice č. 4/2023 o stanovení koeficientu pro výpočet daně z nemovitých věcí ze dne 29.9.2023",
+   "url": "https://sbirkapp.gov.cz/detail/SPPAVPRS3FZS5TRY",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-zmenova-vyhlaska-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2023",
+   "nazev": "Obecně závazná vyhláška obce Dřetovice o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSP6RRW52EJCRU",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

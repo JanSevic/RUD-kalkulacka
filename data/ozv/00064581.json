@@ -1,0 +1,124 @@
+{
+ "ico": "00064581",
+ "datovaSchranka": "48ia97h",
+ "vydavatel": "HLAVNÍ MĚSTO PRAHA (ID DS: 48ia97h, IČO: 00064581)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/48ia97h",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2003",
+   "nazev": "Obecně závazná vyhláška, kterou se osvobozují od daně z nemovitostí nemovitosti dotčené živelní pohromou",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5KECJM5UKHKP2",
+   "ucinnostOd": "2003-03-31",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-c.-4-2003.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "19/2013",
+   "nazev": "Obecně závazná vyhláška, kterou se osvobozují od daně z nemovitostí nemovitosti dotčené živelní pohromou",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5NRXGM2U7ZVYS",
+   "ucinnostOd": "2014-01-01",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-c.-19-2013.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "14/2019",
+   "nazev": "Obecně závazná vyhláška o výši koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP52DD2NLCB45NG",
+   "ucinnostOd": "2020-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhlaska-c.-14-2019.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_c": 1.5,
+     "st_h": 1.5,
+     "po_f": 1.5
+    },
+    "zrusuje": [
+     "14/2019"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "11/2024",
+   "nazev": "Obecně závazná vyhláška hlavního města Prahy o výši koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGSHO2FHERZ7TG",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-c.-11.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {
+     "po_c": 2,
+     "po_d": 2,
+     "po_e": 2,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 1.5,
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3,
+     "st_g": 1.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "12/2025",
+   "nazev": "Obecně závazná vyhláška hlavního města Prahy, kterou se mění obecně závazná vyhláška hlavního města Prahy č. 11/2024, o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBD7EKOURUFATM",
+   "ucinnostOd": "2026-01-01",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-c.-12.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

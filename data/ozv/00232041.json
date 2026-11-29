@@ -1,0 +1,81 @@
+{
+ "ico": "00232041",
+ "datovaSchranka": "krsautv",
+ "vydavatel": "Obec Krňany, Středočeský kraj (ID DS: krsautv, IČO: 00232041)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/krsautv",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/1993",
+   "nazev": "o sazbě daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWUYVDPTX2OEAK",
+   "ucinnostOd": "1994-01-14",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-1-1994-koeficient-15.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2008",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2HARKPA7MEFT6",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-1-2008-koeficient.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXQZJ2IGL7NWZU",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Zrušeno k 01.01.2026",
+   "soubor": "ozv-dn-koeficient-2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 2
+    },
+    "zrusuje": [
+     "1/1993",
+     "1/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2025",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3DMSV4GL6624S",
+   "ucinnostOd": "2026-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-dn-2026.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2.5,
+    "skupiny": {
+     "st_b": 4
+    },
+    "zrusuje": [
+     "1/2024"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

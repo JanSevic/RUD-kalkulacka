@@ -1,0 +1,42 @@
+{
+ "ico": "00232360",
+ "datovaSchranka": "jgzatu8",
+ "vydavatel": "Městys Netvořice, Středočeský kraj (ID DS: jgzatu8, IČO: 00232360)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/jgzatu8",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé katastrální území",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJATIPAC74E5ZO",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitych-veci-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Netvořice 2,5, Dunávice 2, Maskovice 2, Tuchyně 2, Všetice 2) – použit koeficient hlavního k. ú.; zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Netvořice": 2.5,
+     "Dunávice": 2,
+     "Maskovice": 2,
+     "Tuchyně": 2,
+     "Všetice": 2
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Netvořice 2,5, Dunávice 2, Maskovice 2, Tuchyně 2, Všetice 2) – použit koeficient hlavního k. ú.; zkontrolujte."
+   ]
+  }
+ ]
+}

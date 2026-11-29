@@ -1,0 +1,130 @@
+{
+ "ico": "00236411",
+ "datovaSchranka": "st9bbj3",
+ "vydavatel": "Město Sázava, Středočeský kraj (PSČ 28506, ID DS: st9bbj3, IČO: 00236411)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/st9bbj3",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2001",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6LHX3AXW6IXTQ",
+   "ucinnostOd": "2002-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhlaska-2001-5-koeficienty-dan-z-nemovitosti-redig.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ],
+    "katastralniUzemi": {
+     "Sázava a Černé Budy b)": 1
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2008",
+   "nazev": "o změně obecně závazné vyhlášky č. 5/2001 ze dne 6. 6. 2001, o stanovení koeficientů pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHKL347KR5FFSE",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhlaska-2008-1-zmena-vyhlasky-2001-5-koeficienty-dan-z-nemovitosti-redig.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2021",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGGUTN6LXXBN2W",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhlaska-2021-4-mistni-koeficient-dnv-meni-vyhl-2001-5.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2001"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYCE66GQU5HNH6",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-2024-koeficienty-dnv-final.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.8,
+    "obec": null,
+    "skupiny": {
+     "po_c": 5,
+     "po_d": 2.5,
+     "po_e": 4,
+     "po_h": 2.5,
+     "po_i": 4,
+     "po_j": 2.5,
+     "st_b": 5,
+     "st_c": 3.8,
+     "st_d": 3.8,
+     "st_e": 5,
+     "st_f": 5,
+     "st_g": 4,
+     "st_h": 2.5
+    },
+    "zrusuje": [
+     "5/2001"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Černé Budy 2,5, Čeřenice 1,8, Dojetřice 1,8, Sázava 2,5) – použit koeficient hlavního k. ú.; zkontrolujte."
+    ],
+    "velikostOKategorii": true,
+    "katastralniUzemi": {
+     "Černé Budy": 2.5,
+     "Čeřenice": 1.8,
+     "Dojetřice": 1.8,
+     "Sázava": 2.5
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Černé Budy 2,5, Čeřenice 1,8, Dojetřice 1,8, Sázava 2,5) – použit koeficient hlavního k. ú.; zkontrolujte."
+   ]
+  }
+ ]
+}

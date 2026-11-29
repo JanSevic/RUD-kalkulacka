@@ -1,0 +1,35 @@
+{
+ "ico": "00509825",
+ "datovaSchranka": "e3pbn43",
+ "vydavatel": "Obec Svatý Jan pod Skalou, Středočeský kraj (ID DS: e3pbn43, IČO: 00509825)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/e3pbn43",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "Obecně závazná vyhláška obce Svatý Jan pod Skalou č. 01/2026 o stanovení místního koeficientu daně z nemovitých věcí pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNWGA37PH4DQL2",
+   "ucinnostOd": "2027-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-01-2026-obec-svaty-jan.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 4,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_g": 1.5
+    },
+    "zrusuje": [
+     "01/2011"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}
