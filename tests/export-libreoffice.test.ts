@@ -12,6 +12,7 @@ import { vypocet } from '../src/core/vyhled';
 import { vychoziVstupy } from '../src/core/vstupy';
 import type { Vstupy } from '../src/core/types';
 import { drinov, spolecna } from './helpers';
+import { ciselnik, loadObec, monitorSoubor } from '../scripts/build-data';
 
 const soffice = ['/usr/bin/soffice', '/usr/bin/libreoffice', '/Applications/LibreOffice.app/Contents/MacOS/soffice'].find(existsSync);
 const TMP = join(process.cwd(), '.tmp', 'lo-test');
@@ -115,6 +116,23 @@ describe.skipIf(!soffice)('export do Excelu – přepočet v LibreOffice = výpo
       const wb = await prepocti(name, buffer);
       const { chyby, n } = porovnej(wb, ocekavane);
       console.log(`varianta ${name}: porovnáno ${n} buněk se vzorcem`);
+      expect(n).toBeGreaterThan(300);
+      expect(chyby.slice(0, 15)).toEqual([]);
+    });
+  }
+
+  // Obce bez ruční konfigurace (DNV z RÚIAN a vyhlášek obce, Monitor z extraktů): spustí se jen tam,
+  // kde jsou hromadná data Monitoru (npm run data:monitor-hromadne), jinak se přeskočí.
+  for (const [kod, nazev] of [['529621', 'Divišov'], ['554782', 'Praha'], ['582786', 'Brno']]) {
+    const ico = ciselnik().get(kod)?.ico;
+    it.skipIf(!ico || !monitorSoubor(ico))(`obec ${nazev}: všechny vzorce dávají hodnoty jádra`, async () => {
+      const obec = loadObec(kod);
+      const v = vychoziVstupy(obec);
+      const r = vypocet(spolecna, obec, v);
+      const { buffer, ocekavane } = await vytvorExcel(spolecna, obec, v, r, { cacheHodnoty: false });
+      const wb = await prepocti(`obec_${kod}`, buffer);
+      const { chyby, n } = porovnej(wb, ocekavane);
+      console.log(`obec ${nazev}: porovnáno ${n} buněk se vzorcem`);
       expect(n).toBeGreaterThan(300);
       expect(chyby.slice(0, 15)).toEqual([]);
     });
