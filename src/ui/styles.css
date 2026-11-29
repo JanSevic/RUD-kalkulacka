@@ -2,9 +2,12 @@
 :root {
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --font-num: var(--font);
+  --font-head: var(--font); /* značka a nadpisy */
   --bg: #ffffff;
   --surface: #ffffff;
   --surface-2: #f3f4f5; /* oddíly výkazu, načtené údaje */
+  --det-bg: #fafafa; /* rozbalené řádky výkazu */
+  --top-bg: var(--surface);
   --text: #1d1f22;
   --muted: #5a5f66;
   --line: #dfe2e6;
@@ -32,8 +35,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .small { font-size: 12.5px; }
 
 /* ---------- lišta */
-.top { border-bottom: 1px solid var(--line); background: var(--surface); padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; position: sticky; top: 0; z-index: 20; }
-.brand { font-weight: 700; font-size: 16px; }
+.top { border-bottom: 1px solid var(--line); background: var(--top-bg); padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; position: sticky; top: 0; z-index: 20; }
+.brand { font-weight: 700; font-size: 16px; font-family: var(--font-head); }
+.aside h2, .dialog h2, .dokument h1, .dokument h2 { font-family: var(--font-head); }
 .obec { font-weight: 600; }
 .seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; }
 .seg button { border: 0; background: var(--surface); padding: 6px 14px; cursor: pointer; }
@@ -60,7 +64,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .blok h3, .aside h2 { margin: 0; font-size: 14px; }
 .aside h2 { font-size: 15px; }
 .pole { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.roky { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; }
+.roky { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
 .roky label { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--muted); text-align: center; }
 
 input.in, select.in, textarea.in { background: var(--input-bg); border: 1px solid var(--input-line); border-radius: var(--radius); padding: 5px 8px; min-width: 0; }
@@ -84,8 +88,8 @@ table.vykaz { border-collapse: collapse; width: 100%; min-width: 720px; }
 .vykaz tr.saldo td, .vykaz tr.rozdil td { font-weight: 700; border-top: 2px solid var(--line-strong); }
 .vykaz tr.rozdil td { border-top: 3px double var(--line-strong); }
 .vykaz tr.sub td:first-child { padding-left: 18px; }
-.vykaz tr.det td { background: #fafafa; font-size: 13px; color: var(--muted); }
-.vykaz tr.det td:first-child { padding-left: 30px; background: #fafafa; }
+.vykaz tr.det td { background: var(--det-bg); font-size: 13px; color: var(--muted); }
+.vykaz tr.det td:first-child { padding-left: 30px; background: var(--det-bg); }
 .vykaz tr.det td.vstupy { padding: 2px 6px; }
 .vykaz tr.det .in.n { width: 100%; min-width: 80px; }
 .vykaz tr.det td.text { white-space: normal; color: var(--text); }
