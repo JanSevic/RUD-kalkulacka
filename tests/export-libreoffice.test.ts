@@ -1,0 +1,149 @@
+// Export do Excelu: sešit se uloží BEZ hodnot vzorců, LibreOffice ho přepočítá a každá buňka
+// se vzorcem se porovná s hodnotou z výpočetního jádra. Tím se ověří, že vzorce v Excelu
+// počítají totéž co web. Vyžaduje LibreOffice (soffice); bez něj se test přeskočí.
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import ExcelJS from 'exceljs';
+import JSZip from 'jszip';
+import { describe, expect, it } from 'vitest';
+import { vytvorExcel, podkladovyList } from '../src/export/xlsx';
+import { vypocet } from '../src/core/vyhled';
+import { vychoziVstupy } from '../src/core/vstupy';
+import type { Vstupy } from '../src/core/types';
+import { drinov, spolecna } from './helpers';
+
+const soffice = ['/usr/bin/soffice', '/usr/bin/libreoffice', '/Applications/LibreOffice.app/Contents/MacOS/soffice'].find(existsSync);
+const TMP = join(process.cwd(), '.tmp', 'lo-test');
+
+function profile(): string {
+  const dir = join(TMP, 'profile');
+  mkdirSync(join(dir, 'user'), { recursive: true });
+  // Vynutí přepočet vzorců při načtení OOXML (výchozí je „nikdy“).
+  writeFileSync(
+    join(dir, 'user', 'registrymodifications.xcu'),
+    `<?xml version="1.0" encoding="UTF-8"?>
+<oor:items xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<item oor:path="/org.openoffice.Office.Calc/Formula/Load"><prop oor:name="OOXMLRecalcMode" oor:op="fuse"><value>0</value></prop></item>
+<item oor:path="/org.openoffice.Office.Calc/Formula/Load"><prop oor:name="ODFRecalcMode" oor:op="fuse"><value>0</value></prop></item>
+</oor:items>`,
+  );
+  return 'file://' + dir;
+}
+
+type Hodnoty = Record<string, Record<string, number | string | null>>;
+
+/** Hodnoty buněk přímo z XML (ExcelJS při čtení zahazuje nulové výsledky vzorců). */
+async function ctiHodnoty(file: string): Promise<Hodnoty> {
+  const zip = await JSZip.loadAsync(readFileSync(file));
+  const wbXml = await zip.file('xl/workbook.xml')!.async('string');
+  const rels = await zip.file('xl/_rels/workbook.xml.rels')!.async('string');
+  const ssXml = (await zip.file('xl/sharedStrings.xml')?.async('string')) ?? '';
+  const shared = [...ssXml.matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => [...m[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map((t) => t[1]).join(''));
+  const dec = (x: string) => x.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+  const out: Hodnoty = {};
+  for (const m of wbXml.matchAll(/<sheet [^>]*name="([^"]+)"[^>]*r:id="([^"]+)"/g)) {
+    const target = rels.match(new RegExp(`Id="${m[2]}"[^>]*Target="([^"]+)"`))?.[1] ?? rels.match(new RegExp(`Target="([^"]+)"[^>]*Id="${m[2]}"`))![1];
+    const xml = await zip.file('xl/' + target.replace(/^\/?xl\//, ''))!.async('string');
+    const cells: Record<string, number | string | null> = {};
+    for (const c of xml.matchAll(/<c r="([A-Z]+\d+)"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+      const t = c[2].match(/t="([^"]+)"/)?.[1];
+      const v = c[3]?.match(/<v>([\s\S]*?)<\/v>/)?.[1];
+      if (v == null) cells[c[1]] = null;
+      else if (t === 's') cells[c[1]] = shared[Number(v)];
+      else if (t === 'str' || t === 'inlineStr') cells[c[1]] = dec(v);
+      else if (t === 'b') cells[c[1]] = v === '1' ? 'TRUE' : 'FALSE';
+      else cells[c[1]] = Number(v);
+    }
+    out[dec(m[1])] = cells;
+  }
+  return out;
+}
+
+async function prepocti(name: string, buf: ArrayBuffer): Promise<Hodnoty> {
+  const inDir = join(TMP, 'in');
+  const outDir = join(TMP, 'out');
+  mkdirSync(inDir, { recursive: true });
+  mkdirSync(outDir, { recursive: true });
+  const f = join(inDir, `${name}.xlsx`);
+  writeFileSync(f, Buffer.from(buf));
+  execFileSync(soffice!, [`-env:UserInstallation=${profile()}`, '--headless', '--norestore', '--convert-to', 'xlsx', '--outdir', outDir, f], { stdio: 'pipe', timeout: 120000 });
+  return ctiHodnoty(join(outDir, `${name}.xlsx`));
+}
+
+function porovnej(wb: Hodnoty, ocekavane: Record<string, number | string>) {
+  const chyby: string[] = [];
+  let n = 0;
+  for (const [key, exp] of Object.entries(ocekavane)) {
+    const [sheet, ref] = key.split('!');
+    const got = wb[sheet]?.[ref];
+    n++;
+    if (typeof exp === 'number') {
+      const g = typeof got === 'number' ? got : Number(got);
+      const tol = Math.max(1e-6, Math.abs(exp) * 1e-9);
+      if (got == null || !Number.isFinite(g) || Math.abs(g - exp) > tol) chyby.push(`${key}: LibreOffice ${got} ≠ jádro ${exp}`);
+    } else if (String(got ?? '') !== exp) {
+      chyby.push(`${key}: LibreOffice "${got}" ≠ jádro "${exp}"`);
+    }
+  }
+  return { chyby, n };
+}
+
+const varianty: [string, Partial<Vstupy>][] = [
+  ['vychozi', {}],
+  [
+    'zmeny',
+    {
+      scenar: 'konzervativni', horizont: 2032, prepocetSumyZaku: true, kalibraceRoky: [2023, 2024, 2025], dnvDolniOdhad: true,
+      detiMSRoky: { 2027: 22 }, zaciZSRoky: { 2028: 30 }, kapitalove: { 2027: 4_000_000 }, bezneZmeny: { 2028: 250_000 },
+      splatkyPrepis: { 2027: 1_800_000 }, noveUvery: { 2028: 3_000_000 }, zapojeniZustatku: { 2027: 1_000_000 },
+      prijmyPrepis: { '4': { 2027: 2_500_000 } }, jednorazoveVypnute: ['5339'], dnvKoef: { st_a: { 2029: 4.0 } }, dnvDum: { dalsichPodlazi: 1 },
+    },
+  ],
+  ['bez_inflace_a_kalibrace', { dnvInflacniKoef: false, kalibrace: false, bezJednorazovych: false, horizont: 2028 }],
+];
+
+describe.skipIf(!soffice)('export do Excelu – přepočet v LibreOffice = výpočetní jádro', () => {
+  rmSync(TMP, { recursive: true, force: true });
+  for (const [name, over] of varianty) {
+    it(`varianta „${name}“: všechny vzorce dávají hodnoty jádra`, async () => {
+      const v = { ...vychoziVstupy(drinov), ...over } as Vstupy;
+      const r = vypocet(spolecna, drinov, v);
+      const { buffer, ocekavane } = await vytvorExcel(spolecna, drinov, v, r, { cacheHodnoty: false });
+      const wb = await prepocti(name, buffer);
+      const { chyby, n } = porovnej(wb, ocekavane);
+      console.log(`varianta ${name}: porovnáno ${n} buněk se vzorcem`);
+      expect(n).toBeGreaterThan(300);
+      expect(chyby.slice(0, 15)).toEqual([]);
+    });
+  }
+
+  it('sešit s uloženými hodnotami: sdílené daně Dřínova 2026–2030 jako v referenčním Excelu', async () => {
+    const v = { ...vychoziVstupy(drinov), domyDokoncene: { 2027: 2, 2028: 5, 2029: 6 } } as Vstupy;
+    const r = vypocet(spolecna, drinov, v);
+    const { buffer } = await vytvorExcel(spolecna, drinov, v, r);
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(buffer);
+    const ws = wb.getWorksheet('Vysledek')!;
+    const vals = ['E', 'F', 'G', 'H', 'I'].map((c) => Math.round((ws.getCell(`${c}10`).value as any).result));
+    expect(vals).toEqual([10678961, 10762622, 11549818, 12546375, 13689445]);
+    expect(wb.worksheets.map((w) => w.name)).toEqual(['Navod', 'Vstupy', 'Vysledek', 'Rozpocet', 'Podklad', 'Overeni', 'DNV_detail', 'Polozky', 'Zakon_a_data']);
+  });
+
+  it('podkladový list: jeden list, částky v tis. Kč zaokrouhlené na stovky', async () => {
+    const v = vychoziVstupy(drinov);
+    const r = vypocet(spolecna, drinov, v);
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(await podkladovyList(spolecna, drinov, v, r));
+    expect(wb.worksheets.length).toBe(1);
+    const ws = wb.worksheets[0];
+    let cisel = 0;
+    ws.eachRow((row) => row.eachCell((c) => {
+      if (typeof c.value === 'number') {
+        cisel++;
+        expect(Math.abs(c.value % 100)).toBe(0);
+      }
+    }));
+    expect(cisel).toBeGreaterThan(50);
+  });
+});

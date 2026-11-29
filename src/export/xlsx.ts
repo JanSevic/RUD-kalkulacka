@@ -1,0 +1,857 @@
+// Export do Excelu se vzorci. Struktura vychází z referenčního kalkulacka_RUD.xlsx.
+// Každá buňka se vzorcem dostane i hodnotu spočtenou jádrem (soubor se otevře s čísly i bez
+// přepočtu). Test tests/export-libreoffice.test.ts soubor přepočte v LibreOffice a ověří,
+// že vzorce dávají totéž co jádro.
+import ExcelJS from 'exceljs';
+import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
+import type { Vysledek } from '../core/vyhled';
+import { carry, input, range } from '../core/util';
+import { SPLATKY_DLOUHODOBE } from '../core/rozpocet';
+
+type Val = number | string | null | undefined;
+interface FormulaVal { f: string; v: Val }
+
+const F = 'Arial';
+const font = { name: F, size: 10 };
+const fBold = { ...font, bold: true };
+const fTitle = { name: F, size: 14, bold: true };
+const fH2 = { name: F, size: 11, bold: true };
+const fBlue = { ...font, color: { argb: 'FF0000FF' } };
+const fLink = { ...font, color: { argb: 'FF008000' } };
+const fNote = { name: F, size: 9, italic: true, color: { argb: 'FF555555' } };
+const fill = (argb: string) => ({ type: 'pattern' as const, pattern: 'solid' as const, fgColor: { argb } });
+const FILL_IN = fill('FFFFFF00');
+const FILL_DATA = fill('FFF2F2F2');
+const FILL_HEAD = fill('FFD9E1F2');
+const FILL_SEC = fill('FFEDEDED');
+
+const KC = '#,##0;-#,##0;"-"';
+const MLD = '#,##0.0';
+const PCT = '0.00%';
+const PCT6 = '0.000000%';
+
+export const col = (n: number): string => {
+  let s = '';
+  while (n > 0) {
+    const m = (n - 1) % 26;
+    s = String.fromCharCode(65 + m) + s;
+    n = Math.floor((n - 1) / 26);
+  }
+  return s;
+};
+
+export interface ExportVysledek {
+  buffer: ArrayBuffer;
+  /** Očekávané hodnoty buněk se vzorcem ("List!A1" → hodnota z jádra) pro test v LibreOffice. */
+  ocekavane: Record<string, number | string>;
+}
+
+class Builder {
+  wb = new ExcelJS.Workbook();
+  ocekavane: Record<string, number | string> = {};
+  constructor(private cacheHodnoty: boolean) {
+    this.wb.creator = 'Kalkulačka RUD';
+    this.wb.calcProperties.fullCalcOnLoad = true;
+  }
+  sheet(name: string, widths: Record<string, number>) {
+    const ws = this.wb.getWorksheet(name) ?? this.wb.addWorksheet(name);
+    for (const [k, w] of Object.entries(widths)) ws.getColumn(k).width = w;
+    return ws;
+  }
+  put(ws: ExcelJS.Worksheet, ref: string, v: Val | FormulaVal, o: { font?: any; fmt?: string; fill?: any; note?: string; wrap?: boolean } = {}) {
+    const c = ws.getCell(ref);
+    if (v != null && typeof v === 'object') {
+      const res = typeof v.v === 'number' && !Number.isFinite(v.v) ? undefined : v.v ?? undefined;
+      c.value = { formula: v.f.replace(/^=/, ''), result: this.cacheHodnoty ? (res as any) : undefined } as any;
+      if (res != null) this.ocekavane[`${ws.name}!${ref}`] = res as number | string;
+    } else if (v != null) {
+      c.value = v as any;
+    }
+    c.font = o.font ?? font;
+    if (o.fmt) c.numFmt = o.fmt;
+    if (o.fill) c.fill = o.fill;
+    if (o.note) c.note = o.note;
+    if (o.wrap) c.alignment = { wrapText: true, vertical: 'top' };
+    return c;
+  }
+  inp(ws: ExcelJS.Worksheet, ref: string, v: Val, fmt?: string, note?: string) {
+    return this.put(ws, ref, v, { font: fBlue, fmt, fill: FILL_IN, note });
+  }
+  dat(ws: ExcelJS.Worksheet, ref: string, v: Val | FormulaVal, fmt?: string, note?: string) {
+    return this.put(ws, ref, v, { font: fBlue, fmt, fill: FILL_DATA, note });
+  }
+  note(ws: ExcelJS.Worksheet, ref: string, text: string) {
+    return this.put(ws, ref, text, { font: fNote });
+  }
+  section(ws: ExcelJS.Worksheet, row: number, text: string, last = 12) {
+    this.put(ws, `A${row}`, text, { font: fH2 });
+    for (let c = 1; c <= last; c++) ws.getCell(row, c).fill = FILL_SEC;
+  }
+  header(ws: ExcelJS.Worksheet, row: number, cols: [string, string][], label = 'Položka', unit = 'Jednotka') {
+    this.put(ws, `A${row}`, label, { font: fBold, fill: FILL_HEAD });
+    this.put(ws, `B${row}`, unit, { font: fBold, fill: FILL_HEAD });
+    for (const [c, t] of cols) {
+      const cell = this.put(ws, `${c}${row}`, t, { font: fBold, fill: FILL_HEAD });
+      cell.alignment = { horizontal: 'center' };
+    }
+  }
+  list(ws: ExcelJS.Worksheet, ref: string, values: string) {
+    ws.getCell(ref).dataValidation = { type: 'list', allowBlank: true, formulae: [`"${values}"`] };
+  }
+}
+
+const ano = (b: boolean) => (b ? 'ANO' : 'NE');
+
+export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r: Vysledek, opt: { cacheHodnoty?: boolean } = {}): Promise<ExportVysledek> {
+  const b = new Builder(opt.cacheHodnoty ?? true);
+  const { zakon: z, predikce: p, makro: mk } = sp;
+  const B = r.rud.vychoziRok;
+  const H = v.horizont;
+  const roky = range(B, H);
+  const Y0 = 2022;
+  const lastMF0 = Math.max(...Object.keys(sp.predikce.roky).map(Number));
+  const lastMakro0 = Math.max(...Object.keys(sp.makro.mzdy).map(Number));
+  // List Zakon_a_data sahá aspoň do posledního roku predikce (vzorce na něj odkazují).
+  const ZY = range(Y0, Math.max(H, lastMF0, lastMakro0));
+  const ZC = (y: number) => col(3 + y - Y0); // Zakon_a_data: C = 2022
+  const YC = (y: number) => col(4 + y - (B - 1)); // ostatní listy: D = B−1, E = B
+  const vv = obec.vyhlasky[B];
+  const vo = vv.obec;
+  const Z = 'Zakon_a_data';
+  const V = 'Vstupy';
+  const R = 'Vysledek';
+  const O = 'Overeni';
+  const D = 'DNV_detail';
+  const P = 'Polozky';
+  const RZ = 'Rozpocet';
+  const lastMF = Math.max(...Object.keys(p.roky).map(Number));
+  const lastMakro = Math.max(...Object.keys(mk.mzdy).map(Number));
+  const rudY = (y: number) => r.rud.roky.find((x) => x.rok === y)!;
+  const yearCols = (fn: (y: number) => string) => roky.map((y) => [fn(y), String(y)] as [string, string]);
+
+  // Listy v konečném pořadí (obsah se plní níže).
+  for (const nm of ['Navod', V, R, RZ, 'Podklad', O, ...(obec.dnv ? [D] : []), P, Z]) b.sheet(nm, {});
+
+  // =================================================================== Návod
+  const wsN = b.sheet('Navod', { A: 3, B: 118 });
+  b.put(wsN, 'B1', `Kalkulačka daňových příjmů obce (RUD) – střednědobý výhled: ${obec.nazev}`, { font: fTitle });
+  b.put(wsN, 'B2', `Vytvořeno ${new Date().toLocaleDateString('cs-CZ')} webovou kalkulačkou. Vzorce odpovídají výpočtu na webu.`, { font: fNote });
+  const lines: [string, string][] = [
+    ['h', 'Jak sešit používat'],
+    ['in', 'Žluté buňky (list Vstupy, DNV_detail, Polozky) může obec měnit – vše ostatní se přepočítá.'],
+    ['data', 'Šedé buňky jsou převzaté ze zákona, vyhlášky MF, predikce MF, ČSÚ a Monitoru státní pokladny. Mění se jen s novými daty.'],
+    ['t', 'Výsledek: list Vysledek (sdílené daně a daň z nemovitých věcí), Rozpocet (příjmy, výdaje, financování, bilance), Podklad (zaokrouhleno na 100 tis. Kč).'],
+    ['t', ''],
+    ['h', 'Jak se počítá'],
+    ['t', 'Sdílené daně = celostátní výnos (predikce MF) × podíl obcí × procento obce × zpřesnění podle skutečnosti minulých let (list Overeni).'],
+    ['t', 'Procento obce se do budoucna přepočítává vzorcem zákona (výměra, obyvatelé, děti a žáci, postupné přechody) relativně k poslední vyhlášce.'],
+    ['t', 'Zářijová vyhláška MF se uplatní zpětně od 1. 1., proto určuje příjem celého roku. Zvýšení +10 dětí (NV 427/2025 § 2) končí vyhláškou 2026.'],
+    ['t', 'Daň z nemovitých věcí: výnos výchozího roku × změna místních koeficientů a inflačního koeficientu (§ 11f) po skupinách + nové domy.'],
+    ['t', 'Inflační koeficient: index cen za květen předchozího roku / květen 2023, dolů na 0,1; zemědělské pozemky vždy 1,0.'],
+    ['t', 'Ostatní příjmy a výdaje: skutečnost posledního roku bez jednorázových výkyvů; platy rostou s mzdami, ostatní běžné výdaje s inflací.'],
+    ['t', 'Splátky úvěrů: vyšší z mediánu splátek posledních 3 let a 5 % dluhu na začátku roku. Zbývá dorovnat = příjmy − výdaje + financování.'],
+    ['t', ''],
+    ['h', 'Zdroje'],
+    ...[...z.zdroj, ...p.zdroj, p.windfallZdroj, ...mk.zdroj, mk.cpiKvetenZdroj, obec.monitor.zdroj, ...(obec.dnv?.zdroj ?? [])].map(
+      (s) => ['t', `${s.nazev}${s.datum ? ` (${s.datum})` : ''}${s.url ? ` – ${s.url}` : ''}`] as [string, string],
+    ),
+    ['t', 'Data Monitoru: zdroj dat MF ČR, podmínky užití https://monitor.statnipokladna.gov.cz/datovy-katalog/licence. MF tento sešit nevydává ani nepodporuje.'],
+  ];
+  lines.forEach(([k, t], i) => {
+    const ref = `B${4 + i}`;
+    if (k === 'h') b.put(wsN, ref, t, { font: fH2 });
+    else if (k === 'in') b.put(wsN, ref, t, { font: fBlue, fill: FILL_IN });
+    else if (k === 'data') b.put(wsN, ref, t, { font: fBlue, fill: FILL_DATA });
+    else b.put(wsN, ref, t);
+  });
+
+  // =================================================================== Zákon a data
+  const wsZ = b.sheet(Z, { A: 62, B: 9, ...Object.fromEntries(ZY.map((y) => [ZC(y), 10])), [col(3 + H - Y0 + 1)]: 3 });
+  b.put(wsZ, 'A1', 'Zákon a data', { font: fTitle });
+  b.put(wsZ, 'A2', 'Předvyplněno. Měnit jen při změně zákona, nové vyhlášce MF nebo nové predikci MF.', { font: fBold });
+  b.header(wsZ, 4, ZY.map((y) => [ZC(y), String(y)]), 'Parametr');
+  b.put(wsZ, 'A5', 'Podíl obcí na sdílených daních');
+  b.put(wsZ, 'B5', '%');
+  for (const y of ZY) b.dat(wsZ, `${ZC(y)}5`, carry(z.podilObci, y, 0), PCT);
+  b.put(wsZ, 'A6', 'Podíl obcí dle počtu zaměstnanců (z DPFO ze závislé činnosti)');
+  for (const y of ZY) b.dat(wsZ, `${ZC(y)}6`, z.podilZamestnanci, PCT);
+  b.put(wsZ, 'A7', 'Celkové procento ostatních obcí (CPO)');
+  b.dat(wsZ, `${ZC(B)}7`, obec.vychoziVyhlaska.cpo, PCT6, `Vyhláška ${vv.cislo} § 2. Budoucí roky = poslední známé.`);
+  for (const y of range(B + 1, H)) b.dat(wsZ, `${ZC(y)}7`, { f: `=${ZC(y - 1)}7`, v: obec.vychoziVyhlaska.cpo }, PCT6);
+  const natLab: [string, 'dph' | 'dpfo' | 'dppo'][] = [['Celostátní výnos DPH', 'dph'], ['Celostátní výnos DPFO celkem', 'dpfo'], ['Celostátní výnos DPPO (bez daně obcí a krajů, vč. windfall)', 'dppo']];
+  const narodni: Record<number, Record<string, number>> = {};
+  natLab.forEach(([lab, k], i) => {
+    const row = 8 + i;
+    b.put(wsZ, `A${row}`, lab);
+    b.put(wsZ, `B${row}`, 'mld. Kč');
+    for (const y of ZY) {
+      if (p.roky[y]) {
+        b.dat(wsZ, `${ZC(y)}${row}`, p.roky[y][k], MLD);
+        (narodni[y] ??= {})[k] = p.roky[y][k];
+      } else {
+        const val = (narodni[y - 1][k] * narodni[lastMF][k]) / narodni[lastMF - 1][k];
+        (narodni[y] ??= {})[k] = val;
+        b.put(wsZ, `${ZC(y)}${row}`, { f: `=${ZC(y - 1)}${row}*$${ZC(lastMF)}${row}/$${ZC(lastMF - 1)}${row}`, v: val }, { fmt: MLD });
+      }
+    }
+  });
+  b.note(wsZ, `${col(3 + H - Y0 + 2)}8`, 'MF ČR, VRP Tabulka II Příjmy (8/2026), hotovostní metodika; 2022–2023 z dubna 2024. Za horizontem = tempo posledního roku.');
+  b.put(wsZ, 'A11', 'Stav dat', { font: fNote });
+  for (const y of ZY) b.put(wsZ, `${ZC(y)}11`, p.roky[y]?.stav ?? 'extrapol.', { font: fNote });
+  b.put(wsZ, 'A12', 'Z toho daň z neočekávaných zisků (celá státu, odečte se)');
+  b.put(wsZ, 'B12', 'mld. Kč');
+  for (const y of ZY) b.dat(wsZ, `${ZC(y)}12`, p.windfall[y] ?? 0, MLD);
+  b.section(wsZ, 13, 'Rozdělení mezi obce (§ 4 odst. 2, od 2026)');
+  ([['Váha – výměra katastru', z.vahy.vymera], ['Váha – počet obyvatel', z.vahy.obyvatele], ['Váha – přepočtený počet dětí a žáků', z.vahy.zaci], ['Váha – postupné přechody', z.vahy.prechody]] as const).forEach(
+    ([t, x], i) => {
+      b.put(wsZ, `A${14 + i}`, t);
+      b.dat(wsZ, `C${14 + i}`, x, '0.0000');
+    },
+  );
+  b.section(wsZ, 19, 'Postupné přechody (příloha č. 2 zákona)');
+  b.put(wsZ, 'C19', 'od (nad)', { font: fBold, fill: FILL_SEC });
+  b.put(wsZ, 'D19', 'koef.', { font: fBold, fill: FILL_SEC });
+  b.put(wsZ, 'E19', 'násobek', { font: fBold, fill: FILL_SEC });
+  z.prechody.forEach((t, i) => {
+    b.put(wsZ, `A${20 + i}`, ['0–50 obyvatel', '51–2 000', '2 001–30 000', '30 001 a více'][i]);
+    b.dat(wsZ, `C${20 + i}`, t.nad, '#,##0');
+    b.dat(wsZ, `D${20 + i}`, t.koef, '0.0000');
+    b.dat(wsZ, `E${20 + i}`, t.zaklad, '#,##0.0');
+  });
+  b.section(wsZ, 25, 'Přepočet dětí a žáků (NV č. 427/2025 Sb.)');
+  b.put(wsZ, 'A26', 'Koeficient – dítě v běžné MŠ');
+  b.dat(wsZ, 'C26', z.zaci.koefMS, '0.0');
+  b.put(wsZ, 'A27', 'Koeficient – žák ZŠ zřízené obcí');
+  b.dat(wsZ, 'C27', z.zaci.koefZS, '0.0');
+  b.put(wsZ, 'A28', 'Zvýšení pro obce do 500 dětí a žáků');
+  b.dat(wsZ, 'C28', z.zaci.zvyseni, '0');
+  b.put(wsZ, 'A29', 'Hranice pro zvýšení');
+  b.dat(wsZ, 'C29', z.zaci.hraniceZvyseni, '0');
+  b.put(wsZ, 'A30', 'Poslední zářijová vyhláška se zvýšením');
+  b.dat(wsZ, 'C30', z.zaci.posledniVyhlaskaSeZvysenim, '0', '§ 2 NV 427/2025 pozbývá platnosti 31. 12. 2026.');
+  b.section(wsZ, 32, `Celostátní součty kritérií (vyhláška ${obec.vychoziVyhlaska.cislo})`);
+  const vvx = obec.vychoziVyhlaska;
+  b.put(wsZ, 'A33', 'Σ výměra všech obcí');
+  b.dat(wsZ, 'C33', vvx.uhrn.vymera, '#,##0');
+  b.put(wsZ, 'A34', 'Σ obyvatelé všech obcí');
+  b.dat(wsZ, 'C34', vvx.uhrn.obyv, '#,##0');
+  b.put(wsZ, 'A35', 'Σ přepočtení žáci všech obcí');
+  b.dat(wsZ, 'C35', vvx.uhrn.zaci, '#,##0.0');
+  b.put(wsZ, 'A36', 'Σ násobků postupných přechodů ostatních obcí');
+  b.dat(wsZ, 'C36', vvx.sumPPostatni, '#,##0.0000', 'Poznámka k příloze č. 2 vyhlášky.');
+  b.put(wsZ, 'A37', 'Počet obcí se zvýšením +10 (odhad z vyhlášky)');
+  b.dat(wsZ, 'C37', vvx.obciSeZvysenim, '#,##0.0', `Přepočtený počet 10–510 jistě, 510–610 nejisté (${vvx.obciSeZvysenimNejiste} obcí započteno napůl).`);
+  b.section(wsZ, 38, 'Nastavení výpočtu');
+  b.put(wsZ, 'A39', 'Konzervativní scénář: snížení meziročního růstu daní');
+  b.dat(wsZ, 'C39', z.konzervativniSnizeni, PCT);
+  b.put(wsZ, 'A40', 'Podíl DPFO ze závislé činnosti na DPFO celkem');
+  b.dat(wsZ, 'C40', z.podilZavisleCinnosti, PCT, 'Odhad (MF publikuje DPFO souhrnně). Týká se jen složky 1,5 % dle zaměstnanců.');
+  b.put(wsZ, 'A41', 'Daň z nemovitých věcí – index změny zákona');
+  for (const y of ZY) b.dat(wsZ, `${ZC(y)}41`, carry(z.dnv.indexZmenyZakona, y, 1), '0.00');
+  b.section(wsZ, 42, 'Makroekonomická predikce MF a ČSÚ');
+  b.put(wsZ, 'A43', 'Růst spotřebitelských cen (průměr)');
+  b.put(wsZ, 'A44', 'Růst průměrné nominální mzdy');
+  b.put(wsZ, 'A45', 'Za horizontem predikce: inflační cíl ČNB');
+  b.dat(wsZ, 'C45', mk.cpiZaHorizontem, PCT);
+  const firstMakro = Math.min(...Object.keys(mk.cpi).map(Number));
+  for (const y of ZY) {
+    if (y < firstMakro) continue;
+    if (mk.cpi[y] != null) b.dat(wsZ, `${ZC(y)}43`, mk.cpi[y], PCT);
+    else b.put(wsZ, `${ZC(y)}43`, { f: '=$C$45', v: mk.cpiZaHorizontem }, { fmt: PCT });
+    if (mk.mzdy[y] != null) b.dat(wsZ, `${ZC(y)}44`, mk.mzdy[y], PCT);
+    else {
+      const real = (1 + mk.mzdy[lastMakro]) / (1 + mk.cpi[lastMakro]) - 1;
+      b.put(wsZ, `${ZC(y)}44`, { f: `=(1+$C$45)*(1+((1+$${ZC(lastMakro)}$44)/(1+$${ZC(lastMakro)}$43)-1))-1`, v: (1 + mk.cpiZaHorizontem) * (1 + real) - 1 }, { fmt: PCT });
+    }
+  }
+  b.put(wsZ, 'A46', 'Index cen za květen (ČSÚ, 2025 = 100; dál odhad z růstu cen)');
+  b.put(wsZ, 'A47', 'Inflační koeficient DNV (§ 11f) pro rok');
+  const inf = r.dnv?.inflace ?? {};
+  const kv = mk.cpiKveten;
+  let kvPrev = 0;
+  for (const y of ZY) {
+    if (y < 2023 || y > Math.max(H, lastMakro0) - 1) continue;
+    if (kv[y] != null) {
+      b.dat(wsZ, `${ZC(y)}46`, kv[y], '0.0');
+      kvPrev = kv[y];
+    } else {
+      kvPrev = kvPrev * (1 + (mk.cpi[y] ?? mk.cpiZaHorizontem));
+      b.put(wsZ, `${ZC(y)}46`, { f: `=${ZC(y - 1)}46*(1+${ZC(y)}43)`, v: kvPrev }, { fmt: '0.0' });
+    }
+  }
+  const zn = z.dnv.inflacniKoef.znamy;
+  for (const y of ZY) {
+    if (y < 2024) continue;
+    if (zn[y] != null) b.dat(wsZ, `${ZC(y)}47`, zn[y], '0.0', 'Vyhlášený / známý koeficient.');
+    else if (y === 2024) b.dat(wsZ, `${ZC(y)}47`, 1, '0.0');
+    else {
+      const rel = `${ZC(y - 1)}46/$${ZC(2023)}$46`;
+      const fl = `ROUNDDOWN(${rel}*10+0.000000001,0)/10`;
+      const pr = `${ZC(y - 1)}47`;
+      b.put(wsZ, `${ZC(y)}47`, { f: `=ROUND(IF(MAX(${pr},${fl})>=${pr}*1.2,ROUNDDOWN(${pr}*1.2*10+0.000000001,0)/10,MAX(${pr},${fl})),1)`, v: inf[y]?.koef }, { fmt: '0.0' });
+    }
+  }
+  b.section(wsZ, 49, 'Daň z nemovitých věcí – sazby (zákon 338/1992 Sb.)');
+  b.put(wsZ, 'A50', 'Sazba – budova obytného domu (§ 11 odst. 1 a)');
+  b.dat(wsZ, 'C50', z.dnv.sazbaObytnyDum, '0.00');
+  b.put(wsZ, 'A51', 'Zvýšení za další nadzemní podlaží (§ 11 odst. 2)');
+  b.dat(wsZ, 'C51', z.dnv.sazbaDalsiPodlazi, '0.00');
+  b.put(wsZ, 'A52', 'Sazba – vybrané zemědělské pozemky (§ 6 odst. 1 a)');
+  b.dat(wsZ, 'C52', z.dnv.sazbaVybraneZemedelske, PCT);
+  wsZ.views = [{ state: 'frozen', xSplit: 2, ySplit: 4 }];
+
+  // =================================================================== Vstupy
+  const wsV = b.sheet(V, { A: 58, B: 9, C: 13, D: 11, ...Object.fromEntries(roky.map((y) => [YC(y), 11])), [col(5 + H - B + 1)]: 60 });
+  const noteCol = col(5 + H - B + 1);
+  b.put(wsV, 'A1', 'Vstupy obce', { font: fTitle });
+  b.put(wsV, 'A2', 'Žluté buňky vyplní obec. Šedé jsou převzaté z vyhlášky MF.', { font: fNote });
+  b.put(wsV, 'A4', 'Název obce');
+  b.dat(wsV, 'C4', obec.nazev);
+  b.put(wsV, 'A5', 'Okres');
+  b.dat(wsV, 'C5', obec.okres);
+  b.put(wsV, 'A6', 'Kód obce / IČO');
+  b.dat(wsV, 'C6', obec.kod);
+  b.dat(wsV, 'D6', obec.ico);
+  b.section(wsV, 8, `1. Vyhláška MF č. ${vv.cislo} Sb. – řádek obce`, 9);
+  const vrows: [number, string, string, number | null, string][] = [
+    [10, 'Počet obyvatel k 1. 1. (sl. 5)', 'osob', vo.obyv, '#,##0'],
+    [11, 'Výměra katastru (sl. 6)', 'ha', vo.vymera, '#,##0.0000'],
+    [12, 'Procentní podíl obce (sl. 9)', '%', vo.p9, '0.000000'],
+    [13, 'Procentní podíl dle zaměstnanců (sl. 11)', '%', vo.p11, '0.000000'],
+    [14, 'Přepočtený počet dětí a žáků (sl. 7)', 'osob', vo.zaci, '#,##0.0'],
+  ];
+  for (const [row, t, u, x, fmt] of vrows) {
+    b.put(wsV, `A${row}`, t);
+    b.put(wsV, `B${row}`, u);
+    b.dat(wsV, `C${row}`, x, fmt);
+  }
+  b.note(wsV, `${noteCol}12`, 'Číslo přesně jako ve vyhlášce (v %). Ve výpočtu se dělí 100.');
+  b.section(wsV, 16, '2. Co obec ví a volby', 9);
+  const vin: [number, string, string, Val, string | undefined, string | undefined][] = [
+    [18, `Děti v mateřské škole obce k 30. 9. ${B - 1}`, 'dětí', v.detiMS, '#,##0', undefined],
+    [19, `Žáci základní školy obce k 30. 9. ${B - 1}`, 'žáků', v.zaciZS, '#,##0', undefined],
+    [20, 'Obyvatel na jeden nový dům', 'osob', v.obyvatelNaDum, '0.0', undefined],
+    [21, 'Scénář celostátních daní', '', v.scenar === 'MF' ? 'MF' : 'Konzervativní', undefined, 'MF,Konzervativní'],
+    [22, 'Zpřesnit podle skutečnosti minulých let (list Overeni)', '', ano(v.kalibrace), undefined, 'ANO,NE'],
+    [23, 'Přepočítat ΣŽ po skončení zvýšení +10', '', ano(v.prepocetSumyZaku), undefined, 'ANO,NE'],
+    [24, 'DNV: inflační koeficient z predikce cen', '', ano(v.dnvInflacniKoef), undefined, 'ANO,NE'],
+    [25, 'Výhled bez jednorázových výkyvů (list Polozky)', '', ano(v.bezJednorazovych), undefined, 'ANO,NE'],
+    [26, 'DNV: dolní odhad podle letošního vývoje', '', ano(v.dnvDolniOdhad), undefined, 'ANO,NE'],
+  ];
+  for (const [row, t, u, x, fmt, lst] of vin) {
+    b.put(wsV, `A${row}`, t);
+    b.put(wsV, `B${row}`, u);
+    b.inp(wsV, `C${row}`, x, fmt);
+    if (lst) b.list(wsV, `C${row}`, lst);
+  }
+  b.section(wsV, 28, '3. Výhled po letech – vyplňte, co víte (prázdné = jako předchozí rok / 0)', 9);
+  b.header(wsV, 29, [[YC(B - 1), String(B - 1)], ...yearCols(YC)], 'Údaj');
+  const vRows: [number, string, string, (y: number) => Val, number, string][] = [
+    [30, 'Děti v MŠ k 30. 9.', 'dětí', (y) => input(v.detiMSRoky, y), B, '#,##0'],
+    [31, 'Žáci ZŠ k 30. 9.', 'žáků', (y) => input(v.zaciZSRoky, y), B, '#,##0'],
+    [32, 'Dokončené rodinné domy v roce', 'domů', (y) => input(v.domyDokoncene, y), B - 1, '#,##0'],
+    [33, 'Kapitálové výdaje – plánované akce', 'Kč', (y) => input(v.kapitalove, y), B, KC],
+    [34, 'Běžné výdaje – známé změny (+/−)', 'Kč', (y) => input(v.bezneZmeny, y), B, KC],
+    [35, 'Běžné výdaje – přepsat celkem', 'Kč', (y) => input(v.beznePrepis, y), B, KC],
+    [36, 'Ostatní daňové příjmy – přepsat', 'Kč', (y) => input(v.prijmyPrepis['1o'], y), B, KC],
+    [37, 'Nedaňové příjmy (tř. 2) – přepsat', 'Kč', (y) => input(v.prijmyPrepis['2'], y), B, KC],
+    [38, 'Kapitálové příjmy (tř. 3) – přepsat', 'Kč', (y) => input(v.prijmyPrepis['3'], y), B, KC],
+    [39, 'Přijaté transfery (tř. 4) – přepsat (dotace na akce)', 'Kč', (y) => input(v.prijmyPrepis['4'], y), B, KC],
+    [40, 'Splátky úvěrů – vlastní kalendář', 'Kč', (y) => input(v.splatkyPrepis, y), B, KC],
+    [41, 'Nový úvěr – čerpání (8123)', 'Kč', (y) => input(v.noveUvery, y), B, KC],
+    [42, 'Zapojení zůstatku z minulých let (8115)', 'Kč', (y) => input(v.zapojeniZustatku, y), B, KC],
+  ];
+  for (const [row, t, u, fn, from, fmt] of vRows) {
+    b.put(wsV, `A${row}`, t);
+    b.put(wsV, `B${row}`, u);
+    for (const y of range(from, H)) b.inp(wsV, `${YC(y)}${row}`, fn(y) ?? null, fmt);
+  }
+  b.note(wsV, `${noteCol}32`, 'Dům dokončený v roce t se daní od 1. 1. t+1; jeho obyvatelé se počítají k 1. 1. t+1.');
+  b.note(wsV, `${noteCol}30`, 'Děti k 30. 9. roku t se promítnou do zářijové vyhlášky roku t+1.');
+  wsV.views = [{ state: 'frozen', xSplit: 0, ySplit: 3 }];
+
+  // =================================================================== Výsledek
+  const wsR = b.sheet(R, { A: 46, B: 8, C: 13, D: 13, ...Object.fromEntries(roky.map((y) => [YC(y), 13])) });
+  b.put(wsR, 'A1', 'Výhled daňových příjmů obce', { font: fTitle });
+  b.put(wsR, 'A2', { f: `=${V}!C4&" · scénář daní: "&${V}!C21&" · zpřesnění: "&${V}!C22`, v: `${obec.nazev} · scénář daní: ${v.scenar === 'MF' ? 'MF' : 'Konzervativní'} · zpřesnění: ${ano(v.kalibrace)}` }, { font: fBold });
+  b.header(wsR, 4, [[YC(B - 1), `${B - 1} skut.`], ...yearCols(YC)], 'Příjem');
+  const labels: [number, string, string][] = [
+    [5, '1111 DPFO ze závislé činnosti', 'Kč'], [6, '1112 DPFO z přiznání', 'Kč'], [7, '1113 DPFO srážková', 'Kč'], [8, '1121 DPPO', 'Kč'],
+    [9, '1211 DPH', 'Kč'], [10, 'Sdílené daně celkem', 'Kč'], [11, '1511 Daň z nemovitých věcí', 'Kč'], [12, '  meziroční změna – sdílené daně', '%'],
+  ];
+  for (const [row, t, u] of labels) {
+    b.put(wsR, `A${row}`, t, { font: row === 10 ? fBold : font });
+    b.put(wsR, `B${row}`, u);
+  }
+  const last = obec.monitor.obdobi[`${B - 1}-12`];
+  ['1111', '1112', '1113', '1121', '1211'].forEach((c, i) => b.dat(wsR, `${YC(B - 1)}${5 + i}`, last?.p[c]?.[0] ?? 0, KC));
+  b.put(wsR, `${YC(B - 1)}10`, { f: `=SUM(${YC(B - 1)}5:${YC(B - 1)}9)`, v: r.rozpocet.historieTrid[B - 1]?.sdilene }, { font: fBold, fmt: KC });
+  b.dat(wsR, `${YC(B - 1)}11`, last?.p['1511']?.[0] ?? 0, KC);
+  b.section(wsR, 14, 'Mezivýpočet', 4 + H - B + 1);
+  const mid: [number, string, string][] = [
+    [15, 'Podíl obcí na sdílených daních', '%'], [16, 'Celostátní DPH podle scénáře', 'mld. Kč'], [17, 'Celostátní DPFO podle scénáře', 'mld. Kč'],
+    [18, 'Celostátní DPPO bez daně z neočekávaných zisků', 'mld. Kč'], [19, 'Obyvatelé obce k 1. 1.', 'osob'], [20, 'Děti v MŠ k 30. 9.', 'dětí'],
+    [21, 'Žáci ZŠ k 30. 9.', 'žáků'], [22, 'Přepočtený počet k 30. 9. (pro vyhlášku dalšího roku)', 'osob'], [23, 'Násobek postupných přechodů', ''],
+    [24, 'Σ přepočtení žáci pro vyhlášku roku', 'osob'], [25, 'Procento obce (zářijová vyhláška roku)', '%'], [26, 'Procento obce dle zaměstnanců', '%'],
+    [27, 'Zpřesnění podle skutečnosti', '×'], [28, 'Nové domy kumulativně (daní se)', 'domů'], [29, 'DPFO celkem', 'Kč'],
+  ];
+  for (const [row, t, u] of mid) {
+    b.put(wsR, `A${row}`, t);
+    b.put(wsR, `B${row}`, u);
+  }
+  b.put(wsR, 'A31', `Struktura DPFO podle skutečnosti ${B - 1}`, { font: fBold });
+  ['1111', '1112', '1113'].forEach((c, i) => {
+    b.put(wsR, `A${32 + i}`, `  ${c}`);
+    b.dat(wsR, `C${32 + i}`, last?.p[c]?.[0] ?? 0, KC);
+  });
+  b.section(wsR, 36, 'Výchozí stav (kontrola proti vyhlášce)', 4 + H - B + 1);
+  b.put(wsR, 'A37', `Násobek postupných přechodů ${B}`);
+  b.put(wsR, 'A38', `Přepočtený počet k 30. 9. ${B - 1} (z údajů obce)`);
+  b.put(wsR, 'A39', 'Modelové procento obce');
+  b.put(wsR, 'A40', 'Odchylka od vyhlášky (má být ~0 %)');
+
+  const pp = (ref: string) =>
+    `IF(${ref}<=${Z}!$C$21,${ref}*${Z}!$D$20,IF(${ref}<=${Z}!$C$22,${Z}!$E$21+(${ref}-${Z}!$C$21)*${Z}!$D$21,` +
+    `IF(${ref}<=${Z}!$C$23,${Z}!$E$22+(${ref}-${Z}!$C$22)*${Z}!$D$22,${Z}!$E$23+(${ref}-${Z}!$C$23)*${Z}!$D$23)))`;
+  const prep = (ms: string, zs: string, year: number) => {
+    const tot = `(N(${ms})+N(${zs}))`;
+    return `N(${ms})*${Z}!$C$26+N(${zs})*${Z}!$C$27+IF(AND(${year}<=${Z}!$C$30,${tot}>0,${tot}<=${Z}!$C$29),${Z}!$C$28,0)`;
+  };
+  const model = (pop: string, ppr: string, pupils: string, cpo: string, sumZ: string) =>
+    `${Z}!$C$14*${V}!$C$11/${Z}!$C$33+${Z}!$C$15*${pop}/${Z}!$C$34+${Z}!$C$16*${pupils}/${sumZ}+${Z}!$C$17*${cpo}*${ppr}/${Z}!$C$36`;
+  const sumZf = (year: number) => `IF(AND(${V}!$C$23="ANO",${year}>${Z}!$C$30),${Z}!$C$35-${Z}!$C$28*${Z}!$C$37,${Z}!$C$35)`;
+
+  b.put(wsR, 'C37', { f: '=' + pp(`${V}!C10`), v: obec.vyhlasky[B] ? r.rud.roky[0].nasobekPP : 0 }, { fmt: '#,##0.00' });
+  b.put(wsR, 'C38', { f: '=' + prep(`${V}!C18`, `${V}!C19`, B), v: r.rud.zaciVychoziVypocet }, { fmt: '#,##0.0' });
+  b.put(wsR, 'C39', { f: '=' + model(`${V}!C10`, 'C37', 'C38', `${Z}!${ZC(B)}7`, `${YC(B)}24`), v: r.rud.modelVychozi }, { fmt: PCT6 });
+  b.put(wsR, 'C40', { f: `=C39/(${V}!C12/100)-1`, v: r.rud.odchylkaModelu }, { fmt: '0.000%' });
+
+  for (const y of roky) {
+    const c = YC(y);
+    const pc = YC(y - 1);
+    const zc = ZC(y);
+    const zp = ZC(y - 1);
+    const x = rudY(y);
+    b.put(wsR, `${c}15`, { f: `=${Z}!${zc}5`, v: x.podilObci }, { font: fLink, fmt: PCT });
+    const kons = `IF(${V}!$C$21="Konzervativní",${Z}!$C$39,0)`;
+    if (y === B) {
+      b.put(wsR, `${c}16`, { f: `=${Z}!${zc}8`, v: x.natDph }, { font: fLink, fmt: MLD });
+      b.put(wsR, `${c}17`, { f: `=${Z}!${zc}9`, v: x.natDpfo }, { font: fLink, fmt: MLD });
+      b.put(wsR, `${c}18`, { f: `=${Z}!${zc}10-N(${Z}!${zc}12)`, v: x.natDppo }, { font: fLink, fmt: MLD });
+      b.put(wsR, `${c}19`, { f: `=${V}!C10`, v: x.obyv }, { font: fLink, fmt: '#,##0' });
+      b.put(wsR, `${c}28`, { f: `=N(${V}!${pc}32)`, v: x.domyKumul }, { fmt: '#,##0' });
+      b.put(wsR, `${c}20`, { f: `=IF(${V}!${c}30="",${V}!$C$18,${V}!${c}30)`, v: x.detiMS }, { fmt: '#,##0' });
+      b.put(wsR, `${c}21`, { f: `=IF(${V}!${c}31="",${V}!$C$19,${V}!${c}31)`, v: x.zaciZS }, { fmt: '#,##0' });
+      b.put(wsR, `${c}25`, { f: `=${V}!$C$12/100`, v: x.procento }, { font: fLink, fmt: PCT6 });
+    } else {
+      b.put(wsR, `${c}16`, { f: `=${pc}16*(${Z}!${zc}8/${Z}!${zp}8-${kons})`, v: x.natDph }, { fmt: MLD });
+      b.put(wsR, `${c}17`, { f: `=${pc}17*(${Z}!${zc}9/${Z}!${zp}9-${kons})`, v: x.natDpfo }, { fmt: MLD });
+      b.put(wsR, `${c}18`, { f: `=${pc}18*((${Z}!${zc}10-N(${Z}!${zc}12))/(${Z}!${zp}10-N(${Z}!${zp}12))-${kons})`, v: x.natDppo }, { fmt: MLD });
+      b.put(wsR, `${c}19`, { f: `=${pc}19+${V}!$C$20*N(${V}!${pc}32)`, v: x.obyv }, { fmt: '#,##0' });
+      b.put(wsR, `${c}28`, { f: `=${pc}28+N(${V}!${pc}32)`, v: x.domyKumul }, { fmt: '#,##0' });
+      b.put(wsR, `${c}20`, { f: `=IF(${V}!${c}30="",${pc}20,${V}!${c}30)`, v: x.detiMS }, { fmt: '#,##0' });
+      b.put(wsR, `${c}21`, { f: `=IF(${V}!${c}31="",${pc}21,${V}!${c}31)`, v: x.zaciZS }, { fmt: '#,##0' });
+      b.put(wsR, `${c}25`, { f: `=${V}!$C$12/100*(${model(`${c}19`, `${c}23`, `${pc}22`, `${Z}!${zc}7`, `${c}24`)})/$C$39`, v: x.procento }, { fmt: PCT6 });
+    }
+    b.put(wsR, `${c}22`, { f: '=' + prep(`${c}20`, `${c}21`, y + 1), v: x.zaciPrepocteny }, { fmt: '#,##0.0' });
+    b.put(wsR, `${c}23`, { f: '=' + pp(`${c}19`), v: x.nasobekPP }, { fmt: '#,##0.00' });
+    b.put(wsR, `${c}24`, { f: '=' + sumZf(y), v: x.sumaZaku }, { fmt: '#,##0.0' });
+    b.put(wsR, `${c}26`, { f: `=${V}!$C$13/100`, v: x.procentoZam }, { font: fLink, fmt: PCT6 });
+    b.put(wsR, `${c}27`, { f: `=IF(${V}!$C$22="ANO",${O}!$C$10,1)`, v: x.kalibrace }, { fmt: '0.00000' });
+    b.put(wsR, `${c}29`, { f: `=${c}17*1000000000*(${c}15*${c}25+${Z}!$C$40*${Z}!${zc}6*${c}26)*${c}27`, v: x.dpfo }, { fmt: KC });
+    ['1111', '1112', '1113'].forEach((k, i) =>
+      b.put(wsR, `${c}${5 + i}`, { f: `=${c}29*($C$${32 + i}/SUM($C$32:$C$34))`, v: x.dpfoPolozky[k] }, { fmt: KC }),
+    );
+    b.put(wsR, `${c}8`, { f: `=${c}18*1000000000*${c}15*${c}25*${c}27`, v: x.dppo }, { fmt: KC });
+    b.put(wsR, `${c}9`, { f: `=${c}16*1000000000*${c}15*${c}25*${c}27`, v: x.dph }, { fmt: KC });
+    b.put(wsR, `${c}10`, { f: `=${c}9+${c}29+${c}8`, v: x.celkem }, { font: fBold, fmt: KC });
+    const dnvY = r.bilance.find((q) => q.rok === y)!.dnv;
+    b.put(wsR, `${c}11`, obec.dnv ? { f: `=${D}!${c}${dnvRowTotal(obec)}`, v: dnvY } : { f: `=${YC(B - 1)}11`, v: dnvY }, { font: fLink, fmt: KC });
+    b.put(wsR, `${c}12`, { f: `=${c}10/${pc}10-1`, v: x.celkem / (y === B ? r.rozpocet.historieTrid[B - 1].sdilene : rudY(y - 1).celkem) - 1 }, { fmt: PCT });
+  }
+  b.note(wsR, `${col(5 + H - B + 1)}25`, 'Zářijová vyhláška: obyvatelé k 1. 1., děti k 30. 9. předchozího roku; v září se přepočte celý rok.');
+  for (let row = 14; row <= 40; row++) wsR.getRow(row).outlineLevel = 1;
+  b.put(wsR, 'A13', 'Mezivýpočet a kontrola jsou seskupené – rozbalíte je tlačítkem + vlevo.', { font: fNote });
+  wsR.views = [{ state: 'frozen', xSplit: 2, ySplit: 4 }];
+
+  // =================================================================== Ověření
+  const bt = r.rud.backtest.roky;
+  const OC = (i: number) => col(3 + i);
+  const wsO = b.sheet(O, { A: 62, B: 9, ...Object.fromEntries(bt.map((_, i) => [OC(i), 13])), [OC(bt.length + 1)]: 60 });
+  b.put(wsO, 'A1', 'Ověření proti skutečnosti obce', { font: fTitle });
+  b.header(wsO, 3, bt.map((x, i) => [OC(i), String(x.rok)]));
+  b.put(wsO, 'A4', 'Skutečně přijaté sdílené daně (1111+1112+1113+1121+1211)', { font: fBold });
+  b.put(wsO, 'B4', 'Kč');
+  b.put(wsO, 'A5', 'Model');
+  b.put(wsO, 'B5', 'Kč');
+  b.put(wsO, 'A6', 'Poměr skutečnost / model');
+  b.put(wsO, 'A7', 'Zahrnout do zpřesnění');
+  b.put(wsO, 'B7', 'ANO/NE');
+  b.put(wsO, 'A9', 'Zpřesňující koeficient (průměr poměrů)', { font: fBold });
+  b.put(wsO, 'A10', '  použitý koeficient (bez dat = 1)');
+  b.section(wsO, 12, 'Data pro model', bt.length + 2);
+  b.put(wsO, 'A13', 'Podíl obcí na sdílených daních');
+  b.put(wsO, 'A14', 'Celostátní DPH + DPPO (bez daně z neočekávaných zisků)');
+  b.put(wsO, 'A15', 'Celostátní DPFO celkem');
+  b.put(wsO, 'A17', 'Procento obce ze zářijové vyhlášky (sl. 9)');
+  b.put(wsO, 'A19', 'Procento dle zaměstnanců (sl. 11)');
+  b.put(wsO, 'A20', 'Vyhláška');
+  bt.forEach((x, i) => {
+    const c = OC(i);
+    const zc = ZC(x.rok);
+    b.dat(wsO, `${c}4`, x.skutecnost, KC, 'Monitor státní pokladny, skutečnost 12/' + x.rok);
+    b.put(wsO, `${c}13`, { f: `=${Z}!${zc}5`, v: carry(z.podilObci, x.rok, 0) }, { font: fLink, fmt: PCT });
+    const n = p.roky[x.rok];
+    b.put(wsO, `${c}14`, { f: `=${Z}!${zc}8+${Z}!${zc}10-N(${Z}!${zc}12)`, v: n.dph + n.dppo - (p.windfall[x.rok] ?? 0) }, { font: fLink, fmt: MLD });
+    b.put(wsO, `${c}15`, { f: `=${Z}!${zc}9`, v: n.dpfo }, { font: fLink, fmt: MLD });
+    b.dat(wsO, `${c}17`, x.p9, '0.000000');
+    b.dat(wsO, `${c}19`, x.p11, '0.000000');
+    b.dat(wsO, `${c}20`, x.vyhlaska);
+    b.put(wsO, `${c}5`, { f: `=((${c}14+${c}15)*${c}13*(${c}17/100)+${c}15*${Z}!$C$40*${Z}!${zc}6*(${c}19/100))*1000000000`, v: x.model }, { fmt: KC });
+    b.put(wsO, `${c}6`, { f: `=IF(N(${c}4)=0,"",${c}4/${c}5)`, v: x.pomer }, { fmt: '0.0000' });
+    b.inp(wsO, `${c}7`, ano(x.zahrnout));
+    b.list(wsO, `${c}7`, 'ANO,NE');
+  });
+  const lc = OC(bt.length - 1);
+  b.put(wsO, 'C10', { f: `=IFERROR(AVERAGEIFS(C6:${lc}6,C7:${lc}7,"ANO"),1)`, v: r.rud.backtest.koeficient }, { font: fBold, fmt: '0.00000' });
+  b.note(wsO, `${OC(bt.length + 1)}6`, 'Kolem 1 = model sedí. Rozdíl dělá hlavně zpoždění převodů mezi měsíci.');
+
+  // =================================================================== DNV detail
+  if (obec.dnv && r.dnv) {
+    const dn = obec.dnv;
+    const n = dn.skupiny.length;
+    const g0 = 8; // první řádek skupin
+    const gl = g0 + n - 1;
+    const rInf = gl + 2;
+    const rFak = rInf + 1;
+    const rZakl = rFak + 1;
+    const rStavba = rZakl + 2;
+    const rZahrada = rStavba + 1;
+    const rDum = rZahrada + 1;
+    const rDomy = rDum + 1;
+    const rTot = dnvRowTotal(obec);
+    const pStart = rTot + 3; // příspěvky skupin
+    const wsD = b.sheet(D, { A: 62, B: 10, C: 10, D: 11, ...Object.fromEntries(roky.map((y) => [YC(y), 11])), [col(5 + H - B + 1)]: 70 });
+    const nc = col(5 + H - B + 1);
+    b.put(wsD, 'A1', 'Daň z nemovitých věcí – výpočet po skupinách', { font: fTitle });
+    b.put(wsD, 'A2', 'Podíly = struktura daně výchozího roku (odhad); koeficienty = vyhláška obce; inflační koeficient § 11f.', { font: fNote });
+    b.put(wsD, 'A3', `Výnos 1511 v roce ${dn.vychoziRok} (Monitor)`);
+    b.dat(wsD, 'C3', r.dnv.vynosVychozi, KC);
+    b.put(wsD, 'A4', `Leden–${r.dnv.ytd?.mesic ?? '?'}. měsíc: letos / loni`);
+    b.dat(wsD, 'C4', r.dnv.ytd?.letos ?? null, KC);
+    b.dat(wsD, 'D4', r.dnv.ytd?.loni ?? null, KC);
+    b.put(wsD, `A${g0 - 1}`, 'Skupina (zákon 338/1992 Sb.)', { font: fBold, fill: FILL_HEAD });
+    b.put(wsD, `B${g0 - 1}`, `podíl ${dn.vychoziRok}`, { font: fBold, fill: FILL_HEAD });
+    b.put(wsD, `C${g0 - 1}`, `koef. ${dn.vychoziRok}`, { font: fBold, fill: FILL_HEAD });
+    b.put(wsD, `D${g0 - 1}`, 'zemědělský', { font: fBold, fill: FILL_HEAD });
+    for (const y of roky) b.put(wsD, `${YC(y)}${g0 - 1}`, String(y), { font: fBold, fill: FILL_HEAD });
+    b.put(wsD, `${nc}${g0 - 1}`, 'Poznámka', { font: fBold, fill: FILL_HEAD });
+    const yRow = r.dnv.roky;
+    dn.skupiny.forEach((s, i) => {
+      const row = g0 + i;
+      b.put(wsD, `A${row}`, `${s.druh === 'stavba' ? 'Stavby' : 'Pozemky'} ${s.nazev}`);
+      b.inp(wsD, `B${row}`, s.podil, '0.0%');
+      b.inp(wsD, `C${row}`, s.koefVychozi, '0.0');
+      b.dat(wsD, `D${row}`, ano(s.zemedelsky));
+      for (const y of roky) {
+        const c = YC(y);
+        const k = yRow.find((q) => q.rok === y)!.skupiny.find((q) => q.id === s.id)!.koef;
+        const explicit = v.dnvKoef[s.id]?.[String(y)] != null || s.koef[y] != null;
+        if (explicit || y === B) b.inp(wsD, `${c}${row}`, k, '0.0');
+        else b.put(wsD, `${c}${row}`, { f: `=${YC(y - 1)}${row}`, v: k }, { font: fBlue, fill: FILL_IN, fmt: '0.0' });
+        // příspěvek skupiny = podíl / k₀ × k × (inflace, není-li zemědělský)
+        const castka = yRow.find((q) => q.rok === y)!.skupiny.find((q) => q.id === s.id)!;
+        b.put(wsD, `${c}${pStart + i}`, { f: `=$B${row}/$C${row}*${c}${row}*IF($D${row}="ANO",1,${c}$${rInf}/$C$${rInf})`, v: (s.podil / s.koefVychozi) * castka.koef * castka.inf }, { fmt: '0.0000' });
+      }
+      b.put(wsD, `A${pStart + i}`, `  příspěvek: ${s.nazev}`, { font: fNote });
+      b.put(wsD, `${nc}${row}`, s.poznamka ?? '', { font: fNote });
+    });
+    b.put(wsD, `A${pStart - 1}`, 'Příspěvky skupin k násobku daně (podíl / k₀ × k × inflace)', { font: fBold });
+    b.put(wsD, `A${gl + 1}`, '  součet podílů (musí být 100 %)');
+    b.put(wsD, `B${gl + 1}`, { f: `=SUM(B${g0}:B${gl})`, v: dn.skupiny.reduce((a, s) => a + s.podil, 0) }, { fmt: '0.0%' });
+    const infC0 = ZC(dn.vychoziRok);
+    b.put(wsD, `A${rInf}`, 'Inflační koeficient (§ 11f)', { font: fBold });
+    b.put(wsD, `C${rInf}`, { f: `=${Z}!${infC0}47`, v: r.dnv.inflace[dn.vychoziRok]?.koef ?? 1 }, { font: fLink, fmt: '0.0' });
+    b.put(wsD, `A${rFak}`, 'Násobek daně stávajících nemovitostí (Σ příspěvků)');
+    b.put(wsD, `A${rZakl}`, 'Základ: výnos výchozího roku (příp. dolní odhad)');
+    b.put(wsD, `A${rStavba - 1}`, 'Nový rodinný dům', { font: fBold });
+    b.put(wsD, `A${rStavba}`, '  daň ze stavby (plocha × (sazba + podlaží) × koef. velikosti × k_obytné × inflace)');
+    b.put(wsD, `A${rZahrada}`, '  daň ze zahrady (m² × cena půdy × 1,35 % × k)');
+    b.put(wsD, `A${rDum}`, '  daň z jednoho domu');
+    b.put(wsD, `A${rDomy}`, '  nové domy kumulativně');
+    b.put(wsD, `A${rTot}`, 'Daň z nemovitých věcí celkem', { font: fBold });
+    const dum = { ...dn.dum, ...v.dnvDum };
+    const params: [string, string, number, string][] = [
+      ['B', 'plocha m²', dum.zastavenaPlocha, '#,##0.0'],
+      ['C', 'další podlaží', dum.dalsichPodlazi, '0'],
+      ['D', 'koef. velikosti', dum.koefVelikosti, '0.0'],
+    ];
+    const pr = rTot + 1;
+    b.put(wsD, `A${pr}`, 'Parametry domu: plocha m² / další podlaží / koef. velikosti obce / zahrada m² / cena půdy Kč/m²');
+    params.forEach(([c, , x, fmt]) => b.inp(wsD, `${c}${pr}`, x, fmt));
+    b.inp(wsD, `E${pr}`, dum.zahrada, '#,##0');
+    b.inp(wsD, `F${pr}`, dum.cenaPudy, '0.00');
+    const stRow = g0 + dn.skupiny.findIndex((s) => s.id === dum.skupinaStavby);
+    const zaRow = g0 + dn.skupiny.findIndex((s) => s.id === dum.skupinaZahrady);
+    for (const y of roky) {
+      const c = YC(y);
+      const ry = yRow.find((q) => q.rok === y)!;
+      const zc = ZC(y);
+      b.put(wsD, `${c}${rInf}`, { f: `=IF(${V}!$C$24="ANO",${Z}!${zc}47,$C$${rInf})`, v: ry.inflacniKoef }, { fmt: '0.0' });
+      b.put(wsD, `${c}${rFak}`, { f: `=SUM(${c}${pStart}:${c}${pStart + n - 1})`, v: ry.faktorSkupin }, { fmt: '0.0000' });
+      b.put(wsD, `${c}${rZakl}`, { f: `=IF(AND(${V}!$C$26="ANO",N($D$4)>0,N($C$4)/N($D$4)<1),$C$3*($C$4/$D$4),$C$3)`, v: ry.zaklad }, { fmt: KC });
+      b.put(wsD, `${c}${rStavba}`, { f: `=$B$${pr}*(${Z}!$C$50+${Z}!$C$51*$C$${pr})*$D$${pr}*${c}${stRow}*(${c}${rInf}/$C$${rInf})`, v: ry.danDomuStavba }, { fmt: KC });
+      b.put(wsD, `${c}${rZahrada}`, { f: `=$E$${pr}*$F$${pr}*${Z}!$C$52*${c}${zaRow}*IF($D$${zaRow}="ANO",1,${c}${rInf}/$C$${rInf})`, v: ry.danDomuZahrada }, { fmt: KC });
+      b.put(wsD, `${c}${rDum}`, { f: `=${c}${rStavba}+${c}${rZahrada}`, v: ry.danDomu }, { fmt: KC });
+      b.put(wsD, `${c}${rDomy}`, { f: `=${R}!${c}28`, v: ry.domyKumul }, { font: fLink, fmt: '#,##0' });
+      b.put(wsD, `${c}${rTot}`, { f: `=(${c}${rZakl}*${c}${rFak}+${c}${rDomy}*${c}${rDum})*${Z}!${zc}41`, v: ry.celkem }, { font: fBold, fmt: KC });
+    }
+    wsD.views = [{ state: 'frozen', xSplit: 1, ySplit: g0 - 1 }];
+  }
+
+  // =================================================================== Položky (jednorázové výkyvy)
+  const pol = r.rozpocet.polozky;
+  const hist = Object.keys(r.rozpocet.historieTrid).map(Number).sort();
+  const HC = (i: number) => col(3 + i); // C.. historie
+  const nh = hist.length;
+  const cLet = col(3 + nh); // letos skutečnost
+  const cSch = col(4 + nh); // letos schváleno
+  const cMed = col(5 + nh);
+  const cJed = col(6 + nh);
+  const cVyr = col(7 + nh);
+  const cZak = col(8 + nh);
+  const cPla = col(9 + nh);
+  const L = r.rozpocet.letos;
+  const wsP = b.sheet(P, { A: 10, B: 8, ...Object.fromEntries(range(3, 9 + nh).map((i) => [col(i), 12])) });
+  b.put(wsP, 'A1', 'Položky rozpočtu – výchozí bod výhledu a jednorázové výkyvy', { font: fTitle });
+  b.put(wsP, 'A2', `Jednorázová = poslední rok > 1,5 × medián předchozích, rozdíl > práh a letošní schválený rozpočet ani čerpání (přepočtené na rok) nedosahují poloviny.`, { font: fNote });
+  b.put(wsP, 'A3', 'Práh příjmy / výdaje (Kč)');
+  b.put(wsP, 'A4', `Letos: měsíc`);
+  b.dat(wsP, 'C4', L?.mesic ?? null, '0');
+  const lastCol = HC(nh - 1);
+  const hdr = 6;
+  b.header(wsP, hdr, [...hist.map((y, i) => [HC(i), String(y)] as [string, string]), [cLet, `${L?.rok ?? ''} skut.`], [cSch, `${L?.rok ?? ''} schv.`], [cMed, 'medián předch.'], [cJed, 'jednorázová'], [cVyr, 'vyřadit (ANO)'], [cZak, 'do výhledu'], [cPla, 'platy']], 'Položka', 'Třída');
+  const p0 = hdr + 1;
+  const pl = p0 + pol.length - 1;
+  pol.forEach((q, i) => {
+    const row = p0 + i;
+    b.dat(wsP, `A${row}`, q.kod);
+    b.dat(wsP, `B${row}`, 'T' + q.trida);
+    hist.forEach((y, j) => b.dat(wsP, `${HC(j)}${row}`, q.historie[y] ?? 0, KC));
+    b.dat(wsP, `${cLet}${row}`, q.letosSkutecnost, KC);
+    b.dat(wsP, `${cSch}${row}`, q.letosSchvaleno, KC);
+    b.put(wsP, `${cMed}${row}`, { f: `=MEDIAN(${HC(0)}${row}:${HC(nh - 2)}${row})`, v: q.medianPredchozich }, { fmt: KC });
+    const prah = q.trida === '5' || q.trida === '6' ? '$D$3' : '$C$3';
+    const potvrzeno = `OR(N(${cSch}${row})>=0.5*${lastCol}${row},IF(N($C$4)>0,N(${cLet}${row})*12/$C$4>=0.5*${lastCol}${row},FALSE()))`;
+    b.put(wsP, `${cJed}${row}`, { f: `=IF(AND(B${row}<>"T6",${lastCol}${row}>1.5*${cMed}${row},${lastCol}${row}-${cMed}${row}>${prah},NOT(${potvrzeno})),"ANO","NE")`, v: ano(q.jednorazova) });
+    b.inp(wsP, `${cVyr}${row}`, q.vyrazena ? 'ANO' : null);
+    b.list(wsP, `${cVyr}${row}`, 'ANO,NE');
+    b.put(wsP, `${cZak}${row}`, { f: `=IF(AND(${cJed}${row}="ANO",${V}!$C$25="ANO",${cVyr}${row}<>"ANO"),${cMed}${row},${lastCol}${row})`, v: q.zaklad }, { fmt: KC });
+    b.put(wsP, `${cPla}${row}`, { f: `=IF(LEFT(A${row},2)="50","ANO","NE")`, v: ano(q.kod.startsWith('50')) });
+  });
+  // Prahy z tříd posledního roku (list Rozpocet, historie).
+  const hRow = (t: string) => ({ '1': 40, '2': 41, '3': 42, '4': 43, '5': 44, '6': 45 })[t]!;
+  const hlc = col(4 + hist.length - 1); // Rozpocet: sloupec posledního roku historie
+  b.put(wsP, 'C3', { f: `=MAX(100000,0.01*(${RZ}!${hlc}${hRow('1')}+${RZ}!${hlc}${hRow('2')}+${RZ}!${hlc}${hRow('3')}+${RZ}!${hlc}${hRow('4')}))`, v: r.rozpocet.prah.prijmy }, { fmt: KC });
+  b.put(wsP, 'D3', { f: `=MAX(100000,0.01*(${RZ}!${hlc}${hRow('5')}+${RZ}!${hlc}${hRow('6')}))`, v: r.rozpocet.prah.vydaje }, { fmt: KC });
+  wsP.views = [{ state: 'frozen', xSplit: 2, ySplit: hdr }];
+
+  // =================================================================== Rozpočet
+  const wsRZ = b.sheet(RZ, { A: 52, B: 8, C: 13, D: 13, ...Object.fromEntries(roky.map((y) => [YC(y), 13])) });
+  b.put(wsRZ, 'A1', 'Rozpočtový výhled – příjmy, výdaje, financování, bilance', { font: fTitle });
+  b.header(wsRZ, 3, [[YC(B - 1), `${B - 1} skut.`], ...yearCols(YC)], 'Kč', '');
+  const sumifs = (t: string) => `SUMIFS(${P}!$${cZak}$${p0}:$${cZak}$${pl},${P}!$B$${p0}:$B$${pl},"T${t}")`;
+  const rr = {
+    t1: 5, sdil: 6, dnv: 7, o1: 8, t2: 9, t3: 10, t4: 11, prijmy: 12, bezne: 13, platy: 14, ostatni: 15, im: 16, ic: 17, kap: 18, vydaje: 19, saldo: 20,
+    dluhZ: 22, splPrav: 23, spl: 24, nove: 25, zap: 26, dluhK: 27, fin: 28, bu: 29, zbyva: 31,
+  };
+  const rzLabels: [number, string, any?][] = [
+    [rr.t1, 'Daňové příjmy (třída 1)', fBold], [rr.sdil, '  sdílené daně'], [rr.dnv, '  daň z nemovitých věcí'], [rr.o1, '  ostatní daňové příjmy'],
+    [rr.t2, 'Nedaňové příjmy (třída 2)'], [rr.t3, 'Kapitálové příjmy (třída 3)'], [rr.t4, 'Přijaté transfery (třída 4)'], [rr.prijmy, 'Příjmy celkem', fBold],
+    [rr.bezne, 'Běžné výdaje (třída 5)'], [rr.platy, '  platy (seskupení 50) × index mezd'], [rr.ostatni, '  ostatní × index cen'], [rr.im, '  index mezd'], [rr.ic, '  index cen'],
+    [rr.kap, 'Kapitálové výdaje (třída 6)'], [rr.vydaje, 'Výdaje celkem', fBold], [rr.saldo, 'Saldo příjmů a výdajů', fBold],
+    [rr.dluhZ, 'Dluh na začátku roku'], [rr.splPrav, '  splátka podle pravidla'], [rr.spl, 'Splátky jistin úvěrů (8124)'], [rr.nove, 'Nové úvěry (8123)'],
+    [rr.zap, 'Zapojení zůstatku (8115)'], [rr.dluhK, 'Dluh na konci roku'], [rr.fin, 'Financování celkem (třída 8)', fBold], [rr.bu, 'Stav bankovních účtů (bez dorovnání)'],
+    [rr.zbyva, 'ZBÝVÁ DOROVNAT (příjmy − výdaje + financování)', fBold],
+  ];
+  for (const [row, t, fnt] of rzLabels) b.put(wsRZ, `A${row}`, t, { font: fnt ?? font });
+  const fz = r.rozpocet.financovani;
+  // Konstanty financování
+  b.put(wsRZ, 'A34', 'Medián splátek dlouhodobých úvěrů (poslední 3 roky)');
+  const posl3 = hist.filter((y) => y > r.rozpocet.posledniRok - 3);
+  posl3.forEach((y, i) => {
+    const val = -SPLATKY_DLOUHODOBE.reduce((s, c) => s + (obec.monitor.obdobi[`${y}-12`]?.f[c]?.[0] ?? 0), 0);
+    b.dat(wsRZ, `${col(4 + i)}34`, val, KC, `Splátky ${y} (8122+8124+8222+8224)`);
+  });
+  b.put(wsRZ, 'C34', { f: `=MEDIAN(D34:${col(3 + posl3.length)}34)`, v: fz.medianSplatek }, { fmt: KC });
+  b.put(wsRZ, 'A35', `Letos splaceno (leden–${L?.mesic ?? '?'})`);
+  b.dat(wsRZ, 'C35', fz.letosSplaceno, KC);
+  b.put(wsRZ, 'A36', 'Minimální roční splátka v % dluhu');
+  b.inp(wsRZ, 'C36', 0.05, PCT);
+  b.put(wsRZ, 'A38', 'Historie po třídách (Monitor, konsolidováno)', { font: fBold });
+  b.header(wsRZ, 39, hist.map((y, i) => [col(4 + i), String(y)] as [string, string]), 'Třída', '');
+  // historie tříd: D.. = roky hist (pozor: sloupec D zde = první rok historie)
+  const histCols = (y: number) => col(4 + hist.indexOf(y));
+  (['1', '2', '3', '4', '5', '6', '8'] as const).forEach((t, i) => {
+    const row = 40 + i;
+    b.put(wsRZ, `A${row}`, { '1': 'Třída 1', '2': 'Třída 2', '3': 'Třída 3', '4': 'Třída 4', '5': 'Třída 5', '6': 'Třída 6', '8': 'Třída 8' }[t]);
+    for (const y of hist) b.dat(wsRZ, `${histCols(y)}${row}`, r.rozpocet.historieTrid[y][t] ?? 0, KC);
+  });
+  const c0 = YC(B - 1);
+  const hc = histCols(B - 1); // sloupec posledního roku v tabulce historie
+  const h0 = r.rozpocet.historieTrid[B - 1];
+  b.put(wsRZ, `${c0}${rr.t1}`, { f: `=${hc}40`, v: h0['1'] }, { fmt: KC });
+  b.dat(wsRZ, `${c0}${rr.sdil}`, h0.sdilene, KC);
+  b.dat(wsRZ, `${c0}${rr.dnv}`, h0['1511'], KC);
+  b.put(wsRZ, `${c0}${rr.o1}`, { f: `=${c0}${rr.t1}-${c0}${rr.sdil}-${c0}${rr.dnv}`, v: h0['1o'] }, { fmt: KC });
+  b.put(wsRZ, `${c0}${rr.t2}`, { f: `=${hc}41`, v: h0['2'] ?? 0 }, { fmt: KC });
+  b.put(wsRZ, `${c0}${rr.t3}`, { f: `=${hc}42`, v: h0['3'] ?? 0 }, { fmt: KC });
+  b.put(wsRZ, `${c0}${rr.t4}`, { f: `=${hc}43`, v: h0['4'] ?? 0 }, { fmt: KC });
+  const prijmy0 = (h0['1'] ?? 0) + (h0['2'] ?? 0) + (h0['3'] ?? 0) + (h0['4'] ?? 0);
+  b.put(wsRZ, `${c0}${rr.prijmy}`, { f: `=${c0}${rr.t1}+${c0}${rr.t2}+${c0}${rr.t3}+${c0}${rr.t4}`, v: prijmy0 }, { font: fBold, fmt: KC });
+  b.put(wsRZ, `${c0}${rr.bezne}`, { f: `=${hc}44`, v: h0['5'] ?? 0 }, { fmt: KC });
+  b.put(wsRZ, `${c0}${rr.kap}`, { f: `=${hc}45`, v: h0['6'] ?? 0 }, { fmt: KC });
+  b.put(wsRZ, `${c0}${rr.vydaje}`, { f: `=${c0}${rr.bezne}+${c0}${rr.kap}`, v: (h0['5'] ?? 0) + (h0['6'] ?? 0) }, { font: fBold, fmt: KC });
+  b.put(wsRZ, `${c0}${rr.saldo}`, { f: `=${c0}${rr.prijmy}-${c0}${rr.vydaje}`, v: prijmy0 - (h0['5'] ?? 0) - (h0['6'] ?? 0) }, { font: fBold, fmt: KC });
+  b.put(wsRZ, `${c0}${rr.fin}`, { f: `=${hc}46`, v: h0['8'] ?? 0 }, { fmt: KC });
+  b.dat(wsRZ, `${c0}${rr.dluhK}`, fz.dluhPocatek, KC, fz.dluhZdroj);
+  b.dat(wsRZ, `${c0}${rr.bu}`, fz.stavUctuPocatek, KC, 'Monitor – stav bankovních účtů k 31. 12.');
+  const zakladPlatyF = `SUMIFS(${P}!$${cZak}$${p0}:$${cZak}$${pl},${P}!$B$${p0}:$B$${pl},"T5",${P}!$${cPla}$${p0}:$${cPla}$${pl},"ANO")`;
+  const zakladOstatniF = `SUMIFS(${P}!$${cZak}$${p0}:$${cZak}$${pl},${P}!$B$${p0}:$B$${pl},"T5",${P}!$${cPla}$${p0}:$${cPla}$${pl},"NE")`;
+  for (const y of roky) {
+    const c = YC(y);
+    const pc = YC(y - 1);
+    const bl = r.bilance.find((q) => q.rok === y)!;
+    const zc = ZC(y);
+    b.put(wsRZ, `${c}${rr.sdil}`, { f: `=${R}!${c}10`, v: bl.sdilene }, { font: fLink, fmt: KC });
+    b.put(wsRZ, `${c}${rr.dnv}`, { f: `=${R}!${c}11`, v: bl.dnv }, { font: fLink, fmt: KC });
+    b.put(wsRZ, `${c}${rr.o1}`, { f: `=IF(${V}!${c}36="",${sumifs('1o')},${V}!${c}36)`, v: bl.ostatniDanove }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.t1}`, { f: `=${c}${rr.sdil}+${c}${rr.dnv}+${c}${rr.o1}`, v: bl.trida1 }, { font: fBold, fmt: KC });
+    b.put(wsRZ, `${c}${rr.t2}`, { f: `=IF(${V}!${c}37="",${sumifs('2')},${V}!${c}37)`, v: bl.trida2 }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.t3}`, { f: `=IF(${V}!${c}38="",${sumifs('3')},${V}!${c}38)`, v: bl.trida3 }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.t4}`, { f: `=IF(${V}!${c}39="",${sumifs('4')},${V}!${c}39)`, v: bl.trida4 }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.prijmy}`, { f: `=${c}${rr.t1}+${c}${rr.t2}+${c}${rr.t3}+${c}${rr.t4}`, v: bl.prijmy }, { font: fBold, fmt: KC });
+    b.put(wsRZ, `${c}${rr.im}`, { f: y === B ? `=1+${Z}!${zc}44` : `=${pc}${rr.im}*(1+${Z}!${zc}44)`, v: r.rozpocet.indexMzdy[y] }, { fmt: '0.0000' });
+    b.put(wsRZ, `${c}${rr.ic}`, { f: y === B ? `=1+${Z}!${zc}43` : `=${pc}${rr.ic}*(1+${Z}!${zc}43)`, v: r.rozpocet.indexCeny[y] }, { fmt: '0.0000' });
+    b.put(wsRZ, `${c}${rr.platy}`, { f: `=${zakladPlatyF}*${c}${rr.im}`, v: r.rozpocet.beznePlaty[y] }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.ostatni}`, { f: `=${zakladOstatniF}*${c}${rr.ic}`, v: r.rozpocet.bezneOstatni[y] }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.bezne}`, { f: `=IF(${V}!${c}35="",${c}${rr.platy}+${c}${rr.ostatni}+N(${V}!${c}34),${V}!${c}35)`, v: bl.bezne }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.kap}`, { f: `=N(${V}!${c}33)`, v: bl.kapitalove }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.vydaje}`, { f: `=${c}${rr.bezne}+${c}${rr.kap}`, v: bl.vydaje }, { font: fBold, fmt: KC });
+    b.put(wsRZ, `${c}${rr.saldo}`, { f: `=${c}${rr.prijmy}-${c}${rr.vydaje}`, v: bl.saldo }, { font: fBold, fmt: KC });
+    const dz = y === B ? fz.dluhPocatek : fz.dluhKonec[y - 1];
+    b.put(wsRZ, `${c}${rr.dluhZ}`, { f: `=${pc}${rr.dluhK}`, v: dz }, { fmt: KC });
+    const rule = `MIN(${c}${rr.dluhZ},MAX($C$34,$C$36*${c}${rr.dluhZ}))`;
+    const withLetos = L && y === L.rok ? `MAX(${rule},N($C$35))` : rule;
+    b.put(wsRZ, `${c}${rr.nove}`, { f: `=N(${V}!${c}41)`, v: fz.noveUvery[y] }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.splPrav}`, { f: `=MIN(${withLetos},${c}${rr.dluhZ}+${c}${rr.nove})`, v: fz.splatkyPravidlo[y] }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.spl}`, { f: `=IF(${V}!${c}40="",${c}${rr.splPrav},${V}!${c}40)`, v: fz.splatky[y] }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.zap}`, { f: `=N(${V}!${c}42)`, v: fz.zapojeni[y] }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.dluhK}`, { f: `=MAX(0,${c}${rr.dluhZ}+${c}${rr.nove}-${c}${rr.spl})`, v: fz.dluhKonec[y] }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.fin}`, { f: `=${c}${rr.nove}-${c}${rr.spl}+${c}${rr.zap}`, v: bl.financovani }, { font: fBold, fmt: KC });
+    b.put(wsRZ, `${c}${rr.bu}`, { f: `=${pc}${rr.bu}-${c}${rr.zap}`, v: fz.stavUctu[y] }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.zbyva}`, { f: `=${c}${rr.saldo}+${c}${rr.fin}`, v: bl.zbyvaDorovnat }, { font: fBold, fmt: KC });
+  }
+  b.note(wsRZ, 'A32', 'Záporné = chybí zdroje, kladné = nezařazený přebytek. Rozdíl se nikam neschovává.');
+  wsRZ.views = [{ state: 'frozen', xSplit: 2, ySplit: 3 }];
+
+  // =================================================================== Podklad
+  podkladList(b, wsAdd(b, 'Podklad'), obec, v, r, { RZ, R, YC, roky, B, sVzorci: true });
+
+  b.wb.views = [{ x: 0, y: 0, width: 20000, height: 12000, firstSheet: 0, activeTab: 1, visibility: 'visible' }];
+  const buffer = (await b.wb.xlsx.writeBuffer()) as ArrayBuffer;
+  return { buffer, ocekavane: b.ocekavane };
+}
+
+/** Zaokrouhlení jako Excel ROUND(x;0): polovina od nuly. */
+export const roundExcel = (x: number) => Math.sign(x) * Math.round(Math.abs(x));
+
+function dnvRowTotal(obec: ObecData): number {
+  const n = obec.dnv?.skupiny.length ?? 0;
+  const gl = 8 + n - 1;
+  return gl + 2 + 1 + 1 + 2 + 1 + 1 + 1 + 1; // rInf, rFak, rZakl, (mezera), stavba, zahrada, dům, domy, celkem
+}
+
+function wsAdd(b: Builder, name: string) {
+  return b.sheet(name, { A: 52, B: 9 });
+}
+
+/** Podkladový list: zaokrouhleno na 100 tis. Kč, zobrazeno v tis. Kč. */
+function podkladList(
+  b: Builder,
+  ws: ExcelJS.Worksheet,
+  obec: ObecData,
+  v: Vstupy,
+  r: Vysledek,
+  o: { RZ?: string; R?: string; YC: (y: number) => string; roky: number[]; B: number; sVzorci: boolean },
+) {
+  const { YC, roky, B } = o;
+  for (const y of roky) ws.getColumn(YC(y)).width = 12;
+  b.put(ws, 'A1', `Střednědobý výhled rozpočtu – obec ${obec.nazev}: rozpočet ${B + 1}, výhled ${B + 2}–${v.horizont} (a očekávaná skutečnost ${B})`, { font: fTitle });
+  b.put(ws, 'A2', 'v tis. Kč, zaokrouhleno na 100 tis. Kč; každá částka zaokrouhlena samostatně, součty se proto mohou lišit o zaokrouhlení.', { font: fNote });
+  b.header(ws, 4, roky.map((y) => [YC(y), y === B ? `${y} očekávaná skut.` : y === B + 1 ? `${y} rozpočet` : String(y)] as [string, string]), 'Ukazatel', '');
+  const RZ = o.RZ;
+  const rows: [string, (bl: Vysledek["bilance"][number], y: number) => number, string | null | undefined, boolean][] = [
+    ['PŘÍJMY', () => NaN, null, true],
+    ['Daňové příjmy (třída 1)', (bl) => bl.trida1, RZ && `${RZ}!{c}5`, true],
+    ['  1111 DPFO ze závislé činnosti', (_, y) => r.rud.roky.find((q) => q.rok === y)!.dpfoPolozky['1111'], o.R && `${o.R}!{c}5`, false],
+    ['  1112 DPFO z přiznání', (_, y) => r.rud.roky.find((q) => q.rok === y)!.dpfoPolozky['1112'], o.R && `${o.R}!{c}6`, false],
+    ['  1113 DPFO srážková', (_, y) => r.rud.roky.find((q) => q.rok === y)!.dpfoPolozky['1113'], o.R && `${o.R}!{c}7`, false],
+    ['  1121 DPPO', (_, y) => r.rud.roky.find((q) => q.rok === y)!.dppo, o.R && `${o.R}!{c}8`, false],
+    ['  1211 DPH', (_, y) => r.rud.roky.find((q) => q.rok === y)!.dph, o.R && `${o.R}!{c}9`, false],
+    ['  1511 daň z nemovitých věcí', (bl) => bl.dnv, RZ && `${RZ}!{c}7`, false],
+    ['  ostatní daňové příjmy', (bl) => bl.ostatniDanove, RZ && `${RZ}!{c}8`, false],
+    ['Nedaňové příjmy (třída 2)', (bl) => bl.trida2, RZ && `${RZ}!{c}9`, false],
+    ['Kapitálové příjmy (třída 3)', (bl) => bl.trida3, RZ && `${RZ}!{c}10`, false],
+    ['Přijaté transfery (třída 4)', (bl) => bl.trida4, RZ && `${RZ}!{c}11`, false],
+    ['Příjmy celkem', (bl) => bl.prijmy, RZ && `${RZ}!{c}12`, true],
+    ['VÝDAJE', () => NaN, null, true],
+    ['Běžné výdaje (třída 5)', (bl) => bl.bezne, RZ && `${RZ}!{c}13`, false],
+    ['Kapitálové výdaje (třída 6)', (bl) => bl.kapitalove, RZ && `${RZ}!{c}18`, false],
+    ['Výdaje celkem', (bl) => bl.vydaje, RZ && `${RZ}!{c}19`, true],
+    ['Saldo příjmů a výdajů', (bl) => bl.saldo, RZ && `${RZ}!{c}20`, true],
+    ['FINANCOVÁNÍ (třída 8)', () => NaN, null, true],
+    ['Nové úvěry (8123)', (bl) => bl.noveUvery, RZ && `${RZ}!{c}25`, false],
+    ['Splátky jistin úvěrů (8124)', (bl) => -bl.splatky, RZ && `-${RZ}!{c}24`, false],
+    ['Zapojení zůstatku z minulých let (8115)', (bl) => bl.zapojeni, RZ && `${RZ}!{c}26`, false],
+    ['Financování celkem', (bl) => bl.financovani, RZ && `${RZ}!{c}28`, true],
+    ['REKAPITULACE', () => NaN, null, true],
+    ['Zbývá dorovnat (− chybí / + přebytek)', (bl) => bl.zbyvaDorovnat, RZ && `${RZ}!{c}31`, true],
+    ['Dluh na konci roku', (_, y) => r.rozpocet.financovani.dluhKonec[y], RZ && `${RZ}!{c}27`, false],
+  ];
+  rows.forEach(([lab, fn, ref, bold], i) => {
+    const row = 5 + i;
+    const head = Number.isNaN(fn(r.bilance[0], roky[0]));
+    if (head) {
+      b.section(ws, row, lab, 1 + roky.length + 1);
+      return;
+    }
+    b.put(ws, `A${row}`, lab, { font: bold ? fBold : font });
+    for (const y of roky) {
+      const c = YC(y);
+      const bl = r.bilance.find((q) => q.rok === y)!;
+      const x = fn(bl, y);
+      const rounded = roundExcel(x / 100000) * 100;
+      if (o.sVzorci && ref) b.put(ws, `${c}${row}`, { f: `=ROUND((${ref.replace(/\{c\}/g, c)})/100000,0)*100`, v: rounded }, { font: bold ? fBold : font, fmt: '#,##0' });
+      else b.put(ws, `${c}${row}`, rounded, { font: bold ? fBold : font, fmt: '#,##0' });
+    }
+  });
+  b.put(ws, `A${5 + rows.length + 1}`, `Zdroj: kalkulačka RUD – sdílené daně podle predikce MF a vyhlášky MF č. ${obec.vychoziVyhlaska.cislo} Sb.; skutečnost z Monitoru státní pokladny (MF ČR).`, { font: fNote });
+}
+
+/** Celý sešit se vzorci (pro web). */
+export async function excelSeVzorci(sp: SpolecnaData, obec: ObecData, v: Vstupy, r: Vysledek): Promise<ArrayBuffer> {
+  return (await vytvorExcel(sp, obec, v, r)).buffer;
+}
+
+/** Jeden jednoduchý list pro zastupitelstvo (hodnoty, zaokrouhleno na 100 tis. Kč). */
+export async function podkladovyList(_sp: SpolecnaData, obec: ObecData, v: Vstupy, r: Vysledek): Promise<ArrayBuffer> {
+  const b = new Builder(true);
+  const B = r.rud.vychoziRok;
+  const roky = range(B, v.horizont);
+  const YC = (y: number) => col(3 + y - B);
+  const ws = b.sheet('Podklad', { A: 52, B: 2 });
+  podkladList(b, ws, obec, v, r, { YC, roky, B, sVzorci: false });
+  ws.pageSetup = { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 1 } as any;
+  return (await b.wb.xlsx.writeBuffer()) as ArrayBuffer;
+}

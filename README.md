@@ -1,0 +1,94 @@
+# Kalkulačka RUD – výhled rozpočtu obce
+
+Webová kalkulačka, která pro obec připraví podklad pro **střednědobý výhled rozpočtu**:
+
+- sdílené daně podle zákona o rozpočtovém určení daní (č. 243/2000 Sb.) napojené na predikci MF,
+- daň z nemovitých věcí po skupinách nemovitostí,
+- běžné výdaje, financování a bilanci podle Monitoru státní pokladny.
+
+Obec vyplní jen to, co sama ví (děti ve škole, výstavba, investice). Ostatní údaje se načtou z veřejných zdrojů a u každého je uvedený zdroj a datum.
+
+**Stav:** etapa 1 – plně funkční pro obec **Dřínov** (okres Mělník, kód 534773, IČO 00236802). Kód je obecný, data pro ostatní obce přibudou v etapě 2.
+
+## Rychlý start
+
+```bash
+npm ci
+npm run dev        # sestaví data a spustí web na http://localhost:5173
+npm test           # testy (test exportu potřebuje LibreOffice, jinak se přeskočí)
+npm run build      # statický web do dist/
+```
+
+## Architektura
+
+```
+data/                    zdrojová data (v gitu) – kurátorovaná + stažená skripty
+  zakon.json             parametry zákona 243/2000, NV 427/2025, zákona 338/1992
+  mf-predikce.json       celostátní DPH/DPFO/DPPO (VRP), daň z neočekávaných zisků
+  mf-makro.json          inflace, mzdy (makro predikce MF), index cen za květen (ČSÚ)
+  vyhlasky/*.json        vyhlášky MF o podílu obcí – všechny obce (e-Sbírka)
+  monitor/<IČO>.json     skutečnost rozpočtu obce po položkách + ukazatele rozvahy
+  obce/<kód>.json        IČO, výchozí vstupy a podrobná data daně z nemovitostí obce
+scripts/                 stahování dat (šetrné, s mezipamětí) a sestavení public/data
+src/core/                výpočetní jádro – čisté funkce bez DOM, sdílí ho web i export
+  rud.ts                 sdílené daně, procento obce, kalibrace
+  dnv.ts                 daň z nemovitých věcí, inflační koeficient § 11f
+  rozpocet.ts            ostatní příjmy, výdaje, jednorázové výkyvy, financování
+  vyhled.ts              celý výhled, bilance, kontroly a upozornění
+src/ui/                  Preact UI (česky, mobil, stav výpočtu v URL za #)
+src/export/xlsx.ts       Excel se vzorci + podkladový list (ExcelJS)
+tests/                   orákulum (referenční Excel), Monitor, DNV, export přepočtený v LibreOffice
+```
+
+Monitor ani e-Sbírka nepovolují čtení z cizí domény (CORS). Prohlížeč proto nikdy nestahuje data za běhu. Data stahují skripty (lokálně nebo v GitHub Actions) a web čte jen statické JSONy.
+
+## Jak se počítá (zkráceně)
+
+- **Sdílené daně:** celostátní hotovostní výnos (predikce MF) × podíl obcí (25,93 % od 2026) × procento obce × kalibrace.
+  - U DPFO se navíc přičítá 1,5 % DPFO ze závislé činnosti podle zaměstnanců.
+  - Od DPPO se odečítá daň z neočekávaných zisků.
+- **Procento obce:** vzorec § 4 odst. 2 zákona 243/2000 (výměra, obyvatelé, děti a žáci, postupné přechody), počítaný relativně k poslední vyhlášce. Systematická chyba modelu se tím vyruší.
+  - Roční příjem roku *t* určuje zářijová vyhláška roku *t*.
+  - Zvýšení +10 dětí a žáků (NV 427/2025 § 2) končí vyhláškou 2026.
+- **Daň z nemovitých věcí:** výnos výchozího roku × změna místních koeficientů (vyhláška obce) a inflačního koeficientu po skupinách + nové domy.
+  - Inflační koeficient (§ 11f zákona 338/1992) = index cen za květen předchozího roku / květen 2023, zaokrouhlený dolů na 0,1. Zemědělské pozemky mají vždy 1,0.
+- **Výdaje:** skutečnost posledního roku bez jednorázových výkyvů.
+  - Platy (seskupení 50) rostou s průměrnou mzdou, ostatní s CPI (predikce MF).
+  - Za horizontem predikce: 2 % (cíl ČNB) + reálný růst mezd.
+- **Jednorázový výkyv:** poslední rok je víc než 1,5× nad mediánem předchozích let, rozdíl přesahuje max(100 tis. Kč; 1 % příjmů/výdajů) a letošní schválený rozpočet ani čerpání ho nepotvrzují.
+- **Splátky úvěrů:** vyšší z mediánu splátek za poslední 3 roky a 5 % dluhu na začátku roku. Po horizontu se ukáže zbytek dluhu a rok splacení (§ 3 odst. 2 zákona 250/2000).
+- **Bilance:** zbývá dorovnat = příjmy − výdaje + financování. Rozdíl se nikam neschovává.
+
+## Roční aktualizace dat
+
+Každý krok končí `npm test` a kontrolou rozdílů v PR (`git diff data/`).
+
+| Kdy | Co | Postup |
+|---|---|---|
+| **září** (vyhláška MF vychází v srpnu, účinná od 1. 9.) | nová vyhláška o podílu obcí | 1. Přidejte řádek do `data/vyhlasky/seznam.json` (číslo, ELI cesta, `rokPrijmu`).<br>2. Spusťte `npm run data:vyhlasky -- 145/2027`.<br>3. Skript kontroluje součty sloupců 9 a 11 (100 %) i obyvatel proti úhrnu.<br>4. Po vyhlášce za rok 2027 už nebude zvýšení +10 – ověřte, že parametr `zaci.posledniVyhlaskaSeZvysenim` v `data/zakon.json` stále platí (nové NV?). |
+| **duben, srpen** | predikce daní MF (VRP, Tabulka II Příjmy) | 1. Přepište `data/mf-predikce.json`: hotovostní metodika, mld. Kč na 1 desetinné místo, včetně stavu (skut/predikce/vyhled) a odkazu na zdroj.<br>2. Zkontrolujte daň z neočekávaných zisků (`windfall`). |
+| **leden, duben, srpen, listopad** | makro predikce MF | Do `data/mf-makro.json` opište růst CPI (tab. 3.2.1) a průměrné nominální mzdy (tab. 3.3.1). |
+| **červen–červenec** | index cen za květen (inflační koeficient DNV) | Spusťte `npm run data:cpi`. Pokud MF vyhlásí sdělením nový inflační koeficient, zapište ho do `zakon.json → dnv.inflacniKoef.znamy`. |
+| **měsíčně / čtvrtletně** | Monitor (skutečnost obce) | `npm run data:monitor -- <IČO>`, případně `--all` (etapa 2). Skript navazuje po přerušení (hotové obce za posledních 20 dní přeskočí) a stahuje 1 požadavek za ~0,7 s. |
+| **změna zákona** | podíl obcí, váhy, sazby DNV | Upravte `data/zakon.json` (podíl obcí po letech, váhy, postupné přechody, sazby, `indexZmenyZakona`). Přidejte test a doplňte zdroj. |
+
+Všechny požadavky jdou přes `scripts/http.ts`, které zajišťuje šetrné tempo stahování:
+- požadavky jdou po jednom a mezi nimi je pauza (`FETCH_DELAY_MS`, výchozí 700 ms),
+- při chybě se zkouší znovu s rostoucí prodlevou,
+- výsledky se ukládají do mezipaměti v `.tmp/cache`.
+
+## Testy a ověření
+
+- `tests/rud.test.ts` – **orákulum**: Dřínov, scénář MF, 15 dětí v MŠ, domy 0/2/5/6 → sdílené daně 2026–2030 = 10 678 961 / 10 762 622 / 11 549 818 / 12 546 375 / 13 689 445 Kč.
+  - Největší odchylka od referenčního Excelu je 0,00006 Kč; se skutečností přímo z Monitoru 0,04 Kč.
+  - Model procenta 2026 = 0,0030653 %, kalibrace 0,995884, poměry 0,9901 / 0,9986 / 0,9995 / 0,9953.
+- `tests/rozpocet.test.ts` – třídy 1–6 z položek Monitoru = souhrnné ukazatele MF. Příjmy 2025 = 34 054 698,29 Kč, bilance 2025 vychází na nulu.
+- `tests/dnv.test.ts` – režim „jako Excel“ dává hodnoty referenčního Excelu ±1 Kč; dále inflační koeficient a dolní odhad.
+- `tests/export-libreoffice.test.ts` – export se uloží bez hodnot. LibreOffice ho přepočítá a všech ~1 000 buněk se vzorcem musí sedět na jádro (relativně 1e-9).
+
+## Licence dat
+
+- Data Monitoru: zdroj MF ČR, [podmínky užití](https://monitor.statnipokladna.gov.cz/datovy-katalog/licence). MF tuto kalkulačku nevydává ani nepodporuje.
+- Právní předpisy (e-Sbírka) jsou úřední dílo.
+- Data ČSÚ jsou otevřená data.
+- Kalkulačka nezpracovává osobní údaje ani vlastníky nemovitostí.
