@@ -55,7 +55,7 @@ async function textPrilohy(id: string): Promise<{ soubor: string; text: string |
 }
 
 async function textPrilohyStahnout(id: string): Promise<{ soubor: string; text: string | null }> {
-  const res = await fetch(`${BASE}/detail/${id}/text`, { headers: { 'User-Agent': 'rud-kalkulacka (open-source data job)' } });
+  const res = await fetch(`${BASE}/detail/${id}/text`, { headers: { 'User-Agent': 'rud-kalkulacka (open-source data job)' }, signal: AbortSignal.timeout(120e3) });
   if (!res.ok) return { soubor: '', text: null };
   const soubor = res.headers.get('content-disposition')?.match(/filename\*?=(?:UTF-8'')?"?([^";]+)/)?.[1] ?? 'priloha';
   const buf = Buffer.from(await res.arrayBuffer());
