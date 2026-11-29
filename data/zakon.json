@@ -1,35 +1,301 @@
 {
-  "zdroj": [
-    { "nazev": "Zákon č. 243/2000 Sb., o rozpočtovém určení daní, ve znění od 1. 1. 2026 (§ 4, příloha č. 2)", "url": "https://e-sbirka.gov.cz/sb/2000/243", "datum": "2026-01-01" },
-    { "nazev": "Nařízení vlády č. 427/2025 Sb. (koeficienty dětí a žáků; § 2 zvýšení +10 platí do 31. 12. 2026)", "url": "https://e-sbirka.gov.cz/sb/2025/427", "datum": "2026-01-01" },
-    { "nazev": "Zákon č. 338/1992 Sb., o dani z nemovitých věcí, znění od 1. 10. 2025 (§ 6, § 11, § 11f, § 12)", "url": "https://e-sbirka.gov.cz/sb/1992/338", "datum": "2025-10-01" },
-    { "nazev": "Finanční správa – schémata RUD (podíl obcí 2021–2023 25,84 %, 2024 24,92 %, 2025 24,16 %, od 2026 25,93 %)", "url": "https://www.financnisprava.gov.cz/cs/dane/kontakty-a-informace/rozpoctove-urceni-dani", "datum": "2026-01-01" }
-  ],
-  "podilObci": { "2022": 0.2584, "2023": 0.2584, "2024": 0.2492, "2025": 0.2416, "2026": 0.2593 },
-  "podilZamestnanci": 0.015,
-  "vahy": { "od": 2026, "vymera": 0.028, "obyvatele": 0.0932, "zaci": 0.1515, "prechody": 0.7273 },
-  "prechody": [
-    { "nad": 0, "koef": 1.0, "zaklad": 0 },
-    { "nad": 50, "koef": 1.07, "zaklad": 50 },
-    { "nad": 2000, "koef": 1.1523, "zaklad": 2136.5 },
-    { "nad": 30000, "koef": 1.3663, "zaklad": 34400.9 }
-  ],
-  "zaci": { "koefMS": 1.2, "koefZS": 1.0, "zvyseni": 10, "hraniceZvyseni": 500, "posledniVyhlaskaSeZvysenim": 2026 },
-  "podilZavisleCinnosti": 0.85,
-  "konzervativniSnizeni": 0.015,
-  "dnv": {
-    "sazbaObytnyDum": 3.5,
-    "sazbaDalsiPodlazi": 1.4,
-    "sazbaVybraneZemedelske": 0.0135,
-    "koefVelikosti": [
-      { "doObyv": 1000, "koef": 1.0 },
-      { "doObyv": 6000, "koef": 1.4 },
-      { "doObyv": 10000, "koef": 1.6 },
-      { "doObyv": 25000, "koef": 2.0 },
-      { "doObyv": 50000, "koef": 2.5 },
-      { "doObyv": null, "koef": 3.5 }
-    ],
-    "inflacniKoef": { "znamy": { "2025": 1.0, "2026": 1.0 } },
-    "indexZmenyZakona": {}
+ "zdroj": [
+  {
+   "nazev": "Zákon č. 243/2000 Sb., o rozpočtovém určení daní, ve znění od 1. 1. 2026 (§ 4, příloha č. 2)",
+   "url": "https://e-sbirka.gov.cz/sb/2000/243",
+   "datum": "2026-01-01"
+  },
+  {
+   "nazev": "Nařízení vlády č. 427/2025 Sb. (koeficienty dětí a žáků; § 2 zvýšení +10 platí do 31. 12. 2026)",
+   "url": "https://e-sbirka.gov.cz/sb/2025/427",
+   "datum": "2026-01-01"
+  },
+  {
+   "nazev": "Zákon č. 338/1992 Sb., o dani z nemovitých věcí, znění od 1. 10. 2025 (§ 6, § 11, § 11f, § 12)",
+   "url": "https://e-sbirka.gov.cz/sb/1992/338",
+   "datum": "2025-10-01"
+  },
+  {
+   "nazev": "Finanční správa – schémata RUD (podíl obcí 2021–2023 25,84 %, 2024 24,92 %, 2025 24,16 %, od 2026 25,93 %)",
+   "url": "https://www.financnisprava.gov.cz/cs/dane/kontakty-a-informace/rozpoctove-urceni-dani",
+   "datum": "2026-01-01"
+  },
+  {
+   "nazev": "Zákon č. 128/2000 Sb., o obcích, § 4 odst. 1 – statutární města (znění k 1. 1. 2026)",
+   "url": "https://e-sbirka.gov.cz/sb/2000/128",
+   "datum": "2026-01-01"
   }
+ ],
+ "podilObci": {
+  "2022": 0.2584,
+  "2023": 0.2584,
+  "2024": 0.2492,
+  "2025": 0.2416,
+  "2026": 0.2593
+ },
+ "podilZamestnanci": 0.015,
+ "vahy": {
+  "od": 2026,
+  "vymera": 0.028,
+  "obyvatele": 0.0932,
+  "zaci": 0.1515,
+  "prechody": 0.7273
+ },
+ "prechody": [
+  {
+   "nad": 0,
+   "koef": 1.0,
+   "zaklad": 0
+  },
+  {
+   "nad": 50,
+   "koef": 1.07,
+   "zaklad": 50
+  },
+  {
+   "nad": 2000,
+   "koef": 1.1523,
+   "zaklad": 2136.5
+  },
+  {
+   "nad": 30000,
+   "koef": 1.3663,
+   "zaklad": 34400.9
+  }
+ ],
+ "zaci": {
+  "koefMS": 1.2,
+  "koefZS": 1.0,
+  "zvyseni": 10,
+  "hraniceZvyseni": 500,
+  "posledniVyhlaskaSeZvysenim": 2026
+ },
+ "podilZavisleCinnosti": 0.85,
+ "konzervativniSnizeni": 0.015,
+ "dnv": {
+  "sazbaObytnyDum": 3.5,
+  "sazbaDalsiPodlazi": 1.4,
+  "sazbaVybraneZemedelske": 0.0135,
+  "koefVelikosti": [
+   {
+    "doObyv": 1000,
+    "koef": 1.0
+   },
+   {
+    "doObyv": 6000,
+    "koef": 1.4
+   },
+   {
+    "doObyv": 10000,
+    "koef": 1.6
+   },
+   {
+    "doObyv": 25000,
+    "koef": 2.0
+   },
+   {
+    "doObyv": 50000,
+    "koef": 2.5
+   },
+   {
+    "doObyv": null,
+    "koef": 3.5
+   }
+  ],
+  "inflacniKoef": {
+   "znamy": {
+    "2025": 1.0,
+    "2026": 1.0
+   }
+  },
+  "indexZmenyZakona": {},
+  "koefVelikostiZvlastni": [
+   {
+    "kod": "532053",
+    "nazev": "Kladno",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "544256",
+    "nazev": "České Budějovice",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "554791",
+    "nazev": "Plzeň",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "554961",
+    "nazev": "Karlovy Vary",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "554804",
+    "nazev": "Ústí nad Labem",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "563889",
+    "nazev": "Liberec",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "563510",
+    "nazev": "Jablonec nad Nisou",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "569810",
+    "nazev": "Hradec Králové",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "555134",
+    "nazev": "Pardubice",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "586846",
+    "nazev": "Jihlava",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "582786",
+    "nazev": "Brno",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "585068",
+    "nazev": "Zlín",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "500496",
+    "nazev": "Olomouc",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "511382",
+    "nazev": "Přerov",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "562971",
+    "nazev": "Chomutov",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "562335",
+    "nazev": "Děčín",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "598003",
+    "nazev": "Frýdek-Místek",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "554821",
+    "nazev": "Ostrava",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "505927",
+    "nazev": "Opava",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "555088",
+    "nazev": "Havířov",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "567027",
+    "nazev": "Most",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "567442",
+    "nazev": "Teplice",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "598917",
+    "nazev": "Karviná",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "535419",
+    "nazev": "Mladá Boleslav",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "589250",
+    "nazev": "Prostějov",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "598810",
+    "nazev": "Třinec",
+    "koef": 3.5,
+    "duvod": "statutární město (§ 4 odst. 1 zákona č. 128/2000 Sb.)"
+   },
+   {
+    "kod": "554529",
+    "nazev": "Františkovy Lázně",
+    "koef": 3.5,
+    "duvod": "§ 11 odst. 4 písm. f) a § 6 odst. 3 písm. f) zákona č. 338/1992 Sb."
+   },
+   {
+    "kod": "585459",
+    "nazev": "Luhačovice",
+    "koef": 3.5,
+    "duvod": "§ 11 odst. 4 písm. f) a § 6 odst. 3 písm. f) zákona č. 338/1992 Sb."
+   },
+   {
+    "kod": "554642",
+    "nazev": "Mariánské Lázně",
+    "koef": 3.5,
+    "duvod": "§ 11 odst. 4 písm. f) a § 6 odst. 3 písm. f) zákona č. 338/1992 Sb."
+   },
+   {
+    "kod": "537683",
+    "nazev": "Poděbrady",
+    "koef": 3.5,
+    "duvod": "§ 11 odst. 4 písm. f) a § 6 odst. 3 písm. f) zákona č. 338/1992 Sb."
+   },
+   {
+    "kod": "554782",
+    "nazev": "Hlavní město Praha",
+    "koef": 4.5,
+    "duvod": "§ 11 odst. 4 písm. g) zákona č. 338/1992 Sb."
+   }
+  ]
+ }
 }

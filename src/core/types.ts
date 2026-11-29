@@ -69,6 +69,8 @@ export interface DnvZakon {
   sazbaDalsiPodlazi: number; // § 11 odst. 2 Kč/m²
   sazbaVybraneZemedelske: number; // § 6 odst. 1 písm. a) – podíl z ceny
   koefVelikosti: { doObyv: number | null; koef: number }[]; // § 11 odst. 4 / § 6 odst. 3
+  /** Statutární města a lázeňská města (3,5) a Praha (4,5) bez ohledu na počet obyvatel. */
+  koefVelikostiZvlastni?: { kod: string; nazev: string; koef: number; duvod: string }[];
   /** Inflační koeficient (§ 11f): známé (vyhlášené) hodnoty podle roku; další se počítají z CPI za květen. */
   inflacniKoef: { znamy: Record<string, number> };
   /** Index změny zákona proti výchozímu roku (1,00 = beze změny), podle roku. */
@@ -130,6 +132,8 @@ export interface DnvSkupina {
 
 export interface DnvObec {
   zdroj: Zdroj[];
+  /** Vyhlášky obce, jejichž koeficienty se nepodařilo spolehlivě přečíst (k ruční kontrole). */
+  varovani?: { vyhlaska: string; url?: string; text: string }[];
   vychoziRok: number; // rok, jehož výnos 1511 je základem
   skupiny: DnvSkupina[];
   /** Nový rodinný dům – parametry odhadu daně. */

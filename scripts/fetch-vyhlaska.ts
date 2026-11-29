@@ -3,30 +3,9 @@
 //   npm run data:vyhlasky            – všechny vyhlášky ze seznamu
 //   npm run data:vyhlasky -- 145/2026 – jen vybrané
 import { readFileSync, writeFileSync } from 'node:fs';
-import { czNum, fetchJson, stripTags } from './http.ts';
+import { czNum, stripTags } from './http.ts';
+import { fragments, rows } from './esbirka.ts';
 import type { Vyhlaska, VyhlaskaObec } from '../src/core/types.ts';
-
-const API = 'https://e-sbirka.gov.cz/sbr-cache/dokumenty-sbirky/';
-
-interface Fragment { eli: string; xhtml?: string; kodTypuFragmentu: string }
-
-async function fragments(eli: string): Promise<{ meta: any; frags: Fragment[] }> {
-  const path = encodeURIComponent(eli);
-  const meta = await fetchJson(API + path, { cacheHours: 24 * 7 });
-  const frags: Fragment[] = [];
-  for (let page = 0; ; page++) {
-    const j = await fetchJson(`${API}${path}/fragmenty?cisloStranky=${page}`, { cacheHours: 24 * 7 });
-    frags.push(...j.seznam);
-    if (page + 1 >= (j.pocetStranek ?? 1)) break;
-  }
-  return { meta, frags };
-}
-
-function rows(table: string): string[][] {
-  return [...table.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map((m) =>
-    [...m[1].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/g)].map((c) => stripTags(c[1])),
-  );
-}
 
 /** Mapování sloupců podle textu záhlaví (pořadí se mezi roky může lišit). */
 function mapColumns(header: string[]) {

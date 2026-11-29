@@ -403,7 +403,10 @@ function DnvDetail(props: Props & { Det: any; Text: any }) {
               </tbody>
             </table>
           </div>
-          <p class="pozn">Koeficienty se načítají z vyhlášek obce ve Sbírce právních předpisů ÚSC. Podíly = odhad struktury daně {d.vychoziRok}; celková výše se dorovná na skutečný výnos.</p>
+          <p class="pozn">Koeficienty se načítají z vyhlášek obce ve Sbírce právních předpisů ÚSC. Podíly = odhad struktury daně {d.vychoziRok} ({obec.dnv!.zdroj[0]?.nazev}); celková výše se dorovná na skutečný výnos. Najetím myši na skupinu se zobrazí podklad odhadu.</p>
+          {obec.dnv!.varovani?.map((x) => (
+            <p key={x.vyhlaska} class="pozn">Vyhláška obce <a href={x.url} target="_blank" rel="noopener">{x.vyhlaska}</a>: {x.text}</p>
+          ))}
         </details>
         <details>
           <summary style="cursor:pointer">Nový rodinný dům: {kc(d.roky[1]?.danDomu ?? d.roky[0].danDomu)} Kč ročně</summary>

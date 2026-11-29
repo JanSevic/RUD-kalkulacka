@@ -72,6 +72,13 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v: Vstupy): Vysledek {
     }
   }
 
+  if (obec.dnv?.varovani?.length) {
+    upozorneni.push({
+      uroven: 'info',
+      text: `Daň z nemovitých věcí: koeficienty z vyhlášky obce ${obec.dnv.varovani.map((x) => x.vyhlaska).join(', ')} se nepodařilo spolehlivě přečíst – zkontrolujte je (rozbalte Daň z nemovitých věcí).`,
+    });
+  }
+
   if (rozpocet.roky[0] !== B) {
     upozorneni.push({ uroven: 'varovani', text: `Poslední celý rok v Monitoru (${rozpocet.posledniRok}) nenavazuje na výchozí vyhlášku (${B}).` });
   }

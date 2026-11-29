@@ -1,0 +1,81 @@
+# Pravidelná aktualizace dat, která jsou v repozitáři (data/). Výsledek jde jako pull request ke kontrole.
+# Monitor (skutečnost rozpočtů) se v repozitáři nedrží – stahuje se při každém nasazení (ci-deploy.yml).
+#
+# Měsíčně: číselník obcí (IČO) a vyhlášky obcí o koeficientech DNV (sbirkapp.gov.cz; obce starší
+#          než 30 dní, šetrně ~1 dotaz/0,7 s, nejvýš 5 h na běh – další běh naváže).
+# Čtvrtletně (leden, duben, červenec, říjen): odhad podílů skupin DNV z RÚIAN (~1,5 GB, ~4 h).
+# V lednu: ceny zemědělské půdy podle k. ú. (vyhláška č. 298/2014 Sb.).
+# Vyhlášky MF o podílu obcí (září) a predikce MF se aktualizují ručně podle README.
+#
+# Vyžaduje v nastavení repozitáře: Settings → Actions → General → Workflow permissions →
+# „Allow GitHub Actions to create and approve pull requests“.
+name: Aktualizace dat
+
+on:
+  schedule:
+    - cron: '41 2 3 * *' # 3. den v měsíci 2:41 UTC
+  workflow_dispatch:
+    inputs:
+      ulohy:
+        description: 'Úlohy oddělené čárkou: ciselnik, ozv, ruian, ceny'
+        required: false
+        default: 'ciselnik,ozv'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: aktualizace-dat
+  cancel-in-progress: false
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Nástroje (pdftotext pro vyhlášky v PDF)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: Výběr úloh
+        id: ulohy
+        run: |
+          if [ -n "${{ github.event.inputs.ulohy }}" ]; then U="${{ github.event.inputs.ulohy }}"; else
+            U="ciselnik,ozv"; M=$(date -u +%m)
+            case "$M" in 01|04|07|10) U="$U,ruian";; esac
+            [ "$M" = "01" ] && U="$U,ceny"
+          fi
+          echo "ulohy=$U" >> "$GITHUB_OUTPUT"; echo "Úlohy: $U"
+      - name: Ceny zemědělské půdy (vyhláška 298/2014)
+        if: contains(steps.ulohy.outputs.ulohy, 'ceny')
+        run: npm run data:ceny-pudy
+      - name: Číselník obcí (Monitor)
+        if: contains(steps.ulohy.outputs.ulohy, 'ciselnik')
+        run: npm run data:ciselnik
+      - name: Odhad podílů skupin DNV (RÚIAN)
+        if: contains(steps.ulohy.outputs.ulohy, 'ruian')
+        run: timeout 240m npx tsx scripts/ruian-dnv.ts || [ $? -eq 124 ]
+      - name: Vyhlášky obcí o koeficientech DNV (sbirkapp)
+        if: contains(steps.ulohy.outputs.ulohy, 'ozv')
+        run: timeout 280m npx tsx scripts/fetch-ozv.ts --all || [ $? -eq 124 ]
+      - name: Testy
+        run: npm test
+      - name: Pull request se změnami dat
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain data/)" ]; then echo "Beze změn."; exit 0; fi
+          B="data/aktualizace-$(date -u +%Y-%m-%d)-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$B"
+          git add data/
+          git commit -m "Aktualizace dat: ${{ steps.ulohy.outputs.ulohy }}"
+          git push origin "$B"
+          gh pr create --base main --head "$B" --title "Aktualizace dat ($(date -u +%Y-%m-%d))" \
+            --body "Automatická aktualizace dat: ${{ steps.ulohy.outputs.ulohy }}. Zkontrolujte rozdíly v data/ (git diff) a výsledek testů."

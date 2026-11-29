@@ -2,8 +2,9 @@
 // Stejné funkce používají testy, takže web i testy počítají ze stejných dat.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { DnvObec, ObecData, SpolecnaData, Vyhlaska } from '../src/core/types.ts';
+import type { DnvObec, MonitorObec, ObecData, SpolecnaData, Vyhlaska } from '../src/core/types.ts';
 import { koeficientSkupiny, koeficientVelikosti, type OzvPredpis } from '../src/core/ozv.ts';
+import { zakonnyKoefVelikosti } from '../src/core/dnv.ts';
 
 const DATA = join(import.meta.dirname, '..', 'data');
 const read = (p: string) => JSON.parse(readFileSync(join(DATA, p), 'utf8'));
@@ -88,6 +89,7 @@ export function loadObec(kod: string): ObecData {
   const zv = obceSeZvysenimCache ??= obceSeZvysenim(base);
   const monitorFile = monitorSoubor(cfg.ico);
   if (!monitorFile) throw new Error(`Chybí data Monitoru pro IČO ${cfg.ico} – spusťte npm run data:monitor-hromadne (nebo data:monitor -- ${cfg.ico})`);
+  const monitor: MonitorObec = JSON.parse(readFileSync(monitorFile, 'utf8'));
   return {
     kod,
     ico: cfg.ico,
@@ -105,8 +107,8 @@ export function loadObec(kod: string): ObecData {
       obciSeZvysenim: zv.jiste + zv.nejiste / 2,
       obciSeZvysenimNejiste: zv.nejiste,
     },
-    monitor: JSON.parse(readFileSync(monitorFile, 'utf8')),
-    dnv: cfg.dnv ? dnvSKoeficienty(cfg.dnv, cfg.ico, row.obyv) : null,
+    monitor,
+    dnv: cfg.dnv ? dnvSKoeficienty(cfg.dnv, cfg.ico, row.obyv, kod) : dnvZOdhadu(kod, cfg.ico, row.obyv, monitor),
     vychoziVstupy: cfg.vychoziVstupy,
   };
 }
@@ -116,7 +118,7 @@ export function loadObec(kod: string): ObecData {
  * (data/ozv/<IČO>.json ze Sbírky právních předpisů ÚSC). Bez vyhlášky platí zákon: místní koeficient 1,0
  * a koeficient velikosti podle počtu obyvatel (§ 11 odst. 4).
  */
-export function dnvSKoeficienty(cfg: any, ico: string, obyv: number): DnvObec {
+export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string): DnvObec {
   const zakon = loadSpolecna().zakon;
   const file = join(DATA, 'ozv', `${ico}.json`);
   const ozv = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
@@ -128,7 +130,7 @@ export function dnvSKoeficienty(cfg: any, ico: string, obyv: number): DnvObec {
     for (let y = y0 + 1; y <= posledni; y++) koef[y] = koeficientSkupiny(pred, y, s.id);
     return { ...s, koefVychozi: koeficientSkupiny(pred, y0, s.id), koef };
   });
-  const zakonny = zakon.dnv.koefVelikosti.find((k) => k.doObyv == null || obyv <= k.doObyv)!.koef;
+  const zakonny = zakonnyKoefVelikosti(zakon, kod, obyv);
   const koefVelikosti = koeficientVelikosti(pred, posledni) ?? zakonny;
   const zdroj = [
     ...cfg.zdroj,
@@ -136,10 +138,84 @@ export function dnvSKoeficienty(cfg: any, ico: string, obyv: number): DnvObec {
       ? pred.map((p) => ({ nazev: `Vyhláška obce č. ${p.cislo} ${p.nazev} (účinnost od ${p.ucinnostOd})`, url: p.url, datum: ozv.zdroj.datum }))
       : [{ nazev: 'Obec nemá vyhlášku o koeficientech DNV – místní koeficient 1,0 (§ 12 odst. 3), koeficient velikosti dle § 11 odst. 4', datum: new Date().toISOString().slice(0, 10) }]),
   ];
-  return { ...cfg, zdroj, skupiny, dum: { ...cfg.dum, koefVelikosti } };
+  // Jen platné nebo budoucí vyhlášky – u zrušených varování nevadí.
+  const varovani = pred
+    .filter((p: any) => !/zrušeno/i.test(p.platnost ?? '') && (p.varovani?.length ?? 0) > 0)
+    .map((p: any) => ({ vyhlaska: `č. ${p.cislo}`, url: p.url, text: p.varovani.join(' ') }));
+  return { ...cfg, zdroj, skupiny, dum: { ...cfg.dum, koefVelikosti }, ...(varovani.length ? { varovani } : {}) };
 }
 
 /** Obce, pro které jsou data Monitoru (z API nebo z hromadného zpracování). */
+/** Skupiny daně z nemovitých věcí (§ 5a, § 10a zákona č. 338/1992 Sb.); zemědělské pozemky nemají inflační koeficient. */
+export const SKUPINY_DNV: { id: string; druh: 'stavba' | 'pozemek'; zemedelsky: boolean; nazev: string }[] = [
+  { id: 'st_a', druh: 'stavba', zemedelsky: false, nazev: 'a) obytné budovy' },
+  { id: 'st_b', druh: 'stavba', zemedelsky: false, nazev: 'b) rekreační budovy' },
+  { id: 'st_c', druh: 'stavba', zemedelsky: false, nazev: 'c) garáže' },
+  { id: 'st_d', druh: 'stavba', zemedelsky: false, nazev: 'd) podnikání – zemědělská prvovýroba, lesnictví, vodní hospodářství' },
+  { id: 'st_e', druh: 'stavba', zemedelsky: false, nazev: 'e) podnikání – průmysl, stavebnictví, doprava, energetika' },
+  { id: 'st_f', druh: 'stavba', zemedelsky: false, nazev: 'f) podnikání – ostatní druhy' },
+  { id: 'st_g', druh: 'stavba', zemedelsky: false, nazev: 'g) ostatní zdanitelné stavby' },
+  { id: 'st_h', druh: 'stavba', zemedelsky: false, nazev: 'h) ostatní zdanitelné jednotky (byty)' },
+  { id: 'po_a', druh: 'pozemek', zemedelsky: true, nazev: 'a) vybrané zemědělské pozemky (orná, zahrady, sady)' },
+  { id: 'po_b', druh: 'pozemek', zemedelsky: true, nazev: 'b) trvalé travní porosty' },
+  { id: 'po_c', druh: 'pozemek', zemedelsky: false, nazev: 'c) lesní pozemky' },
+  { id: 'po_d', druh: 'pozemek', zemedelsky: false, nazev: 'd) zemědělské zpevněné plochy' },
+  { id: 'po_e', druh: 'pozemek', zemedelsky: false, nazev: 'e) ostatní zpevněné plochy' },
+  { id: 'po_f', druh: 'pozemek', zemedelsky: false, nazev: 'f) stavební pozemky' },
+  { id: 'po_g', druh: 'pozemek', zemedelsky: false, nazev: 'g) nevyužitelné ostatní plochy (vč. zeleně)' },
+  { id: 'po_h', druh: 'pozemek', zemedelsky: false, nazev: 'h) jiné plochy' },
+  { id: 'po_i', druh: 'pozemek', zemedelsky: false, nazev: 'i) vybrané ostatní plochy' },
+  { id: 'po_j', druh: 'pozemek', zemedelsky: false, nazev: 'j) zastavěné plochy a nádvoří' },
+];
+
+let odhadCache: { zdroj: any; obce: Record<string, { dan: Record<string, number>; mira: Record<string, number>; cenaPudy: number | null }> } | null | undefined;
+
+/**
+ * DNV obce bez ruční konfigurace: podíly skupin z odhadu podle RÚIAN (data/dnv/odhad.json).
+ * Zemědělské pozemky (a, b) se počítají přesně – výměra × úřední cena × sazba, místní koeficient se na ně
+ * nevztahuje – a jejich daň se ukotví ke skutečnému výnosu 1511. Zbytek výnosu se rozdělí mezi ostatní
+ * skupiny podle odhadu (× místní koeficient z vyhlášky obce, je-li známa). RÚIAN nezná vlastníky ani
+ * zpevněné plochy, proto jsou podíly ostatních skupin hrubší; celková částka vždy odpovídá skutečnosti.
+ */
+export function dnvZOdhadu(kod: string, ico: string, obyv: number, monitor: MonitorObec): DnvObec | null {
+  if (odhadCache === undefined) {
+    const f = join(DATA, 'dnv', 'odhad.json');
+    odhadCache = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null;
+  }
+  const o = odhadCache?.obce[kod];
+  if (!o) return null;
+  const roky = Object.keys(monitor.obdobi).filter((k) => k.endsWith('-12')).map((k) => Number(k.slice(0, 4)));
+  const y0 = Math.max(...roky);
+  const vynos = monitor.obdobi[`${y0}-12`]?.p['1511']?.[0] ?? 0;
+  if (!(vynos > 0)) return null;
+  const ceny = Object.values(JSON.parse(readFileSync(join(DATA, 'dnv', 'ceny-pudy.json'), 'utf8')).ceny as Record<string, number>);
+  const cenaPudy = o.cenaPudy ?? [...ceny].sort((a, b) => a - b)[ceny.length >> 1];
+  const fmt = (x: number) => Math.round(x).toLocaleString('cs-CZ');
+  const cfg = {
+    vychoziRok: y0,
+    zdroj: [{ nazev: `Podíly skupin: odhad z RÚIAN a cen půdy (vyhláška č. 298/2014 Sb.), zemědělské pozemky ukotveny ke skutečnému výnosu ${y0}`, url: odhadCache!.zdroj?.url, datum: odhadCache!.zdroj?.datum }],
+    skupiny: SKUPINY_DNV.map((s) => ({ ...s, podil: 0, poznamka: o.mira[s.id] ? `RÚIAN: ${fmt(o.mira[s.id])} m²${s.druh === 'stavba' ? '' : ' výměry'}, odhad daně bez koeficientů ${fmt(o.dan[s.id] ?? 0)} Kč` : 'V RÚIAN nezjištěno.' })),
+    dum: { zastavenaPlocha: 130, dalsichPodlazi: 0, zahrada: 600, cenaPudy, skupinaStavby: 'st_a', skupinaZahrady: 'po_a' },
+  };
+  const d = dnvSKoeficienty(cfg, ico, obyv, kod);
+  const zakonny = zakonnyKoefVelikosti(loadSpolecna().zakon, kod, obyv);
+  const vaha = (id: string) => {
+    const s = d.skupiny.find((x) => x.id === id)!;
+    const kv = id === 'st_a' || id === 'st_h' ? d.dum.koefVelikosti / zakonny : 1;
+    return (o.dan[id] ?? 0) * s.koefVychozi * kv;
+  };
+  const ostatni = d.skupiny.filter((s) => !s.zemedelsky).reduce((a, s) => a + vaha(s.id), 0);
+  const zemOdhad = vaha('po_a') + vaha('po_b');
+  if (!ostatni && !zemOdhad) return null;
+  // Podíl zemědělských pozemků: jejich odhadnutá daň / skutečný výnos (nejvýš 90 %, bez ostatních 100 %).
+  const zem = ostatni ? Math.min(0.9, zemOdhad / vynos) : 1;
+  for (const s of d.skupiny) {
+    if (s.zemedelsky) s.podil = zem ? (vaha(s.id) / (vaha('po_a') + vaha('po_b'))) * zem : 0;
+    else s.podil = ostatni ? ((1 - zem) * vaha(s.id)) / ostatni : 0;
+  }
+  return d;
+}
+
 export function dostupneObce(): string[] {
   return [...ciselnik().values()].filter((o) => monitorSoubor(o.ico)).map((o) => o.kod);
 }

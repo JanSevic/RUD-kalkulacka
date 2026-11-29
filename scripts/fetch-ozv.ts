@@ -4,7 +4,7 @@
 // Text: .docx/.odt přes JSZip, .pdf přes `pdftotext` (balík poppler-utils). Skenované PDF bez
 // textové vrstvy se označí k ruční kontrole.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import JSZip from 'jszip';
@@ -61,10 +61,11 @@ async function textPrilohy(id: string): Promise<{ soubor: string; text: string |
     const f = join(dir, `${id}.pdf`);
     writeFileSync(f, buf);
     try {
-      const text = execFileSync('pdftotext', ['-layout', f, '-'], { encoding: 'utf8' });
+      const text = execFileSync('pdftotext', ['-layout', f, '-'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
       return { soubor, text: text.trim().length > 50 ? text : null };
-    } catch {
-      throw new Error('Chybí pdftotext (balík poppler-utils).');
+    } catch (e: any) {
+      if (e?.code === 'ENOENT') throw new Error('Chybí pdftotext (balík poppler-utils).');
+      return { soubor, text: null }; // poškozené nebo nečitelné PDF – koeficienty k ruční kontrole
     }
   }
   return { soubor, text: null };
@@ -97,13 +98,36 @@ async function obec(ico: string) {
   return { ico, datovaSchranka: ds, vydavatel: nazev, zdroj: { nazev: 'Sbírka právních předpisů územních samosprávných celků (MV ČR)', url: `${BASE}/vydavatel/${ds}`, datum: new Date().toISOString().slice(0, 10) }, predpisy };
 }
 
-const icos = process.argv.slice(2).filter((a) => /^\d{8}$/.test(a));
-if (!icos.length) throw new Error('Zadejte IČO obce');
+// Hromadně: npm run data:ozv -- --all   (všechny obce z data/obce/ico.json; navazuje po přerušení –
+// obce stažené v posledních 30 dnech přeskočí; texty vyhlášek se neukládají, jen vyčtené koeficienty).
+const args = process.argv.slice(2);
+const vse = args.includes('--all');
+let icos = args.filter((a) => /^\d{8}$/.test(a));
+if (vse) icos = JSON.parse(readFileSync('data/obce/ico.json', 'utf8')).obce.map((o: { ico: string }) => o.ico);
+if (!icos.length) throw new Error('Zadejte IČO obce nebo --all');
 mkdirSync('data/ozv', { recursive: true });
+let n = 0;
+let chyb = 0;
 for (const ico of icos) {
-  const d = await obec(ico);
-  writeFileSync(`data/ozv/${ico}.json`, JSON.stringify(d, null, 1) + '\n');
-  console.log(`${ico} ${d.vydavatel}`);
-  for (const p of d.predpisy) console.log(`  ${p.cislo} od ${p.ucinnostOd} (${p.platnost}): ${JSON.stringify(p.koeficienty && { vel: p.koeficienty.koefVelikosti, obec: p.koeficienty.obec, sk: p.koeficienty.skupiny, zrusuje: p.koeficienty.zrusuje })} ${p.varovani.join(' | ')}`);
-  if (!d.predpisy.length) console.log('  žádná vyhláška o koeficientech DNV – platí koeficienty ze zákona (místní 1,0).');
+  n++;
+  const file = `data/ozv/${ico}.json`;
+  if (vse && existsSync(file)) {
+    const old = JSON.parse(readFileSync(file, 'utf8'));
+    if (Date.now() - Date.parse(old.zdroj?.datum ?? 0) < 30 * 864e5) continue;
+  }
+  let d;
+  try {
+    d = await obec(ico);
+  } catch (e) {
+    chyb++;
+    console.log(`${n}/${icos.length} ${ico} CHYBA: ${(e as Error).message}`);
+    continue;
+  }
+  if (vse) for (const p of d.predpisy) p.text = null; // texty jen u ručně kontrolovaných obcí
+  writeFileSync(file, JSON.stringify(d, null, 1) + '\n');
+  if (!vse || n % 100 === 0) console.log(`${n}/${icos.length} ${ico} ${d.vydavatel} (chyb ${chyb})`);
+  if (!vse) {
+    for (const p of d.predpisy) console.log(`  ${p.cislo} od ${p.ucinnostOd} (${p.platnost}): ${JSON.stringify(p.koeficienty && { vel: p.koeficienty.koefVelikosti, obec: p.koeficienty.obec, sk: p.koeficienty.skupiny, zrusuje: p.koeficienty.zrusuje })} ${p.varovani.join(' | ')}`);
+    if (!d.predpisy.length) console.log('  žádná vyhláška o koeficientech DNV – platí koeficienty ze zákona (místní 1,0).');
+  }
 }
