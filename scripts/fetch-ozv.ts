@@ -41,7 +41,20 @@ async function seznam(ds: string): Promise<{ id: string; cislo: string; nazev: s
   return [...out.values()];
 }
 
+// Texty vyhlášek se ukládají do mezipaměti mimo repozitář, aby šlo vylepšený parser spustit znovu
+// bez stahování (npm run data:ozv -- --preparsovat).
+const TEXTY = join('.tmp', 'ozv-texty');
+
 async function textPrilohy(id: string): Promise<{ soubor: string; text: string | null }> {
+  const cache = join(TEXTY, `${id}.json`);
+  if (existsSync(cache)) return JSON.parse(readFileSync(cache, 'utf8'));
+  const v = await textPrilohyStahnout(id);
+  mkdirSync(TEXTY, { recursive: true });
+  writeFileSync(cache, JSON.stringify(v));
+  return v;
+}
+
+async function textPrilohyStahnout(id: string): Promise<{ soubor: string; text: string | null }> {
   const res = await fetch(`${BASE}/detail/${id}/text`, { headers: { 'User-Agent': 'rud-kalkulacka (open-source data job)' } });
   if (!res.ok) return { soubor: '', text: null };
   const soubor = res.headers.get('content-disposition')?.match(/filename\*?=(?:UTF-8'')?"?([^";]+)/)?.[1] ?? 'priloha';
@@ -101,6 +114,26 @@ async function obec(ico: string) {
 // Hromadně: npm run data:ozv -- --all   (všechny obce z data/obce/ico.json; navazuje po přerušení –
 // obce stažené v posledních 30 dnech přeskočí; texty vyhlášek se neukládají, jen vyčtené koeficienty).
 const args = process.argv.slice(2);
+if (args.includes('--preparsovat')) {
+  // Znovu vyčte koeficienty ze stažených textů (mezipaměť .tmp/ozv-texty) bez přístupu k síti.
+  const { readdirSync } = await import('node:fs');
+  let n = 0;
+  for (const f of readdirSync('data/ozv')) {
+    const d = JSON.parse(readFileSync(`data/ozv/${f}`, 'utf8'));
+    for (const p of d.predpisy) {
+      const id = p.url.split('/').pop();
+      const cache = join(TEXTY, `${id}.json`);
+      const text = p.text ?? (existsSync(cache) ? JSON.parse(readFileSync(cache, 'utf8')).text : null);
+      if (!text) continue;
+      p.koeficienty = parseOzv(text);
+      p.varovani = p.koeficienty.varovani;
+    }
+    writeFileSync(`data/ozv/${f}`, JSON.stringify(d, null, 1) + '\n');
+    n++;
+  }
+  console.log(`Znovu vyčteno: ${n} obcí`);
+  process.exit(0);
+}
 const vse = args.includes('--all');
 let icos = args.filter((a) => /^\d{8}$/.test(a));
 if (vse) icos = JSON.parse(readFileSync('data/obce/ico.json', 'utf8')).obce.map((o: { ico: string }) => o.ico);

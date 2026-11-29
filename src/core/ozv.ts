@@ -10,7 +10,11 @@
 // v textu mezi předchozím a tímto výskytem. Co nepozná, vrátí jako varování k ruční kontrole.
 
 export interface OzvKoeficienty {
-  koefVelikosti: number | null; // § 11 odst. 5
+  koefVelikosti: number | null; // § 11 odst. 5 (číslem)
+  /** § 11 odst. 5: „zvyšuje o jednu kategorii“ bez čísla – koeficient o kategorii vyšší než zákonný. */
+  velikostOKategorii?: boolean;
+  /** Místní koeficient pro jednotlivá katastrální území (název k. ú. → koeficient). */
+  katastralniUzemi?: Record<string, number>;
   obec: number | null; // místní koeficient pro obec
   skupiny: Record<string, number>; // místní koeficient pro skupinu (st_a … st_h, po_a … po_j)
   zrusuje: string[]; // čísla vyhlášek, které tato ruší (např. "2/2024")
@@ -42,14 +46,23 @@ function odkazy(okno: string, paragraf: '10a' | '5a'): string[] {
   return [...new Set(out)];
 }
 
-// Záložní rozpoznání skupin podle názvu (když vyhláška neuvádí § 10a / § 5a).
+// Rozpoznání skupin podle názvu (vzory MV uvádějí skupiny názvem, bez § 10a / § 5a písm.).
 const NAZVY: [RegExp, string][] = [
-  [/obytných budov/i, 'st_a'], [/rekreačních budov/i, 'st_b'], [/garáží/i, 'st_c'],
-  [/zemědělské prvovýrobě/i, 'st_d'], [/průmyslu, stavebnictví/i, 'st_e'], [/ostatní druhy podnikání|ostatních druhů podnikání/i, 'st_f'],
-  [/ostatních zdanitelných staveb/i, 'st_g'], [/ostatních zdanitelných jednotek/i, 'st_h'],
-  [/stavebních pozemků/i, 'po_f'], [/lesních pozemků/i, 'po_c'], [/ostatních zpevněných ploch/i, 'po_e'],
-  [/zastavěných ploch a nádvoří/i, 'po_j'], [/vybraných ostatních ploch/i, 'po_i'], [/jiných ploch/i, 'po_h'],
+  [/obytn(?:é|ých) budov/i, 'st_a'], [/rekreační(?:ch)? budov/i, 'st_b'], [/garáž(?:e|í)\b/i, 'st_c'],
+  [/zemědělské prvovýrobě/i, 'st_d'], [/průmyslu,\s*stavebnictví/i, 'st_e'], [/ostatní druhy podnikání|ostatních druhů podnikání/i, 'st_f'],
+  [/ostatní(?:ch)? zdanitelné?(?:ých)? stav(?:by|eb)/i, 'st_g'], [/ostatní(?:ch)? zdanitelné?(?:ých)? jednot(?:ky|ek)/i, 'st_h'],
+  [/vybran(?:é|ých) zemědělsk(?:é|ých) pozem/i, 'po_a'], [/trval(?:é|ých) travní(?:ch)? poros/i, 'po_b'],
+  [/lesní(?:ch)? pozem/i, 'po_c'], [/zemědělsk(?:é|ých) zpevněn(?:é|ých) ploch/i, 'po_d'], [/ostatní(?:ch)? zpevněn(?:é|ých) ploch/i, 'po_e'],
+  [/stavební(?:ch)? pozem/i, 'po_f'], [/nevyužiteln(?:é|ých) ostatní(?:ch)? ploch/i, 'po_g'], [/\bjin(?:é|ých) ploch/i, 'po_h'],
+  [/vybran(?:é|ých) ostatní(?:ch)? ploch/i, 'po_i'], [/zastavěn(?:é|ých) ploch(?:y)? a nádvoří/i, 'po_j'],
 ];
+
+/** Text od poslední hranice věty, dvojtečky nebo středníku (zkratky „odst.“, „písm.“ hranici netvoří). */
+function blizko(okno: string): string {
+  let i = -1;
+  for (const m of okno.matchAll(/[:;]|\.\s+(?=[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ])/g)) i = m.index! + m[0].length;
+  return i >= 0 ? okno.slice(i) : okno;
+}
 
 export function parseOzv(text: string): OzvKoeficienty {
   const t = text.replace(/ /g, ' ').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, ' ');
@@ -61,19 +74,40 @@ export function parseOzv(text: string): OzvKoeficienty {
 
   if (/opatřením obecné povahy|vymezené nemovité věci/i.test(t)) res.varovani.push('Vyhláška zmiňuje koeficient pro vymezené nemovité věci (OOP) – ten parser nezpracovává.');
 
-  const matches = [...t.matchAll(/ve\s+výši\s+(\d+(?:,\d+)?)/g)];
-  if (!matches.length) res.varovani.push('V textu není žádné „ve výši …“ – koeficienty zadejte ručně.');
+  // § 11 odst. 5 bez čísla: „koeficient … se zvyšuje o jednu kategorii … dle § 11 odst. 4“.
+  if (/zvyšuje\s+o\s+jednu\s+kategorii[^§]{0,200}§\s*11\s+odst\.\s*4/i.test(t)) res.velikostOKategorii = true;
+
+  // Hodnota: „ve výši 1,5“ i „koeficient 1,5“ (vzory MV).
+  const matches = [...t.matchAll(/(?:ve\s+výši|koeficient(?:em)?)\s+(\d+(?:,\d+)?)(?![\d,]*\s*(?:%|Kč|obyvatel))/g)];
+  if (!matches.length && !res.velikostOKategorii) res.varovani.push('V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně.');
   let from = 0;
   for (const m of matches) {
     const okno = t.slice(from, m.index);
     from = m.index! + m[0].length;
     const k = num(m[1]);
-    // Okno od posledního článku/odstavce (nečíst preambuli k dalším koeficientům).
-    const st = odkazy(okno, '10a').map((l) => 'st_' + l);
-    const po = odkazy(okno, '5a').map((l) => 'po_' + l);
+    const bl = blizko(okno);
+    // Koeficient velikosti obce v nejbližším úseku (věta se skupinou obytných budov, ale o § 11 odst. 4/5).
+    if (/§\s*11\s+odst\.\s*[45]\b|o\s+jednu\s+kategorii|násobí\s+základní\s+sazba/i.test(bl) && !/místní koeficient/i.test(bl)) {
+      res.koefVelikosti = k;
+      continue;
+    }
+    // Skupina odkazem (§ 10a / § 5a odst. 1 písm.) v nejbližším úseku, jinak v celém okně.
+    let st = odkazy(bl, '10a').map((l) => 'st_' + l);
+    let po = odkazy(bl, '5a').map((l) => 'po_' + l);
+    if (!st.length && !po.length) {
+      st = odkazy(okno, '10a').map((l) => 'st_' + l);
+      po = odkazy(okno, '5a').map((l) => 'po_' + l);
+    }
     const lokalni = /místní koeficient/i.test(okno) || st.length + po.length > 0;
     if (st.length || po.length) {
       for (const id of [...st, ...po]) res.skupiny[id] = k;
+      if (k < 0.5 || k > 5) res.varovani.push(`Koeficient ${m[1]} je mimo rozsah 0,5–5,0.`);
+      continue;
+    }
+    // Skupina názvem v nejbližším úseku (výčet „… pro: vybrané zemědělské pozemky ve výši 1,5,“).
+    const nazvy = NAZVY.filter(([re]) => re.test(bl)).map(([, id]) => id);
+    if (nazvy.length && !/pro\s+obec\b/i.test(bl)) {
+      for (const id of nazvy) res.skupiny[id] = k;
       if (k < 0.5 || k > 5) res.varovani.push(`Koeficient ${m[1]} je mimo rozsah 0,5–5,0.`);
       continue;
     }
@@ -84,8 +118,19 @@ export function parseOzv(text: string): OzvKoeficienty {
       res.koefVelikosti = k;
       continue;
     }
+    // (až po koeficientu velikosti – ten může být také uveden „pro katastrální území …“)
+    // Koeficient pro katastrální území: „katastrální území Netvořice koeficient 2,5“.
+    const ku = bl.match(/katastrální(?:m|ho)?\s+území\s+(.+?)\s*$/i);
+    if (ku && !/jednotliv/i.test(ku[1])) {
+      (res.katastralniUzemi ??= {})[ku[1].replace(/[,(].*$/, '').trim()] = k;
+      continue;
+    }
     if (/násobí\s+základní\s+sazba/i.test(okno) && /§\s*11\s+odst\.\s*1\s+písm\.\s*b\)/i.test(okno)) {
       res.varovani.push(`Koeficient ${m[1]} pro stavby podle § 11 odst. 1 písm. b)–d) ve znění zákona před 2024 – pro výhled se nepoužije.`);
+      continue;
+    }
+    if (/pro\s+obec\b/i.test(bl) && /místní koeficient/i.test(okno)) {
+      res.obec = k;
       continue;
     }
     if (/místní koeficient pro obec|na\s+území\s+(?:celé\s+)?obce/i.test(okno) && /místní koeficient/i.test(okno)) {
@@ -104,9 +149,20 @@ export function parseOzv(text: string): OzvKoeficienty {
       res.varovani.push(`Skupiny ${podleNazvu.join(', ')} rozpoznány jen podle názvu – zkontrolujte.`);
       continue;
     }
-    res.varovani.push(`Nerozpoznaný koeficient „ve výši ${m[1]}“ – zkontrolujte ručně.`);
+    res.varovani.push(`Nerozpoznaný koeficient ${m[1]} – zkontrolujte ručně.`);
+  }
+  if (res.katastralniUzemi) {
+    const hodnoty = new Set(Object.values(res.katastralniUzemi));
+    if (hodnoty.size > 1) res.varovani.push(`Různé koeficienty pro katastrální území (${Object.entries(res.katastralniUzemi).map(([n, k]) => `${n} ${String(k).replace('.', ',')}`).join(', ')}) – použit koeficient hlavního k. ú.; zkontrolujte.`);
   }
   return res;
+}
+
+/** Koeficient pro obec z koeficientů katastrálních území: k. ú. stejného jména jako obec, jinak nejvyšší. */
+export function koeficientKu(ku: Record<string, number>, nazevObce?: string): number {
+  const n = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const hlavni = nazevObce ? Object.entries(ku).find(([nazev]) => n(nazev) === n(nazevObce) || n(nazev).startsWith(n(nazevObce) + ' ')) : undefined;
+  return hlavni ? hlavni[1] : Math.max(...Object.values(ku));
 }
 
 export interface OzvPredpis {
@@ -127,7 +183,7 @@ export function platneKRoku(predpisy: OzvPredpis[], rok: number): OzvPredpis[] {
 }
 
 /** Místní koeficient skupiny v roce podle platných vyhlášek (výchozí 1,0). */
-export function koeficientSkupiny(predpisy: OzvPredpis[], rok: number, id: string): number {
+export function koeficientSkupiny(predpisy: OzvPredpis[], rok: number, id: string, nazevObce?: string): number {
   const platne = platneKRoku(predpisy, rok).sort((a, b) => a.ucinnostOd.localeCompare(b.ucinnostOd));
   let skupina: number | null = null;
   let obec: number | null = null;
@@ -135,16 +191,24 @@ export function koeficientSkupiny(predpisy: OzvPredpis[], rok: number, id: strin
     const k = p.koeficienty!;
     if (k.skupiny[id] != null) skupina = k.skupiny[id];
     if (k.obec != null) obec = k.obec;
+    else if (k.katastralniUzemi && Object.keys(k.katastralniUzemi).length) obec = koeficientKu(k.katastralniUzemi, nazevObce);
   }
   if (skupina != null) return skupina; // § 12 odst. 5 – koeficient skupiny má přednost
   if (obec != null && !BEZ_KOEFICIENTU_OBCE.includes(id)) return obec;
   return 1.0;
 }
 
-export function koeficientVelikosti(predpisy: OzvPredpis[], rok: number): number | null {
+/** Kategorie koeficientu velikosti obce (§ 11 odst. 4; 4,5 lze zvýšit na 5,0 – § 11 odst. 5). */
+const KATEGORIE_VELIKOSTI = [1.0, 1.4, 1.6, 2.0, 2.5, 3.5, 4.5, 5.0];
+
+export function koeficientVelikosti(predpisy: OzvPredpis[], rok: number, zakonny?: number): number | null {
   let k: number | null = null;
   for (const p of platneKRoku(predpisy, rok).sort((a, b) => a.ucinnostOd.localeCompare(b.ucinnostOd))) {
     if (p.koeficienty!.koefVelikosti != null) k = p.koeficienty!.koefVelikosti;
+    else if (p.koeficienty!.velikostOKategorii && zakonny != null) {
+      const i = KATEGORIE_VELIKOSTI.indexOf(zakonny);
+      k = i >= 0 && i < KATEGORIE_VELIKOSTI.length - 1 ? KATEGORIE_VELIKOSTI[i + 1] : zakonny;
+    }
   }
   return k;
 }

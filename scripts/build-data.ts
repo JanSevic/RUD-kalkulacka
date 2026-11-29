@@ -119,6 +119,7 @@ export function loadObec(kod: string): ObecData {
  * a koeficient velikosti podle počtu obyvatel (§ 11 odst. 4).
  */
 export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string): DnvObec {
+  const nazevObce = ciselnik().get(kod)?.nazev;
   const zakon = loadSpolecna().zakon;
   const file = join(DATA, 'ozv', `${ico}.json`);
   const ozv = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
@@ -127,11 +128,11 @@ export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string
   const posledni = Math.max(y0 + 1, ...pred.map((p) => Number(p.ucinnostOd.slice(0, 4))).filter(Number.isFinite));
   const skupiny = cfg.skupiny.map((s: any) => {
     const koef: Record<string, number> = {};
-    for (let y = y0 + 1; y <= posledni; y++) koef[y] = koeficientSkupiny(pred, y, s.id);
-    return { ...s, koefVychozi: koeficientSkupiny(pred, y0, s.id), koef };
+    for (let y = y0 + 1; y <= posledni; y++) koef[y] = koeficientSkupiny(pred, y, s.id, nazevObce);
+    return { ...s, koefVychozi: koeficientSkupiny(pred, y0, s.id, nazevObce), koef };
   });
   const zakonny = zakonnyKoefVelikosti(zakon, kod, obyv);
-  const koefVelikosti = koeficientVelikosti(pred, posledni) ?? zakonny;
+  const koefVelikosti = koeficientVelikosti(pred, posledni, zakonny) ?? zakonny;
   const zdroj = [
     ...cfg.zdroj,
     ...(pred.length
