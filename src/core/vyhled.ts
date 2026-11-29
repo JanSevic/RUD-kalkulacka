@@ -113,17 +113,7 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v: Vstupy): Vysledek {
       text: `Model procenta obce se od vyhlášky liší o ${(rud.odchylkaModelu * 100).toLocaleString('cs-CZ', { maximumFractionDigits: 2 })} %. Zkontrolujte počet dětí a žáků (z vašich údajů vychází přepočtený počet ${rud.zaciVychoziVypocet.toLocaleString('cs-CZ')}, vyhláška uvádí ${rud.zaciVychoziVyhlaska.toLocaleString('cs-CZ')}).`,
     });
   }
-  const inf = dnv?.inflace;
-  if (inf && v.dnvInflacniKoef) {
-    for (const r of Object.values(inf)) {
-      if (r.rok >= B && r.nejiste) {
-        upozorneni.push({
-          uroven: 'info',
-          text: `Inflační koeficient daně z nemovitých věcí pro rok ${r.rok} (${r.koef.toLocaleString('cs-CZ', { minimumFractionDigits: 1 })}) je blízko hranice: index cen za květen ${r.rok - 1} vychází na ${(r.relativne * 100).toLocaleString('cs-CZ', { maximumFractionDigits: 1 })} % května 2023 (odhad z predikce MF).`,
-        });
-      }
-    }
-  }
+  // Inflační koeficient DNV se jako upozornění nezobrazuje (obec ho neovlivní); je vidět v podrobnostech DNV.
   if (rozpocet.prijmy && input(v.kapitalove, B + 1) == null) {
     upozorneni.push({ uroven: 'info', text: 'Kapitálové výdaje (investice) se neodhadují – zadejte plánované akce po letech.' });
   }
