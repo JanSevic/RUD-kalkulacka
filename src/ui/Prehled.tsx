@@ -6,6 +6,7 @@ import { hodnotyVykazu, POZNAMKA_SKLADBA, RADKY_VYKAZU, type KlicRadku } from '.
 import { range } from '../core/util';
 import { Check, NumIn, Pole, useUzky } from './components';
 import { soucetRoku } from '../core/rozpocet';
+import { nazevPolozky, Vysvetlivka } from './Vysvetlivka';
 import { kc, num, pct, proc } from './format';
 
 export type Nastav = <K extends keyof Vstupy>(k: K, val: Vstupy[K]) => void;
@@ -239,7 +240,7 @@ export function Prehled(props: Props) {
           {det ? (
             <button type="button" class="rozbal" aria-expanded={open} onClick={() => toggle(rd.klic)}><span aria-hidden="true" class="sipka">{open ? '▾' : '▸'}</span>{rd.nazev}</button>
           ) : rd.nazev}
-          {rd.kod && <span class="kod">{rd.kod}</span>}
+          {rd.kod && <span class="kod">{rd.kod}<Vysvetlivka kod={rd.kod} rs={props.sp.polozky} /></span>}
         </td>
         {sloupce.map((s) => {
           const x = hodnotyVykazu(s.b)[rd.klic];
@@ -343,7 +344,7 @@ function Polozky(props: Props & { trida: string; Vstup: any; Text: any; bezPrepi
               <tbody>
                 {pol.map((p) => (
                   <tr key={p.kod}>
-                    <td>{p.kod}</td>
+                    <td class="polozka-kod">{p.kod} <span class="muted">{nazevPolozky(props.sp.polozky, p.kod)}</span><Vysvetlivka kod={p.kod} rs={props.sp.polozky} /></td>
                     {hist.map((y) => <td key={y}>{kc(p.historie[y])}</td>)}
                     <td>{kc(p.zaklad)}</td>
                     <td>

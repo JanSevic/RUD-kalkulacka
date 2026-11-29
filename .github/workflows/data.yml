@@ -4,7 +4,8 @@
 # Měsíčně: číselník obcí (IČO) a vyhlášky obcí o koeficientech DNV (sbirkapp.gov.cz; obce starší
 #          než 30 dní, šetrně ~1 dotaz/0,7 s, nejvýš 5 h na běh – další běh naváže).
 # Čtvrtletně (leden, duben, červenec, říjen): odhad podílů skupin DNV z RÚIAN (~1,5 GB, ~4 h).
-# V lednu: ceny zemědělské půdy podle k. ú. (vyhláška č. 298/2014 Sb.).
+# V lednu: ceny zemědělské půdy podle k. ú. (vyhláška č. 298/2014 Sb.) a názvy rozpočtových položek
+#          (vyhláška č. 412/2021 Sb.).
 # Vyhlášky MF o podílu obcí (září) a predikce MF se aktualizují ručně podle README.
 #
 # Vyžaduje v nastavení repozitáře: Settings → Actions → General → Workflow permissions →
@@ -54,6 +55,9 @@ jobs:
       - name: Ceny zemědělské půdy (vyhláška 298/2014)
         if: contains(steps.ulohy.outputs.ulohy, 'ceny')
         run: npm run data:ceny-pudy
+      - name: Rozpočtová skladba – názvy položek (vyhláška 412/2021)
+        if: contains(steps.ulohy.outputs.ulohy, 'ceny')
+        run: npm run data:polozky
       - name: Číselník obcí (Monitor)
         if: contains(steps.ulohy.outputs.ulohy, 'ciselnik')
         run: npm run data:ciselnik

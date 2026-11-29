@@ -18,6 +18,7 @@
     "data:monitor-hromadne": "NODE_USE_ENV_PROXY=1 tsx scripts/monitor-extrakty.ts",
     "data:ceny-pudy": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-ceny-pudy.ts",
     "data:ruian-dnv": "NODE_USE_ENV_PROXY=1 tsx scripts/ruian-dnv.ts",
+    "data:polozky": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-polozky.ts",
     "dev": "npm run data:build && vite"
   },
   "dependencies": {

@@ -127,6 +127,16 @@ table.vykaz { border-collapse: collapse; width: 100%; min-width: 720px; }
 .mini th:first-child, .mini td:first-child { text-align: left; padding-left: 0; }
 .rokovky { display: none; gap: 6px; overflow-x: auto; margin-bottom: 8px; }
 
+/* ---------- vysvětlivky položek */
+.otaznik { border: 1px solid var(--line-strong); background: var(--surface); color: var(--muted); width: 17px; height: 17px; border-radius: 50%; padding: 0; margin-left: 5px; font-size: 11px; font-weight: 700; line-height: 15px; cursor: pointer; vertical-align: 1px; }
+.otaznik:hover, .otaznik[aria-expanded='true'] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.otaznik:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.vysvetlivka { position: fixed; z-index: 70; width: min(420px, calc(100vw - 24px)); max-height: min(60vh, 480px); overflow-y: auto; background: var(--surface); color: var(--text); border: 1px solid var(--line-strong); border-top: 3px solid var(--accent); padding: 12px 14px; box-shadow: 0 6px 18px rgba(0,0,0,.18); font-size: 14px; white-space: normal; text-align: left; font-weight: 400; letter-spacing: 0; }
+.vysvetlivka h4 { margin: 0 0 4px; font-size: 14.5px; }
+.vysvetlivka section + section { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; }
+.vysvetlivka p { margin: 4px 0; }
+.mini td.polozka-kod { white-space: normal; min-width: 220px; max-width: 380px; }
+
 /* ---------- okna a panely */
 .overlay { position: fixed; inset: 0; background: var(--overlay); z-index: 50; display: flex; justify-content: center; align-items: flex-start; padding: 40px 16px; overflow-y: auto; }
 .dialog { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); width: min(960px, 100%); }

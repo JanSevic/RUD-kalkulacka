@@ -34,6 +34,7 @@ data/                    zdrojová data (v gitu) – kurátorovaná + stažená 
   monitor/<IČO>.json     Dřínov: skutečnost z API Monitoru (orákulum a kontrola hromadného zpracování)
   ozv/<IČO>.json         vyhlášky obce o koeficientech DNV (Sbírka předpisů ÚSC) + vyčtené koeficienty
   dnv/ceny-pudy.json     ceny zemědělské půdy podle k. ú. (vyhláška č. 298/2014 Sb.)
+  polozky.json           názvy a upřesnění rozpočtových položek (vyhláška č. 412/2021 Sb., příloha č. 2) – vysvětlivky „?“ na webu
   dnv/odhad.json         odhad daně z nemovitostí po skupinách z RÚIAN (pro podíly skupin)
 .tmp/monitor/<IČO>.json  Monitor pro všechny obce z extraktů – necommituje se, vzniká při buildu
 scripts/                 stahování dat (šetrné, s mezipamětí) a sestavení public/data
@@ -77,6 +78,7 @@ Monitor ani e-Sbírka nepovolují čtení z cizí domény (CORS). Prohlížeč p
 - **Vyplnit průvodcem** (volitelné): 5 kroků s živým dopadem, změny se hned propisují.
 - **Zpráva**: dokument pro zastupitelstvo, zaokrouhlený výkaz (Kč / tis. / 100 tis.), vstupy a třídy 3, 4, 6 jde přepsat přímo v textu a tabulce, komentář, tisk.
 - **Export**: výhled pro zastupitelstvo (jeden list, volby jednotek, let, historie, komentáře a zdrojů) nebo pracovní sešit se vzorci.
+- U kódů položek a tříd je „?“: název a zařazení podle vyhlášky č. 412/2021 Sb., její upřesnění a jak s položkou zachází výpočet.
 - Stav (obec, vstupy, pohled) je v odkazu za `#`.
 
 **Grafický styl (E1):** hranaté tvary a linky jako v tištěném výkazu, písmo Source Sans 3 a nadpisy Source Serif 4, grafit a ocelová modrá. Písma jsou součástí webu (balíčky `@fontsource`, jen latinka s diakritikou), web nic nenačítá z cizích serverů. Barvy a písma jsou v proměnných na začátku `src/ui/styles.css`.
