@@ -149,7 +149,20 @@ table.vykaz { border-collapse: collapse; width: 100%; min-width: 720px; }
 
 footer.paticka { max-width: 1320px; margin: 0 auto; padding: 16px 20px 40px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); }
 
+/* Panel vedle výkazu jen tehdy, když se výkaz vejde v plné šířce (panel 290 + mezera + výkaz 720 + okraje).
+   Jinak jde panel nad výkaz a jeho bloky se řadí vedle sebe do řádku, ne pod sebe. */
+@media (max-width: 1079px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; align-items: start; }
+  .aside > h2, .aside > .nastaveni { grid-column: 1 / -1; }
+  .aside > .nastaveni { justify-self: start; }
+  .aside .blok { border-top: 0; padding-top: 0; }
+}
+@media (min-width: 960px) and (max-width: 1079px) {
+  .aside { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 @media (max-width: 720px) {
+  .aside { grid-template-columns: minmax(0, 1fr); }
   .top { padding: 8px 12px; }
   .layout { grid-template-columns: minmax(0, 1fr); padding: 12px; gap: 12px; }
   table.vykaz { min-width: 0; }

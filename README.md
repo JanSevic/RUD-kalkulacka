@@ -64,7 +64,7 @@ Monitor ani e-Sbírka nepovolují čtení z cizí domény (CORS). Prohlížeč p
 
 ## Pohledy webu
 
-- **Přehled** (výchozí): vlevo jen to, co obec ví (školka a škola, výstavba, investiční akce, dotace), vpravo rozpočtový výkaz. Na mobilu jsou tyto vstupy sbalené nad výkazem. Řádky s ▸ se rozbalí do položek, výpočtu a polí k přepsání (dotace jde upravit i u přijatých transferů, akce u kapitálových výdajů); globální volby jsou v Nastavení výpočtu. Na mobilu výkaz ukazuje jeden rok.
+- **Přehled** (výchozí): vlevo jen to, co obec ví (školka a škola, výstavba, investiční akce, dotace), vpravo rozpočtový výkaz. Když se výkaz vedle panelu nevejde v plné šířce (okno užší než 1080 px), panel přejde nad výkaz a jeho bloky se řadí vedle sebe. Na mobilu jsou vstupy sbalené nad výkazem. Řádky s ▸ se rozbalí do položek, výpočtu a polí k přepsání (dotace jde upravit i u přijatých transferů, akce u kapitálových výdajů); globální volby jsou v Nastavení výpočtu. Na mobilu výkaz ukazuje jeden rok.
 - **Vyplnit průvodcem** (volitelné): 5 kroků s živým dopadem, změny se hned propisují.
 - **Zpráva**: dokument pro zastupitelstvo, zaokrouhlený výkaz (Kč / tis. / 100 tis.), vstupy a třídy 3, 4, 6 jde přepsat přímo v textu a tabulce, komentář, tisk.
 - **Export**: výhled pro zastupitelstvo (jeden list, volby jednotek, let, historie, komentáře a zdrojů) nebo pracovní sešit se vzorci.
