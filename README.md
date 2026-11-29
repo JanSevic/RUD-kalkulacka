@@ -8,7 +8,9 @@ Webová kalkulačka, která pro obec připraví podklad pro **střednědobý vý
 
 Obec vyplní jen to, co sama ví (děti ve škole, výstavba, investice). Ostatní údaje se načtou z veřejných zdrojů a u každého je uvedený zdroj a datum.
 
-**Stav:** etapa 1 – plně funkční pro obec **Dřínov** (okres Mělník, kód 534773, IČO 00236802). Kód je obecný, data pro ostatní obce přibudou v etapě 2.
+**Stav:** etapa 2 – všech **6 254 obcí** (výběr obce na úvodní stránce, hledání bez diakritiky, u stejných názvů okres).
+- Dřínov (okres Mělník, kód 534773) je ručně ověřený proti referenčnímu Excelu (etapa 1) a má vlastní výchozí vstupy.
+- Ostatní obce: výchozí vstupy z vyhlášky MF a z Monitoru, podíly skupin daně z nemovitostí odhadem z RÚIAN, místní koeficienty z vyhlášek obce.
 
 ## Rychlý start
 
@@ -27,9 +29,13 @@ data/                    zdrojová data (v gitu) – kurátorovaná + stažená 
   mf-predikce.json       celostátní DPH/DPFO/DPPO (VRP), daň z neočekávaných zisků
   mf-makro.json          inflace, mzdy (makro predikce MF), index cen za květen (ČSÚ)
   vyhlasky/*.json        vyhlášky MF o podílu obcí – všechny obce (e-Sbírka)
-  monitor/<IČO>.json     skutečnost rozpočtu obce po položkách + ukazatele rozvahy
-  obce/<kód>.json        IČO, výchozí vstupy a podíly skupin daně z nemovitostí obce
+  obce/ico.json          číselník: kód obce → IČO a účetní jednotka Monitoru (všechny obce)
+  obce/<kód>.json        volitelně: ručně ověřené výchozí vstupy a podíly DNV (Dřínov)
+  monitor/<IČO>.json     Dřínov: skutečnost z API Monitoru (orákulum a kontrola hromadného zpracování)
   ozv/<IČO>.json         vyhlášky obce o koeficientech DNV (Sbírka předpisů ÚSC) + vyčtené koeficienty
+  dnv/ceny-pudy.json     ceny zemědělské půdy podle k. ú. (vyhláška č. 298/2014 Sb.)
+  dnv/odhad.json         odhad daně z nemovitostí po skupinách z RÚIAN (pro podíly skupin)
+.tmp/monitor/<IČO>.json  Monitor pro všechny obce z extraktů – necommituje se, vzniká při buildu
 scripts/                 stahování dat (šetrné, s mezipamětí) a sestavení public/data
 src/core/                výpočetní jádro – čisté funkce bez DOM, sdílí ho web i export
   rud.ts                 sdílené daně, procento obce, kalibrace
@@ -54,10 +60,13 @@ Monitor ani e-Sbírka nepovolují čtení z cizí domény (CORS). Prohlížeč p
   - Zvýšení +10 dětí a žáků (NV 427/2025 § 2) končí vyhláškou 2026.
 - **Daň z nemovitých věcí:** výnos výchozího roku × změna místních koeficientů (vyhláška obce) a inflačního koeficientu po skupinách + nové domy.
   - Inflační koeficient (§ 11f zákona 338/1992) = index cen za květen předchozího roku / květen 2023, zaokrouhlený dolů na 0,1. Zemědělské pozemky mají vždy 1,0.
+  - Podíly skupin (obce bez ruční konfigurace): z RÚIAN – stavby podle způsobu využití, zastavěné plochy a podlaží, parcely podle druhu a výměry, sazby § 6 a § 11. Zemědělské pozemky (orná, zahrady, sady, TTP) se spočtou přesně (výměra × cena k. ú. × sazba) a ukotví ke skutečnému výnosu 1511; zbytek výnosu se rozdělí podle odhadu. RÚIAN nezná vlastníky (osvobození) ani zpevněné plochy, proto jsou podíly ostatních skupin orientační.
+  - Koeficient velikosti obce: podle počtu obyvatel, statutární a lázeňská města 3,5, Praha 4,5 (§ 11 odst. 4); zvýšení vyhláškou obce (§ 11 odst. 5) se čte z vyhlášek.
 - **Výdaje:** skutečnost posledního roku bez jednorázových výkyvů.
   - Platy (seskupení 50) rostou s průměrnou mzdou, ostatní s CPI (predikce MF).
   - Za horizontem predikce: 2 % (cíl ČNB) + reálný růst mezd.
 - **Jednorázový výkyv:** poslední rok je víc než 1,5× nad mediánem předchozích let, rozdíl přesahuje max(100 tis. Kč; 1 % příjmů/výdajů) a letošní schválený rozpočet ani čerpání ho nepotvrzují.
+- **Stav účtů a dluh (rozvaha):** stav = účty 231, 236, 241, 244, 261, 262 a 068 (bez příspěvkových organizací), dluh = 281, 282, 283, 289, 322, 326, 451, 452, 453, 456, 459 – shodné s ukazateli Monitoru.
 - **Splátky úvěrů:** vyšší z mediánu splátek za poslední 3 roky a 5 % dluhu na začátku roku. Po horizontu se ukáže zbytek dluhu a rok splacení (§ 3 odst. 2 zákona 250/2000).
 - **Výkaz:** členění podle vyhlášky č. 412/2021 Sb., o rozpočtové skladbě (třídy 1–6 a 8). Změna stavu prostředků na účtech (8115) je vyrovnávací položka: přebytek se uloží na účet, schodek se kryje ze zůstatku nejvýš do jeho výše. Rozdíl (příjmy − výdaje + financování) je proto 0; záporný jen tehdy, když prostředky na účtech nestačí. 8115 lze po letech přepsat.
 - **Investiční akce a dotace:** dva samostatné seznamy. Akce je kapitálový výdaj (třída 6) v roce výdaje, dotace je přijatý transfer (třída 4) v roce, kdy přijde na účet – často až po akci. Investice se neodhadují.
@@ -82,7 +91,10 @@ Každý krok končí `npm test` a kontrolou rozdílů v PR (`git diff data/`).
 | **duben, srpen** | predikce daní MF (VRP, Tabulka II Příjmy) | 1. Přepište `data/mf-predikce.json`: hotovostní metodika, mld. Kč na 1 desetinné místo, včetně stavu (skut/predikce/vyhled) a odkazu na zdroj.<br>2. Zkontrolujte daň z neočekávaných zisků (`windfall`). |
 | **leden, duben, srpen, listopad** | makro predikce MF | Do `data/mf-makro.json` opište růst CPI (tab. 3.2.1) a průměrné nominální mzdy (tab. 3.3.1). |
 | **červen–červenec** | index cen za květen (inflační koeficient DNV) | Spusťte `npm run data:cpi`. Pokud MF vyhlásí sdělením nový inflační koeficient, zapište ho do `zakon.json → dnv.inflacniKoef.znamy`. |
-| **měsíčně / čtvrtletně** | Monitor (skutečnost obce) | `npm run data:monitor -- <IČO>`, případně `--all` (etapa 2). Skript navazuje po přerušení (hotové obce za posledních 20 dní přeskočí) a stahuje 1 požadavek za ~0,7 s. |
+| **při každém nasazení a týdně (automaticky)** | Monitor – všechny obce | `npm run data:monitor-hromadne` stáhne otevřené extrakty FIN 2-12 M a rozvahu (~250 MB, mezipaměť) a za minutu připraví data všech obcí do `.tmp/monitor`. Konsolidace a ukazatele jsou ověřené proti API Monitoru (`-- --overit` porovná s `data/monitor/`). Jednotlivě z API: `npm run data:monitor -- <IČO>`. |
+| **měsíčně (automaticky, PR)** | číselník obcí, vyhlášky obcí o DNV | Workflow „Aktualizace dat“: `npm run data:ciselnik` a `npm run data:ozv -- --all` (navazuje, obce starší než 30 dní, ~7 h celkem, rozloženo do více běhů). |
+| **čtvrtletně (automaticky, PR)** | podíly skupin DNV | `npm run data:ruian-dnv` – RÚIAN po obcích (~1,5 GB, ~2 h, soubory se průběžně mažou). |
+| **leden (automaticky, PR)** | ceny zemědělské půdy | `npm run data:ceny-pudy` – vyhláška č. 298/2014 Sb. v aktuálním znění. |
 | **průběžně (vyhláška obce účinná od 1. 1.)** | místní koeficienty DNV | `npm run data:ozv -- <IČO>` (PDF potřebuje `pdftotext` z balíku poppler-utils). Skript najde obec ve Sbírce právních předpisů ÚSC podle IČO, vybere vyhlášky o dani z nemovitých věcí, přečte jejich text a vyčte koeficient velikosti obce (§ 11 odst. 5), koeficient pro obec a koeficienty skupin (§ 10a, § 5a), včetně toho, kterou dřívější vyhlášku ruší. Co nerozpozná, vypíše jako varování. Výsledek je v `data/ozv/<IČO>.json` i s textem vyhlášky ke kontrole. |
 | **změna zákona** | podíl obcí, váhy, sazby DNV | Upravte `data/zakon.json` (podíl obcí po letech, váhy, postupné přechody, sazby, `indexZmenyZakona`). Přidejte test a doplňte zdroj. |
 
@@ -96,6 +108,7 @@ Všechny požadavky jdou přes `scripts/http.ts`, které zajišťuje šetrné te
 - `tests/rud.test.ts` – **orákulum**: Dřínov, scénář MF, 15 dětí v MŠ, domy 0/2/5/6 → sdílené daně 2026–2030 = 10 678 961 / 10 762 622 / 11 549 818 / 12 546 375 / 13 689 445 Kč.
   - Největší odchylka od referenčního Excelu je 0,00006 Kč; se skutečností přímo z Monitoru 0,04 Kč.
   - Model procenta 2026 = 0,0030653 %, kalibrace 0,995884, poměry 0,9901 / 0,9986 / 0,9995 / 0,9953.
+- `tests/hromadne.test.ts` – vzorec § 4 odst. 2 dává sloupec 9 vyhlášky 145/2026 u všech 6 250 obcí (kromě 4 velkých měst se zvláštním režimem) s přesností zaokrouhlení. Zpětný test: rok 2025 z let 2022–2024 na 50 obcích 16–108 tis. obyvatel. Na všech obcích: medián chyby 0,29 %, 90 % obcí do 0,45 %, 99 % do 0,75 %.
 - `tests/rozpocet.test.ts` – třídy 1–6 z položek Monitoru = souhrnné ukazatele MF. Příjmy 2025 = 34 054 698,29 Kč, bilance 2025 vychází na nulu.
 - `tests/ozv.test.ts` – koeficienty vyčtené z vyhlášek Dřínova 2/2024 a 2/2026 = list DNV_detail referenčního Excelu (všech 18 skupin).
 - `tests/dnv.test.ts` – režim „jako Excel“ dává hodnoty referenčního Excelu ±1 Kč; dále inflační koeficient a dolní odhad.
