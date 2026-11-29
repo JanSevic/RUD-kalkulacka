@@ -1,0 +1,46 @@
+import type { ObecData, Vstupy } from './types';
+
+export const HORIZONT_MIN = 2028;
+export const HORIZONT_MAX = 2032;
+
+/**
+ * Výchozí počet dětí v MŠ odvozený z přepočteného počtu ve vyhlášce (obec s MŠ a bez ZŠ):
+ * (Ž − 10) / 1,2 při zvýšení +10, jinak Ž / 1,2. Obec ho může přepsat.
+ */
+export function odhadDetiMS(zaci: number): number {
+  if (zaci <= 0) return 0;
+  const bez = zaci > 10 && zaci <= 610 ? zaci - 10 : zaci;
+  return Math.round(bez / 1.2);
+}
+
+export function vychoziVstupy(obec: ObecData): Vstupy {
+  const base = obec.vyhlasky[obec.vychoziVyhlaska.rok].obec;
+  const v: Vstupy = {
+    horizont: 2030,
+    scenar: 'MF',
+    kalibrace: true,
+    kalibraceRoky: null,
+    prepocetSumyZaku: false,
+    detiMS: odhadDetiMS(base.zaci),
+    zaciZS: 0,
+    detiMSRoky: {},
+    zaciZSRoky: {},
+    domyDokoncene: {},
+    obyvatelNaDum: 3,
+    dnvInflacniKoef: true,
+    dnvDolniOdhad: false,
+    dnvKoef: {},
+    dnvDum: {},
+    bezJednorazovych: true,
+    jednorazoveVypnute: [],
+    prijmyPrepis: {},
+    bezneZmeny: {},
+    beznePrepis: {},
+    kapitalove: {},
+    splatkyPrepis: {},
+    noveUvery: {},
+    zapojeniZustatku: {},
+    schvalenyRozpocet: {},
+  };
+  return { ...v, ...(obec.vychoziVstupy ?? {}) };
+}

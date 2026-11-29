@@ -1,0 +1,39 @@
+{
+  "zdroj": [
+    {
+      "nazev": "MF ČR – Makroekonomická predikce, listopad 2026 (tab. 3.2.1 Ceny, tab. 3.3.1 Trh práce; 2028–2029 výhled)",
+      "url": "https://mf.gov.cz/assets/attachments/2026-11-06_Makroekonomicka-predikce-listopad-2026_v-2026-11-13.pdf",
+      "datum": "2026-11-06"
+    }
+  ],
+  "cpi": {
+    "2023": 0.107,
+    "2024": 0.024,
+    "2025": 0.025,
+    "2026": 0.021,
+    "2027": 0.031,
+    "2028": 0.024,
+    "2029": 0.023
+  },
+  "mzdy": {
+    "2023": 0.072,
+    "2024": 0.066,
+    "2025": 0.066,
+    "2026": 0.064,
+    "2027": 0.063,
+    "2028": 0.054,
+    "2029": 0.047
+  },
+  "cpiZaHorizontem": 0.02,
+  "cpiKveten": {
+    "2023": 95.2,
+    "2024": 97.6,
+    "2025": 99.9,
+    "2026": 102
+  },
+  "cpiKvetenZdroj": {
+    "nazev": "ČSÚ, Index spotřebitelských cen (WCEN01), bazický index průměr 2025 = 100, květen",
+    "url": "https://data.csu.gov.cz/opendata/sady/WCEN01/distribuce/csv",
+    "datum": "2026-11-29"
+  }
+}

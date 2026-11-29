@@ -1,0 +1,11 @@
+{
+  "popis": "Vyhlášky MF o procentním podílu obcí na daních. rokPrijmu = rok, jehož celoroční příjem vyhláška určuje (zářijová vyhláška se uplatní zpětně od 1. 1.). Novou zářijovou vyhlášku přidejte na konec a spusťte npm run data:vyhlasky.",
+  "vyhlasky": [
+    { "cislo": "249/2022", "eli": "/sb/2022/249/2022-09-01", "rokPrijmu": 2022 },
+    { "cislo": "264/2023", "eli": "/sb/2023/264/2023-09-01", "rokPrijmu": 2023 },
+    { "cislo": "250/2024", "eli": "/sb/2024/250/2024-09-01", "rokPrijmu": 2024 },
+    { "cislo": "301/2025", "eli": "/sb/2025/301/2025-09-01", "rokPrijmu": 2025 },
+    { "cislo": "511/2025", "eli": "/sb/2025/511/2026-01-01", "rokPrijmu": null, "poznamka": "Platila 1. 1.–31. 8. 2026, nahrazena zářijovou 145/2026 (zpětně od 1. 1.). Jen pro informaci." },
+    { "cislo": "145/2026", "eli": "/sb/2026/145", "rokPrijmu": 2026 }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "kod": "534773",
+  "ico": "00236802",
+  "poznamka": "Dřínov (okres Mělník). Výchozí vstupy a podrobná data daně z nemovitých věcí převzaty z referenčního modelu kalkulacka_RUD.xlsx (v0.5, 29. 11. 2026).",
+  "vychoziVstupy": {
+    "detiMS": 15,
+    "zaciZS": 0,
+    "domyDokoncene": { "2027": 2, "2028": 5, "2029": 6, "2030": 4 },
+    "obyvatelNaDum": 3
+  },
+  "dnv": {
+    "zdroj": [
+      { "nazev": "Podíly skupin: odhad z RÚIAN (31. 10. 2026) a místní znalosti; odhad dává 1 520 884 Kč = 96 % skutečnosti 2025 (list DNV_detail referenčního Excelu)", "datum": "2026-10-31" },
+      { "nazev": "Místní koeficienty 2025–2026: OZV Dřínov č. 2/2024; od 2027: OZV č. 2/2026 (převzato z referenčního Excelu, neověřeno ve Sbírce právních předpisů ÚSC)", "url": "https://sbirkapp.gov.cz/", "datum": "2026-11-29" },
+      { "nazev": "Cena zemědělské půdy k. ú. Dřínov (633089): 7,59 Kč/m² – vyhláška č. 298/2014 Sb.", "url": "https://e-sbirka.gov.cz/sb/2014/298", "datum": "2026-01-01" }
+    ],
+    "vychoziRok": 2025,
+    "skupiny": [
+      { "id": "st_a", "druh": "stavba", "zemedelsky": false, "nazev": "a) obytné budovy", "podil": 0.2737, "koefVychozi": 3.0, "koef": { "2026": 3.0, "2027": 3.5 }, "poznamka": "195 RD 23 658 m² + 2 bytové domy a 1 objekt k bydlení 561 m²; 3,50 Kč + 1,40 Kč za další podlaží; × 1,4." },
+      { "id": "st_b", "druh": "stavba", "zemedelsky": false, "nazev": "b) rekreační budovy", "podil": 0, "koefVychozi": 4.5, "koef": { "2026": 4.5, "2027": 5.0 }, "poznamka": "V obci žádná stavba s č. e." },
+      { "id": "st_c", "druh": "stavba", "zemedelsky": false, "nazev": "c) garáže", "podil": 0.0204, "koefVychozi": 4.5, "koef": { "2026": 4.5, "2027": 5.0 }, "poznamka": "~20 samostatných garáží ~480 m² × 14,50 Kč." },
+      { "id": "st_d", "druh": "stavba", "zemedelsky": false, "nazev": "d) podnikání – zemědělská prvovýroba, lesnictví, vodní hospodářství", "podil": 0.0544, "koefVychozi": 4.5, "koef": { "2026": 4.5, "2027": 5.0 }, "poznamka": "Zemědělské stavby ~5 250 m² × 3,50 Kč." },
+      { "id": "st_e", "druh": "stavba", "zemedelsky": false, "nazev": "e) podnikání – průmysl, stavebnictví, doprava, energetika", "podil": 0.1111, "koefVychozi": 4.5, "koef": { "2026": 4.5, "2027": 5.0 }, "poznamka": "~2 090 m² × 18 Kč." },
+      { "id": "st_f", "druh": "stavba", "zemedelsky": false, "nazev": "f) podnikání – ostatní druhy", "podil": 0.0093, "koefVychozi": 4.5, "koef": { "2026": 4.5, "2027": 5.0 }, "poznamka": "174 m² × 18 Kč." },
+      { "id": "st_g", "druh": "stavba", "zemedelsky": false, "nazev": "g) ostatní zdanitelné stavby", "podil": 0.052, "koefVychozi": 3.0, "koef": { "2026": 3.0, "2027": 5.0 }, "poznamka": "~2 400 m² × 11 Kč." },
+      { "id": "st_h", "druh": "stavba", "zemedelsky": false, "nazev": "h) ostatní zdanitelné jednotky", "podil": 0, "koefVychozi": 3.0, "koef": { "2026": 3.0, "2027": 3.5 }, "poznamka": "Jednotky v katastru nezapsány." },
+      { "id": "po_a", "druh": "pozemek", "zemedelsky": true, "nazev": "a) vybrané zemědělské pozemky (orná, zahrady, sady)", "podil": 0.2456, "koefVychozi": 1.0, "koef": { "2026": 1.0, "2027": 1.0 }, "poznamka": "365 ha × 7,59 Kč/m² × 1,35 %." },
+      { "id": "po_b", "druh": "pozemek", "zemedelsky": true, "nazev": "b) trvalé travní porosty", "podil": 0.0093, "koefVychozi": 1.0, "koef": { "2026": 1.0, "2027": 1.0 }, "poznamka": "41,6 ha × 7,59 Kč/m² × 0,45 %." },
+      { "id": "po_c", "druh": "pozemek", "zemedelsky": false, "nazev": "c) lesní pozemky", "podil": 0.0044, "koefVychozi": 3.0, "koef": { "2026": 3.0, "2027": 1.0 }, "poznamka": "13,0 ha × 3,80 Kč/m² × 0,45 %." },
+      { "id": "po_d", "druh": "pozemek", "zemedelsky": false, "nazev": "d) zemědělské zpevněné plochy", "podil": 0.0401, "koefVychozi": 3.0, "koef": { "2026": 3.0, "2027": 1.0 }, "poznamka": "~11 300 m² × 1,80 Kč." },
+      { "id": "po_e", "druh": "pozemek", "zemedelsky": false, "nazev": "e) ostatní zpevněné plochy", "podil": 0.1126, "koefVychozi": 3.0, "koef": { "2026": 3.0, "2027": 1.0 }, "poznamka": "~6 340 m² × 9 Kč." },
+      { "id": "po_f", "druh": "pozemek", "zemedelsky": false, "nazev": "f) stavební pozemky", "podil": 0, "koefVychozi": 3.0, "koef": { "2026": 3.0, "2027": 1.0 }, "poznamka": "0 – nová lokalita po vydání stavebního povolení (3,50 Kč/m²)." },
+      { "id": "po_g", "druh": "pozemek", "zemedelsky": false, "nazev": "g) nevyužitelné ostatní plochy (vč. zeleně)", "podil": 0.0018, "koefVychozi": 1.0, "koef": { "2026": 1.0, "2027": 1.0 }, "poznamka": "~3,5 ha × 0,08 Kč." },
+      { "id": "po_h", "druh": "pozemek", "zemedelsky": false, "nazev": "h) jiné plochy", "podil": 0, "koefVychozi": 3.0, "koef": { "2026": 3.0, "2027": 1.0 }, "poznamka": "Zahrnuto v řádku i)." },
+      { "id": "po_i", "druh": "pozemek", "zemedelsky": false, "nazev": "i) vybrané ostatní plochy", "podil": 0.0239, "koefVychozi": 3.0, "koef": { "2026": 3.0, "2027": 1.0 }, "poznamka": "Nezpevněné manipulační plochy × 0,35 Kč." },
+      { "id": "po_j", "druh": "pozemek", "zemedelsky": false, "nazev": "j) zastavěné plochy a nádvoří", "podil": 0.0414, "koefVychozi": 3.0, "koef": { "2026": 3.0, "2027": 1.0 }, "poznamka": "Nádvoří ~60 000 m² × 0,35 Kč." }
+    ],
+    "dum": {
+      "zastavenaPlocha": 130,
+      "dalsichPodlazi": 0,
+      "koefVelikosti": 1.4,
+      "zahrada": 600,
+      "cenaPudy": 7.59,
+      "skupinaStavby": "st_a",
+      "skupinaZahrady": "po_a"
+    }
+  }
+}

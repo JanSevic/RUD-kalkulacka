@@ -1,0 +1,22 @@
+{
+  "zdroj": [
+    { "nazev": "MF ČR – podklady pro Výbor pro rozpočtové prognózy, Tabulka II Příjmy (srpen 2026), hotovostní metodika", "url": "https://mf.gov.cz/assets/attachments/2026-08-21_VRP-Tabulka-II-Prijmy.pdf", "datum": "2026-08-21" },
+    { "nazev": "MF ČR – podklady pro Výbor pro rozpočtové prognózy, Tabulka Příjmy (duben 2024) – skutečnost 2022–2023", "url": "https://mf.gov.cz/assets/attachments/2024-04-16_VRP-Tabulka-Prijmy.pdf", "datum": "2024-04-16" }
+  ],
+  "poznamka": "Hodnoty v mld. Kč na 1 desetinné místo, jak je MF publikuje v PDF. DPPO je bez daně placené obcemi a kraji a včetně daně z neočekávaných zisků. Rok za horizontem predikce = tempo posledního roku.",
+  "roky": {
+    "2022": { "dph": 536.2, "dpfo": 195.5, "dppo": 235.3, "stav": "skut" },
+    "2023": { "dph": 567.2, "dpfo": 235.3, "dppo": 352.4, "stav": "skut" },
+    "2024": { "dph": 584.1, "dpfo": 263.1, "dppo": 329.1, "stav": "skut" },
+    "2025": { "dph": 623.1, "dpfo": 290.1, "dppo": 371.4, "stav": "skut" },
+    "2026": { "dph": 665.5, "dpfo": 322.9, "dppo": 361.1, "stav": "predikce" },
+    "2027": { "dph": 702.8, "dpfo": 345.1, "dppo": 354.9, "stav": "predikce" },
+    "2028": { "dph": 737.9, "dpfo": 369.1, "dppo": 383.1, "stav": "vyhled" },
+    "2029": { "dph": 769.9, "dpfo": 395.1, "dppo": 413.6, "stav": "vyhled" }
+  },
+  "windfall": { "2022": 0, "2023": 39.1, "2024": 36.7, "2025": 38.4, "2026": 6.0, "2027": 0, "2028": 0, "2029": 0 },
+  "windfallZdroj": {
+    "nazev": "MF ČR (zadání): 2023 39,1; 2024 36,7; 2025 38,4 mld. Kč; 2026 odhad 6,0 mld. Kč (leden–říjen 5,5 mld., vyrovnání za 2025). Daň skončila rokem 2025. Strojově neověřeno.",
+    "datum": "2026-11-29"
+  }
+}

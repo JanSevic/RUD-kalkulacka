@@ -1,0 +1,30 @@
+{
+  "name": "rud-kalkulacka",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Kalkulačka daňových příjmů obce (RUD) pro střednědobý výhled rozpočtu",
+  "scripts": {
+    "data:build": "tsx scripts/build-data.ts",
+    "data:vyhlasky": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-vyhlaska.ts",
+    "data:monitor": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-monitor.ts",
+    "data:cpi": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-cpi.ts",
+    "dev": "npm run data:build && vite",
+    "build": "npm run data:build && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:export": "vitest run tests/export-libreoffice.test.ts"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "preact": "^11.2.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

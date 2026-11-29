@@ -1,0 +1,217 @@
+// Datový model kalkulačky. Sdílí ho datové skripty, výpočetní jádro, UI i export do Excelu.
+
+/** Odkaz na zdroj automaticky načteného údaje (zobrazuje se u každé hodnoty). */
+export interface Zdroj {
+  nazev: string;
+  url?: string;
+  datum: string; // ISO datum vydání / stažení
+}
+
+// ---------------------------------------------------------------- vyhláška MF
+export interface VyhlaskaObec {
+  kod: string;
+  nazev: string;
+  okres: string;
+  kraj: string;
+  obyv: number; // sl. 5 – obyvatelé k 1. 1.
+  vymera: number; // sl. 6 – ha
+  zaci: number; // sl. 7 – přepočtený počet dětí a žáků (k 30. 9. předchozího roku)
+  koefPP: number | null; // sl. 8 – koeficient postupných přechodů (Praha, Brno, Ostrava, Plzeň: zvláštní režim)
+  p9: number; // sl. 9 – procentní podíl obce v % (např. 0,003065)
+  zam: number; // sl. 10 – zaměstnanci
+  p11: number; // sl. 11 – procentní podíl dle zaměstnanců v %
+}
+
+export interface Vyhlaska {
+  cislo: string;
+  citace: string;
+  url: string;
+  ucinnostOd: string;
+  ucinnostDo: string | null;
+  rokPrijmu: number | null;
+  poznamka: string | null;
+  stazeno: string;
+  cpo: number | null; // celkové procento ostatních obcí jako podíl (0,527896)
+  sumPPostatni: number | null; // součet násobků postupných přechodů ostatních obcí
+  uhrn: { obyv: number; vymera: number; zaci: number; p9: number; zam: number; p11: number };
+  pocetObci: number;
+  obce: VyhlaskaObec[];
+}
+
+// ---------------------------------------------------------------- zákon a MF
+export interface Zakon {
+  zdroj: Zdroj[];
+  /** Podíl obcí na sdílených daních (§ 4 odst. 1 zákona 243/2000) podle roku. */
+  podilObci: Record<string, number>;
+  /** Podíl obcí na DPFO ze závislé činnosti dělený podle zaměstnanců (§ 4 odst. 1 písm. h). */
+  podilZamestnanci: number;
+  /** Váhy kritérií rozdělení (§ 4 odst. 2), platné od roku. */
+  vahy: { od: number; vymera: number; obyvatele: number; zaci: number; prechody: number };
+  /** Příloha č. 2 zákona – postupné přechody: hranice (nad), koeficient, násobek na hranici. */
+  prechody: { nad: number; koef: number; zaklad: number }[];
+  /** NV č. 427/2025 Sb. */
+  zaci: {
+    koefMS: number;
+    koefZS: number;
+    zvyseni: number;
+    hraniceZvyseni: number;
+    posledniVyhlaskaSeZvysenim: number; // poslední rok příjmu, jehož vyhláška zvýšení +10 počítá
+  };
+  /** Podíl DPFO ze závislé činnosti na DPFO celkem (odhad; jen pro složku 1,5 %). */
+  podilZavisleCinnosti: number;
+  /** Konzervativní scénář: snížení meziročního růstu celostátních daní. */
+  konzervativniSnizeni: number;
+  dnv: DnvZakon;
+}
+
+export interface DnvZakon {
+  sazbaObytnyDum: number; // § 11 odst. 1 písm. a) Kč/m²
+  sazbaDalsiPodlazi: number; // § 11 odst. 2 Kč/m²
+  sazbaVybraneZemedelske: number; // § 6 odst. 1 písm. a) – podíl z ceny
+  koefVelikosti: { doObyv: number | null; koef: number }[]; // § 11 odst. 4 / § 6 odst. 3
+  /** Inflační koeficient (§ 11f): známé (vyhlášené) hodnoty podle roku; další se počítají z CPI za květen. */
+  inflacniKoef: { znamy: Record<string, number> };
+  /** Index změny zákona proti výchozímu roku (1,00 = beze změny), podle roku. */
+  indexZmenyZakona: Record<string, number>;
+}
+
+export interface MfPredikce {
+  zdroj: Zdroj[];
+  /** mld. Kč, hotovostní metodika. stav: skut | predikce | vyhled */
+  roky: Record<string, { dph: number; dpfo: number; dppo: number; stav: string }>;
+  /** Daň z neočekávaných zisků obsažená v DPPO (celá státu), mld. Kč. */
+  windfall: Record<string, number>;
+  windfallZdroj: Zdroj;
+}
+
+export interface MfMakro {
+  zdroj: Zdroj[];
+  /** Meziroční růst průměrného indexu spotřebitelských cen, podíl (0,021). */
+  cpi: Record<string, number>;
+  /** Meziroční růst průměrné nominální hrubé mzdy, podíl. */
+  mzdy: Record<string, number>;
+  /** Za horizontem predikce: inflační cíl ČNB. */
+  cpiZaHorizontem: number;
+  /** Index spotřebitelských cen za květen (ČSÚ, průměr 2025 = 100) – pro inflační koeficient DNV. */
+  cpiKveten: Record<string, number>;
+  cpiKvetenZdroj: Zdroj;
+}
+
+// ---------------------------------------------------------------- Monitor
+/** Hodnoty položky: [skutečnost, schválený rozpočet, rozpočet po změnách] v Kč. */
+export type MonitorHodnota = [number, number, number];
+
+export interface MonitorObdobi {
+  p: Record<string, MonitorHodnota>; // příjmy (položky 1xxx–4xxx), konsolidované
+  v: Record<string, MonitorHodnota>; // výdaje (5xxx–6xxx)
+  f: Record<string, MonitorHodnota>; // financování (8xxx), + = zdroj
+  u: Record<string, number>; // ukazatele (dluh, stav_bu_celkem, …)
+}
+
+export interface MonitorObec {
+  ico: string;
+  nazev: string;
+  zdroj: Zdroj;
+  /** Klíč "YYYY-MM" (12 = celý rok). */
+  obdobi: Record<string, MonitorObdobi>;
+}
+
+// ---------------------------------------------------------------- DNV obce
+export interface DnvSkupina {
+  id: string; // např. "st_a", "po_a"
+  nazev: string;
+  druh: 'stavba' | 'pozemek';
+  zemedelsky: boolean; // § 1a písm. n) – inflační koeficient vždy 1,0
+  podil: number; // podíl na dani výchozího roku
+  koefVychozi: number; // místní koeficient ve výchozím roce
+  koef: Record<string, number>; // místní koeficient podle roku (chybějící rok = předchozí)
+  poznamka?: string;
+}
+
+export interface DnvObec {
+  zdroj: Zdroj[];
+  vychoziRok: number; // rok, jehož výnos 1511 je základem
+  skupiny: DnvSkupina[];
+  /** Nový rodinný dům – parametry odhadu daně. */
+  dum: {
+    zastavenaPlocha: number;
+    dalsichPodlazi: number;
+    koefVelikosti: number; // § 11 odst. 4, příp. zvýšený vyhláškou obce (§ 11 odst. 5)
+    zahrada: number; // m²
+    cenaPudy: number; // Kč/m² (vyhláška 298/2014 Sb. pro k. ú.)
+    skupinaStavby: string; // id skupiny, jejíž místní koeficient se použije na stavbu
+    skupinaZahrady: string; // id skupiny pro zahradu
+  };
+}
+
+// ---------------------------------------------------------------- balíček dat obce
+export interface ObecData {
+  kod: string;
+  ico: string;
+  nazev: string;
+  okres: string;
+  kraj: string;
+  /** Vyhlášky (řádek obce) podle roku příjmu. */
+  vyhlasky: Record<string, { cislo: string; url: string; ucinnostOd: string; obec: VyhlaskaObec }>;
+  /** Celostátní údaje výchozí vyhlášky. */
+  vychoziVyhlaska: {
+    rok: number;
+    cislo: string;
+    url: string;
+    cpo: number;
+    sumPPostatni: number;
+    uhrn: Vyhlaska['uhrn'];
+    /** Počet obcí, jejichž přepočtený počet obsahuje zvýšení +10 (pro přepočet ΣŽ). */
+    obciSeZvysenim: number;
+    obciSeZvysenimNejiste: number;
+  };
+  monitor: MonitorObec;
+  dnv: DnvObec | null;
+  /** Výchozí vstupy, které obec dříve zadala (např. z Excelu). */
+  vychoziVstupy?: Partial<Vstupy>;
+}
+
+export interface SpolecnaData {
+  zakon: Zakon;
+  predikce: MfPredikce;
+  makro: MfMakro;
+}
+
+// ---------------------------------------------------------------- vstupy uživatele
+export type RokMapa = Record<string, number | null | undefined>;
+
+export interface Vstupy {
+  /** Poslední rok výhledu (2028–2032). */
+  horizont: number;
+  scenar: 'MF' | 'konzervativni';
+  kalibrace: boolean;
+  /** Roky zahrnuté do kalibrace (výchozí všechny celé roky s daty). */
+  kalibraceRoky: number[] | null;
+  /** Přepočítat celostátní ΣŽ po skončení zvýšení +10 (výchozí od etapy 2 ANO). */
+  prepocetSumyZaku: boolean;
+  /** Děti v MŠ a žáci ZŠ obce k 30. 9. roku předcházejícího výchozí vyhlášce. */
+  detiMS: number;
+  zaciZS: number;
+  /** Výhled dětí/žáků k 30. 9. daného roku (prázdné = jako předchozí rok). */
+  detiMSRoky: RokMapa;
+  zaciZSRoky: RokMapa;
+  /** Dokončené rodinné domy v roce (daní se a obyvatelé se počítají od 1. 1. dalšího roku). */
+  domyDokoncene: RokMapa;
+  obyvatelNaDum: number;
+  /** DNV */
+  dnvInflacniKoef: boolean; // počítat inflační koeficient z predikce CPI
+  dnvDolniOdhad: boolean; // základ snížit podle letošního vývoje (leden–říjen)
+  dnvKoef: Record<string, RokMapa>; // přepsané místní koeficienty skupin
+  dnvDum: Partial<DnvObec['dum']>;
+  /** Rozpočet */
+  bezJednorazovych: boolean;
+  jednorazoveVypnute: string[]; // položky, které uživatel z jednorázových vyřadil
+  prijmyPrepis: Record<string, RokMapa>; // třídy "1o" (ostatní daňové), "2", "3", "4"
+  bezneZmeny: RokMapa; // známé změny běžných výdajů (+/−)
+  beznePrepis: RokMapa; // přepis běžných výdajů celkem
+  kapitalove: RokMapa;
+  splatkyPrepis: RokMapa;
+  noveUvery: RokMapa;
+  zapojeniZustatku: RokMapa;
+  schvalenyRozpocet: Record<string, number | null>; // třída → Kč (první rok výhledu)
+}
