@@ -11,7 +11,7 @@ import { zapisDoUrl, type Pohled } from './stav';
 import { Zprava } from './Zprava';
 
 /** Web autora v patičce. */
-const AUTOR_WEB = 'https://ševic.eu/';
+const AUTOR_WEB = 'https://jansevic.cz/';
 
 export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vstupy>; pohled: Pohled }) {
   const { sp, obec } = props;
@@ -59,8 +59,7 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
 
       <footer class="paticka">
         <p class="autor">
-          <b>Kalkulačka RUD</b> · vytvořil <a href={AUTOR_WEB} target="_blank" rel="noopener">Jan Ševic</a>
-          {' '}· <a href="https://github.com/JanSevic/RUD-kalkulacka" target="_blank" rel="noopener">zdrojový kód</a>
+          <b>Kalkulačka RUD</b> · vytvořil <a href={AUTOR_WEB} target="_blank" rel="noopener">Ing. Jan Ševic</a>
         </p>
         Data: vyhlášky MF (e-Sbírka), predikce MF, Monitor státní pokladny – zdroj dat MF ČR (<a href="https://monitor.statnipokladna.gov.cz/datovy-katalog/licence" target="_blank" rel="noopener">podmínky užití</a>, staženo {datum(obec.monitor.zdroj.datum)}), ČSÚ, Sbírka právních předpisů ÚSC.
         Ministerstvo financí kalkulačku nevydává ani nepodporuje. Výpočet je odhad, nenahrazuje rozpočtovou odpovědnost obce. Členění výkazu podle vyhlášky č. 412/2021 Sb., o rozpočtové skladbě.
