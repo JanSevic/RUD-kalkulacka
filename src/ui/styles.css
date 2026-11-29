@@ -152,6 +152,7 @@ table.vykaz { border-collapse: collapse; width: 100%; min-width: 720px; }
 .zprava-bg { background: var(--surface-2); min-height: calc(100vh - 100px); padding-bottom: 1px; }
 
 footer.paticka { max-width: 1320px; margin: 0 auto; padding: 16px 20px 40px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); }
+footer.paticka .autor { margin: 0 0 8px; font-size: 13px; color: var(--text); }
 
 /* Panel vedle výkazu jen tehdy, když se výkaz vejde v plné šířce (panel 290 + mezera + výkaz 720 + okraje).
    Jinak jde panel nad výkaz a jeho bloky se řadí vedle sebe do řádku, ne pod sebe. */
