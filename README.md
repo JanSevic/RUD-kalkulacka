@@ -57,10 +57,10 @@ Monitor ani e-Sbírka nepovolují čtení z cizí domény (CORS). Prohlížeč p
   - Inflační koeficient (§ 11f zákona 338/1992) = index cen za květen předchozího roku / květen 2023, zaokrouhlený dolů na 0,1. Zemědělské pozemky mají vždy 1,0.
 - **Výchozí bod (třídy 2–6 a ostatní daňové):** očekávaná skutečnost letoška po položkách = skutečnost leden–M (Monitor) + zbytek roku, tj. medián „(celý rok − leden–M) × růst třídy od toho roku“ z předchozích 4 let (medián nepřenese mimořádnost jednoho roku, růst přepočte starší roky na dnešní úroveň). Bez letošních dat poslední celý rok.
   - Zpětný test 2017–2025 (2 086 obcí, data do září): chyba odhadu celého letoška – medián 3,5 % příjmů a běžných výdajů obce (dříve 9,5 %), saldo 8,5 % (dříve 21,5 %); výhled na rozpočtový rok – běžné výdaje 8,8 % (dříve 9,3 %), saldo 22,1 % (dříve 22,8 %).
-- **Výdaje:** výchozí bod bez jednorázových výkyvů.
+- **Výdaje:**
   - Platy (seskupení 50) rostou s průměrnou mzdou, ostatní s CPI (predikce MF).
   - Za horizontem predikce: 2 % (cíl ČNB) + reálný růst mezd.
-- **Jednorázový výkyv:** automaticky jen u kapitálových příjmů (třída 3) a přijatých transferů (třída 4): výchozí bod víc než 1,5× nad mediánem celých let, bez prahu v Kč. U ostatních tříd zpětný test ukázal, že automatické vyřazování výhled zhoršuje (vyřadí i běžné kolísání). Obec může kteroukoli položku ručně označit nebo vyřadit; do výhledu pak jde medián celých let.
+- **Použít medián (mimořádné položky):** automaticky jen u kapitálových příjmů (třída 3) a přijatých transferů (třída 4): výchozí bod víc než 1,5× nad mediánem celých let, bez prahu v Kč. U ostatních tříd zpětný test ukázal, že automatické vyřazování výhled zhoršuje (vyřadí i běžné kolísání). Obec může u kterékoli položky zaškrtnout nebo odškrtnout „použít medián“; do výhledu pak jde medián celých let místo posledního roku.
   - Zpětný test 2017–2024 (výhled na rozpočtový rok, data do září): příjmy 11,3 % (pravidlo pro všechny třídy s prahem 11,8 %, bez prahu 12,8 %), saldo 21,5 % (22,1 %, 22,0 %).
 - **Splátky úvěrů:** vyšší z mediánu splátek za poslední 3 roky a 5 % dluhu na začátku roku. Po horizontu se ukáže zbytek dluhu a rok splacení (§ 3 odst. 2 zákona 250/2000).
 - **Výkaz:** členění podle vyhlášky č. 412/2021 Sb., o rozpočtové skladbě (třídy 1–6 a 8). Změna stavu prostředků na účtech (8115) je vyrovnávací položka: přebytek se uloží na účet, schodek se kryje ze zůstatku nejvýš do jeho výše. Rozdíl (příjmy − výdaje + financování) je proto 0; záporný jen tehdy, když prostředky na účtech nestačí. 8115 lze po letech přepsat.

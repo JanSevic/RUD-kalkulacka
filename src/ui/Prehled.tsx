@@ -192,7 +192,7 @@ export function Prehled(props: Props) {
         <Vstup label="známé změny (+/−)" mapa={v.bezneZmeny} onChange={(m) => set('bezneZmeny', m)} />
         <Vstup label="přepsat celkem" mapa={v.beznePrepis} onChange={(m) => set('beznePrepis', m)} />
         <Polozky {...props} trida="5" Vstup={Vstup} Text={Text} bezPrepisu />
-        <Text>Výchozí bod = {r.rozpocet.letos ? `očekávaná skutečnost ${r.rozpocet.letos.rok} (leden–${r.rozpocet.letos.mesic}. měsíc + obvyklý zbytek roku)` : `skutečnost ${r.rozpocet.posledniRok}`} bez jednorázových výkyvů. Růst mezd a cen podle makroekonomické predikce MF, za jejím horizontem 2 % + reálný růst mezd. Průměrný historický růst: {pct(r.rozpocet.rustHistoricky)} ročně.</Text>
+        <Text>Růst mezd a cen podle predikce MF, za jejím horizontem 2 % + reálný růst mezd. Historicky {pct(r.rozpocet.rustHistoricky)} ročně.</Text>
       </>
     ),
     kapitalove: () => (
@@ -341,7 +341,7 @@ function Polozky(props: Props & { trida: string; Vstup: any; Text: any; bezPrepi
   const hist = Object.keys(r.rozpocet.historieTrid).map(Number).sort();
   const pridane = v.jednorazovePridane ?? [];
   const prepni = (p: (typeof pol)[number], on: boolean) => {
-    // Automaticky rozpoznanou jednorázovou lze vyřadit, kteroukoli jinou ručně označit.
+    // Medián zapnutý automaticky lze vypnout, u kterékoli jiné položky ručně zapnout.
     if (p.jednorazovaAuto) set('jednorazoveVypnute', on ? v.jednorazoveVypnute.filter((k) => k !== p.kod) : [...v.jednorazoveVypnute, p.kod]);
     else set('jednorazovePridane', on ? [...pridane, p.kod] : pridane.filter((k) => k !== p.kod));
   };
@@ -350,14 +350,14 @@ function Polozky(props: Props & { trida: string; Vstup: any; Text: any; bezPrepi
       {!props.bezPrepisu && <Vstup label="přepsat celkem" mapa={v.prijmyPrepis[trida] ?? {}} onChange={(m: RokMapa) => set('prijmyPrepis', { ...v.prijmyPrepis, [trida]: m })} />}
       <Text>
         <details open={OTEVRENE_POLOZKY.has(trida)} onToggle={(e) => { const o = (e.currentTarget as HTMLDetailsElement).open; o ? OTEVRENE_POLOZKY.add(trida) : OTEVRENE_POLOZKY.delete(trida); }}>
-          <summary style="cursor:pointer">Položky ({pol.length}) a jednorázové výkyvy ({pol.filter((p) => p.jednorazova).length})</summary>
+          <summary style="cursor:pointer">Položky ({pol.length}){pol.some((p) => p.jednorazova) ? `, medián u ${pol.filter((p) => p.jednorazova).length}` : ''}</summary>
           <div class="scroll">
             <table class="mini" style="margin-top:6px">
               <thead>
                 <tr>
                   <th>Položka</th>{hist.map((y) => <th key={y}>{y}</th>)}
-                  {L && <><th title={`Skutečnost leden–${L.mesic}. měsíc`}>{L.rok} 1–{L.mesic}</th><th title={`Medián „celý rok − leden–${L.mesic}“ předchozích let`}>zbytek roku</th><th>{L.rok} očekáv.</th></>}
-                  <th>do výhledu</th><th>jednorázová</th>
+                  {L && <><th title={`Skutečnost leden–${L.mesic}. měsíc`}>{L.rok} 1–{L.mesic}</th><th title={`Leden–${L.mesic}. měsíc + obvyklý zbytek roku`}>{L.rok} odhad</th></>}
+                  <th>do výhledu</th><th>použít medián</th>
                 </tr>
               </thead>
               <tbody>
@@ -365,11 +365,10 @@ function Polozky(props: Props & { trida: string; Vstup: any; Text: any; bezPrepi
                   <tr key={p.kod}>
                     <td>{p.kod}<Vysvetlivka kod={p.kod} rs={props.sp.polozky} /></td>
                     {hist.map((y) => <td key={y}>{kc(p.historie[y])}</td>)}
-                    {L && <><td>{kc(p.letosSkutecnost ?? 0)}</td><td>{kc(p.zbytekRoku ?? 0)}</td><td>{kc(p.ocekavano ?? 0)}</td></>}
+                    {L && <><td>{kc(p.letosSkutecnost ?? 0)}</td><td>{kc(p.ocekavano ?? 0)}</td></>}
                     <td>{kc(p.zaklad)}</td>
-                    <td title={p.jednorazovaAuto ? 'rozpoznáno automaticky' : p.oznacena ? 'označeno ručně' : ''}>
-                      <input type="checkbox" aria-label={`Položka ${p.kod} je jednorázová`} checked={p.jednorazova} onChange={(e) => prepni(p, (e.target as HTMLInputElement).checked)} />
-                      {p.jednorazovaAuto && <span class="small muted"> auto</span>}
+                    <td title={p.jednorazovaAuto ? 'zapnuto automaticky' : ''}>
+                      <input type="checkbox" aria-label={`Položka ${p.kod}: použít medián`} checked={p.jednorazova} onChange={(e) => prepni(p, (e.target as HTMLInputElement).checked)} />
                     </td>
                   </tr>
                 ))}
@@ -377,13 +376,8 @@ function Polozky(props: Props & { trida: string; Vstup: any; Text: any; bezPrepi
             </table>
           </div>
           <p class="pozn">
-            {L
-              ? `Výchozí bod = očekávaná skutečnost ${L.rok}: leden–${L.mesic}. měsíc + zbytek roku (medián toho, co na položku přišlo od ${L.mesic + 1}. měsíce do konce roku v letech ${hist[0]}–${hist[hist.length - 1]}). `
-              : `Výchozí bod = skutečnost ${r.rozpocet.posledniRok}. `}
-            {trida === '3' || trida === '4'
-              ? `Jednorázová (auto) = výchozí bod víc než 1,5× nad mediánem let ${hist[0]}–${hist[hist.length - 1]} (prodeje majetku, dotace). `
-              : 'U této třídy se jednorázové výkyvy automaticky neurčují (zpětný test ukázal, že by výhled zhoršily); označit lze ručně. '}
-            Zaškrtnutím lze kteroukoli položku označit, odškrtnutím vyřadit. Do výhledu jde u jednorázové medián celých let.
+            Do výhledu jde {L ? `odhad ${L.rok}` : `rok ${r.rozpocet.posledniRok}`}, se zaškrtnutím medián let {hist[0]}–{hist[hist.length - 1]}.
+            {(trida === '3' || trida === '4') && ' Zaškrtne se samo, když je poslední rok víc než 1,5× nad mediánem.'}
           </p>
         </details>
       </Text>

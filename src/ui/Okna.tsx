@@ -55,7 +55,7 @@ export function Nastaveni(props: { v: Vstupy; set: Nastav; r: Vysledek; zavrit: 
         <p class="pozn" style="margin-top:-8px">Zákon č. 250/2000 Sb., § 3: zpravidla 2 až 5 let po rozpočtovém roce.</p>
         <Check checked={v.kalibrace} onChange={(x) => set('kalibrace', x)}>Zpřesnit sdílené daně podle skutečnosti minulých let (koeficient {num(r.rud.backtest.koeficient, 4)})</Check>
         <Check checked={v.prepocetSumyZaku} onChange={(x) => set('prepocetSumyZaku', x)}>Přepočítat celostátní počet žáků po skončení zvýšení +10 (od vyhlášky 2027)</Check>
-        <Check checked={v.bezJednorazovych} onChange={(x) => set('bezJednorazovych', x)}>Výhled bez jednorázových výkyvů v příjmech a výdajích</Check>
+        <Check checked={v.bezJednorazovych} onChange={(x) => set('bezJednorazovych', x)}>U zaškrtnutých položek použít medián místo posledního roku</Check>
         <Check checked={v.dnvInflacniKoef} onChange={(x) => set('dnvInflacniKoef', x)}>Daň z nemovitých věcí: inflační koeficient podle predikce cen (§ 11f)</Check>
         <p class="pozn">Další přepisy (splátky, změna stavu účtů, třídy příjmů a výdajů, koeficienty daně z nemovitostí) jsou v rozbalených řádcích výkazu.</p>
       </div>

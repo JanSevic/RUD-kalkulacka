@@ -149,7 +149,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     ['t', 'Zářijová vyhláška MF se uplatní zpětně od 1. 1., proto určuje příjem celého roku. Zvýšení +10 dětí (NV 427/2025 § 2) končí vyhláškou 2026.'],
     ['t', 'Daň z nemovitých věcí: výnos výchozího roku × změna místních koeficientů a inflačního koeficientu (§ 11f) po skupinách + nové domy.'],
     ['t', 'Inflační koeficient: index cen za květen předchozího roku / květen 2023, dolů na 0,1; zemědělské pozemky vždy 1,0.'],
-    ['t', 'Ostatní příjmy a výdaje: skutečnost posledního roku bez jednorázových výkyvů; platy rostou s mzdami, ostatní běžné výdaje s inflací.'],
+    ['t', 'Ostatní příjmy a výdaje: hodnota posledního roku, u vybraných položek medián; platy rostou s mzdami, ostatní běžné výdaje s inflací.'],
     ['t', 'Splátky úvěrů: vyšší z mediánu splátek posledních 3 let a 5 % dluhu na začátku roku.'],
     ['t', 'Změna stavu prostředků na účtech (8115) vyrovnává výkaz: přebytek se uloží, schodek se kryje ze zůstatku nejvýš do jeho výše. Rozdíl má být 0.'],
     ['t', '' + POZNAMKA_SKLADBA + ''],
@@ -338,7 +338,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     [22, 'Zpřesnit podle skutečnosti minulých let (list Overeni)', '', ano(v.kalibrace), undefined, 'ANO,NE'],
     [23, 'Přepočítat ΣŽ po skončení zvýšení +10', '', ano(v.prepocetSumyZaku), undefined, 'ANO,NE'],
     [24, 'DNV: inflační koeficient z predikce cen', '', ano(v.dnvInflacniKoef), undefined, 'ANO,NE'],
-    [25, 'Výhled bez jednorázových výkyvů (list Polozky)', '', ano(v.bezJednorazovych), undefined, 'ANO,NE'],
+    [25, 'U zaškrtnutých položek medián (list Polozky)', '', ano(v.bezJednorazovych), undefined, 'ANO,NE'],
     [26, 'DNV: dolní odhad podle letošního vývoje', '', ano(v.dnvDolniOdhad), undefined, 'ANO,NE'],
   ];
   for (const [row, t, u, x, fmt, lst] of vin) {
@@ -653,8 +653,8 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
   const cPla = col(12 + 3 * nh);
   const L = r.rozpocet.letos;
   const wsP = b.sheet(P, { A: 10, B: 8, ...Object.fromEntries(range(3, 12 + 3 * nh).map((i) => [col(i), 12])) });
-  b.put(wsP, 'A1', 'Položky rozpočtu – výchozí bod výhledu a jednorázové výkyvy', { font: fTitle });
-  b.put(wsP, 'A2', `Výchozí bod = očekávaná skutečnost ${L?.rok ?? ''} (leden–M + medián „(celý rok − leden–M) × růst třídy“ předchozích let). Jednorázová (auto, jen třídy 3 a 4) = výchozí bod > 1,5 × medián celých let; nová úroveň trvající od loňska (kromě třídy 4) je trvalá. Sloupec „ručně“: ANO / NE přepíše automatiku.`, { font: fNote });
+  b.put(wsP, 'A1', 'Položky rozpočtu – výchozí bod výhledu', { font: fTitle });
+  b.put(wsP, 'A2', `Výchozí bod = očekávaná skutečnost ${L?.rok ?? ''} (leden–M + medián „(celý rok − leden–M) × růst třídy“ předchozích let). Použít medián: u tříd 3 a 4 automaticky, je-li výchozí bod > 1,5 × medián celých let; sloupec „ručně“ (ANO / NE) automatiku přepíše.`, { font: fNote });
   b.put(wsP, 'A4', `Letos: měsíc`);
   b.dat(wsP, 'C4', L?.mesic ?? null, '0');
   const lastCol = HC(nh - 1);
@@ -665,7 +665,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     ...hist.map((y, i) => [MC(i), `${y} ${mm}`] as [string, string]),
     ...hist.map((y, i) => [DC(i), `${y} zbytek`] as [string, string]),
     [cLet, `${L?.rok ?? ''} ${mm}`], [cZbyt, 'zbytek roku'], [cOS, `${L?.rok ?? ''} očekáv.`], [cSch, `${L?.rok ?? ''} schv.`], [cMed, 'medián let'],
-    [cAuto, 'jednoráz. auto'], [cRuc, 'ručně (ANO/NE)'], [cJed, 'jednorázová'], [cZak, 'do výhledu'], [cPla, 'platy'],
+    [cAuto, 'medián auto'], [cRuc, 'ručně (ANO/NE)'], [cJed, 'použít medián'], [cZak, 'do výhledu'], [cPla, 'platy'],
   ], 'Položka', 'Třída');
   const p0 = hdr + 1;
   const pl = p0 + pol.length - 1;
