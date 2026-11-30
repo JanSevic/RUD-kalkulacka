@@ -6,8 +6,9 @@
 //
 // Šetrnost: 1 požadavek najednou, pauza FETCH_DELAY_MS (výchozí 700 ms), mezipaměť v .tmp/cache,
 // hotové obce se přeskočí (navázání po přerušení), --force stáhne znovu.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fetchJson } from './http.ts';
+import { finm, sady, type Sada } from './monitor-extrakty.ts';
 import type { MonitorHodnota, MonitorObdobi, MonitorObec } from '../src/core/types.ts';
 
 const API = 'https://monitor.statnipokladna.gov.cz/api';
@@ -77,6 +78,30 @@ async function posledniObdobi(ico: string): Promise<[number, number]> {
   throw new Error(`${ico}: Monitor nemá data za posledních 15 měsíců`);
 }
 
+/** Účetní jednotka Monitoru (pro extrakty) podle IČO: data/obce/<kód>.json, případně číselník obcí. */
+function ucjedPro(ico: string): string | null {
+  for (const f of readdirSync('data/obce').filter((x) => /^\d+\.json$/.test(x))) {
+    const c = JSON.parse(readFileSync(`data/obce/${f}`, 'utf8'));
+    if (c.ico === ico && c.ucjed) return c.ucjed;
+  }
+  if (existsSync('data/obce/ico.json')) return JSON.parse(readFileSync('data/obce/ico.json', 'utf8')).obce?.find((o: any) => o.ico === ico)?.ucjed ?? null;
+  return null;
+}
+
+let sadyCache: Sada[] | null = null;
+/**
+ * Záloha, když API období nevrátí celé (u starších měsíců chybí výdaje a financování): otevřený extrakt
+ * FIN 2-12 M se stejnou konsolidací (ověřeno proti API, shoda na haléř). Rozvahu extrakt neřeší.
+ */
+async function zExtraktu(ico: string, r: number, mm: number): Promise<Pick<MonitorObdobi, 'p' | 'v' | 'f'> | null> {
+  const ucjed = ucjedPro(ico);
+  if (!ucjed) return null;
+  sadyCache ??= await sady();
+  const s = sadyCache.find((x) => x.druh === 'FinM' && x.rok === r && x.mesic === mm);
+  if (!s) return null;
+  return (await finm(s, new Map([[ico, ucjed]]))).get(ico) ?? null;
+}
+
 async function obec(ico: string, stare?: MonitorObec): Promise<MonitorObec> {
   const now = new Date();
   const obdobi: Record<string, MonitorObdobi> = {};
@@ -86,35 +111,36 @@ async function obec(ico: string, stare?: MonitorObec): Promise<MonitorObec> {
   const [lr, lm] = await posledniObdobi(ico);
   const periods: [number, number][] = [];
   for (let r = PRVNI_ROK; r <= lr; r++) for (let mm = 1; mm <= (r === lr ? lm : 12); mm++) periods.push([r, mm]);
-  // Období starší než 15 měsíců se už nemění (roční uzávěrka je do jara) – převezmou se z uloženého souboru.
-  const hranice = lr * 12 + lm - 15;
+  // Znovu se stahují jen poslední 4 měsíce a do dubna loňský prosinec (roční uzávěrka); starší
+  // období se převezmou z uloženého souboru.
+  const znovu = (r: number, mm: number) => r * 12 + mm > lr * 12 + lm - 4 || (r === lr - 1 && mm === 12 && lm <= 4);
   for (const [r, mm] of periods) {
     const o = kodObdobi(r, mm);
     const klic = `${r}-${String(mm).padStart(2, '0')}`;
-    if (stare?.obdobi[klic] && r * 12 + mm < hranice) {
+    if (stare?.obdobi[klic] && !znovu(r, mm)) {
       obdobi[klic] = stare.obdobi[klic];
       continue;
     }
-    // Uzavřená období se nemění – mezipaměť na měsíc; poslední období znovu.
-    if (!(r === lr && mm === lm) && !(await existuje(ico, r, mm, 24 * 30))) continue;
-    let p, v, f;
+    let pvf: Pick<MonitorObdobi, 'p' | 'v' | 'f'> | null = null;
     try {
-      p = await druhovy(ico, o, 'p');
-      v = await druhovy(ico, o, 'v');
-      f = await druhovy(ico, o, 'f');
+      if (!(r === lr && mm === lm) && !(await existuje(ico, r, mm, 24 * 30))) throw new Error('období v API není');
+      const p = await druhovy(ico, o, 'p');
+      const v = await druhovy(ico, o, 'v');
+      const f = await druhovy(ico, o, 'f');
+      nazev = p.name;
+      pvf = { p: p.leaves, v: v.leaves, f: f.leaves };
     } catch (e) {
-      // API některá starší období nevrací (chyba 500) – ponechá se uložené období, případně se vynechá.
-      console.warn(`${ico} ${klic}: ${(e as Error).message}`);
-      if (stare?.obdobi[klic]) obdobi[klic] = stare.obdobi[klic];
-      continue;
+      pvf = await zExtraktu(ico, r, mm);
+      console.warn(`${ico} ${klic}: API – ${(e as Error).message}; ${pvf ? 'doplněno z extraktu' : 'vynecháno'}`);
+      if (!pvf && stare?.obdobi[klic]) obdobi[klic] = stare.obdobi[klic];
+      if (!pvf) continue;
     }
     // Rozvaha je čtvrtletní: pro rozpracovaný rok vezmi poslední skončené čtvrtletí.
     const q = Math.floor(mm / 3) * 3;
     const uq = mm === 12 ? o : q ? kodObdobi(r, q) : kodObdobi(r - 1, 12); // leden, únor: loňský prosinec
     const u = await ukazatele(ico, uq);
     if (mm !== 12) u._obdobiUkazatelu = Number(uq);
-    nazev = p.name;
-    obdobi[`${r}-${String(mm).padStart(2, '0')}`] = { p: p.leaves, v: v.leaves, f: f.leaves, u };
+    obdobi[klic] = { ...pvf, u };
   }
   return {
     ico,
