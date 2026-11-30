@@ -63,7 +63,8 @@ Monitor ani e-Sbírka nepovolují čtení z cizí domény (CORS). Prohlížeč p
   - Inflační koeficient (§ 11f zákona 338/1992) = index cen za květen předchozího roku / květen 2023, zaokrouhlený dolů na 0,1. Zemědělské pozemky mají vždy 1,0.
   - Podíly skupin (obce bez ruční konfigurace): z RÚIAN – stavby podle způsobu využití, zastavěné plochy a podlaží, parcely podle druhu a výměry, sazby § 6 a § 11. Zemědělské pozemky (orná, zahrady, sady, TTP) se spočtou přesně (výměra × cena k. ú. × sazba) a ukotví ke skutečnému výnosu 1511; zbytek výnosu se rozdělí podle odhadu. RÚIAN nezná vlastníky (osvobození) ani zpevněné plochy, proto jsou podíly ostatních skupin orientační.
   - Koeficient velikosti obce: podle počtu obyvatel, statutární a lázeňská města 3,5, Praha 4,5 (§ 11 odst. 4); zvýšení vyhláškou obce (§ 11 odst. 5) se čte z vyhlášek.
-- **Výchozí bod (třídy 2–6 a ostatní daňové):** očekávaná skutečnost letoška po položkách = skutečnost leden–M (Monitor) + zbytek roku, tj. medián „celý rok − leden–M“ z předchozích let (medián nepřenese mimořádnost jednoho roku). Bez letošních dat poslední celý rok.
+- **Výchozí bod (třídy 2–6 a ostatní daňové):** očekávaná skutečnost letoška po položkách = skutečnost leden–M (Monitor) + zbytek roku, tj. medián „(celý rok − leden–M) × růst třídy od toho roku“ z předchozích 4 let (medián nepřenese mimořádnost jednoho roku, růst přepočte starší roky na dnešní úroveň). Bez letošních dat poslední celý rok.
+  - Zpětný test 2017–2025 (2 086 obcí, data do září): chyba odhadu celého letoška – medián 3,5 % příjmů a běžných výdajů obce (dříve 9,5 %), saldo 8,5 % (dříve 21,5 %); výhled na rozpočtový rok – běžné výdaje 8,8 % (dříve 9,3 %), saldo 22,1 % (dříve 22,8 %).
 - **Výdaje:** výchozí bod bez jednorázových výkyvů.
   - Platy (seskupení 50) rostou s průměrnou mzdou, ostatní s CPI (predikce MF).
   - Za horizontem predikce: 2 % (cíl ČNB) + reálný růst mezd.

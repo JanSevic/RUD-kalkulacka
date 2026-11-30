@@ -38,24 +38,28 @@ describe('rozpočtový výhled Dřínova', () => {
   const r = vypocet(spolecna, drinov, v);
   const f = r.rozpocet.financovani;
 
-  it('výchozí bod = očekávaná skutečnost 2026: leden–říjen + medián zbytku roku 2022–2025', () => {
+  it('výchozí bod = očekávaná skutečnost 2026: leden–říjen + medián zbytku roku 2022–2025 × růst třídy', () => {
     expect(r.rozpocet.rokZakladu).toBe(2026);
     const p = (k: string) => r.rozpocet.polozky.find((q) => q.kod === k)!;
     // 2119: 0 / 0 / 8 960 / 29 567, letos do října 217 Kč a po říjnu v žádném roce nic nepřišlo.
     expect(p('2119').zbytekRoku).toBe(0);
     expect(p('2119').ocekavano).toBeCloseTo(216.59, 2);
     expect(p('2119').zaklad).toBeCloseTo(216.59, 2);
-    // Zbytek roku = medián (celý rok − leden–říjen) přes 2022–2025.
-    for (const q of r.rozpocet.polozky) {
-      const z = [2022, 2023, 2024, 2025].map((y) => q.historie[y] - q.obdobneLoni[y]).sort((a, b) => a - b);
+    // Zbytek roku = medián (celý rok − leden–říjen) × růst třídy (leden–říjen 2026 / leden–říjen roku y, 0,5–2).
+    const P = r.rozpocet.polozky;
+    const ytd = (t: string, y: number | null) => P.filter((q) => q.trida === t).reduce((a, q) => a + (y == null ? q.letosSkutecnost ?? 0 : q.obdobneLoni[y]), 0);
+    const rust = (t: string, y: number) => (ytd(t, null) > 0 && ytd(t, y) > 0 ? Math.min(2, Math.max(0.5, ytd(t, null) / ytd(t, y))) : 1);
+    expect(rust('5', 2022)).toBeGreaterThan(1); // běžné výdaje od roku 2022 rostly
+    for (const q of P) {
+      const z = [2022, 2023, 2024, 2025].map((y) => (q.historie[y] - q.obdobneLoni[y]) * rust(q.trida, y)).sort((a, b) => a - b);
       expect(q.zbytekRoku).toBeCloseTo((z[1] + z[2]) / 2, 6);
       expect(q.ocekavano).toBeCloseTo((q.letosSkutecnost ?? 0) + q.zbytekRoku!, 6);
     }
   });
 
-  it('jednorázové výkyvy: projektové dotace 4213/4216/4222 ano; nová trvalá úroveň (MŠ 5331, 5163) ne', () => {
+  it('jednorázové výkyvy: dotace 4116/4213/4216/4222 ano; nová trvalá úroveň (MŠ 5331, 5163) ne', () => {
     const j = r.rozpocet.polozky.filter((p) => p.jednorazova).map((p) => p.kod);
-    expect(j.sort()).toEqual(['4213', '4216', '4222']);
+    expect(j.sort()).toEqual(['4116', '4213', '4216', '4222']);
     expect(r.rozpocet.polozky.find((q) => q.kod === '4213')!.zaklad).toBe(0); // do výhledu medián let
   });
 
@@ -87,11 +91,11 @@ describe('rozpočtový výhled Dřínova', () => {
       bu -= b.zmenaStavuUctu;
       expect(b.stavUctu).toBeCloseTo(bu, 6);
     }
-    // 2026: saldo očekávané skutečnosti 5 452 765 − splátka 1 069 340 se uloží (Monitor 1–10/2026: saldo 4,49 mil.).
-    expect(r.bilance[0].zmenaStavuUctu).toBeCloseTo(-4383424, 0);
+    // 2026: saldo očekávané skutečnosti 5 189 412 − splátka 1 069 340 se uloží (Monitor 1–10/2026: saldo 4,49 mil.).
+    expect(r.bilance[0].zmenaStavuUctu).toBeCloseTo(-4120072, 0);
     // Stav účtů obce bez příspěvkových organizací: k 31. 12. 2025 = 1 242 517,93 Kč (231 + 261 z rozvahy).
     expect(f.stavUctuPocatek).toBeCloseTo(1242517.93, 2);
-    expect(r.bilance.at(-1)!.stavUctu).toBeCloseTo(16393445, 0);
+    expect(r.bilance.at(-1)!.stavUctu).toBeCloseTo(13690097, 0);
   });
 
   it('schodek se kryje ze zůstatku jen do jeho výše, zbytek ukáže rozdíl (chybí)', () => {
@@ -105,8 +109,8 @@ describe('rozpočtový výhled Dřínova', () => {
     expect(b27.rozdil).toBeLessThan(0);
     expect(b27.rozdil).toBeCloseTo(b27.saldo - b27.splatky + b27.zmenaStavuUctu, 6);
     expect(s.upozorneni.some((u) => u.text.includes('V roce 2027 chybí'))).toBe(true);
-    // Úvěr 4 mil. schodek pokryje
-    const u = vypocet(spolecna, drinov, { ...v, akce: [{ nazev: 'Chodník', rok: 2027, castka: 12_000_000 }], dotace: [{ nazev: 'Chodník', rok: 2027, castka: 1_000_000 }], noveUvery: { 2027: 4_000_000 } });
+    // Úvěr 5 mil. schodek pokryje
+    const u = vypocet(spolecna, drinov, { ...v, akce: [{ nazev: 'Chodník', rok: 2027, castka: 12_000_000 }], dotace: [{ nazev: 'Chodník', rok: 2027, castka: 1_000_000 }], noveUvery: { 2027: 5_000_000 } });
     expect(u.bilance.find((b) => b.rok === 2027)!.rozdil).toBeCloseTo(0, 6);
   });
 
@@ -118,7 +122,7 @@ describe('rozpočtový výhled Dřínova', () => {
       expect(z.financovani).toBe(z.noveUvery! + z.splatky! + z.zmenaStavuUctu!);
       for (const k of ['trida1', 'bezne', 'splatky'] as const) expect(Math.abs(z[k]! % 100)).toBe(0);
     }
-    expect(zaokrouhlenyVykaz(r.bilance[1], '100tis').zmenaStavuUctu).toBe(-1700); // 2027: 2 700 saldo − 1 000 splátky
+    expect(zaokrouhlenyVykaz(r.bilance[1], '100tis').zmenaStavuUctu).toBe(-1200); // 2027: 2 200 saldo − 1 000 splátky
   });
 
   it('běžné výdaje: platy × růst mezd, ostatní × CPI od výchozího bodu 2026 (predikce MF listopad 2026)', () => {
