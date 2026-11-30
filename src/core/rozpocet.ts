@@ -243,7 +243,7 @@ export function vypocetRozpoctu(args: {
   const splatkyPravidlo: RadekRoky = {};
   const noveUvery: RadekRoky = {};
   const dluhKonec: RadekRoky = {};
-  const stavUctuPocatek = uk.stav_bu_celkem ?? null;
+  const stavUctuPocatek = uk.stav_bu ?? null;
   let dluh = dluhPocatek;
   const pravidlo = (d: number) => Math.min(d, Math.max(medianSplatek, 0.05 * d));
   for (const y of roky) {

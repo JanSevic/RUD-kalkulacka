@@ -56,6 +56,29 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v: Vstupy): Vysledek {
   const rozpocet = vypocetRozpoctu({ monitor: obec.monitor, makro: sp.makro, vstupy: v });
   const upozorneni: Upozorneni[] = [];
 
+  // Rok s výrazně jiným poměrem skutečnost/model (např. platba zaúčtovaná do jiného roku) zkreslí
+  // zpřesňující koeficient. Výpočet ho nevyřazuje sám (průměr jako v Excelu), jen upozorní.
+  if (v.kalibrace) {
+    const bt = rud.backtest.roky.filter((x) => x.zahrnout);
+    const s = bt.map((x) => x.pomer).sort((a, b) => a - b);
+    const med = s.length % 2 ? s[s.length >> 1] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
+    for (const x of bt) {
+      if (s.length >= 3 && Math.abs(x.pomer / med - 1) > 0.05) {
+        upozorneni.push({
+          uroven: 'info',
+          text: `Sdílené daně ${x.rok}: skutečnost je ${(x.pomer * 100).toFixed(1).replace('.', ',')} % modelu, ostatní roky kolem ${(med * 100).toFixed(1).replace('.', ',')} %. Pokud jde o mimořádnost, vynechte rok ze zpřesnění (rozbalte Sdílené daně).`,
+        });
+      }
+    }
+  }
+
+  if (obec.dnv?.varovani?.length) {
+    upozorneni.push({
+      uroven: 'info',
+      text: `Daň z nemovitých věcí: koeficienty z vyhlášky obce ${obec.dnv.varovani.map((x) => x.vyhlaska).join(', ')} se nepodařilo spolehlivě přečíst – zkontrolujte je (rozbalte Daň z nemovitých věcí).`,
+    });
+  }
+
   if (rozpocet.roky[0] !== B) {
     upozorneni.push({ uroven: 'varovani', text: `Poslední celý rok v Monitoru (${rozpocet.posledniRok}) nenavazuje na výchozí vyhlášku (${B}).` });
   }
@@ -156,6 +179,6 @@ export function skutecnostRoku(obec: ObecData, rozpocet: RozpocetVysledek, y: nu
     rok: y, sdilene: h.sdilene, dnv: h['1511'], ostatniDanove: h['1o'], trida1: h['1'] ?? 0, trida2: h['2'] ?? 0, trida3: h['3'] ?? 0,
     trida4: h['4'] ?? 0, prijmy, bezne: h['5'] ?? 0, kapitalove: h['6'] ?? 0, vydaje, saldo: prijmy - vydaje, noveUvery, splatky,
     zmenaStavuUctu: financovani - noveUvery + splatky, zmenaStavuUctuPrepsana: false, financovani, rozdil: prijmy - vydaje + financovani,
-    stavUctu: o?.u?.stav_bu_celkem ?? null, dluh: o?.u?.dluh ?? 0,
+    stavUctu: o?.u?.stav_bu ?? null, dluh: o?.u?.dluh ?? 0,
   };
 }

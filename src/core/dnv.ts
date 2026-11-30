@@ -11,6 +11,13 @@
 import type { DnvObec, MfMakro, MonitorObec, Vstupy, Zakon } from './types';
 import { carry, range } from './util';
 
+/** Koeficient velikosti obce podle zákona (§ 11 odst. 4, § 6 odst. 3), bez zvýšení vyhláškou obce. */
+export function zakonnyKoefVelikosti(zakon: Zakon, kod: string, obyv: number): number {
+  const z = zakon.dnv.koefVelikostiZvlastni?.find((x) => x.kod === kod);
+  if (z) return z.koef;
+  return zakon.dnv.koefVelikosti.find((k) => k.doObyv == null || obyv <= k.doObyv)!.koef;
+}
+
 export interface InflacniRok {
   rok: number;
   kvetenPredchozi: number; // index cen za květen roku t−1 (ČSÚ, 2025 = 100)

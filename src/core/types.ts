@@ -47,6 +47,8 @@ export interface Zakon {
   podilZamestnanci: number;
   /** Váhy kritérií rozdělení (§ 4 odst. 2), platné od roku. */
   vahy: { od: number; vymera: number; obyvatele: number; zaci: number; prechody: number };
+  /** Váhy dřívějších znění pro vyhlášky do roku `doVyhlasky` (výpočet ke staršímu datu). */
+  vahyDrive?: { doVyhlasky: number; vymera: number; obyvatele: number; zaci: number; prechody: number }[];
   /** Příloha č. 2 zákona – postupné přechody: hranice (nad), koeficient, násobek na hranici. */
   prechody: { nad: number; koef: number; zaklad: number }[];
   /** NV č. 427/2025 Sb. */
@@ -56,6 +58,8 @@ export interface Zakon {
     zvyseni: number;
     hraniceZvyseni: number;
     posledniVyhlaskaSeZvysenim: number; // poslední rok příjmu, jehož vyhláška zvýšení +10 počítá
+    /** První rok vyhlášky s přepočteným počtem (koeficienty, +10); dřív prostý počet dětí a žáků. */
+    odVyhlasky?: number;
   };
   /** Podíl DPFO ze závislé činnosti na DPFO celkem (odhad; jen pro složku 1,5 %). */
   podilZavisleCinnosti: number;
@@ -69,6 +73,8 @@ export interface DnvZakon {
   sazbaDalsiPodlazi: number; // § 11 odst. 2 Kč/m²
   sazbaVybraneZemedelske: number; // § 6 odst. 1 písm. a) – podíl z ceny
   koefVelikosti: { doObyv: number | null; koef: number }[]; // § 11 odst. 4 / § 6 odst. 3
+  /** Statutární města a lázeňská města (3,5) a Praha (4,5) bez ohledu na počet obyvatel. */
+  koefVelikostiZvlastni?: { kod: string; nazev: string; koef: number; duvod: string }[];
   /** Inflační koeficient (§ 11f): známé (vyhlášené) hodnoty podle roku; další se počítají z CPI za květen. */
   inflacniKoef: { znamy: Record<string, number> };
   /** Index změny zákona proti výchozímu roku (1,00 = beze změny), podle roku. */
@@ -105,7 +111,7 @@ export interface MonitorObdobi {
   p: Record<string, MonitorHodnota>; // příjmy (položky 1xxx–4xxx), konsolidované
   v: Record<string, MonitorHodnota>; // výdaje (5xxx–6xxx)
   f: Record<string, MonitorHodnota>; // financování (8xxx), + = zdroj
-  u: Record<string, number>; // ukazatele (dluh, stav_bu_celkem, …)
+  u: Record<string, number>; // ukazatele z rozvahy: dluh, stav_bu (bankovní účty, vklady a pokladna obce bez příspěvkových organizací)
 }
 
 export interface MonitorObec {
@@ -130,6 +136,8 @@ export interface DnvSkupina {
 
 export interface DnvObec {
   zdroj: Zdroj[];
+  /** Vyhlášky obce, jejichž koeficienty se nepodařilo spolehlivě přečíst (k ruční kontrole). */
+  varovani?: { vyhlaska: string; url?: string; text: string }[];
   vychoziRok: number; // rok, jehož výnos 1511 je základem
   skupiny: DnvSkupina[];
   /** Nový rodinný dům – parametry odhadu daně. */

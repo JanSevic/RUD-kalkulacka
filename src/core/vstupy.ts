@@ -7,8 +7,9 @@ export const HORIZONT_MAX = 2032;
  * Výchozí počet dětí v MŠ odvozený z přepočteného počtu ve vyhlášce (obec s MŠ a bez ZŠ):
  * (Ž − 10) / 1,2 při zvýšení +10, jinak Ž / 1,2. Obec ho může přepsat.
  */
-export function odhadDetiMS(zaci: number): number {
+export function odhadDetiMS(zaci: number, rokVyhlasky = 2026): number {
   if (zaci <= 0) return 0;
+  if (rokVyhlasky < 2026) return Math.round(zaci); // dřívější znění: prostý počet dětí a žáků
   const bez = zaci > 10 && zaci <= 610 ? zaci - 10 : zaci;
   return Math.round(bez / 1.2);
 }
@@ -20,8 +21,8 @@ export function vychoziVstupy(obec: ObecData): Vstupy {
     scenar: 'MF',
     kalibrace: true,
     kalibraceRoky: null,
-    prepocetSumyZaku: false,
-    detiMS: odhadDetiMS(base.zaci),
+    prepocetSumyZaku: true,
+    detiMS: odhadDetiMS(base.zaci, obec.vychoziVyhlaska.rok),
     zaciZS: 0,
     detiMSRoky: {},
     zaciZSRoky: {},

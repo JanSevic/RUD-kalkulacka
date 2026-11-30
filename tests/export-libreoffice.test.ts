@@ -121,7 +121,8 @@ describe.skipIf(!soffice)('export do Excelu – přepočet v LibreOffice = výpo
   }
 
   it('sešit s uloženými hodnotami: sdílené daně Dřínova 2026–2030 jako v referenčním Excelu', async () => {
-    const v = { ...vychoziVstupy(drinov), domyDokoncene: { 2027: 2, 2028: 5, 2029: 6 } } as Vstupy;
+    // Orákulum referenčního Excelu: konstantní celostátní součet žáků (bez přepočtu po skončení +10).
+    const v = { ...vychoziVstupy(drinov), domyDokoncene: { 2027: 2, 2028: 5, 2029: 6 }, prepocetSumyZaku: false } as Vstupy;
     const r = vypocet(spolecna, drinov, v);
     const { buffer } = await vytvorExcel(spolecna, drinov, v, r);
     const wb = new ExcelJS.Workbook();

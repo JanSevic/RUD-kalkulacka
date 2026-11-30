@@ -93,7 +93,9 @@ describe('rozpočtový výhled Dřínova', () => {
     }
     // 2026: saldo očekávané skutečnosti 5 189 412 − splátka 1 069 340 se uloží (Monitor 1–10/2026: saldo 4,49 mil.).
     expect(r.bilance[0].zmenaStavuUctu).toBeCloseTo(-4120072, 0);
-    expect(r.bilance.at(-1)!.stavUctu).toBeCloseTo(14239307, 0);
+    // Stav účtů obce bez příspěvkových organizací: k 31. 12. 2025 = 1 242 517,93 Kč (231 + 261 z rozvahy).
+    expect(f.stavUctuPocatek).toBeCloseTo(1242517.93, 2);
+    expect(r.bilance.at(-1)!.stavUctu).toBeCloseTo(13689597, 0);
   });
 
   it('schodek se kryje ze zůstatku jen do jeho výše, zbytek ukáže rozdíl (chybí)', () => {
