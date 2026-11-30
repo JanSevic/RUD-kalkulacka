@@ -135,17 +135,20 @@ if (args.includes('--preparsovat')) {
   process.exit(0);
 }
 const vse = args.includes('--all');
+// Hromadné stahování může psát mimo repozitář (OZV_OUT=.tmp/ozv-nove) a výsledek se přenese najednou.
+const OUT = process.env.OZV_OUT ?? 'data/ozv';
 let icos = args.filter((a) => /^\d{8}$/.test(a));
 if (vse) icos = JSON.parse(readFileSync('data/obce/ico.json', 'utf8')).obce.map((o: { ico: string }) => o.ico);
 if (!icos.length) throw new Error('Zadejte IČO obce nebo --all');
-mkdirSync('data/ozv', { recursive: true });
+mkdirSync(OUT, { recursive: true });
 let n = 0;
 let chyb = 0;
 for (const ico of icos) {
   n++;
-  const file = `data/ozv/${ico}.json`;
-  if (vse && existsSync(file)) {
-    const old = JSON.parse(readFileSync(file, 'utf8'));
+  const file = `${OUT}/${ico}.json`;
+  const stary = [file, `data/ozv/${ico}.json`].find((f) => existsSync(f));
+  if (vse && stary) {
+    const old = JSON.parse(readFileSync(stary, 'utf8'));
     if (Date.now() - Date.parse(old.zdroj?.datum ?? 0) < 30 * 864e5) continue;
   }
   let d;
