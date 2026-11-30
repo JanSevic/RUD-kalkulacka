@@ -197,8 +197,11 @@ export function vypocetRud(ctx: RudVstupKontext): RudVysledek {
   const rada = narodniRada(p, E);
   const scen = scenarRada(rada, B, E, v.scenar === 'konzervativni', z.konzervativniSnizeni);
 
+  const odPrepoctu = z.zaci.odVyhlasky ?? 0;
   const soucty = (rokVyhlasky: number): Soucty => {
     let zaci = vv.uhrn.zaci;
+    // Výchozí vyhláška s prostým počtem, rok už s přepočteným: celostátní součet se přepočte poměrem.
+    if (B < odPrepoctu && rokVyhlasky >= odPrepoctu) zaci *= z.zaci.pomerPrepoctu ?? 1;
     if (v.prepocetSumyZaku && rokVyhlasky > z.zaci.posledniVyhlaskaSeZvysenim) zaci -= z.zaci.zvyseni * vv.obciSeZvysenim;
     return { vymera: vv.uhrn.vymera, obyv: vv.uhrn.obyv, zaci, pp: vv.sumPPostatni };
   };

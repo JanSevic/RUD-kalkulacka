@@ -1,7 +1,5 @@
+import { prvniRokVyhledu, rozsahHorizontu } from './roky';
 import type { ObecData, Vstupy } from './types';
-
-export const HORIZONT_MIN = 2028;
-export const HORIZONT_MAX = 2032;
 
 /**
  * Výchozí počet dětí v MŠ odvozený z přepočteného počtu ve vyhlášce (obec s MŠ a bez ZŠ):
@@ -14,10 +12,17 @@ export function odhadDetiMS(zaci: number, rokVyhlasky = 2026): number {
   return Math.round(bez / 1.2);
 }
 
+/** Konec výhledu v povoleném rozsahu (starší sdílený odkaz po roce může mít rok mimo rozsah). */
+export function vRozsahu(obec: ObecData, v: Vstupy): Vstupy {
+  const H = rozsahHorizontu(prvniRokVyhledu(obec));
+  const h = Math.min(H.max, Math.max(H.min, v.horizont));
+  return h === v.horizont ? v : { ...v, horizont: h };
+}
+
 export function vychoziVstupy(obec: ObecData): Vstupy {
   const base = obec.vyhlasky[obec.vychoziVyhlaska.rok].obec;
   const v: Vstupy = {
-    horizont: 2030,
+    horizont: rozsahHorizontu(prvniRokVyhledu(obec)).vychozi,
     scenar: 'MF',
     kalibrace: true,
     kalibraceRoky: null,

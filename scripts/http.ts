@@ -36,7 +36,8 @@ export async function fetchText(url: string, opts: FetchOpts = {}): Promise<stri
     if (wait > 0) await sleep(wait);
     last = Date.now();
     try {
-      const res = await fetch(url, { headers: { 'User-Agent': 'rud-kalkulacka (open-source data job)' } });
+      // Časový limit: Monitor u nezveřejněného období někdy neodpoví vůbec.
+      const res = await fetch(url, { headers: { 'User-Agent': 'rud-kalkulacka (open-source data job)' }, signal: AbortSignal.timeout(60_000) });
       if (res.status === 404) throw Object.assign(new Error(`404 ${url}`), { fatal: true });
       if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`);
       const body = await res.text();

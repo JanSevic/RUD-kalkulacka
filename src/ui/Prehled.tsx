@@ -25,7 +25,8 @@ interface Sloupec { rok: number; hist: boolean; b: BilanceRok }
 // ------------------------------------------------------------------ levý panel: co ví obec
 export function CoVite(props: { obec: ObecData; v: Vstupy; set: Nastav; r: Vysledek; otevriNastaveni?: () => void }) {
   const { v, set, r } = props;
-  const B = r.rud.vychoziRok;
+  const B = r.rud.vychoziRok; // rok výchozí vyhlášky (děti, domy)
+  const P = r.prvniRok; // první rok výhledu
   const uzky = useUzky();
   const obsah = (
     <>
@@ -50,11 +51,11 @@ export function CoVite(props: { obec: ObecData; v: Vstupy; set: Nastav; r: Vysle
       </div>
       <div class="blok">
         <h3>Investiční akce</h3>
-        <SeznamEditor druh="akce" polozky={v.akce} roky={range(B, v.horizont)} onChange={(a) => set('akce', a)} />
+        <SeznamEditor druh="akce" polozky={v.akce} roky={range(P, v.horizont)} onChange={(a) => set('akce', a)} />
       </div>
       <div class="blok">
         <h3>Dotace</h3>
-        <SeznamEditor druh="dotace" polozky={v.dotace} roky={range(B, v.horizont)} onChange={(a) => set('dotace', a)} />
+        <SeznamEditor druh="dotace" polozky={v.dotace} roky={range(P, v.horizont)} onChange={(a) => set('dotace', a)} />
       </div>
       {props.otevriNastaveni && (
         <button type="button" class="btn ghost nastaveni" onClick={props.otevriNastaveni}>⚙ Nastavení výpočtu</button>
@@ -122,9 +123,10 @@ export function SeznamEditor(props: { druh: 'akce' | 'dotace'; polozky: PolozkaS
 // ------------------------------------------------------------------ výkaz
 export function Prehled(props: Props) {
   const { obec, v, set, r } = props;
-  const B = r.rud.vychoziRok;
+  const B = r.rud.vychoziRok; // rok výchozí vyhlášky
+  const P = r.prvniRok; // první rok výhledu
   const uzky = useUzky();
-  const [rokMobil, setRokMobil] = useState(B + 1);
+  const [rokMobil, setRokMobil] = useState(P + 1);
   const [otevrene, setOtevrene] = useState<Set<string>>(new Set());
   const [kontrola, setKontrola] = useState(false);
   const toggle = (k: string) => setOtevrene((s) => { const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n; });
@@ -181,7 +183,7 @@ export function Prehled(props: Props) {
       <>
         <Det label="zadané dotace" f={(s) => (s.hist || v.prijmyPrepis['4']?.[s.rok] != null ? null : soucetRoku(v.dotace, s.rok))} />
         <Det label="ostatní transfery" f={(s) => (s.hist || v.prijmyPrepis['4']?.[s.rok] != null ? null : s.b.trida4 - soucetRoku(v.dotace, s.rok))} />
-        <Text><b>Dotace</b><SeznamEditor druh="dotace" polozky={v.dotace} roky={range(B, v.horizont)} onChange={(a) => set('dotace', a)} /></Text>
+        <Text><b>Dotace</b><SeznamEditor druh="dotace" polozky={v.dotace} roky={range(P, v.horizont)} onChange={(a) => set('dotace', a)} /></Text>
         <Polozky {...props} trida="4" Vstup={Vstup} Text={Text} />
       </>
     ),
@@ -201,7 +203,7 @@ export function Prehled(props: Props) {
           <Det label={`očekávaná skutečnost ${r.rozpocet.letos.rok} (Monitor)`} f={(s) => (s.hist || s.rok !== r.rozpocet.letos!.rok || v.kapitalove[s.rok] != null ? null : s.b.kapitalove - soucetRoku(v.akce, s.rok))} />
         )}
         <Det label="investiční akce" f={(s) => (s.hist || v.kapitalove[s.rok] != null ? null : soucetRoku(v.akce, s.rok))} />
-        <Text><b>Investiční akce</b><SeznamEditor druh="akce" polozky={v.akce} roky={range(B, v.horizont)} onChange={(a) => set('akce', a)} /></Text>
+        <Text><b>Investiční akce</b><SeznamEditor druh="akce" polozky={v.akce} roky={range(P, v.horizont)} onChange={(a) => set('akce', a)} /></Text>
         <Vstup label="přepsat celkem" mapa={v.kapitalove} onChange={(m) => set('kapitalove', m)} />
       </>
     ),
@@ -279,7 +281,7 @@ export function Prehled(props: Props) {
               <tr>
                 <th>Rozpočtový výhled, Kč</th>
                 {sloupce.map((s) => (
-                  <th key={s.rok} class={s.hist ? 'hist' : ''}>{s.hist ? `${s.rok} skut.` : s.rok === B ? `${s.rok} odhad` : s.rok === B + 1 ? `${s.rok} rozpočet` : s.rok}</th>
+                  <th key={s.rok} class={s.hist ? 'hist' : ''}>{s.hist ? `${s.rok} skut.` : s.rok === P ? `${s.rok} odhad` : s.rok === P + 1 ? `${s.rok} rozpočet` : s.rok}</th>
                 ))}
               </tr>
             </thead>
@@ -299,7 +301,7 @@ export function Prehled(props: Props) {
         </p>
         {kontrola && <Kontrola r={r} v={v} set={set} />}
         <details style="margin-top:10px">
-          <summary class="small" style="cursor:pointer">Porovnat se schváleným rozpočtem {B + 1}</summary>
+          <summary class="small" style="cursor:pointer">Porovnat se schváleným rozpočtem {P + 1}</summary>
           <table class="mini" style="margin-top:6px">
             <thead><tr><th>Třída</th><th>Schválený rozpočet</th><th>Výhled</th><th>Rozdíl</th></tr></thead>
             <tbody>
@@ -388,7 +390,7 @@ function Polozky(props: Props & { trida: string; Vstup: any; Text: any; bezPrepi
 function DnvDetail(props: Props & { Det: any; Text: any }) {
   const { obec, v, set, r, Det, Text } = props;
   const d = r.dnv!;
-  const B = r.rud.vychoziRok;
+  const B = r.prvniRok;
   const roky = range(B, v.horizont);
   const dum = { ...obec.dnv!.dum, ...v.dnvDum };
   return (

@@ -18,6 +18,10 @@ for (const l of baze) {
 if (!kveten[2023]) throw new Error('Chybí květen 2023 (základ inflačního koeficientu).');
 const file = 'data/mf-makro.json';
 const m = JSON.parse(readFileSync(file, 'utf8'));
+if (JSON.stringify(m.cpiKveten) === JSON.stringify(kveten)) {
+  console.log('Index cen za květen beze změny.');
+  process.exit(0);
+}
 m.cpiKveten = kveten;
 m.cpiKvetenZdroj = {
   nazev: 'ČSÚ, Index spotřebitelských cen (WCEN01), bazický index průměr 2025 = 100, květen',

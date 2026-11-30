@@ -77,19 +77,36 @@ Monitor ani e-Sbírka nepovolují čtení z cizí domény (CORS). Prohlížeč p
 
 **Grafický styl (E1):** hranaté tvary a linky jako v tištěném výkazu, písmo Source Sans 3 a nadpisy Source Serif 4, grafit a ocelová modrá. Písma jsou součástí webu (balíčky `@fontsource`, jen latinka s diakritikou), web nic nenačítá z cizích serverů. Barvy a písma jsou v proměnných na začátku `src/ui/styles.css`.
 
-## Roční aktualizace dat
+## Roky výhledu a paměť
 
-Každý krok končí `npm test` a kontrolou rozdílů v PR (`git diff data/`).
+- **Roky se odvozují z dat, ne z kalendáře** (`src/core/roky.ts`). První rok výhledu = první rok, který ještě není v Monitoru uzavřený (nejdřív rok poslední vyhlášky MF). Konec výhledu je o 4 roky dál (volitelně +2 až +6, zákon č. 250/2000 Sb., § 3).
+- **Únor–srpen:** Monitor už má celý loňský rok, ale zářijová vyhláška MF pro letošek ještě nevyšla. Výhled pak začíná letoškem a procento obce na sdílených daních se pro něj odhaduje modelem z poslední vyhlášky (web na to upozorní). Daň z nemovitostí vychází z výnosu posledního celého roku.
+- **Paměť (Stav dat v pruhu se zdroji):** výhled tak, jak by vyšel ve zvoleném měsíci od ledna 2025 – Monitor za předchozí měsíc, vyhlášky MF účinné a predikce MF zveřejněné do konce měsíce (`src/core/stav.ts`). Pod výkazem je porovnání se skutečností let, které už jsou uzavřené. Stav je i v odkazu (`k=2025-09`).
+  - Data: Monitor po měsících od 2021 (`data/monitor`), všechny vyhlášky MF včetně lednové přechodné 511/2025, verze daňové a makroekonomické predikce MF (`data/mf-predikce-verze.json`, `data/mf-makro-verze.json`, od srpna 2024).
+  - Zákon se bere podle roku vyhlášky: váhy kritérií pro vyhlášky 2022–2025 (3/10/9/78 %) a od 2026 (2,8/9,32/15,15/72,73 %), počet dětí a žáků do 2025 prostý, od 2026 přepočtený (NV 427/2025). Ověřeno regresí na vyhláškách.
+  - Od ledna 2025, protože výchozí rok daně z nemovitostí musí být po změně zákona od 2024 a nejstarší dostupná predikce MF je ze srpna 2024.
+  - Růst mezd ve starších verzích makro predikce = růst objemu mezd a platů / růst zaměstnanosti (tabulka pro výbor průměrnou mzdu neuvádí).
+
+## Aktualizace dat
+
+**Automaticky každé pondělí** (`.github/workflows/data.yml`): když se data změní a testy projdou, uloží se do `main` a web se znovu nasadí.
+
+| Co | Skript |
+|---|---|
+| Monitor (skutečnost obce, nové měsíce; období starší než 15 měsíců se znovu nestahují) | `npm run data:monitor -- <IČO>` |
+| nová vyhláška MF o podílu obcí (e-Sbírka: projde nová čísla předpisů, pozná vyhlášku podle názvu, zářijovou od lednové podle účinnosti, a rovnou ji zpracuje; kontroluje součty sloupců 9 a 11 i obyvatel) | `npm run data:vyhlasky-nove` |
+| predikce MF – daňová (Tabulka II Příjmy) i makroekonomická (Tabulka I Makro) z podkladů pro Výbor pro rozpočtové prognózy (PDF, `pdftotext`); nová daňová verze se propíše do `mf-predikce.json` | `npm run data:predikce` |
+| index cen za květen (inflační koeficient DNV) | `npm run data:cpi` |
+
+**Ručně:**
 
 | Kdy | Co | Postup |
 |---|---|---|
-| **září** (vyhláška MF vychází v srpnu, účinná od 1. 9.) | nová vyhláška o podílu obcí | 1. Přidejte řádek do `data/vyhlasky/seznam.json` (číslo, ELI cesta, `rokPrijmu`).<br>2. Spusťte `npm run data:vyhlasky -- 145/2027`.<br>3. Skript kontroluje součty sloupců 9 a 11 (100 %) i obyvatel proti úhrnu.<br>4. Po vyhlášce za rok 2027 už nebude zvýšení +10 – ověřte, že parametr `zaci.posledniVyhlaskaSeZvysenim` v `data/zakon.json` stále platí (nové NV?). |
-| **duben, srpen** | predikce daní MF (VRP, Tabulka II Příjmy) | 1. Přepište `data/mf-predikce.json`: hotovostní metodika, mld. Kč na 1 desetinné místo, včetně stavu (skut/predikce/vyhled) a odkazu na zdroj.<br>2. Zkontrolujte daň z neočekávaných zisků (`windfall`). |
-| **leden, duben, srpen, listopad** | makro predikce MF | Do `data/mf-makro.json` opište růst CPI (tab. 3.2.1) a průměrné nominální mzdy (tab. 3.3.1). |
-| **červen–červenec** | index cen za květen (inflační koeficient DNV) | Spusťte `npm run data:cpi`. Pokud MF vyhlásí sdělením nový inflační koeficient, zapište ho do `zakon.json → dnv.inflacniKoef.znamy`. |
-| **měsíčně / čtvrtletně** | Monitor (skutečnost obce) | `npm run data:monitor -- <IČO>`, případně `--all` (etapa 2). Skript navazuje po přerušení (hotové obce za posledních 20 dní přeskočí) a stahuje 1 požadavek za ~0,7 s. |
-| **průběžně (vyhláška obce účinná od 1. 1.)** | místní koeficienty DNV | `npm run data:ozv -- <IČO>` (PDF potřebuje `pdftotext` z balíku poppler-utils). Skript najde obec ve Sbírce právních předpisů ÚSC podle IČO, vybere vyhlášky o dani z nemovitých věcí, přečte jejich text a vyčte koeficient velikosti obce (§ 11 odst. 5), koeficient pro obec a koeficienty skupin (§ 10a, § 5a), včetně toho, kterou dřívější vyhlášku ruší. Co nerozpozná, vypíše jako varování. Výsledek je v `data/ozv/<IČO>.json` i s textem vyhlášky ke kontrole. |
-| **změna zákona** | podíl obcí, váhy, sazby DNV | Upravte `data/zakon.json` (podíl obcí po letech, váhy, postupné přechody, sazby, `indexZmenyZakona`). Přidejte test a doplňte zdroj. |
+| leden, duben, srpen, listopad | plná makro predikce MF (průměrná mzda) | Do `data/mf-makro.json` opište růst CPI (tab. 3.2.1) a průměrné nominální mzdy (tab. 3.3.1). Při dalším běhu `data:predikce` se archivuje jako verze. |
+| po vyhlášce za rok 2027 | zvýšení +10 dětí a žáků | Ověřte, že `zaci.posledniVyhlaskaSeZvysenim` v `data/zakon.json` stále platí (nové NV?). |
+| sdělení MF | inflační koeficient DNV | Zapište do `zakon.json → dnv.inflacniKoef.znamy`. |
+| průběžně (vyhláška obce účinná od 1. 1.) | místní koeficienty DNV | `npm run data:ozv -- <IČO>` (PDF potřebuje `pdftotext` z balíku poppler-utils). Skript najde obec ve Sbírce právních předpisů ÚSC podle IČO, vybere vyhlášky o dani z nemovitých věcí, přečte jejich text a vyčte koeficient velikosti obce (§ 11 odst. 5), koeficient pro obec a koeficienty skupin (§ 10a, § 5a), včetně toho, kterou dřívější vyhlášku ruší. Co nerozpozná, vypíše jako varování. Výsledek je v `data/ozv/<IČO>.json` i s textem vyhlášky ke kontrole. |
+| změna zákona | podíl obcí, váhy, sazby DNV | Upravte `data/zakon.json` (podíl obcí po letech, váhy, postupné přechody, sazby, `indexZmenyZakona`). Přidejte test a doplňte zdroj. |
 
 Všechny požadavky jdou přes `scripts/http.ts`, které zajišťuje šetrné tempo stahování:
 - požadavky jdou po jednom a mezi nimi je pauza (`FETCH_DELAY_MS`, výchozí 700 ms),
@@ -98,6 +115,8 @@ Všechny požadavky jdou přes `scripts/http.ts`, které zajišťuje šetrné te
 
 ## Testy a ověření
 
+- Testy s konkrétními čísly Dřínova počítají ve stavu dat „listopad 2026“ nad zmrazeným Monitorem (`tests/data`), takže je pravidelná aktualizace dat nerozbije.
+- `tests/pamet.test.ts` – výhled v každém měsíci od ledna 2025 (bez chyb, první rok podle dat, rozdíl 0, model sedí na tehdejší vyhlášku, nic z pozdější doby) a data posunutá do let 2027 a 2028 včetně února 2027 (celý rok 2026 v Monitoru, vyhláška stále 2026).
 - `tests/rud.test.ts` – **orákulum**: Dřínov, scénář MF, 15 dětí v MŠ, domy 0/2/5/6 → sdílené daně 2026–2030 = 10 678 961 / 10 762 622 / 11 549 818 / 12 546 375 / 13 689 445 Kč.
   - Největší odchylka od referenčního Excelu je 0,00006 Kč; se skutečností přímo z Monitoru 0,04 Kč.
   - Model procenta 2026 = 0,0030653 %, kalibrace 0,995884, poměry 0,9901 / 0,9986 / 0,9995 / 0,9953.

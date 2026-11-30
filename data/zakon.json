@@ -83,7 +83,8 @@
   "zvyseni": 10,
   "hraniceZvyseni": 500,
   "posledniVyhlaskaSeZvysenim": 2026,
-  "odVyhlasky": 2026
+  "odVyhlasky": 2026,
+  "pomerPrepoctu": 1.104306
  },
  "podilZavisleCinnosti": 0.85,
  "konzervativniSnizeni": 0.015,

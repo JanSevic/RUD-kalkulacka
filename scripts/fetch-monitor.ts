@@ -11,7 +11,8 @@ import { fetchJson } from './http.ts';
 import type { MonitorHodnota, MonitorObdobi, MonitorObec } from '../src/core/types.ts';
 
 const API = 'https://monitor.statnipokladna.gov.cz/api';
-const PRVNI_ROK = 2022;
+// Od 2021: paměť počítá od ledna 2025 a metodika potřebuje 4 předchozí celé roky (2021–2024).
+const PRVNI_ROK = 2021;
 
 interface Node { code?: string; name: string; budget: { reality: number; approved: number; afterChanges: number }; children?: Node[] }
 
@@ -49,39 +50,59 @@ async function ukazatele(ico: string, obdobi: string): Promise<Record<string, nu
   }
 }
 
-/** Poslední měsíc letošního roku, za který Monitor už má data. */
-async function posledniMesic(ico: string, rok: number): Promise<number | null> {
-  const now = new Date();
-  const maxM = rok === now.getFullYear() ? now.getMonth() + 1 : 12;
-  for (let m = maxM; m >= 1; m--) {
-    const o = `${String(rok % 100).padStart(2, '0')}${String(m).padStart(2, '0')}`;
-    try {
-      const j = await fetchJson<Node>(`${API}/rozpocet/druhovy?obdobi=${o}&ic=${ico}&cast=p`, { cacheHours: 24 });
-      if (j?.budget && (j.budget.reality || j.children?.length)) return m;
-    } catch { /* období zatím není */ }
+const kodObdobi = (r: number, m: number) => `${String(r % 100).padStart(2, '0')}${String(m).padStart(2, '0')}`;
+
+/** Má Monitor za období data? (Nezveřejněné období vrací prázdný strom nebo chybu.) */
+async function existuje(ico: string, r: number, m: number, cacheHours: number): Promise<boolean> {
+  try {
+    const j = await fetchJson<Node>(`${API}/rozpocet/druhovy?obdobi=${kodObdobi(r, m)}&ic=${ico}&cast=p`, { cacheHours, retries: 1 });
+    return !!(j?.budget && (j.budget.reality || j.children?.length));
+  } catch {
+    return false;
   }
-  return null;
 }
 
-async function obec(ico: string): Promise<MonitorObec> {
+/**
+ * Poslední zveřejněné období. Nezávisí na kalendáři: v lednu ještě nemusí být ani prosinec,
+ * proto se hledá zpětně až 15 měsíců od dneška.
+ */
+async function posledniObdobi(ico: string): Promise<[number, number]> {
+  const d = new Date();
+  let r = d.getFullYear();
+  let m = d.getMonth() + 1;
+  for (let i = 0; i < 15; i++) {
+    if (await existuje(ico, r, m, 24)) return [r, m];
+    if (--m === 0) { m = 12; r--; }
+  }
+  throw new Error(`${ico}: Monitor nemá data za posledních 15 měsíců`);
+}
+
+async function obec(ico: string, stare?: MonitorObec): Promise<MonitorObec> {
   const now = new Date();
-  const letos = now.getFullYear();
   const obdobi: Record<string, MonitorObdobi> = {};
-  let nazev = '';
+  let nazev = stare?.nazev ?? '';
+  // Všechny měsíce od PRVNI_ROK do posledního zveřejněného období: výhled lze spočítat i k dřívějšímu
+  // měsíci (paměť) a pro zbytek roku je k dispozici stejný měsíc předchozích let.
+  const [lr, lm] = await posledniObdobi(ico);
   const periods: [number, number][] = [];
-  for (let r = PRVNI_ROK; r < letos; r++) periods.push([r, 12]);
-  const m = await posledniMesic(ico, letos);
-  // Letošní rozpracovaný rok a loňské stejné období (průběžná kontrola, dolní odhad DNV).
-  if (m) periods.push([letos, m]);
-  // Stejný měsíc předchozích let: kolik na položku obvykle přijde do konce roku (očekávaná skutečnost).
-  if (m && m !== 12) for (let r = PRVNI_ROK; r < letos; r++) periods.push([r, m]);
+  for (let r = PRVNI_ROK; r <= lr; r++) for (let mm = 1; mm <= (r === lr ? lm : 12); mm++) periods.push([r, mm]);
+  // Období starší než 15 měsíců se už nemění (roční uzávěrka je do jara) – převezmou se z uloženého souboru.
+  const hranice = lr * 12 + lm - 15;
   for (const [r, mm] of periods) {
-    const o = `${String(r % 100).padStart(2, '0')}${String(mm).padStart(2, '0')}`;
+    const o = kodObdobi(r, mm);
+    const klic = `${r}-${String(mm).padStart(2, '0')}`;
+    if (stare?.obdobi[klic] && r * 12 + mm < hranice) {
+      obdobi[klic] = stare.obdobi[klic];
+      continue;
+    }
+    // Uzavřená období se nemění – mezipaměť na měsíc; poslední období znovu.
+    if (!(r === lr && mm === lm) && !(await existuje(ico, r, mm, 24 * 30))) continue;
     const p = await druhovy(ico, o, 'p');
     const v = await druhovy(ico, o, 'v');
     const f = await druhovy(ico, o, 'f');
     // Rozvaha je čtvrtletní: pro rozpracovaný rok vezmi poslední skončené čtvrtletí.
-    const uq = mm === 12 ? o : `${String(r % 100).padStart(2, '0')}${String(Math.floor(mm / 3) * 3 || 3).padStart(2, '0')}`;
+    const q = Math.floor(mm / 3) * 3;
+    const uq = mm === 12 ? o : q ? kodObdobi(r, q) : kodObdobi(r - 1, 12); // leden, únor: loňský prosinec
     const u = await ukazatele(ico, uq);
     if (mm !== 12) u._obdobiUkazatelu = Number(uq);
     nazev = p.name;
@@ -107,11 +128,14 @@ if (!icos.length) throw new Error('Zadejte IČO obce nebo --all');
 let n = 0;
 for (const ico of icos) {
   const file = `data/monitor/${ico}.json`;
-  if (!force && existsSync(file)) {
-    const old: MonitorObec = JSON.parse(readFileSync(file, 'utf8'));
-    if (Date.now() - Date.parse(old.zdroj.datum) < 20 * 864e5) continue; // stažené v posledních 20 dnech
+  const old: MonitorObec | undefined = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : undefined;
+  if (!force && old && Date.now() - Date.parse(old.zdroj.datum) < 20 * 864e5) continue; // stažené v posledních 20 dnech
+  const d = await obec(ico, old);
+  // Beze změny dat se soubor nepřepisuje (jen datum stažení by vytvořilo zbytečnou změnu).
+  if (old && JSON.stringify(old.obdobi) === JSON.stringify(d.obdobi)) {
+    console.log(`${++n}/${icos.length} ${ico} ${d.nazev}: beze změny`);
+    continue;
   }
-  const d = await obec(ico);
   writeFileSync(file, JSON.stringify(d, null, 1) + '\n');
   console.log(`${++n}/${icos.length} ${ico} ${d.nazev}: ${Object.keys(d.obdobi).join(', ')}`);
 }

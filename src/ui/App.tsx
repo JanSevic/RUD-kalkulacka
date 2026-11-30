@@ -1,28 +1,49 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
+import { dostupneStavy, keStavu, klicStavu, nejnovejsiStav, stavZKlice, type StavDat } from '../core/stav';
 import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
-import { vypocet } from '../core/vyhled';
-import { vychoziVstupy } from '../core/vstupy';
+import { vypocet, type Vysledek } from '../core/vyhled';
+import { vRozsahu, vychoziVstupy } from '../core/vstupy';
 import type { Jednotka } from '../core/vykaz';
 import { Zdroje } from './components';
 import { datum } from './format';
 import { ExportDialog, Nastaveni, Pruvodce } from './Okna';
 import { Prehled, type Nastav } from './Prehled';
-import { zapisDoUrl, type Pohled } from './stav';
+import { diff, zapisDoUrl, type Pohled } from './stav';
 import { Zprava } from './Zprava';
 
 /** Web autora v patičce. */
 const AUTOR_WEB = 'https://jansevic.cz/';
 
-export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vstupy>; pohled: Pohled }) {
-  const { sp, obec } = props;
+const MESICE = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
+const nazevStavu = (s: StavDat) => `${MESICE[s.mesic - 1]} ${s.rok}`;
+
+export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vstupy>; pohled: Pohled; stav?: string | null }) {
+  const nejnovejsi = useMemo(() => nejnovejsiStav(props.obec), [props.obec]);
+  const stavy = useMemo(() => dostupneStavy(props.sp, props.obec), [props.sp, props.obec]);
+  // Paměť: výpočet podle dat známých na konci zvoleného měsíce (null = nejnovější data).
+  const [stav, setStavDat] = useState<StavDat | null>(() => {
+    const s = props.stav ? stavZKlice(props.stav) : null;
+    return s && stavy.some((x) => klicStavu(x) === klicStavu(s)) && klicStavu(s) !== klicStavu(nejnovejsi) ? s : null;
+  });
+  const { sp, obec } = useMemo(() => (stav ? keStavu(props.sp, props.obec, stav) : { sp: props.sp, obec: props.obec }), [stav, props.sp, props.obec]);
   const base = useMemo(() => vychoziVstupy(obec), [obec]);
-  const [v, setV] = useState<Vstupy>({ ...base, ...props.zmeny });
+  const [v, setV] = useState<Vstupy>(() => vRozsahu(obec, { ...base, ...props.zmeny }));
+  const zmenStav = (k: string) => {
+    const s = k ? stavZKlice(k) : null;
+    const novy = s && klicStavu(s) !== klicStavu(nejnovejsi) ? s : null;
+    const d = novy ? keStavu(props.sp, props.obec, novy) : { sp: props.sp, obec: props.obec };
+    // Vlastní zadání obce zůstanou, výchozí hodnoty se vezmou podle dat ke zvolenému měsíci.
+    setV((cur) => vRozsahu(d.obec, { ...vychoziVstupy(d.obec), ...diff(cur, base) }));
+    setStavDat(novy);
+  };
+  // Pro porovnání: dnes známá skutečnost let, která v době zvoleného stavu byla budoucností.
+  const skutecnostDnes = useMemo(() => (stav ? vypocet(props.sp, props.obec, vychoziVstupy(props.obec)).skutecnost : null), [stav]);
   const [pohled, setPohled] = useState<Pohled>(props.pohled);
   const [okno, setOkno] = useState<null | 'pruvodce' | 'nastaveni' | 'export'>(null);
   const [exportVolby, setExportVolby] = useState<{ jednotka?: Jednotka; odRoku?: number } | undefined>();
   const [zkopirovano, setZkopirovano] = useState(false);
   const set: Nastav = (k, val) => setV((s) => ({ ...s, [k]: val }));
-  useEffect(() => zapisDoUrl(obec.kod, v, base, pohled), [v, pohled]);
+  useEffect(() => zapisDoUrl(obec.kod, v, base, pohled, stav ? klicStavu(stav) : null), [v, pohled, stav]);
   const r = useMemo(() => vypocet(sp, obec, v), [sp, obec, v]);
   const vv = obec.vyhlasky[r.rud.vychoziRok];
 
@@ -51,7 +72,29 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
           { nazev: 'Monitor státní pokladny', url: obec.monitor.zdroj.url, datum: obec.monitor.zdroj.datum },
           ...(obec.dnv ? [{ nazev: 'vyhlášky obce o dani z nemovitých věcí', url: obec.dnv.zdroj.find((z) => z.url?.includes('sbirkapp'))?.url, datum: '' }] : []),
         ]} />
+        {stavy.length > 1 && (
+          <label class="stav-dat">
+            {' · '}Stav dat:{' '}
+            <select value={stav ? klicStavu(stav) : ''} onChange={(e) => zmenStav((e.target as HTMLSelectElement).value)} aria-label="Stav dat ke konci měsíce">
+              <option value="">{nazevStavu(nejnovejsi)} (nejnovější)</option>
+              {stavy.filter((s) => klicStavu(s) !== klicStavu(nejnovejsi)).map((s) => <option key={klicStavu(s)} value={klicStavu(s)}>{nazevStavu(s)}</option>)}
+            </select>
+          </label>
+        )}
       </div>
+
+      {(stav || r.upozorneni.length > 0) && (
+        <div class="upozorneni">
+          {stav && (
+            <div class="alert">
+              <b>Výhled tak, jak by vyšel v měsíci {nazevStavu(stav)}</b> – jen z údajů, které tehdy byly k dispozici (Monitor za předchozí měsíc, vyhlášky a predikce MF).
+              {skutecnostDnes && <SkutecnostOdTe skutecnost={skutecnostDnes} r={r} />}
+              {' '}<button type="button" class="btn link" onClick={() => zmenStav('')}>Zpět na nejnovější data</button>
+            </div>
+          )}
+          {r.upozorneni.map((u, i) => <div key={i} class={`alert${u.uroven === 'info' ? ' info' : ''}`}>{u.text}</div>)}
+        </div>
+      )}
 
       {pohled === 'prehled'
         ? <Prehled sp={sp} obec={obec} v={v} set={set} r={r} otevriNastaveni={() => setOkno('nastaveni')} />
@@ -70,5 +113,20 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
       {okno === 'nastaveni' && <Nastaveni v={v} set={set} r={r} zavrit={() => setOkno(null)} />}
       {okno === 'export' && <ExportDialog sp={sp} obec={obec} v={v} r={r} vychozi={exportVolby} zavrit={() => setOkno(null)} />}
     </>
+  );
+}
+
+/** Co se v letech výhledu skutečně stalo (dnes známá skutečnost celých let). */
+function SkutecnostOdTe(props: { skutecnost: Vysledek['skutecnost']; r: Vysledek }) {
+  const roky = props.r.bilance.map((b) => ({ b, s: props.skutecnost.find((x) => x.rok === b.rok) })).filter((x) => x.s);
+  if (!roky.length) return null;
+  const kc = (x: number) => Math.round(x / 1000).toLocaleString('cs-CZ');
+  return (
+    <span>
+      {' '}Skutečnost (tis. Kč, výhled → skutečnost):{' '}
+      {roky.map(({ b, s }, i) => (
+        <span key={b.rok}>{i > 0 && '; '}{b.rok} příjmy {kc(b.prijmy)} → {kc(s!.prijmy)}, výdaje {kc(b.vydaje)} → {kc(s!.vydaje)}, saldo {kc(b.saldo)} → {kc(s!.saldo)}</span>
+      ))}.
+    </span>
   );
 }

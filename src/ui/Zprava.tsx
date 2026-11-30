@@ -10,7 +10,7 @@ const EDITOVATELNE: Partial<Record<KlicRadku, 'prijmy3' | 'prijmy4' | 'kapitalov
 
 export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set: Nastav; r: Vysledek; exportuj: (j: Jednotka, odRoku: number) => void }) {
   const { obec, v, set, r, sp } = props;
-  const B = r.rud.vychoziRok;
+  const B = r.prvniRok;
   const [jednotka, setJednotka] = useState<Jednotka>('100tis');
   const [odRoku, setOdRoku] = useState(B);
   const J = JEDNOTKY[jednotka];

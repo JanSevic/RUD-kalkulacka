@@ -60,6 +60,8 @@ export interface Zakon {
     posledniVyhlaskaSeZvysenim: number; // poslední rok příjmu, jehož vyhláška zvýšení +10 počítá
     /** První rok vyhlášky s přepočteným počtem (koeficienty, +10); dřív prostý počet dětí a žáků. */
     odVyhlasky?: number;
+    /** Celostátní přepočtený / prostý počet (vyhlášky 511/2025 a 301/2025) – pro výhled od starší vyhlášky. */
+    pomerPrepoctu?: number;
   };
   /** Podíl DPFO ze závislé činnosti na DPFO celkem (odhad; jen pro složku 1,5 %). */
   podilZavisleCinnosti: number;
@@ -161,6 +163,8 @@ export interface ObecData {
   kraj: string;
   /** Vyhlášky (řádek obce) podle roku příjmu. */
   vyhlasky: Record<string, { cislo: string; url: string; ucinnostOd: string; obec: VyhlaskaObec }>;
+  /** Lednové vyhlášky (platné do zářijové) podle roku – jen pro výhled k dřívějšímu datu. */
+  vyhlaskyPrechodne?: Record<string, { cislo: string; url: string; ucinnostOd: string; obec: VyhlaskaObec }>;
   /** Celostátní údaje výchozí vyhlášky. */
   vychoziVyhlaska: {
     rok: number;
@@ -186,10 +190,24 @@ export interface RozpoctovaSkladba {
   polozky: Record<string, { nazev: string; pozn: string[] }>;
 }
 
+/** Celostátní údaje vyhlášky MF potřebné k výpočtu procenta obce. */
+export type KonstantyVyhlasky = ObecData['vychoziVyhlaska'] & {
+  ucinnostOd: string;
+  /** Lednová vyhláška platná do zářijové (např. 511/2025 při změně zákona od 2026). */
+  prechodna: boolean;
+};
+
+export interface VerzePredikce { datum: string; url: string; roky: Record<string, { dph: number; dpfo: number; dppo: number }> }
+export interface VerzeMakro { datum: string; url: string; nazev?: string; cpi: Record<string, number>; mzdy: Record<string, number> }
+
 export interface SpolecnaData {
   zakon: Zakon;
   predikce: MfPredikce;
   makro: MfMakro;
+  /** Pro výhled k dřívějšímu datu (paměť): všechny vyhlášky a verze predikcí MF. */
+  vyhlasky?: KonstantyVyhlasky[];
+  predikceVerze?: VerzePredikce[];
+  makroVerze?: VerzeMakro[];
   polozky?: RozpoctovaSkladba;
 }
 

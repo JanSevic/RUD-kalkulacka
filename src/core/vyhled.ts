@@ -3,7 +3,8 @@
 import { vypocetDnv, type DnvVysledek } from './dnv';
 import { CERPANI, SPLATKY_VSE, vypocetRozpoctu, type RozpocetVysledek } from './rozpocet';
 import { sdileneSkutecnost, vypocetRud, type RudVysledek } from './rud';
-import type { ObecData, SpolecnaData, Vstupy } from './types';
+import { posunDnv, prvniRokVyhledu, rozsahHorizontu } from './roky';
+import type { DnvObec, ObecData, SpolecnaData, Vstupy } from './types';
 import { input, range } from './util';
 
 export interface BilanceRok {
@@ -44,16 +45,28 @@ export interface Vysledek {
   prubezna: { rok: number; mesic: number; skutecnost: number; ocekavano: number; pomer: number } | null;
   srovnaniSchvaleny: { trida: string; schvaleno: number; vyhled: number; rozdil: number; velky: boolean }[];
   upozorneni: Upozorneni[];
+  /** První rok výhledu (první rok, který ještě není v Monitoru uzavřený; nejdřív rok výchozí vyhlášky). */
+  prvniRok: number;
+  /** Rok, pro který se připravuje rozpočet (= první rok výhledu + 1). */
+  rokRozpoctu: number;
+  /** Vstup daně z nemovitostí s výchozím rokem = poslední celý rok v Monitoru (pro export). */
+  dnvVstup: DnvObec | null;
 }
 
-export function vypocet(sp: SpolecnaData, obec: ObecData, v: Vstupy): Vysledek {
+export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek {
+  // Roky z dat: první rok výhledu a povolený konec výhledu (starší sdílený odkaz se posune do rozsahu).
+  const P = prvniRokVyhledu(obec);
+  const H = rozsahHorizontu(P);
+  const v: Vstupy = { ...v0, horizont: Math.min(H.max, Math.max(H.min, v0.horizont)) };
   const rud = vypocetRud({ zakon: sp.zakon, predikce: sp.predikce, obec, vstupy: v });
   const B = rud.vychoziRok;
   const domy = (y: number) => rud.roky.find((r) => r.rok === y)?.domyKumul ?? 0;
-  const dnv = obec.dnv
-    ? vypocetDnv({ dnv: obec.dnv, monitor: obec.monitor, zakon: sp.zakon, makro: sp.makro, vstupy: v, od: B, domyKumul: domy })
-    : null;
   const rozpocet = vypocetRozpoctu({ monitor: obec.monitor, makro: sp.makro, vstupy: v });
+  // Daň z nemovitostí vychází z výnosu posledního celého roku v Monitoru.
+  const dnvObec = obec.dnv ? posunDnv(obec.dnv, rozpocet.posledniRok) : null;
+  const dnv = dnvObec
+    ? vypocetDnv({ dnv: dnvObec, monitor: obec.monitor, zakon: sp.zakon, makro: sp.makro, vstupy: v, od: P, domyKumul: domy })
+    : null;
   const upozorneni: Upozorneni[] = [];
 
   // Rok s výrazně jiným poměrem skutečnost/model (např. platba zaúčtovaná do jiného roku) zkreslí
@@ -79,14 +92,25 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v: Vstupy): Vysledek {
     });
   }
 
-  if (rozpocet.roky[0] !== B) {
-    upozorneni.push({ uroven: 'varovani', text: `Poslední celý rok v Monitoru (${rozpocet.posledniRok}) nenavazuje na výchozí vyhlášku (${B}).` });
+  if (P === B + 1) {
+    upozorneni.push({
+      uroven: 'info',
+      text: `Vyhláška MF o podílu obcí na daních pro rok ${P} vyjde v září ${P}. Do té doby je procento obce pro rok ${P} odhad modelu z vyhlášky ${obec.vychoziVyhlaska.cislo} a údajů o dětech a obyvatelích.`,
+    });
+  } else if (P > B + 1) {
+    upozorneni.push({
+      uroven: 'varovani',
+      text: `Chybí vyhláška MF o podílu obcí na daních pro roky ${B + 1}–${P - 1} (poslední v datech je ${obec.vychoziVyhlaska.cislo}). Sdílené daně se odhadují modelem; data je potřeba aktualizovat.`,
+    });
+  }
+  if (rozpocet.posledniRok + 1 < B) {
+    upozorneni.push({ uroven: 'varovani', text: `Monitor ještě nemá celý rok ${B - 1}; výhled od roku ${B} vychází ze skutečnosti ${rozpocet.posledniRok}.` });
   }
 
   const bilance: BilanceRok[] = [];
   const f = rozpocet.financovani;
   let bu = f.stavUctuPocatek;
-  for (const y of range(B, v.horizont)) {
+  for (const y of range(P, v.horizont)) {
     const r = rud.roky.find((x) => x.rok === y)!;
     const dnvY = dnv?.roky.find((x) => x.rok === y)?.celkem ?? rozpocet.historieTrid[rozpocet.posledniRok]['1511'] ?? 0;
     const p = rozpocet.prijmy;
@@ -123,20 +147,21 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v: Vstupy): Vysledek {
   // Průběžná kontrola letošního roku: skutečnost leden–m proti modelu × loňský podíl stejného období.
   let prubezna: Vysledek['prubezna'] = null;
   const L = rozpocet.letos;
-  if (L && L.rok === B) {
+  const rudL = L ? rud.roky.find((x) => x.rok === L.rok) : undefined;
+  if (L && rudL) {
     const cur = obec.monitor.obdobi[`${L.rok}-${String(L.mesic).padStart(2, '0')}`];
     const loniCast = obec.monitor.obdobi[`${L.rok - 1}-${String(L.mesic).padStart(2, '0')}`];
     const loniCely = obec.monitor.obdobi[`${L.rok - 1}-12`];
     if (cur && loniCast && loniCely) {
       const skutecnost = sdileneSkutecnost(cur);
-      const ocekavano = rud.roky[0].celkem * (sdileneSkutecnost(loniCast) / sdileneSkutecnost(loniCely));
+      const ocekavano = rudL.celkem * (sdileneSkutecnost(loniCast) / sdileneSkutecnost(loniCely));
       prubezna = { rok: L.rok, mesic: L.mesic, skutecnost, ocekavano, pomer: skutecnost / ocekavano };
     }
   }
 
-  // Srovnání se schváleným rozpočtem prvního roku výhledu (rozpočtový rok = B + 1).
+  // Srovnání se schváleným rozpočtem rozpočtového roku (první rok výhledu + 1).
   const srovnaniSchvaleny: Vysledek['srovnaniSchvaleny'] = [];
-  const by = bilance.find((b) => b.rok === B + 1);
+  const by = bilance.find((b) => b.rok === P + 1);
   if (by) {
     const tridy: Record<string, number> = {
       '1': by.trida1, '2': by.trida2, '3': by.trida3, '4': by.trida4, '5': by.bezne, '6': by.kapitalove, '8': by.financovani,
@@ -147,7 +172,7 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v: Vstupy): Vysledek {
       const rozdil = s - vyhled;
       const velky = Math.abs(rozdil) > Math.max(100000, 0.1 * Math.abs(vyhled));
       srovnaniSchvaleny.push({ trida: t, schvaleno: s, vyhled, rozdil, velky });
-      if (velky) upozorneni.push({ uroven: 'varovani', text: `Třída ${t}: schválený rozpočet ${B + 1} se od výhledu liší o ${Math.round(rozdil).toLocaleString('cs-CZ')} Kč.` });
+      if (velky) upozorneni.push({ uroven: 'varovani', text: `Třída ${t}: schválený rozpočet ${P + 1} se od výhledu liší o ${Math.round(rozdil).toLocaleString('cs-CZ')} Kč.` });
     }
   }
 
@@ -159,7 +184,7 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v: Vstupy): Vysledek {
   }
   // Inflační koeficient DNV se jako upozornění nezobrazuje (obec ho neovlivní); je vidět v podrobnostech DNV.
   const skutecnost = Object.keys(rozpocet.historieTrid).map(Number).sort().map((y) => skutecnostRoku(obec, rozpocet, y));
-  return { rud, dnv, rozpocet, bilance, skutecnost, prubezna, srovnaniSchvaleny, upozorneni };
+  return { rud, dnv, rozpocet, bilance, skutecnost, prubezna, srovnaniSchvaleny, upozorneni, prvniRok: P, rokRozpoctu: P + 1, dnvVstup: dnvObec };
 }
 
 /**

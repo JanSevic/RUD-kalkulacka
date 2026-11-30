@@ -1,9 +1,22 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { loadObec, loadSpolecna } from '../scripts/build-data';
+import { keStavu, type StavDat } from '../src/core/stav';
 import { vychoziVstupy } from '../src/core/vstupy';
-import type { Vstupy } from '../src/core/types';
+import type { MonitorObec, Vstupy } from '../src/core/types';
 
-export const spolecna = loadSpolecna();
-export const drinov = loadObec('534773');
+/** Aktuální data (data/) – pro testy, které nesmí záviset na konkrétních číslech. */
+export const spolecnaPlna = loadSpolecna();
+export const drinovPlne = loadObec('534773');
+
+/**
+ * Testy s konkrétními čísly Dřínova počítají ve stavu dat „listopad 2026“ (Monitor za říjen 2026,
+ * zmrazený v tests/data). Pravidelná aktualizace dat (nové měsíce Monitoru, vyhlášky, predikce)
+ * tak testy nerozbije a výsledky jsou stále srovnatelné s referenčním Excelem.
+ */
+export const STAV_TESTU: StavDat = { rok: 2026, mesic: 11 };
+const monitorTestu: MonitorObec = JSON.parse(readFileSync(join(import.meta.dirname, 'data', 'monitor-00236802-2026-11.json'), 'utf8'));
+export const { sp: spolecna, obec: drinov } = keStavu(spolecnaPlna, { ...drinovPlne, monitor: monitorTestu }, STAV_TESTU);
 
 /** Vstupy odpovídající referenčnímu Excelu (Vstupy!C16:C22, G29:K29). */
 export function excelVstupy(over: Partial<Vstupy> = {}): Vstupy {

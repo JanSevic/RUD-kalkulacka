@@ -33,13 +33,13 @@ function migruj(z: Partial<Vstupy>): Partial<Vstupy> {
 
 export type Pohled = 'prehled' | 'zprava';
 
-export function zapisDoUrl(kod: string, v: Vstupy, base: Vstupy, pohled: Pohled = 'prehled') {
+export function zapisDoUrl(kod: string, v: Vstupy, base: Vstupy, pohled: Pohled = 'prehled', stav: string | null = null) {
   const d = diff(v, base);
-  const hash = `#obec=${kod}` + (pohled !== 'prehled' ? `&p=${pohled}` : '') + (Object.keys(d).length ? `&v=${b64urlEncode(JSON.stringify(d))}` : '');
+  const hash = `#obec=${kod}` + (stav ? `&k=${stav}` : '') + (pohled !== 'prehled' ? `&p=${pohled}` : '') + (Object.keys(d).length ? `&v=${b64urlEncode(JSON.stringify(d))}` : '');
   if (location.hash !== hash) history.replaceState(null, '', hash);
 }
 
-export function ctiZUrl(): { kod: string | null; zmeny: Partial<Vstupy>; pohled: Pohled } {
+export function ctiZUrl(): { kod: string | null; zmeny: Partial<Vstupy>; pohled: Pohled; stav: string | null } {
   const p = new URLSearchParams(location.hash.replace(/^#/, ''));
   let zmeny: Partial<Vstupy> = {};
   const v = p.get('v');
@@ -50,5 +50,5 @@ export function ctiZUrl(): { kod: string | null; zmeny: Partial<Vstupy>; pohled:
       zmeny = {};
     }
   }
-  return { kod: p.get('obec'), zmeny: migruj(zmeny), pohled: p.get('p') === 'zprava' ? 'zprava' : 'prehled' };
+  return { kod: p.get('obec'), zmeny: migruj(zmeny), pohled: p.get('p') === 'zprava' ? 'zprava' : 'prehled', stav: p.get('k') };
 }

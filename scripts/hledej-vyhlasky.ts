@@ -1,0 +1,69 @@
+// Najde v e-Sbírce novou vyhlášku MF o procentním podílu obcí na daních a rovnou ji zpracuje.
+// Předpisy jsou číslované v rámci roku; skript projde čísla od posledního známého, dokud
+// nenarazí na řadu neexistujících (ještě nevyhlášených). Prohledaná čísla si pamatuje v seznamu.
+//   npm run data:vyhlasky-nove           – hledá v letošním a loňském roce, nové stáhne
+//   npm run data:vyhlasky-nove -- --jen-hledat
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { fetchJson } from './http.ts';
+
+const API = 'https://e-sbirka.gov.cz/sbr-cache/dokumenty-sbirky/';
+const SEZNAM = 'data/vyhlasky/seznam.json';
+const NAZEV = /procentním podílu jednotlivých obcí/i;
+const MEZERA = 25; // tolik neexistujících čísel za sebou = konec vyhlášených předpisů
+
+interface Polozka { cislo: string; eli: string; rokPrijmu: number | null; poznamka?: string }
+interface Meta { zkracenaCitace?: string | null; nazev?: string | null; staleUrl?: string | null; datumUcinnostiZneniOd?: string | null }
+
+/** Zářijová vyhláška (účinnost 1. 9.) určuje příjem celého roku zpětně od 1. 1.; lednová platí jen do září. */
+export function zarazeni(cislo: string, meta: Meta): Polozka {
+  const od = meta.datumUcinnostiZneniOd ?? '';
+  const [r, n] = cislo.split('/').reverse();
+  const eli = meta.staleUrl ?? `/sb/${r}/${n}`;
+  if (/-09-01$/.test(od)) return { cislo, eli, rokPrijmu: Number(od.slice(0, 4)) };
+  const rok = od.slice(0, 4);
+  return { cislo, eli, rokPrijmu: null, poznamka: `Platí od ${od.split('-').reverse().map(Number).join('. ')} do zářijové vyhlášky ${rok}, která ji nahradí zpětně od 1. 1. Jen pro informaci.` };
+}
+
+export const jeVyhlaskaOPodilu = (m: Meta) => /^Vyhláška/i.test(m.zkracenaCitace ?? '') && NAZEV.test(m.nazev ?? '');
+
+async function main() {
+  const data = JSON.parse(readFileSync(SEZNAM, 'utf8')) as { popis: string; prohledano?: Record<string, number>; vyhlasky: Polozka[] };
+  const prohledano = (data.prohledano ??= {});
+  const letos = new Date().getFullYear();
+  const nove: string[] = [];
+  for (const rok of [letos - 1, letos]) {
+    const zname = data.vyhlasky.filter((v) => v.cislo.endsWith(`/${rok}`)).map((v) => Number(v.cislo.split('/')[0]));
+    let n = Math.max(prohledano[rok] ?? 0, ...zname, 0);
+    let posledniExistujici = n;
+    let chybi = 0;
+    while (chybi < MEZERA) {
+      n++;
+      // Nevyhlášené číslo: prázdná odpověď nebo HTTP 400.
+      const meta = await fetchJson<Meta>(API + encodeURIComponent(`/sb/${rok}/${n}`), { cacheHours: 12, retries: 1 }).catch(() => null);
+      if (!meta?.zkracenaCitace) { chybi++; continue; }
+      chybi = 0;
+      posledniExistujici = n;
+      if (jeVyhlaskaOPodilu(meta) && !data.vyhlasky.some((v) => v.cislo === `${n}/${rok}`)) {
+        const p = zarazeni(`${n}/${rok}`, meta);
+        data.vyhlasky.push(p);
+        nove.push(p.cislo);
+        console.log(`Nová: ${meta.zkracenaCitace} (účinnost ${meta.datumUcinnostiZneniOd}) → rokPrijmu ${p.rokPrijmu ?? '— (jen pro informaci)'}`);
+      }
+    }
+    prohledano[rok] = posledniExistujici;
+    console.log(`${rok}: prohledáno do č. ${posledniExistujici}`);
+  }
+  data.vyhlasky.sort((a, b) => {
+    const [na, ra] = a.cislo.split('/').map(Number);
+    const [nb, rb] = b.cislo.split('/').map(Number);
+    return ra - rb || na - nb;
+  });
+  writeFileSync(SEZNAM, JSON.stringify(data, null, 2).replace(/\{\n\s+("cislo"[^}]*?)\n\s+\}/g, (_, x) => `{ ${x.replace(/,\n\s+/g, ', ')} }`) + '\n');
+  if (!nove.length) return console.log('Žádná nová vyhláška.');
+  if (process.argv.includes('--jen-hledat')) return;
+  // Zpracování: tabulka obcí, celkové procento, součet násobků přechodů a kontrolní součty (při chybě skončí s chybou).
+  execFileSync('npx', ['tsx', 'scripts/fetch-vyhlaska.ts', ...nove], { stdio: 'inherit' });
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) await main();

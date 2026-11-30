@@ -2,7 +2,8 @@
 // Stejné funkce používají testy, takže web i testy počítají ze stejných dat.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { DnvObec, ObecData, SpolecnaData, Vyhlaska } from '../src/core/types.ts';
+import type { DnvObec, KonstantyVyhlasky, ObecData, SpolecnaData, Vyhlaska, Zakon } from '../src/core/types.ts';
+import { nasobekPP } from '../src/core/rud.ts';
 import { koeficientSkupiny, koeficientVelikosti, type OzvPredpis } from '../src/core/ozv.ts';
 
 const DATA = join(import.meta.dirname, '..', 'data');
@@ -10,7 +11,42 @@ const read = (p: string) => JSON.parse(readFileSync(join(DATA, p), 'utf8'));
 
 export function loadSpolecna(): SpolecnaData {
   const polozky = existsSync(join(DATA, 'polozky.json')) ? read('polozky.json') : undefined;
-  return { zakon: read('zakon.json'), predikce: read('mf-predikce.json'), makro: read('mf-makro.json'), polozky };
+  const zakon: Zakon = read('zakon.json');
+  const verze = (f: string) => (existsSync(join(DATA, f)) ? read(f).verze : undefined);
+  return {
+    zakon,
+    predikce: read('mf-predikce.json'),
+    makro: read('mf-makro.json'),
+    polozky,
+    vyhlasky: loadVyhlasky()
+      .filter((v) => v.rokPrijmu != null || /-01-01$/.test(v.ucinnostOd))
+      .map((v) => konstantyVyhlasky(v, zakon))
+      .sort((a, b) => a.ucinnostOd.localeCompare(b.ucinnostOd)),
+    predikceVerze: verze('mf-predikce-verze.json'),
+    makroVerze: verze('mf-makro-verze.json'),
+  };
+}
+
+/** Praha, Brno, Ostrava, Plzeň – procento pevně podle zákona, mimo celkové procento ostatních obcí. */
+const VELKA_MESTA = new Set(['554782', '582786', '554821', '554791']);
+
+/** Celostátní údaje vyhlášky. ΣPP ostatních obcí, není-li v textu vyhlášky, se sečte z tabulky. */
+export function konstantyVyhlasky(v: Vyhlaska, zakon: Zakon): KonstantyVyhlasky {
+  if (v.cpo == null) throw new Error(`Vyhláška ${v.cislo} nemá celkové procento ostatních obcí`);
+  const zv = obceSeZvysenim(v);
+  const sumPP = v.sumPPostatni ?? v.obce.filter((o) => !VELKA_MESTA.has(o.kod)).reduce((s, o) => s + nasobekPP(o.obyv, zakon), 0);
+  return {
+    rok: v.rokPrijmu ?? Number(v.ucinnostOd.slice(0, 4)),
+    cislo: v.cislo,
+    url: v.url,
+    ucinnostOd: v.ucinnostOd,
+    prechodna: v.rokPrijmu == null,
+    cpo: v.cpo,
+    sumPPostatni: sumPP,
+    uhrn: v.uhrn,
+    obciSeZvysenim: zv.jiste + zv.nejiste / 2,
+    obciSeZvysenimNejiste: zv.nejiste,
+  };
 }
 
 let vyhlaskyCache: Vyhlaska[] | null = null;
@@ -49,9 +85,14 @@ export function loadObec(kod: string): ObecData {
   const row = vyhlasky[base.rokPrijmu!]?.obec;
   if (!row) throw new Error(`Obec ${kod} chybí ve vyhlášce ${base.cislo}`);
   if (base.cpo == null || base.sumPPostatni == null) throw new Error(`Vyhláška ${base.cislo} nemá CPO nebo ΣPP`);
-  const zv = obceSeZvysenim(base);
   const monitorFile = join(DATA, 'monitor', `${cfg.ico}.json`);
   if (!existsSync(monitorFile)) throw new Error(`Chybí data Monitoru pro IČO ${cfg.ico} – spusťte npm run data:monitor -- ${cfg.ico}`);
+  const { ucinnostOd: _u, prechodna: _p, ...vychoziVyhlaska } = konstantyVyhlasky(base, loadSpolecna().zakon);
+  const vyhlaskyPrechodne: ObecData['vyhlasky'] = {};
+  for (const v of loadVyhlasky().filter((x) => x.rokPrijmu == null && /-01-01$/.test(x.ucinnostOd))) {
+    const o = v.obce.find((x) => x.kod === kod);
+    if (o) vyhlaskyPrechodne[v.ucinnostOd.slice(0, 4)] = { cislo: v.cislo, url: v.url, ucinnostOd: v.ucinnostOd, obec: o };
+  }
   return {
     kod,
     ico: cfg.ico,
@@ -59,16 +100,8 @@ export function loadObec(kod: string): ObecData {
     okres: row.okres,
     kraj: row.kraj,
     vyhlasky,
-    vychoziVyhlaska: {
-      rok: base.rokPrijmu!,
-      cislo: base.cislo,
-      url: base.url,
-      cpo: base.cpo,
-      sumPPostatni: base.sumPPostatni,
-      uhrn: base.uhrn,
-      obciSeZvysenim: zv.jiste + zv.nejiste / 2,
-      obciSeZvysenimNejiste: zv.nejiste,
-    },
+    vyhlaskyPrechodne,
+    vychoziVyhlaska,
     monitor: JSON.parse(readFileSync(monitorFile, 'utf8')),
     dnv: cfg.dnv ? dnvSKoeficienty(cfg.dnv, cfg.ico, row.obyv) : null,
     vychoziVstupy: cfg.vychoziVstupy,
