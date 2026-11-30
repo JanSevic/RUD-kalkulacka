@@ -74,7 +74,7 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
         <p class="muted" style="margin-top:8px;font-size:14px">
           Sdílené daně vycházejí z predikce Ministerstva financí ({datum(sp.predikce.zdroj[0].datum)}) a z procenta obce podle vyhlášky MF č. {obec.vychoziVyhlaska.cislo} Sb.
           {bt.length > 0 && ` Model se za roky ${bt[0].rok}–${bt[bt.length - 1].rok} od skutečnosti liší nejvýš o ${num(Math.max(...bt.map((x) => Math.abs(1 - x.pomer))) * 100, 1)} %.`}
-          {' '}Ostatní příjmy a výdaje vycházejí {r.rozpocet.letos ? `z očekávané skutečnosti ${r.rozpocet.letos.rok} (leden–${r.rozpocet.letos.mesic}. měsíc podle Monitoru a obvyklý zbytek roku)` : `ze skutečnosti ${r.rozpocet.posledniRok}`} bez jednorázových výkyvů; běžné výdaje dál rostou s inflací a mzdami podle predikce MF.
+          {' '}Ostatní příjmy a výdaje vycházejí {r.rozpocet.letos ? `z očekávané skutečnosti ${r.rozpocet.letos.rok} (leden–${r.rozpocet.letos.mesic}. měsíc podle Monitoru a obvyklý zbytek roku)` : `ze skutečnosti ${r.rozpocet.posledniRok}`}, u mimořádných položek z mediánu předchozích let; běžné výdaje dál rostou s inflací a mzdami podle predikce MF.
           {obec.dnv && ' Daň z nemovitých věcí odpovídá platným vyhláškám obce o koeficientech.'}
         </p>
 

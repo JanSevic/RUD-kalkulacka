@@ -65,10 +65,10 @@ Monitor ani e-Sbírka nepovolují čtení z cizí domény (CORS). Prohlížeč p
   - Koeficient velikosti obce: podle počtu obyvatel, statutární a lázeňská města 3,5, Praha 4,5 (§ 11 odst. 4); zvýšení vyhláškou obce (§ 11 odst. 5) se čte z vyhlášek.
 - **Výchozí bod (třídy 2–6 a ostatní daňové):** očekávaná skutečnost letoška po položkách = skutečnost leden–M (Monitor) + zbytek roku, tj. medián „(celý rok − leden–M) × růst třídy od toho roku“ z předchozích 4 let (medián nepřenese mimořádnost jednoho roku, růst přepočte starší roky na dnešní úroveň). Bez letošních dat poslední celý rok.
   - Zpětný test 2017–2025 (2 086 obcí, data do září): chyba odhadu celého letoška – medián 3,5 % příjmů a běžných výdajů obce (dříve 9,5 %), saldo 8,5 % (dříve 21,5 %); výhled na rozpočtový rok – běžné výdaje 8,8 % (dříve 9,3 %), saldo 22,1 % (dříve 22,8 %).
-- **Výdaje:** výchozí bod bez jednorázových výkyvů.
+- **Výdaje:**
   - Platy (seskupení 50) rostou s průměrnou mzdou, ostatní s CPI (predikce MF).
   - Za horizontem predikce: 2 % (cíl ČNB) + reálný růst mezd.
-- **Jednorázový výkyv:** automaticky jen u kapitálových příjmů (třída 3) a přijatých transferů (třída 4): výchozí bod víc než 1,5× nad mediánem celých let, bez prahu v Kč. U ostatních tříd zpětný test ukázal, že automatické vyřazování výhled zhoršuje (vyřadí i běžné kolísání). Obec může kteroukoli položku ručně označit nebo vyřadit; do výhledu pak jde medián celých let.
+- **Použít medián (mimořádné položky):** automaticky jen u kapitálových příjmů (třída 3) a přijatých transferů (třída 4): výchozí bod víc než 1,5× nad mediánem celých let, bez prahu v Kč. U ostatních tříd zpětný test ukázal, že automatické vyřazování výhled zhoršuje (vyřadí i běžné kolísání). Obec může u kterékoli položky zaškrtnout nebo odškrtnout „použít medián“; do výhledu pak jde medián celých let místo posledního roku.
   - Zpětný test 2017–2024 (výhled na rozpočtový rok, data do září): příjmy 11,3 % (pravidlo pro všechny třídy s prahem 11,8 %, bez prahu 12,8 %), saldo 21,5 % (22,1 %, 22,0 %).
 - **Stav účtů a dluh (rozvaha):** stav = účty 231, 236, 241, 244, 261, 262 a 068 (bez příspěvkových organizací), dluh = 281, 282, 283, 289, 322, 326, 451, 452, 453, 456, 459 – shodné s ukazateli Monitoru.
 - **Splátky úvěrů:** vyšší z mediánu splátek za poslední 3 roky a 5 % dluhu na začátku roku. Po horizontu se ukáže zbytek dluhu a rok splacení (§ 3 odst. 2 zákona 250/2000).
