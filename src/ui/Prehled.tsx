@@ -6,7 +6,7 @@ import { hodnotyVykazu, POZNAMKA_SKLADBA, RADKY_VYKAZU, type KlicRadku } from '.
 import { range } from '../core/util';
 import { Check, NumIn, Pole, useUzky } from './components';
 import { soucetRoku } from '../core/rozpocet';
-import { nazevPolozky, Vysvetlivka } from './Vysvetlivka';
+import { Vysvetlivka } from './Vysvetlivka';
 import { kc, num, pct, proc } from './format';
 
 export type Nastav = <K extends keyof Vstupy>(k: K, val: Vstupy[K]) => void;
@@ -344,7 +344,7 @@ function Polozky(props: Props & { trida: string; Vstup: any; Text: any; bezPrepi
               <tbody>
                 {pol.map((p) => (
                   <tr key={p.kod}>
-                    <td class="polozka-kod">{p.kod} <span class="muted">{nazevPolozky(props.sp.polozky, p.kod)}</span><Vysvetlivka kod={p.kod} rs={props.sp.polozky} /></td>
+                    <td>{p.kod}<Vysvetlivka kod={p.kod} rs={props.sp.polozky} /></td>
                     {hist.map((y) => <td key={y}>{kc(p.historie[y])}</td>)}
                     <td>{kc(p.zaklad)}</td>
                     <td>
