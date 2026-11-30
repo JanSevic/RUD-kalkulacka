@@ -37,7 +37,11 @@ export async function fetchText(url: string, opts: FetchOpts = {}): Promise<stri
     last = Date.now();
     try {
       // Časový limit: Monitor u nezveřejněného období někdy neodpoví vůbec.
-      const res = await fetch(url, { headers: { 'User-Agent': 'rud-kalkulacka (open-source data job)' }, signal: AbortSignal.timeout(60_000) });
+      // Monitor API u starších období vrací 500, když Accept-Language není „en“ (Node posílá „*“).
+      const res = await fetch(url, {
+        headers: { 'User-Agent': 'rud-kalkulacka (open-source data job)', ...(url.includes('monitor.statnipokladna.gov.cz') ? { 'Accept-Language': 'en' } : {}) },
+        signal: AbortSignal.timeout(60_000),
+      });
       if (res.status === 404) throw Object.assign(new Error(`404 ${url}`), { fatal: true });
       if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`);
       const body = await res.text();
