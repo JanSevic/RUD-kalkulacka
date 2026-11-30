@@ -1,0 +1,25 @@
+{
+ "ico": "00260096",
+ "datovaSchranka": "88mb2zt",
+ "vydavatel": "Město Planá, Plzeňský kraj (PSČ 34815, ID DS: 88mb2zt, IČO: 00260096)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/88mb2zt",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2008",
+   "nazev": "Obecně závazná vyhláška 2/2008 - daň z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPBHJAT3O4BWYA",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-2-2008-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}
