@@ -57,9 +57,9 @@ describe('rozpočtový výhled Dřínova', () => {
     }
   });
 
-  it('jednorázové výkyvy: dotace 4116/4213/4216/4222 ano; nová trvalá úroveň (MŠ 5331, 5163) ne', () => {
+  it('jednorázové výkyvy jen u tříd 3 a 4 (skok nad 1,5× medián, bez prahu): 3111, 4116, 4213, 4216, 4222; MŠ 5331 a 5163 ne', () => {
     const j = r.rozpocet.polozky.filter((p) => p.jednorazova).map((p) => p.kod);
-    expect(j.sort()).toEqual(['4116', '4213', '4216', '4222']);
+    expect(j.sort()).toEqual(['3111', '4116', '4213', '4216', '4222']);
     expect(r.rozpocet.polozky.find((q) => q.kod === '4213')!.zaklad).toBe(0); // do výhledu medián let
   });
 
@@ -95,7 +95,7 @@ describe('rozpočtový výhled Dřínova', () => {
     expect(r.bilance[0].zmenaStavuUctu).toBeCloseTo(-4120072, 0);
     // Stav účtů obce bez příspěvkových organizací: k 31. 12. 2025 = 1 242 517,93 Kč (231 + 261 z rozvahy).
     expect(f.stavUctuPocatek).toBeCloseTo(1242517.93, 2);
-    expect(r.bilance.at(-1)!.stavUctu).toBeCloseTo(13690097, 0);
+    expect(r.bilance.at(-1)!.stavUctu).toBeCloseTo(13689597, 0);
   });
 
   it('schodek se kryje ze zůstatku jen do jeho výše, zbytek ukáže rozdíl (chybí)', () => {

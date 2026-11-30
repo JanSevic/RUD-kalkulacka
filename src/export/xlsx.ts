@@ -654,8 +654,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
   const L = r.rozpocet.letos;
   const wsP = b.sheet(P, { A: 10, B: 8, ...Object.fromEntries(range(3, 12 + 3 * nh).map((i) => [col(i), 12])) });
   b.put(wsP, 'A1', 'Položky rozpočtu – výchozí bod výhledu a jednorázové výkyvy', { font: fTitle });
-  b.put(wsP, 'A2', `Výchozí bod = očekávaná skutečnost ${L?.rok ?? ''} (leden–M + medián „(celý rok − leden–M) × růst třídy“ předchozích let). Jednorázová = výchozí bod > 1,5 × medián celých let a rozdíl > práh; nová úroveň trvající od loňska (kromě třídy 4) je trvalá. Sloupec „ručně“: ANO / NE přepíše automatiku.`, { font: fNote });
-  b.put(wsP, 'A3', 'Práh příjmy / výdaje (Kč)');
+  b.put(wsP, 'A2', `Výchozí bod = očekávaná skutečnost ${L?.rok ?? ''} (leden–M + medián „(celý rok − leden–M) × růst třídy“ předchozích let). Jednorázová (auto, jen třídy 3 a 4) = výchozí bod > 1,5 × medián celých let; nová úroveň trvající od loňska (kromě třídy 4) je trvalá. Sloupec „ručně“: ANO / NE přepíše automatiku.`, { font: fNote });
   b.put(wsP, 'A4', `Letos: měsíc`);
   b.dat(wsP, 'C4', L?.mesic ?? null, '0');
   const lastCol = HC(nh - 1);
@@ -696,20 +695,15 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     b.put(wsP, `${cOS}${row}`, { f: `=IF(N($C$4)=0,${lastCol}${row},N(${cLet}${row})+${cZbyt}${row})`, v: q.ocekavano ?? q.historie[r.rozpocet.posledniRok] ?? 0 }, { fmt: KC });
     b.dat(wsP, `${cSch}${row}`, q.letosSchvaleno, KC);
     b.put(wsP, `${cMed}${row}`, { f: `=IF(N($C$4)=0,MEDIAN(${HC(0)}${row}:${HC(nh - 2)}${row}),MEDIAN(${HC(0)}${row}:${lastCol}${row}))`, v: q.medianPredchozich }, { fmt: KC });
-    const prah = q.trida === '5' || q.trida === '6' ? '$D$3' : '$C$3';
     const trvala = `AND(N($C$4)>0,B${row}<>"T4",${lastCol}${row}>=0.5*${cOS}${row})`;
-    b.put(wsP, `${cAuto}${row}`, { f: `=IF(AND(B${row}<>"T6",${cOS}${row}>1.5*${cMed}${row},${cOS}${row}-${cMed}${row}>${prah},NOT(${trvala})),"ANO","NE")`, v: ano(q.jednorazovaAuto) });
+    b.put(wsP, `${cAuto}${row}`, { f: `=IF(AND(OR(B${row}="T3",B${row}="T4"),${cOS}${row}>1.5*${cMed}${row},NOT(${trvala})),"ANO","NE")`, v: ano(q.jednorazovaAuto) });
     b.inp(wsP, `${cRuc}${row}`, q.oznacena ? 'ANO' : q.vyrazena ? 'NE' : null);
     b.list(wsP, `${cRuc}${row}`, 'ANO,NE');
     b.put(wsP, `${cJed}${row}`, { f: `=IF(${cRuc}${row}="ANO","ANO",IF(${cRuc}${row}="NE","NE",${cAuto}${row}))`, v: ano(q.jednorazova) });
     b.put(wsP, `${cZak}${row}`, { f: `=IF(AND(${cJed}${row}="ANO",${V}!$C$25="ANO"),${cMed}${row},${cOS}${row})`, v: q.zaklad }, { fmt: KC });
     b.put(wsP, `${cPla}${row}`, { f: `=IF(LEFT(A${row},2)="50","ANO","NE")`, v: ano(q.kod.startsWith('50')) });
   });
-  // Prahy z tříd posledního roku (list Rozpocet, historie).
-  const hRow = (t: string) => ({ '1': 40, '2': 41, '3': 42, '4': 43, '5': 44, '6': 45 })[t]!;
-  const hlc = col(4 + hist.length - 1); // Rozpocet: sloupec posledního roku historie
-  b.put(wsP, 'C3', { f: `=MAX(100000,0.01*(${RZ}!${hlc}${hRow('1')}+${RZ}!${hlc}${hRow('2')}+${RZ}!${hlc}${hRow('3')}+${RZ}!${hlc}${hRow('4')}))`, v: r.rozpocet.prah.prijmy }, { fmt: KC });
-  b.put(wsP, 'D3', { f: `=MAX(100000,0.01*(${RZ}!${hlc}${hRow('5')}+${RZ}!${hlc}${hRow('6')}))`, v: r.rozpocet.prah.vydaje }, { fmt: KC });
+
   wsP.views = [{ state: 'frozen', xSplit: 2, ySplit: hdr }];
 
   // =================================================================== Rozpočet

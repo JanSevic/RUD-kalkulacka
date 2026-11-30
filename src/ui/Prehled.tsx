@@ -380,7 +380,10 @@ function Polozky(props: Props & { trida: string; Vstup: any; Text: any; bezPrepi
             {L
               ? `Výchozí bod = očekávaná skutečnost ${L.rok}: leden–${L.mesic}. měsíc + zbytek roku (medián toho, co na položku přišlo od ${L.mesic + 1}. měsíce do konce roku v letech ${hist[0]}–${hist[hist.length - 1]}). `
               : `Výchozí bod = skutečnost ${r.rozpocet.posledniRok}. `}
-            Jednorázová (auto) = výchozí bod víc než 1,5× nad mediánem let {hist[0]}–{hist[hist.length - 1]} a rozdíl nad {kc(trida === '5' || trida === '6' ? r.rozpocet.prah.vydaje : r.rozpocet.prah.prijmy)} Kč; nová úroveň, která trvá už od loňska, se počítá jako trvalá (kromě dotací). Zaškrtnutím lze kteroukoli položku označit, odškrtnutím vyřadit. Do výhledu jde u jednorázové medián celých let.
+            {trida === '3' || trida === '4'
+              ? `Jednorázová (auto) = výchozí bod víc než 1,5× nad mediánem let ${hist[0]}–${hist[hist.length - 1]} (prodeje majetku, dotace). `
+              : 'U této třídy se jednorázové výkyvy automaticky neurčují (zpětný test ukázal, že by výhled zhoršily); označit lze ručně. '}
+            Zaškrtnutím lze kteroukoli položku označit, odškrtnutím vyřadit. Do výhledu jde u jednorázové medián celých let.
           </p>
         </details>
       </Text>
