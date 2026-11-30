@@ -77,6 +77,8 @@ export function vypocetRozpoctu(args: {
   monitor: MonitorObec;
   makro: MfMakro;
   vstupy: Vstupy;
+  /** Jen pro zpětné testy: „aditivni“ = zbytek roku bez přepočtu růstem třídy. */
+  zbytek?: 'aditivni' | 'skalovany';
 }): RozpocetVysledek {
   const { monitor, makro, vstupy: v } = args;
   const keys = Object.keys(monitor.obdobi).sort();
@@ -122,21 +124,34 @@ export function vypocetRozpoctu(args: {
   const codes = new Set<string>();
   for (const y of full) for (const part of ['p', 'v'] as const) for (const k of Object.keys(O(y)[part])) codes.add(k);
   if (cur) for (const part of ['p', 'v'] as const) for (const k of Object.keys(cur[part])) codes.add(k);
-  for (const kod of [...codes].sort()) {
+  // 1. průchod: údaje položek; 2. průchod: zbytek roku s růstem třídy (součty leden–M za třídu).
+  const radky = [...codes].sort().flatMap((kod) => {
     const trida = tridaPolozky(kod);
-    if (!trida) continue;
-    const part = trida === '5' || trida === '6' ? 'v' : 'p';
+    if (!trida) return [];
+    const part: 'p' | 'v' = trida === '5' || trida === '6' ? 'v' : 'p';
     const historie: Record<number, number> = {};
     for (const y of full) historie[y] = val(O(y), part, kod);
-    const letosSkutecnost = cur ? val(cur, part, kod) : null;
-    const letosSchvaleno = cur ? val(cur, part, kod, 1) : null;
     const obdobneLoni: Record<number, number> = {};
     for (const y of obdobneRoky) obdobneLoni[y] = val(monitor.obdobi[`${y}-${mm}`], part, kod);
-    // Zbytek roku = medián „celý rok − leden–M“ (medián nepřenese mimořádnost jednoho roku);
-    // bez měsíčních dat předchozích let poměrem podle uplynulých měsíců.
+    return [{ kod, trida, part, historie, obdobneLoni, letosSkutecnost: cur ? val(cur, part, kod) : null, letosSchvaleno: cur ? val(cur, part, kod, 1) : null }];
+  });
+  const ytdTridy = (t: string, y: number | null) =>
+    sum(radky.filter((q) => q.trida === t).map((q) => (y == null ? q.letosSkutecnost ?? 0 : q.obdobneLoni[y] ?? 0)));
+  /** Růst třídy od roku y do letoška = leden–M letos / leden–M v roce y (omezeno na 0,5–2; bez dat 1). */
+  const rust = (t: string, y: number) => {
+    if (args.zbytek === 'aditivni') return 1;
+    const a = ytdTridy(t, null);
+    const b = ytdTridy(t, y);
+    return a > 0 && b > 0 ? Math.min(2, Math.max(0.5, a / b)) : 1;
+  };
+  for (const { kod, trida, part, historie, obdobneLoni, letosSkutecnost, letosSchvaleno } of radky) {
+    // Zbytek roku = medián „(celý rok − leden–M) × růst třídy od toho roku“ přes předchozí roky:
+    // medián nepřenese mimořádnost jednoho roku, růst přepočte starší roky na dnešní úroveň
+    // (bez něj by zbytek roku u rostoucích výdajů systematicky chyběl – ověřeno zpětným testem 2017–2025).
+    // Bez měsíčních dat předchozích let poměrem podle uplynulých měsíců.
     const zbytekRoku = letos
       ? obdobneRoky.length
-        ? median(obdobneRoky.map((y) => historie[y] - obdobneLoni[y]))
+        ? median(obdobneRoky.map((y) => (historie[y] - obdobneLoni[y]) * rust(trida, y)))
         : ((letosSkutecnost ?? 0) * (12 - letos.mesic)) / letos.mesic
       : null;
     const ocekavano = letos ? (letosSkutecnost ?? 0) + zbytekRoku! : null;

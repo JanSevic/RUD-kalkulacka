@@ -654,7 +654,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
   const L = r.rozpocet.letos;
   const wsP = b.sheet(P, { A: 10, B: 8, ...Object.fromEntries(range(3, 12 + 3 * nh).map((i) => [col(i), 12])) });
   b.put(wsP, 'A1', 'Položky rozpočtu – výchozí bod výhledu a jednorázové výkyvy', { font: fTitle });
-  b.put(wsP, 'A2', `Výchozí bod = očekávaná skutečnost ${L?.rok ?? ''} (leden–M + medián „celý rok − leden–M“ předchozích let). Jednorázová = výchozí bod > 1,5 × medián celých let a rozdíl > práh; nová úroveň trvající od loňska (kromě třídy 4) je trvalá. Sloupec „ručně“: ANO / NE přepíše automatiku.`, { font: fNote });
+  b.put(wsP, 'A2', `Výchozí bod = očekávaná skutečnost ${L?.rok ?? ''} (leden–M + medián „(celý rok − leden–M) × růst třídy“ předchozích let). Jednorázová = výchozí bod > 1,5 × medián celých let a rozdíl > práh; nová úroveň trvající od loňska (kromě třídy 4) je trvalá. Sloupec „ručně“: ANO / NE přepíše automatiku.`, { font: fNote });
   b.put(wsP, 'A3', 'Práh příjmy / výdaje (Kč)');
   b.put(wsP, 'A4', `Letos: měsíc`);
   b.dat(wsP, 'C4', L?.mesic ?? null, '0');
@@ -670,6 +670,12 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
   ], 'Položka', 'Třída');
   const p0 = hdr + 1;
   const pl = p0 + pol.length - 1;
+  const ytdTridy = (t: string, y: number | null) => pol.filter((q) => q.trida === t).reduce((a, q) => a + (y == null ? q.letosSkutecnost ?? 0 : q.obdobneLoni[y] ?? 0), 0);
+  const rustTridy = (t: string, y: number) => {
+    const a = ytdTridy(t, null);
+    const c = ytdTridy(t, y);
+    return a > 0 && c > 0 ? Math.min(2, Math.max(0.5, a / c)) : 1;
+  };
   pol.forEach((q, i) => {
     const row = p0 + i;
     b.dat(wsP, `A${row}`, q.kod);
@@ -678,7 +684,11 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
       b.dat(wsP, `${HC(j)}${row}`, q.historie[y] ?? 0, KC);
       const o = q.obdobneLoni[y];
       b.dat(wsP, `${MC(j)}${row}`, L && o != null ? o : null, KC);
-      b.put(wsP, `${DC(j)}${row}`, { f: `=IF(${MC(j)}${row}="","",${HC(j)}${row}-${MC(j)}${row})`, v: L && o != null ? (q.historie[y] ?? 0) - o : '' }, { fmt: KC });
+      // (celý rok − leden–M) × růst třídy od roku y (leden–M letos / leden–M tehdy, 0,5–2).
+      const sa = `SUMIFS($${cLet}$${p0}:$${cLet}$${pl},$B$${p0}:$B$${pl},$B${row})`;
+      const sb = `SUMIFS($${MC(j)}$${p0}:$${MC(j)}$${pl},$B$${p0}:$B$${pl},$B${row})`;
+      const rustF = `IF(AND(${sa}>0,${sb}>0),MIN(2,MAX(0.5,${sa}/${sb})),1)`;
+      b.put(wsP, `${DC(j)}${row}`, { f: `=IF(${MC(j)}${row}="","",(${HC(j)}${row}-${MC(j)}${row})*${rustF})`, v: L && o != null ? ((q.historie[y] ?? 0) - o) * rustTridy(q.trida, y) : '' }, { fmt: KC });
     });
     b.dat(wsP, `${cLet}${row}`, q.letosSkutecnost, KC);
     const dr = `${DC(0)}${row}:${DC(nh - 1)}${row}`;
