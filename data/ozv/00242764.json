@@ -1,0 +1,33 @@
+{
+ "ico": "00242764",
+ "datovaSchranka": "j9qajkp",
+ "vydavatel": "Obec Mokrovraty, Středočeský kraj (ID DS: j9qajkp, IČO: 00242764)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/j9qajkp",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVNN5VDFNWWS2M",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficient-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2.5
+    },
+    "zrusuje": [
+     "1/1994"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

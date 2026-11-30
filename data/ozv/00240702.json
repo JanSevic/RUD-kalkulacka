@@ -1,0 +1,194 @@
+{
+ "ico": "00240702",
+ "datovaSchranka": "skjbfwd",
+ "vydavatel": "Město Říčany, Středočeský kraj (PSČ 25101, ID DS: skjbfwd, IČO: 00240702)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/skjbfwd",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2007",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientu sazby daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNFYY6ORVITPQW",
+   "ucinnostOd": "2008-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "2007-4-obecne-zavazna-vyhlaska-mesta-ricany-o-stanoveni-koeficientu-sazby-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2008",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPE3R6SWSMAEBAE",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "obecne-zavazna-vyhlaska-mesta-ricany-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitosti-c.-3-2008.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "5/2023",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOCYEXKXC3SYT2",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-mistni-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2008"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 5 – zkontrolujte ručně."
+    ],
+    "katastralniUzemi": {
+     "Jažlovice": 5
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2WFPNVBVKOV2A",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Zrušeno k 01.01.2026",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci-druhy-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_c": 1,
+     "po_d": 3,
+     "po_e": 3,
+     "po_f": 3,
+     "po_g": 1.5,
+     "po_h": 5,
+     "po_i": 5,
+     "po_j": 3,
+     "st_a": 3,
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 5,
+     "st_f": 3,
+     "st_g": 3,
+     "st_h": 3
+    },
+    "zrusuje": [
+     "5/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP474J7HGAIT4UK",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "4/2007"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2025",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJTHGEZ2DSLY4Y",
+   "ucinnostOd": "2026-01-01",
+   "platnost": "Bude zrušeno k 01.01.2027",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_c": 1,
+     "po_d": 3,
+     "po_e": 5,
+     "po_f": 5,
+     "po_g": 1.5,
+     "po_h": 5,
+     "po_i": 5,
+     "po_j": 5,
+     "st_a": 3,
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 5,
+     "st_f": 5,
+     "st_g": 5,
+     "st_h": 5
+    },
+    "zrusuje": [
+     "4/2024",
+     "6/2005",
+     "3/2007"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2026",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGNOYVWYEYAATE",
+   "ucinnostOd": "2027-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_c": 1,
+     "po_d": 3,
+     "po_e": 0.8,
+     "po_f": 0.8,
+     "po_g": 1.5,
+     "po_h": 5,
+     "po_i": 5,
+     "po_j": 0.8,
+     "st_a": 3,
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 5,
+     "st_f": 0.8,
+     "st_g": 0.8,
+     "st_h": 0.8
+    },
+    "zrusuje": [
+     "1/2025"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

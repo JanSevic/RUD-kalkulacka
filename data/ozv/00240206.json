@@ -1,0 +1,31 @@
+{
+ "ico": "00240206",
+ "datovaSchranka": "y94am6p",
+ "vydavatel": "Obec Horoušany, Středočeský kraj (ID DS: y94am6p, IČO: 00240206)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/y94am6p",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCUIBZF6BNZR4Y",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistniho-koeficientu-pro-obec.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2012"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

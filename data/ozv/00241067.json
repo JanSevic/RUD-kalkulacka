@@ -1,0 +1,25 @@
+{
+ "ico": "00241067",
+ "datovaSchranka": "a9mak6v",
+ "vydavatel": "Obec Zlonín, Středočeský kraj (ID DS: a9mak6v, IČO: 00241067)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/a9mak6v",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2019",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPB7ASZNU2CEMM",
+   "ucinnostOd": "2020-01-01",
+   "platnost": "Platné",
+   "soubor": "dan-koeficient.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

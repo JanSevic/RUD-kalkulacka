@@ -1,0 +1,31 @@
+{
+ "ico": "00245216",
+ "datovaSchranka": "dtkb72a",
+ "vydavatel": "Obec Mladošovice, Jihočeský kraj (ID DS: dtkb72a, IČO: 00245216)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/dtkb72a",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška obce Mladošovice o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFAXPFNYFCTFGE",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-koeficientu-dan-z-nemovitosti-2-002-.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 4
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

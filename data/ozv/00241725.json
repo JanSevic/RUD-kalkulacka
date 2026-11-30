@@ -1,0 +1,34 @@
+{
+ "ico": "00241725",
+ "datovaSchranka": "i5tbbbm",
+ "vydavatel": "Městys ŠTĚCHOVICE, Středočeský kraj (PSČ 25207, ID DS: i5tbbbm, IČO: 00241725)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/i5tbbbm",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "8/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOQDTSTOFVHQX6",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-stanoveni-mistnich-koeficientu-dane-z-nemovitosti-stechovice-28-08-2024-draft.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_d": 4,
+     "st_e": 4
+    },
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

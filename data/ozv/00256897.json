@@ -1,0 +1,29 @@
+{
+ "ico": "00256897",
+ "datovaSchranka": "7bkbh27",
+ "vydavatel": "Obec Lužany, Plzeňský kraj (PSČ 33454, ID DS: 7bkbh27, IČO: 00256897)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/7bkbh27",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNAB6NJ7HF4WDG",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "1-2024-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

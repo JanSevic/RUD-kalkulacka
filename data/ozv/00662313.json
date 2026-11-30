@@ -1,0 +1,55 @@
+{
+ "ico": "00662313",
+ "datovaSchranka": "w6jbz2a",
+ "vydavatel": "Obec Vidim, Středočeský kraj (ID DS: w6jbz2a, IČO: 00662313)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/w6jbz2a",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2011",
+   "nazev": "Obecně závazná vyhláška obce Vidim č. 1/2011 o stanovení koeficientů pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXKASDZAC7NQUY",
+   "ucinnostOd": "2012-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "obecne-zavazna-vyhlaska-obce-vidim-c.-1-2011-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2001"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Vidim č. 1/2024 o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVSDNYOFPLO6R6",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-vidim-c-1-2024-o-stanoveni-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2011"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

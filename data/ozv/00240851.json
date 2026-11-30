@@ -1,0 +1,57 @@
+{
+ "ico": "00240851",
+ "datovaSchranka": "vm4b5e2",
+ "vydavatel": "Obec Šestajovice, Středočeský kraj (PSČ 25092, ID DS: vm4b5e2, IČO: 00240851)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/vm4b5e2",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2009",
+   "nazev": "Obecně závazná vyhláška Obce Šestajovice, kterou se určují koeficienty pro stanovení daně z nemovitosti dle zákona č. 338/1992 Sb.",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3Q4ITKI4LOSYQ",
+   "ucinnostOd": "2010-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-2-2009-kterou-se-urcuji-koeficienty-pro-stanoveni-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška obce Šestajovice o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSKPDFPYUS3BYQ",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-obce-sestajovice-o-stanoveni-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2009"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

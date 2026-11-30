@@ -1,0 +1,61 @@
+{
+ "ico": "00255688",
+ "datovaSchranka": "fyhbxyd",
+ "vydavatel": "Městys Kolinec, Plzeňský kraj (ID DS: fyhbxyd, IČO: 00255688)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/fyhbxyd",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "01/2008",
+   "nazev": "O stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPK46T3QVHFNHCK",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-1-2008-koeficient-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {
+     "po_f": 1.4
+    },
+    "zrusuje": [
+     "338/1992"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška městyse Kolinec o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYLEPRELXLVZFE",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.6
+    },
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Kolinec": 1.2
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

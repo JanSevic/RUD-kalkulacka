@@ -1,0 +1,108 @@
+{
+ "ico": "00256871",
+ "datovaSchranka": "ygbbmvj",
+ "vydavatel": "Obec Losiná, Plzeňský kraj (ID DS: ygbbmvj, IČO: 00256871)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ygbbmvj",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPB25M6UK6HNMRO",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-obce-losina-c.1-2008-o-koeficientu-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2009",
+   "nazev": "kterou se mění obecně závazná vyhláška č. 1/2008 o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPS7XZDE6B6IQGA",
+   "ucinnostOd": "2011-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-obce-losina-c.-1-2009-o-koeficientu-dane-z-nemovitosti-novelizace-ozv-1-2008-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška obce Losiná číslo 1/2022 o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPT5NP2N2QUU4FE",
+   "ucinnostOd": "2023-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-obce-losina-1-2022-stanoveni-mistniho-koeficientu-dan-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "katastralniUzemi": {
+     "obce Losiná stanoví": 1.5
+    }
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKKQFXTCWICVRU",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-losina-o-stanoveni-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 1.5,
+     "po_d": 1.5,
+     "po_e": 1.5,
+     "po_f": 1.5,
+     "po_g": 1,
+     "po_h": 1.5,
+     "po_i": 1.5,
+     "po_j": 1.5,
+     "st_a": 1.5,
+     "st_c": 1.5,
+     "st_b": 2.3,
+     "st_d": 2.3,
+     "st_e": 2.3,
+     "st_f": 2.3,
+     "st_g": 1.5,
+     "st_h": 1.5
+    },
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

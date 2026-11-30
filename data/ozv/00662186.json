@@ -1,0 +1,37 @@
+{
+ "ico": "00662186",
+ "datovaSchranka": "gf6ap9i",
+ "vydavatel": "Obec Dobřeň, Středočeský kraj (ID DS: gf6ap9i, IČO: 00662186)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/gf6ap9i",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu daně z nemovitých věcí pro jednotlivou skupinu nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPPQKIHUN2USAQ",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-dobren-o-stanoveni-mistniho-koeficientu-dane-z-nemovitych-veci-pro-jednotlivou-skupinu-nemovitych-veci-2024.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [
+     "1/1994"
+    ],
+    "varovani": [
+     "Skupiny st_b rozpoznány jen podle názvu – zkontrolujte."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Skupiny st_b rozpoznány jen podle názvu – zkontrolujte."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "ico": "00241482",
+ "datovaSchranka": "gt2aspx",
+ "vydavatel": "Obec Měchenice, Středočeský kraj (ID DS: gt2aspx, IČO: 00241482)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/gt2aspx",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2019",
+   "nazev": "Stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLX7NAAW362HUW",
+   "ucinnostOd": "2020-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "koeficient.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o dani z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOMO3H2ERDJNQO",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "o-dani-z-nemovitych-veci-mechenice-2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2019"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

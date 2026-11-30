@@ -1,0 +1,31 @@
+{
+ "ico": "00662828",
+ "datovaSchranka": "kjra5xr",
+ "vydavatel": "OBEC HÁJE, Středočeský kraj (ID DS: kjra5xr, IČO: 00662828)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/kjra5xr",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška obce Háje o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDAFYIRNJHDYNI",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-mistni-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "02/2009"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

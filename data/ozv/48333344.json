@@ -1,0 +1,29 @@
+{
+ "ico": "48333344",
+ "datovaSchranka": "gatbja8",
+ "vydavatel": "Obec Přestavlky, Plzeňský kraj (PSČ 33401, ID DS: gatbja8, IČO: 48333344)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/gatbja8",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Přestavlky o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNYAKCOVWLC2SU",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-prestavlky-o-stanoveni-mistniho-koeficientu-pro-obec.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

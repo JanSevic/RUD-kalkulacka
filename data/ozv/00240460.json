@@ -1,0 +1,35 @@
+{
+ "ico": "00240460",
+ "datovaSchranka": "qavakxk",
+ "vydavatel": "Obec Mirošovice, Středočeský kraj (ID DS: qavakxk, IČO: 00240460)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/qavakxk",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška, kterou se stanoví koeficienty daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHQ3ZCYQ4NGZGU",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-dani-z-nemovitych-veci-mirosovice-19.6.2024-schvaleno-zastupitelstvo.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2015"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

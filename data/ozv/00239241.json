@@ -1,0 +1,25 @@
+{
+ "ico": "00239241",
+ "datovaSchranka": "3itbv9u",
+ "vydavatel": "Obec Kněžice, Středočeský kraj (PSČ 28902, ID DS: 3itbv9u, IČO: 00239241)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/3itbv9u",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "OZV o stanovení koeficientu pro výpočet daně z nemovitostí 1/2021",
+   "url": "https://sbirkapp.gov.cz/detail/SPPN2TPQGUXYIBKG",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nem..pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

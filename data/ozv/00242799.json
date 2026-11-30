@@ -1,0 +1,31 @@
+{
+ "ico": "00242799",
+ "datovaSchranka": "w96bcj5",
+ "vydavatel": "Obec Nečín, Středočeský kraj (ID DS: w96bcj5, IČO: 00242799)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/w96bcj5",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "Obecně závazná vyhláška obce Nečín o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKMOCA43LAEE2Y",
+   "ucinnostOd": "2027-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.1,
+    "skupiny": {
+     "st_b": 1.3
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "ico": "00237795",
+ "datovaSchranka": "xhua78t",
+ "vydavatel": "Obec Horky nad Jizerou, Středočeský kraj (ID DS: xhua78t, IČO: 00237795)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/xhua78t",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2008",
+   "nazev": "o stanovení kooficientů pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPK4TPDINDPRJNU",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "2-2008.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5QLD36BBQNSMO",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci-1-.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 2,
+     "po_d": 2,
+     "po_e": 2,
+     "po_f": 2,
+     "po_g": 1,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 2,
+     "st_a": 2,
+     "st_b": 3,
+     "st_c": 2,
+     "st_d": 2,
+     "st_e": 2,
+     "st_f": 2,
+     "st_g": 2,
+     "st_h": 2
+    },
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

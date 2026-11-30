@@ -1,0 +1,33 @@
+{
+ "ico": "00244686",
+ "datovaSchranka": "yenbg43",
+ "vydavatel": "Město Borovany, Jihočeský kraj (PSČ 37312, ID DS: yenbg43, IČO: 00244686)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/yenbg43",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška města Borovany o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYIFQCQHWQS5PC",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-borovany-k-vyhlaseni.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3.5
+    },
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

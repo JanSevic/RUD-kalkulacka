@@ -1,0 +1,31 @@
+{
+ "ico": "00240974",
+ "datovaSchranka": "4pebqfq",
+ "vydavatel": "Obec Větrušice, Středočeský kraj (ID DS: 4pebqfq, IČO: 00240974)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4pebqfq",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Větrušice č.1/2024 o stanovení místního koeficientu daně z nemovitých věcí pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPODPL6Z5THUHTQ",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2024-mist-koef-dane-z-nemov-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2021"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

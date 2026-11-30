@@ -1,0 +1,52 @@
+{
+ "ico": "00245984",
+ "datovaSchranka": "w5sbsgh",
+ "vydavatel": "Obec Loučovice, Jihočeský kraj (ID DS: w5sbsgh, IČO: 00245984)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/w5sbsgh",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2008",
+   "nazev": "Obecně závazná vyhláška č.3/2008 o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLHR4BY6US6FNY",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Zrušeno k 01.01.2026",
+   "soubor": "ozv-32008.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Koeficient 7 je mimo zákonný rozsah 0,5–5,0 – nepoužit, zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 7 je mimo zákonný rozsah 0,5–5,0 – nepoužit, zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "6/2025",
+   "nazev": "O stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMUQBX7G7SYKQI",
+   "ucinnostOd": "2026-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv52025.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

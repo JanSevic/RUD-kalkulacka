@@ -1,0 +1,29 @@
+{
+ "ico": "00237914",
+ "datovaSchranka": "et4bg4c",
+ "vydavatel": "Městys Chotětov, Středočeský kraj (ID DS: et4bg4c, IČO: 00237914)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/et4bg4c",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "7/2026",
+   "nazev": "Obecně závazná vyhláška městyse Chotětov o stanovení místního koeficientu",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCYQMCBJQIVG5A",
+   "ucinnostOd": "2027-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-nemovitost-chotetov.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

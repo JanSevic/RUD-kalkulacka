@@ -1,0 +1,42 @@
+{
+ "ico": "00242471",
+ "datovaSchranka": "kf9bg3u",
+ "vydavatel": "Obec Kosova Hora, Středočeský kraj (ID DS: kf9bg3u, IČO: 00242471)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/kf9bg3u",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "OZV o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWMMJNF7WVYAOM",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-stanoveni-koecifientu-pro-dan-z-nemovitosti-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2
+    },
+    "zrusuje": [
+     "01/2008"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Kosova Hora 1,3, Janov u Kosovy Hory 0,9, Vysoká u Kosovy Hory 0,9) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Kosova Hora": 1.3,
+     "Janov u Kosovy Hory": 0.9,
+     "Vysoká u Kosovy Hory": 0.9
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Kosova Hora 1,3, Janov u Kosovy Hory 0,9, Vysoká u Kosovy Hory 0,9) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

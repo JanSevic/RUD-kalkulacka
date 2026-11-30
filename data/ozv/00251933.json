@@ -1,0 +1,25 @@
+{
+ "ico": "00251933",
+ "datovaSchranka": "daxa2j8",
+ "vydavatel": "Obec Třebohostice, Jihočeský kraj (ID DS: daxa2j8, IČO: 00251933)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/daxa2j8",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "Obecně závazná vyhláška č. 1/2008 o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEUCBOFNSYAADA",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-pro-dan-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

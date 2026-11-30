@@ -1,0 +1,60 @@
+{
+ "ico": "00245551",
+ "datovaSchranka": "q6qbax8",
+ "vydavatel": "Město Trhové Sviny, Jihočeský kraj (ID DS: q6qbax8, IČO: 00245551)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/q6qbax8",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2015",
+   "nazev": "Obecně závazná vyhláška č. 3/2015, o stanovení koeficientu pro výpočet daně z nemovitých věcí a o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQCU4CEZGMRQDA",
+   "ucinnostOd": "2016-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-03-2015-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška města Trhové Sviny o stanovení koeficientů daně z nemovitých věcí pro město Trhové Sviny",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCJTYQHRSQR3AY",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2024-t.-sviny-final-25.4.2024-3.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 3.5
+    },
+    "zrusuje": [
+     "3/2015"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

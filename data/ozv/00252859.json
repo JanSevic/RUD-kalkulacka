@@ -1,0 +1,98 @@
+{
+ "ico": "00252859",
+ "datovaSchranka": "h76j9ss",
+ "vydavatel": "Město Sezimovo Ústí, Jihočeský kraj (ID DS: h76j9ss, IČO: 00252859)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/h76j9ss",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "7/2007",
+   "nazev": "kterou se zrušuje obecně závazná vyhláška č. 1/2003 o osvobození daně z nemovitosti na území města Sezimovo Ústí a obecně závazná vyhláška č. 5/2003, kterou se doplňuje obecně závazná vyhláška č. 1/2003 o osvobození daně z nemovitosti na území města Sezimovo Ústí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNDRQTSFIBZMXM",
+   "ucinnostOd": "2008-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-7-2007.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2003"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2009",
+   "nazev": "kterou se zrušuje obecně závazná vyhláška č. 3/2008 o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP556BDHPS4HFNG",
+   "ucinnostOd": "2010-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-4-2009.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2008"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2011",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMQTSJMXZEEUXK",
+   "ucinnostOd": "2012-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-1-2011.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP73ILD4KVCTUCG",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-2024-koeficient-final.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2011"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

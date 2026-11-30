@@ -1,0 +1,56 @@
+{
+ "ico": "00241296",
+ "datovaSchranka": "bvpbrux",
+ "vydavatel": "Město Chýně, Středočeský kraj (ID DS: bvpbrux, IČO: 00241296)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/bvpbrux",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2015",
+   "nazev": "Obecně závazná vyhláška obce Chýně č. 1/2015 o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7DTMH5XIDEM5O",
+   "ucinnostOd": "2016-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "01-ozv-c.-1-2015-koeficient-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška města Chýně o stanovení místního koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNSQP3WQPKAKXS",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "4-2024-kterou-se-stanovi-koeficienty-dane-z-nemotitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2015"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

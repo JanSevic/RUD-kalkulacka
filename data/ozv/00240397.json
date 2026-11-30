@@ -1,0 +1,31 @@
+{
+ "ico": "00240397",
+ "datovaSchranka": "fhkakxq",
+ "vydavatel": "Obec Křížkový Újezdec, Středočeský kraj (ID DS: fhkakxq, IČO: 00240397)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/fhkakxq",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2024",
+   "nazev": "o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPP52NOBNKLMX3XE",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti-krizkovy-ujezdec.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2021"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "ico": "00244520",
+ "datovaSchranka": "tq3bkfe",
+ "vydavatel": "Obec Třtice, Středočeský kraj (ID DS: tq3bkfe, IČO: 00244520)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/tq3bkfe",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Třtice č. 1/2024 o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFQDDRORQ4HUJI",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-obec-trtice.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

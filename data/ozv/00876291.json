@@ -1,0 +1,56 @@
+{
+ "ico": "00876291",
+ "datovaSchranka": "7nvap8q",
+ "vydavatel": "Obec Pětihosty, Středočeský kraj (ID DS: 7nvap8q, IČO: 00876291)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/7nvap8q",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2022",
+   "nazev": "Obecně závazná vyhláška ze dne 19.7.2022 o stanovení místního koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVAIIVGXKCQ7R6",
+   "ucinnostOd": "2023-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "petihosty-vyhlaska-o-mistnim-koeficientu-dane-z-nemovitych-veci-v22022-06-29-2.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "kterou se stanoví koeficienty daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKH74TFAFO6UYG",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-dani-z-nemovitych-veci-petihosty-2025-v1.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2022"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "ico": "00240869",
+ "datovaSchranka": "93sb64m",
+ "vydavatel": "MĚSTYS ŠKVOREC, Středočeský kraj (ID DS: 93sb64m, IČO: 00240869)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/93sb64m",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška městysu Škvorec o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7EEAF62T4AQKO",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-dan-z-nemovitosti-koeficienty.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2003"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPAYXVA47DISJ3G",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti-2024-final.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 4,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3,
+     "st_h": 3
+    },
+    "zrusuje": [
+     "1/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

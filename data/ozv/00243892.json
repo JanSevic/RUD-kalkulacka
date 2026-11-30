@@ -1,0 +1,33 @@
+{
+ "ico": "00243892",
+ "datovaSchranka": "8m5bdfc",
+ "vydavatel": "Obec Kounov, Středočeský kraj (PSČ 27006, ID DS: 8m5bdfc, IČO: 00243892)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/8m5bdfc",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXMLN6IM5JVB4S",
+   "ucinnostOd": "2010-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-o-stanoveni-mistniho-koeficientu-kounov.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

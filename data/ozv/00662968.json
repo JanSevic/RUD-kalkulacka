@@ -1,0 +1,52 @@
+{
+ "ico": "00662968",
+ "datovaSchranka": "k8ya8tc",
+ "vydavatel": "Obec Sedlice, Středočeský kraj (PSČ 26242, ID DS: k8ya8tc, IČO: 00662968)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/k8ya8tc",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "01/2020",
+   "nazev": "O stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHC3TU35GJ3DIU",
+   "ucinnostOd": "2021-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-c.-01-2020-o-koeficientu-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {
+     "st_c": 1.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVF4GL6Z4AIDSY",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-2024-o-koeficientu-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 4
+    },
+    "zrusuje": [
+     "01/2020"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

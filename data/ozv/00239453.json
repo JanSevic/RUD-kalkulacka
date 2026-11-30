@@ -1,0 +1,33 @@
+{
+ "ico": "00239453",
+ "datovaSchranka": "6ahbcq7",
+ "vydavatel": "Město Milovice, Středočeský kraj (PSČ 28924, ID DS: 6ahbcq7, IČO: 00239453)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6ahbcq7",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2003",
+   "nazev": "Obecně závazná vyhláška města Milovice č.2/2003, o úpravě koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLCKV22D325MW6",
+   "ucinnostOd": "2004-01-01",
+   "platnost": "Platné",
+   "soubor": "2-2003-o-uprave-koeficientu-pro-v-pocet-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

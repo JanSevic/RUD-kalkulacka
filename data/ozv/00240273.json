@@ -1,0 +1,50 @@
+{
+ "ico": "00240273",
+ "datovaSchranka": "f6ibnuh",
+ "vydavatel": "Obec Kamenice, Středočeský kraj (PSČ 25168, ID DS: f6ibnuh, IČO: 00240273)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/f6ibnuh",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2016",
+   "nazev": "Obecně závazná vyhláška 1_2016 o stanovení koeficientu pro výpočet daně z nemovitých věcí a o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHJSET5YPN6TYQ",
+   "ucinnostOd": "2017-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "obecne-zavazna-vyhlaska-1-2016-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-a-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": 4,
+    "skupiny": {},
+    "zrusuje": [
+     "5/2011"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Kamenice o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWZ65UMSNON3EW",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-kamenice-o-stanoveni-mistniho-koeficientu-pro-obec.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 4,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2016"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

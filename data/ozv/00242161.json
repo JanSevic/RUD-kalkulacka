@@ -1,0 +1,29 @@
+{
+ "ico": "00242161",
+ "datovaSchranka": "w6xaqn2",
+ "vydavatel": "Obec Drhovy, Středočeský kraj (ID DS: w6xaqn2, IČO: 00242161)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/w6xaqn2",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2026",
+   "nazev": "Obecně závazná vyhláška obce Drhovy o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHMQJOLDKSMBOC",
+   "ucinnostOd": "2027-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

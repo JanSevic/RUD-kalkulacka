@@ -1,0 +1,56 @@
+{
+ "ico": "00250996",
+ "datovaSchranka": "ih3bzwr",
+ "vydavatel": "Město Blatná, Jihočeský kraj (ID DS: ih3bzwr, IČO: 00250996)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ih3bzwr",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2008",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPF7DL77LUEYX2C",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "4-2008-prepis.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPAFTRA7XQVUF5M",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "240619-ozv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "4/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "ico": "00256455",
+ "datovaSchranka": "dv8bxph",
+ "vydavatel": "Město Blovice, Plzeňský kraj (ID DS: dv8bxph, IČO: 00256455)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/dv8bxph",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška města Blovice o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPY2OEMCCPGCO3O",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-blovice-o-stanoveni-mistniho-koeficientu-pro-dan-z-nemovitosti-2024-na-zm-final.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1.2,
+     "po_b": 1.2,
+     "po_g": 1.2,
+     "st_b": 2,
+     "st_c": 2
+    },
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška města Blovice, kterou se zvyšuje koeficient, jímž se násobí sazba daně u skupiny stavebních pozemků a u vybraných skupin staveb a jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWJJMLJEZFV2US",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-blovice-kterou-se-zvysuje-koeficient-nasobku-sazby-dane-z-nem-2024-na-zm-final.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "ico": "00240893",
+ "datovaSchranka": "6tia8t2",
+ "vydavatel": "Městys Lázně Toušeň, Středočeský kraj (ID DS: 6tia8t2, IČO: 00240893)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6tia8t2",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška městyse Lázně Toušeň, kterou se zvyšuje koeficient, jímž se násobí sazba daně u skupiny stavebních pozemků",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEHCV264ZHVWU6",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "05-ozv-dan-z-nemovitosti-stavebni-pozemky.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2003"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška městyse Lázně Toušeň, kterou se zvyšuje koeficient, jímž se násobí sazba daně u vybraných skupin staveb a jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPPH4IENCSKMIAYI",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "04-ozv-dan-z-nemovitosti-obytne.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška městyse Lázně Toušeň o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6BFKM4NKZKNWW",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "03-ozv-dan-z-nemovitosti-skupina.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 5,
+     "st_c": 5,
+     "st_e": 5,
+     "st_f": 5,
+     "st_g": 5,
+     "st_h": 5
+    },
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,8 – zkontrolujte ručně.",
+     "Skupiny st_b, st_c, st_e, st_f, st_g, st_h rozpoznány jen podle názvu – zkontrolujte."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,8 – zkontrolujte ručně.",
+    "Skupiny st_b, st_c, st_e, st_f, st_g, st_h rozpoznány jen podle názvu – zkontrolujte."
+   ]
+  }
+ ]
+}

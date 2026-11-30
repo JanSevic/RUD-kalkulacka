@@ -1,0 +1,38 @@
+{
+ "ico": "00245836",
+ "datovaSchranka": "64pbvxc",
+ "vydavatel": "Město Český Krumlov, Jihočeský kraj (ID DS: 64pbvxc, IČO: 00245836)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/64pbvxc",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "6/2024",
+   "nazev": "Obecně závazná vyhláška města Český Krumlov o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCMMO446PUSN6M",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-od-2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "3/2008"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

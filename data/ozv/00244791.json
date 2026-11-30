@@ -1,0 +1,25 @@
+{
+ "ico": "00244791",
+ "datovaSchranka": "yqvberz",
+ "vydavatel": "Městys Dolní Bukovsko, Jihočeský kraj (ID DS: yqvberz, IČO: 00244791)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/yqvberz",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2010",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitosti u staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPR5Y2JLIB5G4A",
+   "ucinnostOd": "2011-01-01",
+   "platnost": "Platné",
+   "soubor": "skm-c335122081713100.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

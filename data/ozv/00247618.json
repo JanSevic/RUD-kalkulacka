@@ -1,0 +1,102 @@
+{
+ "ico": "00247618",
+ "datovaSchranka": "4cbbvj4",
+ "vydavatel": "Město Třeboň, Jihočeský kraj (ID DS: 4cbbvj4, IČO: 00247618)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4cbbvj4",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2012",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBFNS34PCWGSPM",
+   "ucinnostOd": "2013-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-3-2012-koeficient-dan-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "5/2024",
+   "nazev": "kterou se zrušuje obecně závazná vyhláška č. 3/2012, o stanovení koeficientu pro výpočet daně z nemovitostí, ze dne 25.06.2012",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2ATTT4UOT3ADU",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-kterou-se-zrusuje-ozv-o-stanoveni-mistniho-koeficientu-sbirka.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2012"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXQTEVKID3XKC4",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistniho-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 0.6,
+     "po_b": 0.6,
+     "po_c": 0.6,
+     "po_d": 0.6,
+     "po_e": 0.6,
+     "po_f": 0.6,
+     "po_g": 0.6,
+     "po_h": 0.6,
+     "po_i": 0.6,
+     "po_j": 0.6,
+     "st_b": 0.8,
+     "st_c": 0.8,
+     "st_d": 0.9,
+     "st_e": 0.8,
+     "st_f": 0.8,
+     "st_g": 0.6
+    },
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Třeboň 0,6, Přeseka 0,5, Holičky u Staré Hlíny 0,5, Stará Hlína 0,5, Břilice 0,5, Branná 0,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Třeboň": 0.6,
+     "Přeseka": 0.5,
+     "Holičky u Staré Hlíny": 0.5,
+     "Stará Hlína": 0.5,
+     "Břilice": 0.5,
+     "Branná": 0.5
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Třeboň 0,6, Přeseka 0,5, Holičky u Staré Hlíny 0,5, Stará Hlína 0,5, Břilice 0,5, Branná 0,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

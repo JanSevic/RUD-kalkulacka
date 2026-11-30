@@ -1,0 +1,101 @@
+{
+ "ico": "00253669",
+ "datovaSchranka": "zqzby7d",
+ "vydavatel": "Město Poběžovice, Plzeňský kraj (ID DS: zqzby7d, IČO: 00253669)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/zqzby7d",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2009",
+   "nazev": "O stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3WFBZQRPFNT4Y",
+   "ucinnostOd": "2010-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-c.-3-2009-koeficient-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZ5V2626CXSHZ4",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficient-skupiny-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "st_c": 2.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro jednotlivá katastrální území",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXQOBG4452PNKE",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficient-pro-katastralni-uzemi.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Sedlec u Poběžovic 0,8, Zámělíč 0,8, Ohnišťovice 0,8, Šibanov 0,8, Sezemín 0,8) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Sedlec u Poběžovic": 0.8,
+     "Zámělíč": 0.8,
+     "Ohnišťovice": 0.8,
+     "Šibanov": 0.8,
+     "Sezemín": 0.8
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Sedlec u Poběžovic 0,8, Zámělíč 0,8, Ohnišťovice 0,8, Šibanov 0,8, Sezemín 0,8) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška, kterou se zrušuje Obecně závazná vyhláška č. 03/2009, o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNPMNEHYVZL5PY",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-zrusovaci-3-2009.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "03/2009"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "ico": "00640115",
+ "datovaSchranka": "hy2b5tw",
+ "vydavatel": "Obec Čakovičky, Středočeský kraj (ID DS: hy2b5tw, IČO: 00640115)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hy2b5tw",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQXYT4FCHMSU2O",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-dani-z-nemovitych-veci-cakovicky-2025-v1-002-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2012"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

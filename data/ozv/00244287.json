@@ -1,0 +1,25 @@
+{
+ "ico": "00244287",
+ "datovaSchranka": "aiaby85",
+ "vydavatel": "Obec Pustověty, Středočeský kraj (ID DS: aiaby85, IČO: 00244287)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/aiaby85",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/1999",
+   "nazev": "o stanovení koeficientu u daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4E4OSAOBPX2KU",
+   "ucinnostOd": "2000-01-01",
+   "platnost": "Zrušeno k 24.09.2025",
+   "soubor": "ozv-c.-1-99-dn.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

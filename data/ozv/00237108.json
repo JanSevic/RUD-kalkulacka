@@ -1,0 +1,48 @@
+{
+ "ico": "00237108",
+ "datovaSchranka": "45qb68g",
+ "vydavatel": "Město Neratovice, Středočeský kraj (ID DS: 45qb68g, IČO: 00237108)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/45qb68g",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/1993",
+   "nazev": "OBECNĚ ZÁVAZNÁ VYHLÁŠKA MĚSTA NERATOVICE č. 3/93 Úprava koeficientů podle § 6 odst. 4b a § 11 odst. 3a zákona č. 315/1993 Sb.",
+   "url": "https://sbirkapp.gov.cz/detail/SPP54ODCD54ZXR2O",
+   "ucinnostOd": "1994-07-05",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhlaska-3-1993-mistni-koeficient.docx",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška města Neratovice o stanovení místního koeficientu pro jednotlivé katastrální území",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXMFFEWYV7FQKU",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-2-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/1993"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

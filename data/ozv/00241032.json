@@ -1,0 +1,50 @@
+{
+ "ico": "00241032",
+ "datovaSchranka": "vt2b6m8",
+ "vydavatel": "Obec Zdiby, Středočeský kraj (ID DS: vt2b6m8, IČO: 00241032)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/vt2b6m8",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2013",
+   "nazev": "OZV o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMBN7JXIFUEPJO",
+   "ucinnostOd": "2014-01-01",
+   "platnost": "Zrušeno k 05.10.2024",
+   "soubor": "ovz-2-2013-stanoveni-mistniho-koeficientu-1.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "OZV kterou se stanoví koeficienty daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLC5S26YPVUM7C",
+   "ucinnostOd": "2024-10-05",
+   "platnost": "Platné",
+   "soubor": "ozv-o-dani-z-nemovitych-veci-zdiby-2025.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

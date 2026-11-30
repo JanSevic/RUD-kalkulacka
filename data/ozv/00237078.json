@@ -1,0 +1,32 @@
+{
+ "ico": "00237078",
+ "datovaSchranka": "rj6buhb",
+ "vydavatel": "Město Mšeno, Středočeský kraj (ID DS: rj6buhb, IČO: 00237078)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/rj6buhb",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o koeficientech daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOW2WJB26VUWIO",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-mesta-msena-c.-1-2024-o-koeficientech-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": 3,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2008"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

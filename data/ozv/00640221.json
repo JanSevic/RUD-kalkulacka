@@ -1,0 +1,61 @@
+{
+ "ico": "00640221",
+ "datovaSchranka": "b5nange",
+ "vydavatel": "Obec Zbuzany, Středočeský kraj (ID DS: b5nange, IČO: 00640221)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/b5nange",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/1997",
+   "nazev": "o úpravě koeficientů pro výpočet daně z nemovitostí na rok 1998 a roky následující",
+   "url": "https://sbirkapp.gov.cz/detail/SPPL5OAJPY5YPKNQ",
+   "ucinnostOd": "1997-10-22",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "20240628092128.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2008",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFEQC42ZQMDPHO",
+   "ucinnostOd": "2008-08-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhlaska-c.-1-2008.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "kterou se stanoví místní koeficient daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTQB2XLHJ4HK2C",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "obec-zbuzany-obecne-zavazna-vyhlaska-ze-dne-25.-6.-2024-o-dani-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/1997"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

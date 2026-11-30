@@ -1,0 +1,43 @@
+{
+ "ico": "00236926",
+ "datovaSchranka": "h26anv3",
+ "vydavatel": "Obec Kokořín, Středočeský kraj (ID DS: h26anv3, IČO: 00236926)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/h26anv3",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2024",
+   "nazev": "o stanovení místního koeficientu daně z nemovitých věcí pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPB5GRWK7TOXGUY",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-mist-koef-dane-z-nemov-veci-skupiny-nemov-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [
+     "4/2011"
+    ],
+    "varovani": [
+     "Skupiny st_b rozpoznány jen podle názvu – zkontrolujte.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Skupiny st_b rozpoznány jen podle názvu – zkontrolujte.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

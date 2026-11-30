@@ -1,0 +1,48 @@
+{
+ "ico": "00244961",
+ "datovaSchranka": "5j8bzb4",
+ "vydavatel": "Obec Hrdějovice, Jihočeský kraj (ID DS: 5j8bzb4, IČO: 00244961)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5j8bzb4",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHQBVXP3J6DNQW",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-1-2021-koeficient-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Hrdějovice, kterou se ruší obecně závazná vyhláška č. 1/2021, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPR5CGSQU3IRYE",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-obce-hrdejovice-kterou-se-rusi-ozv-c.-1-2021-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2021"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

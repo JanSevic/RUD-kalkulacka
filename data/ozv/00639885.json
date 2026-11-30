@@ -1,0 +1,74 @@
+{
+ "ico": "00639885",
+ "datovaSchranka": "diqajvr",
+ "vydavatel": "Obec Krakov, Středočeský kraj (ID DS: diqajvr, IČO: 00639885)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/diqajvr",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/1994",
+   "nazev": "OZV daň z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6L57KSSUAA2NW",
+   "ucinnostOd": "1995-01-01",
+   "platnost": "Zrušeno k 23.06.2026",
+   "soubor": "scan-0381.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "5/2025",
+   "nazev": "Nařízení obce Krakov, kterým se zrušuje OZV ze dne 16.12.1994 o dani z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPURL66H6BWHRQK",
+   "ucinnostOd": "2026-01-01",
+   "platnost": "Zrušeno k 23.06.2026",
+   "soubor": "zrusujici-narizeni-dan-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "128/2000"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2025",
+   "nazev": "Obecně závazná vyhláška obce Krakov o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJELCZM7DE3HOK",
+   "ucinnostOd": "2026-01-01",
+   "platnost": "Platné",
+   "soubor": "dan-2.verze.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2026",
+   "nazev": "Nařízení obce Krakov, kterým se zrušuje OZV ze dne 16.12.1994 o dani z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOCKNNFFFMRYBS",
+   "ucinnostOd": "2026-06-23",
+   "platnost": "Platné",
+   "soubor": "scan-0437.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

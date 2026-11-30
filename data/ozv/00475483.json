@@ -1,0 +1,35 @@
+{
+ "ico": "00475483",
+ "datovaSchranka": "i2kapei",
+ "vydavatel": "Obec Pohorská Ves, Jihočeský kraj (ID DS: i2kapei, IČO: 00475483)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/i2kapei",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška obce Pohorská Ves o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXOAPM7BTL3J26",
+   "ucinnostOd": "2023-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2021"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "ico": "00640778",
+ "datovaSchranka": "9dpb6zb",
+ "vydavatel": "OBEC ZAHOŘANY, Středočeský kraj (PSČ 25210, ID DS: 9dpb6zb, IČO: 00640778)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/9dpb6zb",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "Obecně závazná vyhláška obce Zahořany č.1/2026, o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5DVGFQV7DT6MC",
+   "ucinnostOd": "2028-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv1-2026-koeficient-dzn.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

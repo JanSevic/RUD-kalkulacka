@@ -1,0 +1,38 @@
+{
+ "ico": "00511757",
+ "datovaSchranka": "e5fbhih",
+ "vydavatel": "Obec Nevězice, Jihočeský kraj (ID DS: e5fbhih, IČO: 00511757)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/e5fbhih",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2020",
+   "nazev": "Obecně závazná vyhláška obce Nevězice č. 2/2020, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXKTXANUGMRWLQ",
+   "ucinnostOd": "2021-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-2-2020-o-stanoveni-mistniho-koeficientu-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška č. 1/2023, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYMPESJXZGIDPU",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Zrušeno k 23.12.2023",
+   "soubor": "ozv-1-2023-koeficient-dane-nevezice-razitko.odt",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

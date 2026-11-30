@@ -1,0 +1,25 @@
+{
+ "ico": "00238040",
+ "datovaSchranka": "h4tatnk",
+ "vydavatel": "Obec Kochánky, Středočeský kraj (ID DS: h4tatnk, IČO: 00238040)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/h4tatnk",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2012",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRVDSLNJ6JDV2U",
+   "ucinnostOd": "2013-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-kofeicient-dan-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

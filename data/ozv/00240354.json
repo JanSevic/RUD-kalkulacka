@@ -1,0 +1,25 @@
+{
+ "ico": "00240354",
+ "datovaSchranka": "vw2akw3",
+ "vydavatel": "Obec Kostelec u Křížků, Středočeský kraj (ID DS: vw2akw3, IČO: 00240354)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/vw2akw3",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2011",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLWS3F4GUBKETS",
+   "ucinnostOd": "2013-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-3-2011-mistni-koeficient-.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

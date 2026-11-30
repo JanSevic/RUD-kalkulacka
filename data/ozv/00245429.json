@@ -1,0 +1,38 @@
+{
+ "ico": "00245429",
+ "datovaSchranka": "87rb5s4",
+ "vydavatel": "Obec Slavče, Jihočeský kraj (ID DS: 87rb5s4, IČO: 00245429)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/87rb5s4",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2008",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUAWBORS3HOMNI",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Zrušeno k 01.01.2026",
+   "soubor": "obecne-zavazna-vyhlaska-c.-2-2008-o-dani-z-nemovitosti.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2025",
+   "nazev": "o stanovení koeficientu daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXXRDYM4TKIDC6",
+   "ucinnostOd": "2026-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-obce-slavce-o-stanoveni-koeficientu-dane-z-nemovitych-veci.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

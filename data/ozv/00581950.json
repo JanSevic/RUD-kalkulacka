@@ -1,0 +1,48 @@
+{
+ "ico": "00581950",
+ "datovaSchranka": "diked69",
+ "vydavatel": "Obec Vráto, Jihočeský kraj (ID DS: diked69, IČO: 00581950)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/diked69",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "OZV číslo 1/2021 o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZA6CD2XSRC534",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Platné",
+   "soubor": "2021-ozv-c.1-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.4,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2023",
+   "nazev": "OZV č.2_ o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMKSIA7LOGPFCU",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Platné",
+   "soubor": "2023-ozv-c.2-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2021"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

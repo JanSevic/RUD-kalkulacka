@@ -1,0 +1,33 @@
+{
+ "ico": "00241342",
+ "datovaSchranka": "nntbdsf",
+ "vydavatel": "Obec Jinočany, Středočeský kraj (ID DS: nntbdsf, IČO: 00241342)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/nntbdsf",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7KGHG7NWQU33M",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-dan-z-nemovitosti-schvalena.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

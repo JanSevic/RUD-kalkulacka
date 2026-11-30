@@ -1,0 +1,98 @@
+{
+ "ico": "00240591",
+ "datovaSchranka": "hvmb6kx",
+ "vydavatel": "Obec Petříkov, Středočeský kraj (PSČ 25169, ID DS: hvmb6kx, IČO: 00240591)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hvmb6kx",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2015",
+   "nazev": "Obecně závazná vyhláška obce Petříkov č. 2/2015 o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSM54YJGGAYVJQ",
+   "ucinnostOd": "2016-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "v-2-2015.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška č.1/2022, kterou se mění obecně závazná vyhláška Obce Petříkov č.2/2015 o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGT73P6TQCEQQI",
+   "ucinnostOd": "2023-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci-zmena-2022-v1.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 5,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 5,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 5,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 5,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 5,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 5,0 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška, kterou se mění obecně závazná vyhláška obce Petříkov č. 2/2015 o stanovení koeficientů pro výpočet daně z nemovitých věcí, ve znění pozdějších předpisů",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPGRWMZCAPJI5C",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-o-koeficientech-dane-z-nemovitych-veci-petrikov-2023-zmenova-v2.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 5,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 5,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 5,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 5,0 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška, kterou se stanoví koeficienty daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPS7BJSIKHEWKQ",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "16z-10-1-ozv-o-dani-z-nemovitych-veci-petrikov-2025-v1.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2015"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

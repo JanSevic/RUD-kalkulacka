@@ -1,0 +1,25 @@
+{
+ "ico": "00240443",
+ "datovaSchranka": "3wsbnc6",
+ "vydavatel": "Obec Máslovice, Středočeský kraj (ID DS: 3wsbnc6, IČO: 00240443)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/3wsbnc6",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPB3UBJWKTYNUQY",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-o-stanoveni-mistniho-koeficientu2024-na-web.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

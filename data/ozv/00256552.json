@@ -1,0 +1,70 @@
+{
+ "ico": "00256552",
+ "datovaSchranka": "9y9b44e",
+ "vydavatel": "Město Dobřany, Plzeňský kraj (PSČ 33441, ID DS: 9y9b44e, IČO: 00256552)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/9y9b44e",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2010",
+   "nazev": "Obecně závazná vyhláška města Dobřany č. 4/2010 o stanovení koeficientů pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPET4HLBWH46HJY",
+   "ucinnostOd": "2011-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-4-2010-koeficient-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.4,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "O stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLNFR5PXOFZYTI",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti-dobrany.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 0.6,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5,
+     "st_g": 1.5,
+     "st_h": 1.5
+    },
+    "zrusuje": [
+     "4/2010"
+    ],
+    "varovani": [
+     "Koeficient 0,6 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec.",
+     "Nerozpoznaný koeficient 0,6 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 0,6 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec.",
+    "Nerozpoznaný koeficient 0,6 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

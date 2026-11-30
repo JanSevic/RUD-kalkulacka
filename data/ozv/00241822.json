@@ -1,0 +1,25 @@
+{
+ "ico": "00241822",
+ "datovaSchranka": "6wnb638",
+ "vydavatel": "Obec Vonoklasy, Středočeský kraj (ID DS: 6wnb638, IČO: 00241822)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6wnb638",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2016",
+   "nazev": "OZV č. 3-2016 o stanovení místního koeficientu pro výpočet daně z nemovitosti pro obec Vonoklasÿ",
+   "url": "https://sbirkapp.gov.cz/detail/SPPARO7UOEJNB374",
+   "ucinnostOd": "2017-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-3-2016-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitosti-pro-obec-vonoklasy.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

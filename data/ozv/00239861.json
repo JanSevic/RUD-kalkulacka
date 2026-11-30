@@ -1,0 +1,25 @@
+{
+ "ico": "00239861",
+ "datovaSchranka": "pajan7d",
+ "vydavatel": "Obec Úmyslovice, Středočeský kraj (ID DS: pajan7d, IČO: 00239861)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/pajan7d",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2012",
+   "nazev": "Obecné závazná vyhláška o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZYG7AIMIRFXSI",
+   "ucinnostOd": "2013-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2012-koeficient-na-dan-z-nemovitosti.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

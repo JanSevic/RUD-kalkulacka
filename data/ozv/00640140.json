@@ -1,0 +1,37 @@
+{
+ "ico": "00640140",
+ "datovaSchranka": "di5b4tv",
+ "vydavatel": "Obec Herink, Středočeský kraj (ID DS: di5b4tv, IČO: 00640140)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/di5b4tv",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2023",
+   "nazev": "OZV č. 2/2023, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNMQN5CRXETDM6",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-2-2023-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2011"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 5,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 5,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

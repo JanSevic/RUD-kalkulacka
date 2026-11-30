@@ -1,0 +1,61 @@
+{
+ "ico": "00244309",
+ "datovaSchranka": "qb9bqrd",
+ "vydavatel": "Město Rakovník, Středočeský kraj (ID DS: qb9bqrd, IČO: 00244309)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/qb9bqrd",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2021",
+   "nazev": "Obecně závazná vyhláška města Rakovník č. 4/2021 o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP46ZQZQBH7XBVG",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-4-21.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška města Rakovník č. 3/2024 o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKA2GMQRJPTJ6U",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-2024-3-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_c": 1.5,
+     "po_d": 1.5,
+     "po_e": 1.5,
+     "po_g": 1.5,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 2,
+     "st_b": 3,
+     "st_c": 2,
+     "st_d": 2,
+     "st_e": 2,
+     "st_f": 2,
+     "st_g": 2
+    },
+    "zrusuje": [
+     "4/2021"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

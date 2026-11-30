@@ -1,0 +1,25 @@
+{
+ "ico": "00255866",
+ "datovaSchranka": "hhubrtf",
+ "vydavatel": "Město Nalžovské Hory, Plzeňský kraj (ID DS: hhubrtf, IČO: 00255866)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hhubrtf",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2009",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKWQZRIBP7FWKY",
+   "ucinnostOd": "2010-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2009.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

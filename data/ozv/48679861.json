@@ -1,0 +1,75 @@
+{
+ "ico": "48679861",
+ "datovaSchranka": "gjabnhn",
+ "vydavatel": "Obec Josefův Důl, Středočeský kraj (PSČ 29307, ID DS: gjabnhn, IČO: 48679861)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/gjabnhn",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2020",
+   "nazev": "Obecně závazná vyhláška č.5/2020, o stanovení koeficientu pro výpočet daně z nemovitých věcí.",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIGUYOHH2XX7X2",
+   "ucinnostOd": "2021-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-mistni-koeficient-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2009"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "7/2024",
+   "nazev": "O stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFNK2LWBATUGRK",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti-od-roku-2025-schvalena.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 3,
+     "po_d": 3,
+     "po_e": 3,
+     "po_f": 3,
+     "po_g": 1,
+     "po_h": 3,
+     "po_i": 3,
+     "po_j": 3,
+     "st_a": 3,
+     "st_b": 4.5,
+     "st_c": 4.5,
+     "st_d": 4.5,
+     "st_e": 4.5,
+     "st_f": 4.5,
+     "st_g": 3,
+     "st_h": 3
+    },
+    "zrusuje": [
+     "5/2020"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

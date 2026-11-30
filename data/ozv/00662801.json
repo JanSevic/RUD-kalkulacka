@@ -1,0 +1,33 @@
+{
+ "ico": "00662801",
+ "datovaSchranka": "4udb6s9",
+ "vydavatel": "Obec Dubenec, Středočeský kraj (PSČ 26101, ID DS: 4udb6s9, IČO: 00662801)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4udb6s9",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/1994",
+   "nazev": "Vyhláška o použití koeficientu při výpočtu daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJDS57YJURYCXG",
+   "ucinnostOd": "1994-01-31",
+   "platnost": "Platné",
+   "soubor": "obecni-vyhlaska-2-1994.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

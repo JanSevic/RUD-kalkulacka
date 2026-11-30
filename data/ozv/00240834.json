@@ -1,0 +1,33 @@
+{
+ "ico": "00240834",
+ "datovaSchranka": "39aakyt",
+ "vydavatel": "Obec Svojetice, Středočeský kraj (ID DS: 39aakyt, IČO: 00240834)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/39aakyt",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZYPVTBIMW2J3Q",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistnich-koeficientu-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 4,
+    "skupiny": {
+     "st_b": 5
+    },
+    "zrusuje": [
+     "2/2016"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

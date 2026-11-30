@@ -1,0 +1,25 @@
+{
+ "ico": "00238597",
+ "datovaSchranka": "2gcak53",
+ "vydavatel": "Obec Semčice, Středočeský kraj (ID DS: 2gcak53, IČO: 00238597)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/2gcak53",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška o místním koeficientu",
+   "url": "https://sbirkapp.gov.cz/detail/SPPO2S63JGVCS7GS",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-mistnim-koeficientu.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

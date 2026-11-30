@@ -1,0 +1,51 @@
+{
+ "ico": "00245585",
+ "datovaSchranka": "tn8b4c3",
+ "vydavatel": "Město Týn nad Vltavou, Jihočeský kraj (ID DS: tn8b4c3, IČO: 00245585)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/tn8b4c3",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "7/2006",
+   "nazev": "Obecně závazná vyhláška Města Týn nad Vltavou č. 7/2006 o dani z nemovitosti platná v územním obvodu Týn nad Vltavou",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXMAFFRU5PDYSW",
+   "ucinnostOd": "2008-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-o-dani-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "5/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVGDIWTZ37DX3M",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "7/2006"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

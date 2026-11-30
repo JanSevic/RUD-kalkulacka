@@ -1,0 +1,29 @@
+{
+ "ico": "00243311",
+ "datovaSchranka": "evnbx8x",
+ "vydavatel": "OBEC SOLENICE, Středočeský kraj (ID DS: evnbx8x, IČO: 00243311)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/evnbx8x",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2026",
+   "nazev": "Obecně závazná vyhláška obce Solenice o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGQRU6QSPAVLE2",
+   "ucinnostOd": "2027-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-obec-solenice-2027.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "ico": "00238007",
+ "datovaSchranka": "3mqanvs",
+ "vydavatel": "Obec Klášter Hradiště nad Jizerou, Středočeský kraj (ID DS: 3mqanvs, IČO: 00238007)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/3mqanvs",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Klášter Hradiště nad Jizerou o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGW4324ZBVRPPA",
+   "ucinnostOd": "2024-10-15",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_a": 2,
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 2,
+     "st_e": 2,
+     "st_f": 2
+    },
+    "zrusuje": [
+     "1/2021"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

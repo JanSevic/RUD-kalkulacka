@@ -1,0 +1,31 @@
+{
+ "ico": "00508918",
+ "datovaSchranka": "m47amfq",
+ "vydavatel": "Obec Nová Ves u Bakova, Středočeský kraj (ID DS: m47amfq, IČO: 00508918)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/m47amfq",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "Obecně závazná vyhláška obce Nová Ves u Bakova o stanovení koeficientu daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPG6PJOKWXGOHW2",
+   "ucinnostOd": "2026-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2011"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

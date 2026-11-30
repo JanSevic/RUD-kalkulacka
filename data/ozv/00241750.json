@@ -1,0 +1,48 @@
+{
+ "ico": "00241750",
+ "datovaSchranka": "uzrbxr5",
+ "vydavatel": "Obec Tuchoměřice, Středočeský kraj (ID DS: uzrbxr5, IČO: 00241750)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/uzrbxr5",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2019",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCB625AK6DLKT6",
+   "ucinnostOd": "2019-09-13",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "1-2019-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro obec Tuchoměřice",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZKF7AMDAMQS24",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "b-10-ozv-mistni-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2019"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "ico": "00245500",
+ "datovaSchranka": "c2yb5xr",
+ "vydavatel": "Městys Ševětín, Jihočeský kraj (ID DS: c2yb5xr, IČO: 00245500)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/c2yb5xr",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2011",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLQQQ3ALRSR4MM",
+   "ucinnostOd": "2012-01-01",
+   "platnost": "Platné",
+   "soubor": "sbirka-ozv-koeficient-2-dan-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,154 @@
+{
+ "ico": "00075370",
+ "datovaSchranka": "6iybfxn",
+ "vydavatel": "Statutární město Plzeň, Plzeňský kraj (ID DS: 6iybfxn, IČO: 00075370)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6iybfxn",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2021",
+   "nazev": "O stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRT3DEZZ6C7UGI",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhlaska.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.6,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "4/2017"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2022",
+   "nazev": "Kterou se mění obecně závazná vyhláška statutárního města Plzně č. 4/2021, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3GNOG3CN7DWUG",
+   "ucinnostOd": "2023-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhlaska.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2023",
+   "nazev": "Obecně závazná vyhláška č. 4/2023, kterou se mění vyhláška statutárního města Plzně č. 4/2021, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBYM424HYY7CBU",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhlaska.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška č. 2/2024, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRBP2TXB5KJ5F2",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "vyhlaska.docx",
+   "koeficienty": {
+    "koefVelikosti": 4.5,
+    "obec": 0.5,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [
+     "4/2021"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+     "Koeficient 0,5 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+    "Koeficient 0,5 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "ico": "00249998",
+ "datovaSchranka": "p5ibfya",
+ "vydavatel": "Město Písek, Jihočeský kraj (PSČ 39701, ID DS: p5ibfya, IČO: 00249998)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/p5ibfya",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJHT6QUQWR3WAI",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-dane-z-nemovitych-veci-2023.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "5/2009"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

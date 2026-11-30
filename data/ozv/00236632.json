@@ -1,0 +1,79 @@
+{
+ "ico": "00236632",
+ "datovaSchranka": "9agbi46",
+ "vydavatel": "Obec Zbizuby, Středočeský kraj (ID DS: 9agbi46, IČO: 00236632)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/9agbi46",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBQTHRM5FCZF6C",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Zrušeno k 01.01.2023",
+   "soubor": "ozv-c.-1-2021-o-stanoveni-koef.-pro-vypocet-dane-z-nemovitych-veci..doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2022",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJ2SQJKSDST4Q2",
+   "ucinnostOd": "2023-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci..doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "kterou se mění obecně závazná vyhláška obce Zbizuby, kterou se zvyšuje koeficient, jímž se násobí sazba daně u vybraných skupin staveb a jednotek, zvyšuje koeficient, jímž se násobí sazba daně u skupiny stavebních pozemků, a stanovují místní koeficienty daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPAZV7ZCK6U6HYK",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-kterou-se-meni-ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-s-ucinnosti-od-1.1.2025.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška, kterou se zvyšuje koeficient, jímž se násobí sazba daně u vybraných skupin staveb a jednotek, zvyšuje koeficient, jímž se násobí sazba daně u skupiny stavebních pozemků, a stanovují místní koeficienty daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5QB4BXUUWZGQ6",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-s-ucinnosti-od-1.1.2025.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2022"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

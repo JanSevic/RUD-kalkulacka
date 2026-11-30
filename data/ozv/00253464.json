@@ -1,0 +1,121 @@
+{
+ "ico": "00253464",
+ "datovaSchranka": "myqbdp5",
+ "vydavatel": "Město Kdyně, Plzeňský kraj (ID DS: myqbdp5, IČO: 00253464)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/myqbdp5",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/1994",
+   "nazev": "OZV města Kdyně o stanovení koeficientu pro výpočet daně z nemovitostí u staveb uvedených v § 11 odst. 1 písm. d) zákona ČNR č. 338/1992 Sb. ve znění zákona č. 315/1993 Sb.",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWAVNNFES3M3WW",
+   "ucinnostOd": "1994-01-27",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "1994.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/1997",
+   "nazev": "OZV č. 1/97 Města Kdyně o použití koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSRQIDHREBBJXI",
+   "ucinnostOd": "1997-07-18",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "1-1997.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/1998",
+   "nazev": "OZV č. 2/98 o použití koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMUF6WKCNKQQ66",
+   "ucinnostOd": "1998-07-29",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "2-1998.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2023",
+   "nazev": "Obecně závazná vyhláška města Kdyně o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLA5BVFP2ZOSVE",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ovz-dan-z-nemovit.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Branišov na Šumavě 1, Dobříkov na Šumavě 1, Hluboká u Kdyně 1, Kdyně 1,4, Podzámčí 1, Prapořiště 1, Smržovice 1, Starec 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Branišov na Šumavě": 1,
+     "Dobříkov na Šumavě": 1,
+     "Hluboká u Kdyně": 1,
+     "Kdyně": 1.4,
+     "Podzámčí": 1,
+     "Prapořiště": 1,
+     "Smržovice": 1,
+     "Starec": 1
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Branišov na Šumavě 1, Dobříkov na Šumavě 1, Hluboká u Kdyně 1, Kdyně 1,4, Podzámčí 1, Prapořiště 1, Smržovice 1, Starec 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška města Kdyně o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZBY5A5V4OZSEE",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci-zari-2024.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "3/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

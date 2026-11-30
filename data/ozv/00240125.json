@@ -1,0 +1,35 @@
+{
+ "ico": "00240125",
+ "datovaSchranka": "rmtbzat",
+ "vydavatel": "Obec Čestlice, Středočeský kraj (ID DS: rmtbzat, IČO: 00240125)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/rmtbzat",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2024",
+   "nazev": "kterou se stanoví místní koeficient daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSNG2NAUSEC6NK",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "8-ozv-o-dani-z-nemovitych-veci-cestlice-2025-v1.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2011"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

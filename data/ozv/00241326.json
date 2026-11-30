@@ -1,0 +1,73 @@
+{
+ "ico": "00241326",
+ "datovaSchranka": "bmwb8if",
+ "vydavatel": "Město Jílové u Prahy, Středočeský kraj (ID DS: bmwb8if, IČO: 00241326)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/bmwb8if",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2021",
+   "nazev": "Obecně závazná vyhláška města Jílové u Prahy č. 3/2021 o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPO3P77MPODHUT6",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "20230404105034.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2009"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "10/2024",
+   "nazev": "Obecně závazná vyhláška města Jílové u Prahy o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTLZYGV73LEQB4",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-nemovita-fv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 3,
+     "po_d": 3,
+     "po_e": 3,
+     "po_f": 3,
+     "po_g": 1,
+     "po_h": 3,
+     "po_i": 3,
+     "po_j": 3,
+     "st_a": 3,
+     "st_b": 4.5,
+     "st_c": 4.5,
+     "st_d": 4.5,
+     "st_e": 4.5,
+     "st_f": 4.5,
+     "st_g": 3,
+     "st_h": 3
+    },
+    "zrusuje": [
+     "3/2021"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

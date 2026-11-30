@@ -1,0 +1,29 @@
+{
+ "ico": "00244091",
+ "datovaSchranka": "n6ybcnj",
+ "vydavatel": "Městys Mšec, Středočeský kraj (ID DS: n6ybcnj, IČO: 00244091)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/n6ybcnj",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška městyse Mšec o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4R2NVN5BXJTNA",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-verze-pro-obce-20240304.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

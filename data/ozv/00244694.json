@@ -1,0 +1,69 @@
+{
+ "ico": "00244694",
+ "datovaSchranka": "rk5bfdx",
+ "vydavatel": "Obec Boršov nad Vltavou, Jihočeský kraj (ID DS: rk5bfdx, IČO: 00244694)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/rk5bfdx",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška č. 1/2022 obce Boršov nad Vltavou, kterou se stanovuje místní koeficient pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLSTEMC4AQOBYG",
+   "ucinnostOd": "2023-01-01",
+   "platnost": "Zrušeno k 16.02.2023",
+   "soubor": "vyhlaska.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2023",
+   "nazev": "kterou se mění příloha vyhlášky, kterou se stanovuje místní koeficient pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKE5DQVLXI6XKM",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-c.-2-2023-dodatek-c.-1.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2023",
+   "nazev": "kterou se stanovuje místní koeficient pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSUSKSUJ63MMFY",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-c.-2-2023.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

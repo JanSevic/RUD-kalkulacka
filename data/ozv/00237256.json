@@ -1,0 +1,45 @@
+{
+ "ico": "00237256",
+ "datovaSchranka": "mq5a7ph",
+ "vydavatel": "Obec Úžice, Středočeský kraj (PSČ 27745, ID DS: mq5a7ph, IČO: 00237256)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/mq5a7ph",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "O stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4MHELK4P3RJ3S",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-dane-pro-vyveseni.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {
+     "st_b": 4.5
+    },
+    "zrusuje": [
+     "2/2021"
+    ],
+    "varovani": [
+     "Skupiny st_b rozpoznány jen podle názvu – zkontrolujte.",
+     "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Skupiny st_b rozpoznány jen podle názvu – zkontrolujte.",
+    "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

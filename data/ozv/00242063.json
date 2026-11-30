@@ -1,0 +1,29 @@
+{
+ "ico": "00242063",
+ "datovaSchranka": "xszbvc4",
+ "vydavatel": "Obec Čím, Středočeský kraj (ID DS: xszbvc4, IČO: 00242063)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/xszbvc4",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "Obecně závazná vyhláška obce Čím o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXVLQQG6EJ7M22",
+   "ucinnostOd": "2025-11-26",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

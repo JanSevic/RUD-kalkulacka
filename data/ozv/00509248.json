@@ -1,0 +1,25 @@
+{
+ "ico": "00509248",
+ "datovaSchranka": "p4xajqe",
+ "vydavatel": "Obec Jizerní Vtelno, Středočeský kraj (ID DS: p4xajqe, IČO: 00509248)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/p4xajqe",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNNBML5SNRN56U",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-c.1-2021-o-stanoveni-mistniho-koeficientu.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

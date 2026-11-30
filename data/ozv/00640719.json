@@ -1,0 +1,31 @@
+{
+ "ico": "00640719",
+ "datovaSchranka": "fyvank5",
+ "vydavatel": "Obec Klínec, Středočeský kraj (ID DS: fyvank5, IČO: 00640719)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/fyvank5",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "OObecně závazná vyhláška obce Klínec o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBYPPW2QNYUBOU",
+   "ucinnostOd": "2027-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficient-navrh.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "ico": "00662861",
+ "datovaSchranka": "ig7b4p3",
+ "vydavatel": "Obec Korkyně, Středočeský kraj (ID DS: ig7b4p3, IČO: 00662861)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ig7b4p3",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2020",
+   "nazev": "Obecně závazná vyhláška č.1 2020 o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJRBPJLZM6SYBG",
+   "ucinnostOd": "2021-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-c.1-2020-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "ico": "00236349",
+ "datovaSchranka": "rumbxqq",
+ "vydavatel": "Obec Petrovice I, Středočeský kraj (ID DS: rumbxqq, IČO: 00236349)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/rumbxqq",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Petrovice I o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTML5NWQ5YEAH6",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "petrovice-i-koeficient.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1,
+    "skupiny": {
+     "st_b": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

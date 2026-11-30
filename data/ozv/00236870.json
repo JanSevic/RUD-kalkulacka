@@ -1,0 +1,69 @@
+{
+ "ico": "00236870",
+ "datovaSchranka": "4kvbnfh",
+ "vydavatel": "OBEC CHVATĚRUBY, Středočeský kraj (ID DS: 4kvbnfh, IČO: 00236870)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4kvbnfh",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "13/2008",
+   "nazev": "Obecně závazná vyhláška, kterou se upravují koeficienty pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEC7YDCB6XXP5W",
+   "ucinnostOd": "2008-05-24",
+   "platnost": "Zrušeno k 01.01.2026",
+   "soubor": "ozv-13-2008.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 1.4,
+     "st_c": 1.5
+    },
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2025",
+   "nazev": "Obecně závazná vyhláška obce Chvatěruby č. 1/2025 o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWITUGPDRCF4NO",
+   "ucinnostOd": "2026-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3
+    },
+    "zrusuje": [
+     "1/1996"
+    ],
+    "varovani": [
+     "Skupiny st_b rozpoznány jen podle názvu – zkontrolujte.",
+     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Skupiny st_b rozpoznány jen podle názvu – zkontrolujte.",
+    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "ico": "00241041",
+ "datovaSchranka": "zqhaskc",
+ "vydavatel": "OBEC ZELENEČ, Středočeský kraj (ID DS: zqhaskc, IČO: 00241041)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/zqhaskc",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška obce Zeleneč o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZMG2I3MLRH6Z2",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "2024-ozv-mistni-koeficient-schvalena.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2009"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "ico": "00237434",
+ "datovaSchranka": "hy8bg5r",
+ "vydavatel": "Město Bělá pod Bezdězem, Středočeský kraj (ID DS: hy8bg5r, IČO: 00237434)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hy8bg5r",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška města o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPF7Q6G24UVO3AC",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2.4,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_g": 1.5
+    },
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

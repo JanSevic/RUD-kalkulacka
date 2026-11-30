@@ -1,0 +1,34 @@
+{
+ "ico": "00573566",
+ "datovaSchranka": "hycbjwy",
+ "vydavatel": "Obec Chlistov, Plzeňský kraj (PSČ 33901, ID DS: hycbjwy, IČO: 00573566)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hycbjwy",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "Obecně závazná vyhláška obce Chlistov o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPV5Q2IPPOHQEJC",
+   "ucinnostOd": "2026-01-27",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-chlistov-o-stanoveni-mistnich-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.6
+    },
+    "zrusuje": [],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Chlistov": 1.2
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "ico": "00257851",
+ "datovaSchranka": "g2gb2h5",
+ "vydavatel": "Obec Chrást, Plzeňský kraj (PSČ 33003, ID DS: g2gb2h5, IČO: 00257851)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/g2gb2h5",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2015",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQ34WDBDPHPPHY",
+   "ucinnostOd": "2016-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "2-2015-nemovitost.docx",
+   "koeficienty": {
+    "koefVelikosti": 1,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZIMEB7AVNI64C",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-4-2024-obec-chrast.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2015"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "ico": "00236357",
+ "datovaSchranka": "ux7bgmi",
+ "vydavatel": "Obec Petrovice II, Středočeský kraj (ID DS: ux7bgmi, IČO: 00236357)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ux7bgmi",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Petrovice II o stanovení koeficientů daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTTQYHFUKMOGKI",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-petrovice-ii-o-stanoveni-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.4,
+    "skupiny": {
+     "st_b": 2.9,
+     "st_c": 2.9
+    },
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

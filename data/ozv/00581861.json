@@ -1,0 +1,25 @@
+{
+ "ico": "00581861",
+ "datovaSchranka": "tnpedpf",
+ "vydavatel": "Obec Plav, Jihočeský kraj (ID DS: tnpedpf, IČO: 00581861)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/tnpedpf",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "OZV o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPH3SIG2NWZPCPU",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Platné",
+   "soubor": "1-2021-koeficient-pro-vypocet-dane.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

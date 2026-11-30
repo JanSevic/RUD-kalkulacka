@@ -1,0 +1,131 @@
+{
+ "ico": "00240290",
+ "datovaSchranka": "4d6bdnh",
+ "vydavatel": "Město Klecany, Středočeský kraj (ID DS: 4d6bdnh, IČO: 00240290)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4d6bdnh",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2022",
+   "nazev": "O koeficientu pro stanovení daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZCT3MNVLGSNBM",
+   "ucinnostOd": "2022-12-28",
+   "platnost": "Platné",
+   "soubor": "ozv-o-koeficientech-dane-z-nemovitych-veci-klecany-zrusovaci-2022.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2022"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2022",
+   "nazev": "O koeficientu pro stanovení daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVXSM5NWVIPVCG",
+   "ucinnostOd": "2023-01-01",
+   "platnost": "Zrušeno k 28.12.2022",
+   "soubor": "ozv-o-koeficientech-dane-z-nemovitych-veci-klecany-zmena-2022-v2.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2023",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPI2YOYLACTGOAO",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-koef.-dane-mesto-klecany-zmenova-v3.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6FVWS4RCRQ7A2",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-koef.-dane-mesto-klecany-1-20.9.-2023-posledni-schvalena.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2009"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška kterou se stanoví koeficienty daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4AHF6EWHF4FEW",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-dani-z-nemovitych-veci-klecany-2025-v1.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2023"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

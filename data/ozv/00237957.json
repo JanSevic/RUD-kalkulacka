@@ -1,0 +1,25 @@
+{
+ "ico": "00237957",
+ "datovaSchranka": "gpuajw6",
+ "vydavatel": "Obec Jivina, Středočeský kraj (PSČ 29414, ID DS: gpuajw6, IČO: 00237957)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/gpuajw6",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPV7ESXVLOUSJAC",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-c.1-2021.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

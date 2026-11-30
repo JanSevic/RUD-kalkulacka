@@ -1,0 +1,45 @@
+{
+ "ico": "00662283",
+ "datovaSchranka": "vfja7xu",
+ "vydavatel": "Obec Kozomín, Středočeský kraj (ID DS: vfja7xu, IČO: 00662283)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/vfja7xu",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPO2NFEJA3E55XW",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2024-koef-dane-z-nemov-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 0.5,
+    "skupiny": {
+     "st_b": 3
+    },
+    "zrusuje": [
+     "1/2021"
+    ],
+    "varovani": [
+     "Skupiny st_b rozpoznány jen podle názvu – zkontrolujte.",
+     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Skupiny st_b rozpoznány jen podle názvu – zkontrolujte.",
+    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

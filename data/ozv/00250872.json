@@ -1,0 +1,35 @@
+{
+ "ico": "00250872",
+ "datovaSchranka": "pg7babg",
+ "vydavatel": "Obec Zdíkov, Jihočeský kraj (ID DS: pg7babg, IČO: 00250872)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/pg7babg",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2017",
+   "nazev": "o zrušení obecně závazné vyhlášky obce Zdíkov č. 2/2008 o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLSVOPTEJRXW7C",
+   "ucinnostOd": "2018-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-2-2017.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "ico": "00238252",
+ "datovaSchranka": "7xxbpp4",
+ "vydavatel": "Obec Luštěnice, Středočeský kraj (ID DS: 7xxbpp4, IČO: 00238252)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/7xxbpp4",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSM5R5EGA6YXBW",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Zrušeno k 01.01.2026",
+   "soubor": "vyhlaska-koeficient-dan-z-nemovitosti-2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_c": 2,
+     "po_d": 1.5,
+     "po_e": 1.5,
+     "po_f": 2,
+     "po_g": 1.5,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 2,
+     "st_a": 2,
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 2,
+     "st_e": 3,
+     "st_f": 3,
+     "st_g": 3,
+     "st_h": 3
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2025",
+   "nazev": "stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMHYRUFPCJTDCG",
+   "ucinnostOd": "2026-01-01",
+   "platnost": "Platné",
+   "soubor": "stanoveni-mistniho-koeficientu-pro-jednotlive-skupiny-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_c": 2,
+     "po_d": 1.5,
+     "po_e": 1.5,
+     "po_f": 2,
+     "po_g": 1.5,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 2,
+     "st_a": 2,
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 2,
+     "st_e": 3,
+     "st_f": 3,
+     "st_g": 3,
+     "st_h": 2
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

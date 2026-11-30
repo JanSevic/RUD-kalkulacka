@@ -1,0 +1,51 @@
+{
+ "ico": "00249777",
+ "datovaSchranka": "xuubdff",
+ "vydavatel": "Obec Kovářov, Jihočeský kraj (ID DS: xuubdff, IČO: 00249777)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/xuubdff",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2009",
+   "nazev": "Obecně závazná vyhláška č. 1/2009 o stanovení koeficientu pro výpočet daně z nemovitostí u pozemků a u staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZQ6LL7GLKGTAI",
+   "ucinnostOd": "2010-02-11",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-koeficient-pro-vypocet-dane.docx",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška obce Kovářov o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIEP5XQQS2PS2G",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-dan-z-nemovitosti-obec-kovarov-fin.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 3,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "1/2009"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

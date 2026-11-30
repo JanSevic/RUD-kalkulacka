@@ -1,0 +1,67 @@
+{
+ "ico": "00255645",
+ "datovaSchranka": "kwjbxui",
+ "vydavatel": "Město Kašperské Hory, Plzeňský kraj (ID DS: kwjbxui, IČO: 00255645)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/kwjbxui",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "15/2001",
+   "nazev": "o zvýšení koeficientu daně z nemovitosti u staveb pro individuální rekreaci a rodinných domů využívaných pro individuální rekreaci",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQFPOD3CRV27EG",
+   "ucinnostOd": "2002-01-01",
+   "platnost": "Zrušeno k 28.09.2026",
+   "soubor": "ozv-o-zvyseni-koeficientu-dane-z-nemovitosti-u-staveb-pro-individualni-rekreaci-a-rodinnych-domu-vyuzivanych-pro-individualni-rekreaci.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška města Kašperské Hory o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHV7F6QRWDYH5W",
+   "ucinnostOd": "2023-09-20",
+   "platnost": "Zrušeno k 11.11.2023",
+   "soubor": "ozv-mesta-kasperske-hory-o-stanoveni-mistniho-koeficientu-dane-z-nemovitosti-2024-31.08.2023-text-vyhlasky.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2023",
+   "nazev": "Obecně závazná vyhláška města Kašperské Hory, kterou se ruší Obecně závazná vyhláška města Kašperské Hory o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBNOOLMHG27YZ4",
+   "ucinnostOd": "2023-11-11",
+   "platnost": "Platné",
+   "soubor": "ozv-kterou-se-rusi-ozv-koeficient-dan-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

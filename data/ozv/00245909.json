@@ -1,0 +1,44 @@
+{
+ "ico": "00245909",
+ "datovaSchranka": "vaebead",
+ "vydavatel": "Městys Hořice na Šumavě, Jihočeský kraj (ID DS: vaebead, IČO: 00245909)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/vaebead",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2009",
+   "nazev": "Obecně závazná vyhláška obce Hořice na Šumavě č. 1/2009, o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPW5NZ33EVROZBY",
+   "ucinnostOd": "2010-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "obecne-zavazna-vyhlaska-obce-horice-na-sumave-c.-1-2009-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška městyse Hořice na Šumavě č.1/2024, o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2UY2N5RCGPP4A",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2024-mistni-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2009"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

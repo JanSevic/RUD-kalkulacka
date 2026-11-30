@@ -1,0 +1,31 @@
+{
+ "ico": "00574236",
+ "datovaSchranka": "4q9a8i7",
+ "vydavatel": "Obec Srby, Plzeňský kraj (PSČ 33501, ID DS: 4q9a8i7, IČO: 00574236)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4q9a8i7",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Srby o stanovení místního koeficientu pro jednotlivou skupinu nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLGBYZH4HFYDPK",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci-srby.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

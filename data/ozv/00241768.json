@@ -1,0 +1,32 @@
+{
+ "ico": "00241768",
+ "datovaSchranka": "igsajrx",
+ "vydavatel": "Obec Tursko, Středočeský kraj (ID DS: igsajrx, IČO: 00241768)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/igsajrx",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška obce Tursko o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBUSZVBE5EZYIE",
+   "ucinnostOd": "2023-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "katastralniUzemi": {
+     "obce stanoví": 1
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

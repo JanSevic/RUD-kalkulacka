@@ -1,0 +1,74 @@
+{
+ "ico": "00246875",
+ "datovaSchranka": "dc7b3kp",
+ "vydavatel": "Město Jindřichův Hradec, Jihočeský kraj (ID DS: dc7b3kp, IČO: 00246875)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/dc7b3kp",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2009",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP757KRZBXW2BB4",
+   "ucinnostOd": "2010-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-3-2009.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.4,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBTYPTIK4DOZDI",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "vyhlaska.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_c": 2,
+     "po_d": 2,
+     "po_e": 2,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 2,
+     "st_b": 2,
+     "st_c": 2,
+     "st_d": 2,
+     "st_e": 2,
+     "st_f": 2,
+     "st_g": 2
+    },
+    "zrusuje": [
+     "3/2009"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Jindřichův Hradec 1,4, Otín 1,4, Radouňka 1,4) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Jindřichův Hradec": 1.4,
+     "Otín": 1.4,
+     "Radouňka": 1.4
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Jindřichův Hradec 1,4, Otín 1,4, Radouňka 1,4) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

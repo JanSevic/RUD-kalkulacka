@@ -1,0 +1,54 @@
+{
+ "ico": "00237353",
+ "datovaSchranka": "srmbjwv",
+ "vydavatel": "Obec Zálezlice, Středočeský kraj (ID DS: srmbjwv, IČO: 00237353)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/srmbjwv",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška obce Zálezlice o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2UKMP36ZRWLHG",
+   "ucinnostOd": "2023-10-02",
+   "platnost": "Zrušeno k 02.01.2024",
+   "soubor": "ozv-vyhlaska-koeficcient-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Zálezlice o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJSMJYNUWPDYEA",
+   "ucinnostOd": "2024-10-01",
+   "platnost": "Platné",
+   "soubor": "ozv-vyhlaska-koeficcient-dan-z-nemovitosti-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

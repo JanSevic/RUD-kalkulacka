@@ -42,7 +42,7 @@
      "5/2012"
     ],
     "varovani": [
-     "Různé koeficienty pro katastrální území (Týnec nad Sázavou 2,5, Pecerady 4, Krusičany 4, Čakovice 4, Podělusy 4) – použit koeficient hlavního k. ú.; zkontrolujte."
+     "Různé koeficienty pro katastrální území (Týnec nad Sázavou 2,5, Pecerady 4, Krusičany 4, Čakovice 4, Podělusy 4) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
     ],
     "katastralniUzemi": {
      "Týnec nad Sázavou": 2.5,
@@ -54,7 +54,7 @@
    },
    "text": null,
    "varovani": [
-    "Různé koeficienty pro katastrální území (Týnec nad Sázavou 2,5, Pecerady 4, Krusičany 4, Čakovice 4, Podělusy 4) – použit koeficient hlavního k. ú.; zkontrolujte."
+    "Různé koeficienty pro katastrální území (Týnec nad Sázavou 2,5, Pecerady 4, Krusičany 4, Čakovice 4, Podělusy 4) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
    ]
   },
   {

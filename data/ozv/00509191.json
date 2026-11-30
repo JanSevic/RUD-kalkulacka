@@ -1,0 +1,55 @@
+{
+ "ico": "00509191",
+ "datovaSchranka": "2jrakc3",
+ "vydavatel": "Obec Boseň, Středočeský kraj (ID DS: 2jrakc3, IČO: 00509191)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/2jrakc3",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2006",
+   "nazev": "OZV o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP24BUTUM2TG5I4",
+   "ucinnostOd": "2007-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "7/1994"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška obce Boseň o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPSBYZHIGY43L2",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-obce-bosen-o-stanoveni-mistniho-koeficientu-pro-jednotlive-skupiny-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2,
+     "st_d": 2,
+     "st_e": 2,
+     "st_f": 2
+    },
+    "zrusuje": [
+     "1/2006"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

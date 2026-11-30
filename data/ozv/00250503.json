@@ -1,0 +1,34 @@
+{
+ "ico": "00250503",
+ "datovaSchranka": "c89edq5",
+ "vydavatel": "Obec Ktiš, Jihočeský kraj (ID DS: c89edq5, IČO: 00250503)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/c89edq5",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška obce Ktiš o stanovení koeficientu dane z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQVM6QIXFRP5LY",
+   "ucinnostOd": "2026-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2,
+     "st_d": 2
+    },
+    "zrusuje": [
+     "01/2021"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

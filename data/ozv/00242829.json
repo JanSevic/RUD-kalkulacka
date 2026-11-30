@@ -1,0 +1,33 @@
+{
+ "ico": "00242829",
+ "datovaSchranka": "u2zajkj",
+ "vydavatel": "Obec Nechvalice, Středočeský kraj (ID DS: u2zajkj, IČO: 00242829)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/u2zajkj",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2013",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHMD2F5JA5A6HS",
+   "ucinnostOd": "2014-01-01",
+   "platnost": "Zrušeno k 10.07.2024",
+   "soubor": "obecne-zavazna-vyhlaska-obce-nechvalice-c.-2-2013-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

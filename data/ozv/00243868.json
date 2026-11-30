@@ -1,0 +1,33 @@
+{
+ "ico": "00243868",
+ "datovaSchranka": "angb7zw",
+ "vydavatel": "Městys Kněževes, Středočeský kraj (PSČ 27001, ID DS: angb7zw, IČO: 00243868)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/angb7zw",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2021",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDA2G6J3CKRA56",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-c.2-dan-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

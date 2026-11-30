@@ -1,0 +1,48 @@
+{
+ "ico": "00236861",
+ "datovaSchranka": "s6nakit",
+ "vydavatel": "Obec Chorušice, Středočeský kraj (ID DS: s6nakit, IČO: 00236861)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/s6nakit",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "obecně závazná vyhláška obce Chorušice č.1/2023 o stanovení koeficientu pro výpočet daně z nemovitých věcí na území obce Chorušice",
+   "url": "https://sbirkapp.gov.cz/detail/SPPG43OGXQAKBV22",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-1-2023-mistni-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška obce Chorušice č. 1/2024 o stanovení místního koeficientu daně z nemovitých věcí pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOBVXSPBHEGNSS",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2024-mistni-koeficient-dane-z-nemov-veci-1.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

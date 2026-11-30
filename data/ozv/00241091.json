@@ -1,0 +1,42 @@
+{
+ "ico": "00241091",
+ "datovaSchranka": "bxqak97",
+ "vydavatel": "Obec Bojanovice, Středočeský kraj (PSČ 25206, ID DS: bxqak97, IČO: 00241091)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/bxqak97",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5H3CTWHPI2SKA",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci-2-.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2.5,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_c": 3,
+     "po_d": 1.5,
+     "po_e": 1.5,
+     "po_g": 1,
+     "po_i": 1.5,
+     "st_a": 2,
+     "st_b": 5
+    },
+    "zrusuje": [
+     "8/2009",
+     "2/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

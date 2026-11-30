@@ -1,0 +1,25 @@
+{
+ "ico": "00241806",
+ "datovaSchranka": "qj4efnb",
+ "vydavatel": "Obec Velké Přílepy, Středočeský kraj (ID DS: qj4efnb, IČO: 00241806)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/qj4efnb",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2021",
+   "nazev": "Obecně závazná vyhláška č. 3/2021, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2UUJAKRJW7FM4",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Platné",
+   "soubor": "scan24110410110.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

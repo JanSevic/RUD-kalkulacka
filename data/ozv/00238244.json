@@ -1,0 +1,32 @@
+{
+ "ico": "00238244",
+ "datovaSchranka": "nmxbgjr",
+ "vydavatel": "Obec Loukovec, Středočeský kraj (ID DS: nmxbgjr, IČO: 00238244)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/nmxbgjr",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Loukovec o stanovení místního koeficientu pro výpočet daně z nemovitých věcí 1/2024 ze dne 27.03.2024",
+   "url": "https://sbirkapp.gov.cz/detail/SPPH7GE5DQ6D7Q6A",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "katastralniUzemi": {
+     "obce Loukovec": 1.8
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

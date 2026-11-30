@@ -1,0 +1,55 @@
+{
+ "ico": "00257567",
+ "datovaSchranka": "v9rbq6y",
+ "vydavatel": "Obec Blatnice, Plzeňský kraj (PSČ 33025, ID DS: v9rbq6y, IČO: 00257567)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/v9rbq6y",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2023",
+   "nazev": "Stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7PQNKP73E6CMM",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-dznv-zari-2023.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Blatnice u Nýřan se stanoví": 5
+    }
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "obce Blatnice, kterou se zrušuje obecně závazná vyhláška č. 2/2023, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí, ze dne 13.09.2023",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGMLEJC6UE3BF4",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "vzor-zrusovaci-ozv-2024-do-spp-usc.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2023"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

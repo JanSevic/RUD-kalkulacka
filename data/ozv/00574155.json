@@ -1,0 +1,63 @@
+{
+ "ico": "00574155",
+ "datovaSchranka": "dcbb6dw",
+ "vydavatel": "Obec Letkov, Plzeňský kraj (ID DS: dcbb6dw, IČO: 00574155)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/dcbb6dw",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2020",
+   "nazev": "O stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXRGZ243AE22AA",
+   "ucinnostOd": "2021-01-01",
+   "platnost": "Bude zrušeno k 01.01.2027",
+   "soubor": "ozv-c.1-2020-dan-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2026",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPV5WYCOFER3PLQ",
+   "ucinnostOd": "2027-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-dane-z-nemovitych-veci-1.1.2027.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1.2,
+     "po_b": 1.2,
+     "po_c": 1.2,
+     "po_d": 1.2,
+     "po_e": 1,
+     "po_f": 1.2,
+     "po_g": 1.2,
+     "po_h": 1.2,
+     "po_i": 1.2,
+     "po_j": 1,
+     "st_a": 1,
+     "st_b": 1.2,
+     "st_c": 1,
+     "st_d": 1.2,
+     "st_e": 1.2,
+     "st_f": 1.2,
+     "st_g": 1,
+     "st_h": 1.2
+    },
+    "zrusuje": [
+     "1/2020"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

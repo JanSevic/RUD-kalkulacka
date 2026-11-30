@@ -1,0 +1,39 @@
+{
+ "ico": "00640239",
+ "datovaSchranka": "9icar3p",
+ "vydavatel": "OBEC SEDLEC, Středočeský kraj (PSČ 25065, ID DS: 9icar3p, IČO: 00640239)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/9icar3p",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Sedlec č. 1/2024, o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMLQXV3C4HX5D4",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-obce-sedlec-c.-1-2024-o-stanoveni-mistnich-koeficientu-z-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 0.9,
+     "po_c": 0.9,
+     "po_d": 5,
+     "st_b": 5,
+     "st_d": 5,
+     "st_e": 5
+    },
+    "zrusuje": [
+     "4/2019"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

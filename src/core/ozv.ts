@@ -27,6 +27,8 @@ export const SKUPINY_STAVBY = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].map((l) =
 export const SKUPINY_POZEMKY = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'].map((l) => 'po_' + l);
 
 const num = (s: string) => Number(s.replace(/\s/g, '').replace(',', '.'));
+/** Místní koeficient musí být 0,5–5,0 (§ 12 odst. 2 a 3), koeficient velikosti 1,0–5,0. */
+const platny = (k: number, min = 0.5) => Number.isFinite(k) && k >= min && k <= 5;
 
 /** Písmena z výčtu „písm. d), e) a f)“ nebo „písm. b) až d)“. */
 function pismena(list: string): string[] {
@@ -78,7 +80,7 @@ export function parseOzv(text: string): OzvKoeficienty {
   if (/zvyšuje\s+o\s+jednu\s+kategorii[^§]{0,200}§\s*11\s+odst\.\s*4/i.test(t)) res.velikostOKategorii = true;
 
   // Hodnota: „ve výši 1,5“ i „koeficient 1,5“ (vzory MV).
-  const matches = [...t.matchAll(/(?:ve\s+výši|koeficient(?:em)?)\s+(\d+(?:,\d+)?)(?![\d,]*\s*(?:%|Kč|obyvatel))/g)];
+  const matches = [...t.matchAll(/(?:ve\s+výši|koeficient(?:em)?)\s+(\d+(?:[,.]\d+)?)(?![\d,.]*\s*(?:%|Kč|obyvatel))/g)];
   if (!matches.length && !res.velikostOKategorii) res.varovani.push('V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně.');
   let from = 0;
   for (const m of matches) {
@@ -86,6 +88,10 @@ export function parseOzv(text: string): OzvKoeficienty {
     from = m.index! + m[0].length;
     const k = num(m[1]);
     const bl = blizko(okno);
+    if (!platny(k)) {
+      res.varovani.push(`Koeficient ${m[1]} je mimo zákonný rozsah 0,5–5,0 – nepoužit, zkontrolujte ručně.`);
+      continue;
+    }
     // Koeficient velikosti obce v nejbližším úseku (věta se skupinou obytných budov, ale o § 11 odst. 4/5).
     if (/§\s*11\s+odst\.\s*[45]\b|o\s+jednu\s+kategorii|násobí\s+základní\s+sazba/i.test(bl) && !/místní koeficient/i.test(bl)) {
       res.koefVelikosti = k;
@@ -153,16 +159,21 @@ export function parseOzv(text: string): OzvKoeficienty {
   }
   if (res.katastralniUzemi) {
     const hodnoty = new Set(Object.values(res.katastralniUzemi));
-    if (hodnoty.size > 1) res.varovani.push(`Různé koeficienty pro katastrální území (${Object.entries(res.katastralniUzemi).map(([n, k]) => `${n} ${String(k).replace('.', ',')}`).join(', ')}) – použit koeficient hlavního k. ú.; zkontrolujte.`);
+    if (hodnoty.size > 1 || Object.keys(res.katastralniUzemi).length > 1) res.varovani.push(`Různé koeficienty pro katastrální území (${Object.entries(res.katastralniUzemi).map(([n, k]) => `${n} ${String(k).replace('.', ',')}`).join(', ')}) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte.`);
   }
   return res;
 }
 
 /** Koeficient pro obec z koeficientů katastrálních území: k. ú. stejného jména jako obec, jinak nejvyšší. */
-export function koeficientKu(ku: Record<string, number>, nazevObce?: string): number {
+/**
+ * Koeficient pro obec z koeficientů katastrálních území: k. ú. stejného jména jako obec. Když hlavní k. ú.
+ * ve vyhlášce není (koeficient jen pro okrajová k. ú.), na celou obec se nepoužije (null).
+ */
+export function koeficientKu(ku: Record<string, number>, nazevObce?: string): number | null {
   const n = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const hlavni = nazevObce ? Object.entries(ku).find(([nazev]) => n(nazev) === n(nazevObce) || n(nazev).startsWith(n(nazevObce) + ' ')) : undefined;
-  return hlavni ? hlavni[1] : Math.max(...Object.values(ku));
+  if (!nazevObce) return Object.keys(ku).length === 1 ? Object.values(ku)[0] : null;
+  const hlavni = Object.entries(ku).find(([nazev]) => n(nazev) === n(nazevObce) || n(nazev).startsWith(n(nazevObce) + ' '));
+  return hlavni ? hlavni[1] : null;
 }
 
 export interface OzvPredpis {
@@ -191,7 +202,7 @@ export function koeficientSkupiny(predpisy: OzvPredpis[], rok: number, id: strin
     const k = p.koeficienty!;
     if (k.skupiny[id] != null) skupina = k.skupiny[id];
     if (k.obec != null) obec = k.obec;
-    else if (k.katastralniUzemi && Object.keys(k.katastralniUzemi).length) obec = koeficientKu(k.katastralniUzemi, nazevObce);
+    else if (k.katastralniUzemi && Object.keys(k.katastralniUzemi).length) obec = koeficientKu(k.katastralniUzemi, nazevObce) ?? obec;
   }
   if (skupina != null) return skupina; // § 12 odst. 5 – koeficient skupiny má přednost
   if (obec != null && !BEZ_KOEFICIENTU_OBCE.includes(id)) return obec;

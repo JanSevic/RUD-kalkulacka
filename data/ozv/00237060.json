@@ -1,0 +1,25 @@
+{
+ "ico": "00237060",
+ "datovaSchranka": "v7bbctk",
+ "vydavatel": "Obec Mělnické Vtelno, Středočeský kraj (ID DS: v7bbctk, IČO: 00237060)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/v7bbctk",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Mělnické Vtelno č. 1/2024 o stanovení místního koeficientu pro výpočet daně z nemovitých věcí na území obce Mělnické Vtelno",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIFHMIKFYSX2HA",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-melnicke-vtelno-c.-1-2024-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci-na-uzemi-obce-melnicke-vtelno.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

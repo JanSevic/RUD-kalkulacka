@@ -1,0 +1,25 @@
+{
+ "ico": "00247014",
+ "datovaSchranka": "qxse6su",
+ "vydavatel": "Obec Lodhéřov, Jihočeský kraj (ID DS: qxse6su, IČO: 00247014)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/qxse6su",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2019",
+   "nazev": "Obecně závazná vyhláška kterou se stanovuje místní koeficient pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQLHV3ANX7HRLA",
+   "ucinnostOd": "2020-01-01",
+   "platnost": "Platné",
+   "soubor": "stanoveni-mistniho-koef.-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

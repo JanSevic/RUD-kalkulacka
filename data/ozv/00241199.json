@@ -1,0 +1,33 @@
+{
+ "ico": "00241199",
+ "datovaSchranka": "h32aj4s",
+ "vydavatel": "Obec Dolany nad Vltavou, Středočeský kraj (ID DS: h32aj4s, IČO: 00241199)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/h32aj4s",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPN4MC3MSOKJDGW",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "obec-dolany-nad-vltavou-vyhlaska-stanoveni-koeficientu-dane-z-nem-veci-1-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [
+     "1/1994"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

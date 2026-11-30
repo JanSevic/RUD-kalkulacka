@@ -1,0 +1,25 @@
+{
+ "ico": "00240478",
+ "datovaSchranka": "ha5bg2f",
+ "vydavatel": "Město Mnichovice, Středočeský kraj (PSČ 25164, ID DS: ha5bg2f, IČO: 00240478)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ha5bg2f",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2013",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNUYQAGQULCYWM",
+   "ucinnostOd": "2014-01-01",
+   "platnost": "Platné",
+   "soubor": "2-2013-ozv-mistni-koeficient-dane-z-nemovitosti.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

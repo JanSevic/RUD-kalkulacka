@@ -1,0 +1,58 @@
+{
+ "ico": "00573051",
+ "datovaSchranka": "weza8gd",
+ "vydavatel": "Obec Čeminy, Plzeňský kraj (ID DS: weza8gd, IČO: 00573051)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/weza8gd",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2008",
+   "nazev": "kterou se mění a upravuje obecně závazná vyhláška č. 1/2008 (O stanovení koeficientu pro výpočet daně z nemovitosti)",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2RD5F3UTETRAW",
+   "ucinnostOd": "2008-07-22",
+   "platnost": "Platné",
+   "soubor": "ozv-2-2008-dan-z-nemovitosti-zruseni-ozv-ceminy.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2008",
+   "nazev": "O stanovení koeficientu pro výpočet daně z nemovitostí u staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6Z743N7VVPWTS",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2008-dan-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "ico": "00244384",
+ "datovaSchranka": "ygebbih",
+ "vydavatel": "Městys Senomaty, Středočeský kraj (ID DS: ygebbih, IČO: 00244384)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ygebbih",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "04/2021",
+   "nazev": "Obecně závazná vyhláška městyse Senomaty č.4/2021 o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7ZLJX6G3QHGIY",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-4-2021-o-stanoveni-koeficientu-pro-vyopcet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRHCAIED4BWRVC",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "4/2021"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

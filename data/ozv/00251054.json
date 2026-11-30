@@ -1,0 +1,25 @@
+{
+ "ico": "00251054",
+ "datovaSchranka": "7e7auj4",
+ "vydavatel": "Obec Čejetice, Jihočeský kraj (ID DS: 7e7auj4, IČO: 00251054)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/7e7auj4",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2011",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUMX27BYUOK2S4",
+   "ucinnostOd": "2012-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2011-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

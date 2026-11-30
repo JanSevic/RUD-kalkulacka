@@ -1,0 +1,81 @@
+{
+ "ico": "00242535",
+ "datovaSchranka": "5gzbdex",
+ "vydavatel": "Město Krásná Hora nad Vltavou, Středočeský kraj (ID DS: 5gzbdex, IČO: 00242535)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5gzbdex",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "Obecně závazná vyhláška č. 1/2021 o stanovení místního koeficientu pro výpočet daně z nemovitých věcí a o stanovení koeficientu pro výpočet daně z nemovitých věcí u zdanitelných staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZ5R7NSBTV7MGW",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhlaska-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.-zastupitele.-docx.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.3,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Koeficient 1,3 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec.",
+     "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 1,3 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec.",
+    "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška města Krásná Hora nad Vltavou o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJYDDJ657IENTE",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci-4-.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.3,
+    "skupiny": {
+     "po_a": 0.7,
+     "po_b": 0.7,
+     "po_i": 0.7,
+     "st_b": 2
+    },
+    "zrusuje": [
+     "1/2021"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

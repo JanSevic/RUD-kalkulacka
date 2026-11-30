@@ -1,0 +1,35 @@
+{
+ "ico": "00256129",
+ "datovaSchranka": "i7ab4sa",
+ "vydavatel": "Město Sušice, Plzeňský kraj (PSČ 34201, ID DS: i7ab4sa, IČO: 00256129)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/i7ab4sa",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMKKGHHQZXSL3W",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-dan-z-nemovitosti-koeficient-24.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

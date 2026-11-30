@@ -1,0 +1,78 @@
+{
+ "ico": "00240451",
+ "datovaSchranka": "md2bcts",
+ "vydavatel": "Obec Měšice, Středočeský kraj (ID DS: md2bcts, IČO: 00240451)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/md2bcts",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2024",
+   "nazev": "Obecně závazná vyhláška obce Měšice č. 4/2024 o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIJRS5JYSLR52M",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Bude zrušeno k 01.01.2027",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_d": 2.5,
+     "po_e": 2.5,
+     "po_f": 2.5,
+     "po_h": 2.5,
+     "po_i": 2.5,
+     "po_j": 2.5,
+     "st_a": 2.5,
+     "st_b": 4,
+     "st_c": 2.5,
+     "st_d": 4,
+     "st_e": 4,
+     "st_f": 4,
+     "st_g": 2.5,
+     "st_h": 2.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "3/2026",
+   "nazev": "Obecně závazná vyhláška obce Měšice, o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPC2QJ5UL6OECT2",
+   "ucinnostOd": "2027-01-01",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-o-koeficientu-dane-z-nemovitych-veci-mesice-2026.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_d": 4,
+     "po_e": 4,
+     "po_f": 2.5,
+     "po_h": 1,
+     "po_i": 2.5,
+     "po_j": 2.5,
+     "st_a": 2.5,
+     "st_b": 4,
+     "st_c": 2.5,
+     "st_d": 4,
+     "st_e": 4,
+     "st_f": 4,
+     "st_g": 2.5,
+     "st_h": 2.5
+    },
+    "zrusuje": [
+     "4/2024"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

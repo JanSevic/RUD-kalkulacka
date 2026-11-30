@@ -1,0 +1,25 @@
+{
+ "ico": "00241211",
+ "datovaSchranka": "ch5bk6s",
+ "vydavatel": "Obec Holubice, Středočeský kraj (PSČ 25265, ID DS: ch5bk6s, IČO: 00241211)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ch5bk6s",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2009",
+   "nazev": "kterou se určují koeficienty pro stanovení daně z nemovitosti dle zákona č. 338/1992 Sb.",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVKWT6TPDOYTAY",
+   "ucinnostOd": "2010-01-01",
+   "platnost": "Platné",
+   "soubor": "20241121103243.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

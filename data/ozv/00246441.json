@@ -1,0 +1,60 @@
+{
+ "ico": "00246441",
+ "datovaSchranka": "upibz48",
+ "vydavatel": "Obec Český Rudolec, Jihočeský kraj (ID DS: upibz48, IČO: 00246441)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/upibz48",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2012",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJ7MAEB7BKIPSG",
+   "ucinnostOd": "2013-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhlaska-koeficient-nemovitosti-1-2012.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6VFOFAFC533K6",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-stanoveni-koeficientu-dane.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {
+     "po_a": 1.2,
+     "po_b": 1.2,
+     "po_g": 1.2,
+     "st_b": 3,
+     "st_c": 3
+    },
+    "zrusuje": [
+     "1/2012"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

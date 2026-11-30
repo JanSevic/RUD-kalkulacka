@@ -1,0 +1,25 @@
+{
+ "ico": "00581437",
+ "datovaSchranka": "xqdb5px",
+ "vydavatel": "Obec Komařice, Jihočeský kraj (ID DS: xqdb5px, IČO: 00581437)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/xqdb5px",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/1995",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBMHDKJWFPTSKM",
+   "ucinnostOd": "1995-07-15",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "ico": "00253316",
+ "datovaSchranka": "q25byeg",
+ "vydavatel": "Město Domažlice, Plzeňský kraj (ID DS: q25byeg, IČO: 00253316)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/q25byeg",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "14/1997",
+   "nazev": "o určení koeficientu k základní sazbě daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2UYGGHIVDTMWW",
+   "ucinnostOd": "1997-06-27",
+   "platnost": "Zrušeno k 15.07.2023",
+   "soubor": "ozv-14-1997.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

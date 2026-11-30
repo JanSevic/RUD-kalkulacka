@@ -1,0 +1,33 @@
+{
+ "ico": "00235491",
+ "datovaSchranka": "6qbakww",
+ "vydavatel": "Obec Kozojedy, Středočeský kraj (PSČ 28163, ID DS: 6qbakww, IČO: 00235491)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6qbakww",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška obce Kozojedy č.2/2024 o stanovení koeficientu daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPA2NFQ7WPMI42W",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-dan-z-nemovitosti-2-2024.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [
+     "1/1994"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

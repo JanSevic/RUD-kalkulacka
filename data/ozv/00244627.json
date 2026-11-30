@@ -1,0 +1,91 @@
+{
+ "ico": "00244627",
+ "datovaSchranka": "z7kbgxt",
+ "vydavatel": "Obec Zbečno, Středočeský kraj (ID DS: z7kbgxt, IČO: 00244627)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/z7kbgxt",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2022",
+   "nazev": "Obecně závazná vyhláška obce Zbečno o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTUHFRRKXW6UEU",
+   "ucinnostOd": "2023-01-01",
+   "platnost": "Zrušeno k 11.12.2025",
+   "soubor": "zmena-ozv-1-2022-o-stanoveni-koeficientu-o-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.4,
+    "obec": 1.1,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška obce Zbečno č. 1/2022, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZZUYBVPRHREWQ",
+   "ucinnostOd": "2023-01-01",
+   "platnost": "Zrušeno k 14.09.2022",
+   "soubor": "ozv-1-2022-o-stanoveni-koeficientu-o-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2025",
+   "nazev": "OZV obce Zbečno o zrušení OZV č. 2/2022 o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPD56Y5R4LGCY4I",
+   "ucinnostOd": "2025-12-11",
+   "platnost": "Platné",
+   "soubor": "ozv-o-zruseni-ozv-2-2022.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2022"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2025",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJB5QA66A2QJG6",
+   "ucinnostOd": "2026-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-3-2025-o-stanoveni-mistniho-koeficientu-dane-z-nemovitach-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_c": 1.5,
+     "st_b": 3.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

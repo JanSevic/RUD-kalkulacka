@@ -1,0 +1,62 @@
+{
+ "ico": "00251984",
+ "datovaSchranka": "fb9bfyg",
+ "vydavatel": "Město Vodňany, Jihočeský kraj (ID DS: fb9bfyg, IČO: 00251984)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/fb9bfyg",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2009",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovistosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZFUTVUJTBURFK",
+   "ucinnostOd": "2010-01-01",
+   "platnost": "Zrušeno k 21.05.2025",
+   "soubor": "dan-z-nemovitosti-net.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Různé koeficienty pro katastrální území (města Vodňany pod názvem Pražák a Vodňanské Svobodné Hory 1, města Vodňany 1,6) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "města Vodňany pod názvem Pražák a Vodňanské Svobodné Hory": 1,
+     "města Vodňany": 1.6
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Různé koeficienty pro katastrální území (města Vodňany pod názvem Pražák a Vodňanské Svobodné Hory 1, města Vodňany 1,6) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  },
+  {
+   "cislo": "1/2025",
+   "nazev": "kterou se ruší obecně závazná vyhláška č. 5/2009 o stanovení koeficientů pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGEXF6DLKHBSI6",
+   "ucinnostOd": "2025-05-21",
+   "platnost": "Platné",
+   "soubor": "zrusovaci-ozv-koeficient-dane-zverejneni.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "5/2009"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

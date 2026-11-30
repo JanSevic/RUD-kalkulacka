@@ -1,0 +1,31 @@
+{
+ "ico": "00236764",
+ "datovaSchranka": "dexbv24",
+ "vydavatel": "Obec Cítov, Středočeský kraj (PSČ 27704, ID DS: dexbv24, IČO: 00236764)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/dexbv24",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2008",
+   "nazev": "Obecně závazná vyhláška obce Cítov č. 3/2008 o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPACFL34HFXX57Q",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-3-2008-o-stanoveni-koeficientu-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.4,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

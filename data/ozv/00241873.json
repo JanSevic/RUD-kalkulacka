@@ -1,0 +1,46 @@
+{
+ "ico": "00241873",
+ "datovaSchranka": "iqvbycp",
+ "vydavatel": "Obec Zlatníky - Hodkovice, Středočeský kraj (ID DS: iqvbycp, IČO: 00241873)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/iqvbycp",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2019",
+   "nazev": "Obecně závazná vyhláška č. 2/2019, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOUBMQBQEATGEI",
+   "ucinnostOd": "2020-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhlaska-o-navyseni-koeficientu-dane-od-1.1.2020.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP47BIE77WOSUBM",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-dani-z-nemovitych-veci-zlatniky-hodkovice-2025-v3.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "ico": "00573370",
+ "datovaSchranka": "h5bbz9j",
+ "vydavatel": "Obec Nezdice, Plzeňský kraj (ID DS: h5bbz9j, IČO: 00573370)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/h5bbz9j",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška obce Nezdice o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIAJSCZQJVMEOM",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "nozv-mistni-koeficient-obec.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

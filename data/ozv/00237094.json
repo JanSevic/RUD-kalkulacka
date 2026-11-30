@@ -1,0 +1,51 @@
+{
+ "ico": "00237094",
+ "datovaSchranka": "t42bciq",
+ "vydavatel": "Obec Nelahozeves, Středočeský kraj (ID DS: t42bciq, IČO: 00237094)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/t42bciq",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWFWFWVOO3F4FO",
+   "ucinnostOd": "2023-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "katastralniUzemi": {
+     "obce stanoví": 1.1
+    }
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Nelahozeves o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZUNW6UHMU3ZKI",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "nelahozeves-navrh-ozv-koeficient-cela-obec.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.1,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2022"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "ico": "00243388",
+ "datovaSchranka": "7htaj88",
+ "vydavatel": "Obec Svatý Jan, Středočeský kraj (ID DS: 7htaj88, IČO: 00243388)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/7htaj88",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2011",
+   "nazev": "O zrušení růstu koeficientu nájemného z bytu",
+   "url": "https://sbirkapp.gov.cz/detail/SPPL2CU3PCNYQG46",
+   "ucinnostOd": "2011-03-05",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-o-zruseni-koeficientu-rustu-najemneho-z-bytu.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "265/1991"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2011",
+   "nazev": "O stanovení koeficientů pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5CI32F4BNZJTS",
+   "ucinnostOd": "2012-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "obecne-zavazna-vyhlaska-c.1.2011o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí č. 1/2024",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXETYMA5X3HLB6",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-1-2024-o-stanoveni-koeficientu-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.2,
+    "skupiny": {
+     "po_a": 0.8,
+     "po_b": 0.8,
+     "po_c": 0.8,
+     "po_g": 0.8,
+     "st_b": 1.7
+    },
+    "zrusuje": [
+     "1/2011"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

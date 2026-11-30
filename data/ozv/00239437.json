@@ -1,0 +1,33 @@
+{
+ "ico": "00239437",
+ "datovaSchranka": "ckrbctw",
+ "vydavatel": "Město Městec Králové, Středočeský kraj (ID DS: ckrbctw, IČO: 00239437)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ckrbctw",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/1995",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPALQBE5VJQJ6CO",
+   "ucinnostOd": "1995-09-04",
+   "platnost": "Zrušeno k 23.10.2026",
+   "soubor": "vyhlaska-stanoveni-koeficientu-pro-vypocet-dane-z-nem..docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Koeficient 0.3 je mimo zákonný rozsah 0,5–5,0 – nepoužit, zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 0.3 je mimo zákonný rozsah 0,5–5,0 – nepoužit, zkontrolujte ručně."
+   ]
+  }
+ ]
+}

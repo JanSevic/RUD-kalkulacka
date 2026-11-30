@@ -1,0 +1,33 @@
+{
+ "ico": "00240567",
+ "datovaSchranka": "74wb52n",
+ "vydavatel": "Obec Ondřejov, Středočeský kraj (PSČ 25165, ID DS: 74wb52n, IČO: 00240567)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/74wb52n",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Ondřejov o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVNXLAI5YW26IY",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "zkontrolovany-navrh-ozv-o-dzn.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {
+     "st_b": 2.5
+    },
+    "zrusuje": [
+     "1/1997"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

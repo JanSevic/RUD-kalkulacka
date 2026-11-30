@@ -1,0 +1,59 @@
+{
+ "ico": "00240656",
+ "datovaSchranka": "y4jb5vi",
+ "vydavatel": "Obec Přezletice, Středočeský kraj (ID DS: y4jb5vi, IČO: 00240656)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/y4jb5vi",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška daň z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJW4YRRBNQ76PY",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-o-koeficientech-dane-z-nemovitych-veci-prezletice-2023-v3-fin-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně."
+    ],
+    "katastralniUzemi": {
+     "Přezletice": 2
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška daň z nemovitých věcí na rok 2025",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWXZGPGZ42VU6Q",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-dani-z-nemovitych-veci-prezletice-2025-v1.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2023"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

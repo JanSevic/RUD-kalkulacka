@@ -1,0 +1,31 @@
+{
+ "ico": "00477028",
+ "datovaSchranka": "52mb5rq",
+ "vydavatel": "Obec Kostelní Radouň, Jihočeský kraj (ID DS: 52mb5rq, IČO: 00477028)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/52mb5rq",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2009",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGP4SARVZ6ZN46",
+   "ucinnostOd": "2010-01-01",
+   "platnost": "Zrušeno k 03.07.2025",
+   "soubor": "ozv-c.-2-2009.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

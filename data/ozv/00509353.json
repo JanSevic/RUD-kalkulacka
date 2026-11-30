@@ -1,0 +1,33 @@
+{
+ "ico": "00509353",
+ "datovaSchranka": "gg2amg9",
+ "vydavatel": "Obec Tuřice, Středočeský kraj (ID DS: gg2amg9, IČO: 00509353)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/gg2amg9",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2019",
+   "nazev": "Obecně závazná vyhláška Obce Tuřice, kterou se stanovuje místní koeficient pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7YQNDQQX6CRAC",
+   "ucinnostOd": "2020-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-7-2019-1.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

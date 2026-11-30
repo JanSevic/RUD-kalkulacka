@@ -1,0 +1,33 @@
+{
+ "ico": "00640255",
+ "datovaSchranka": "ihjatbq",
+ "vydavatel": "Obec Doubek, Středočeský kraj (ID DS: ihjatbq, IČO: 00640255)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ihjatbq",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2018",
+   "nazev": "Obecně závazná vyhláška č.1/2018 o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKOOMKDYKHCHQG",
+   "ucinnostOd": "2019-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2018-o-stanoveni-koeficientu.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

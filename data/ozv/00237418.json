@@ -1,0 +1,51 @@
+{
+ "ico": "00237418",
+ "datovaSchranka": "6xqbfks",
+ "vydavatel": "Město Bakov nad Jizerou, Středočeský kraj (ID DS: 6xqbfks, IČO: 00237418)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6xqbfks",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "6/2024",
+   "nazev": "OZV o stanovení místních koeficientů daně z nemovitých věcí, kterou se zároveň zvyšuje koeficient, jímž se násobí sazba daně u skupiny stavebních pozemků, kterou se zároveň zvyšuje koeficient, jímž se násobí sazba daně u vybraných skupin staveb a jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTD4UEGGC3WZQ4",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-6-2024-o-stanoveni-mistnich-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 2,
+     "po_d": 2,
+     "po_e": 2,
+     "po_f": 1.7,
+     "po_g": 1,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 2,
+     "st_a": 1.9,
+     "st_b": 1.9,
+     "st_c": 2,
+     "st_d": 3.5,
+     "st_e": 3.5,
+     "st_f": 3.5,
+     "st_g": 2,
+     "st_h": 1.9
+    },
+    "zrusuje": [
+     "2/2021"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

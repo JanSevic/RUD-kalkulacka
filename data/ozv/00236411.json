@@ -111,7 +111,7 @@
      "5/2001"
     ],
     "varovani": [
-     "Různé koeficienty pro katastrální území (Černé Budy 2,5, Čeřenice 1,8, Dojetřice 1,8, Sázava 2,5) – použit koeficient hlavního k. ú.; zkontrolujte."
+     "Různé koeficienty pro katastrální území (Černé Budy 2,5, Čeřenice 1,8, Dojetřice 1,8, Sázava 2,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
     ],
     "velikostOKategorii": true,
     "katastralniUzemi": {
@@ -123,7 +123,7 @@
    },
    "text": null,
    "varovani": [
-    "Různé koeficienty pro katastrální území (Černé Budy 2,5, Čeřenice 1,8, Dojetřice 1,8, Sázava 2,5) – použit koeficient hlavního k. ú.; zkontrolujte."
+    "Různé koeficienty pro katastrální území (Černé Budy 2,5, Čeřenice 1,8, Dojetřice 1,8, Sázava 2,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
    ]
   }
  ]

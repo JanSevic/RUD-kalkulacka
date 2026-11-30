@@ -129,8 +129,10 @@ export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string
   const posledni = Math.max(y0 + 1, ...pred.map((p) => Number(p.ucinnostOd.slice(0, 4))).filter(Number.isFinite));
   const skupiny = cfg.skupiny.map((s: any) => {
     const koef: Record<string, number> = {};
-    for (let y = y0 + 1; y <= posledni; y++) koef[y] = koeficientSkupiny(pred, y, s.id, nazevObce);
-    return { ...s, koefVychozi: koeficientSkupiny(pred, y0, s.id, nazevObce), koef };
+    // Pojistka: koeficient mimo zákonný rozsah 0,5–5,0 (chyba čtení vyhlášky) se nahradí 1,0.
+    const k = (y: number) => { const x = koeficientSkupiny(pred, y, s.id, nazevObce); return x >= 0.5 && x <= 5 ? x : 1; };
+    for (let y = y0 + 1; y <= posledni; y++) koef[y] = k(y);
+    return { ...s, koefVychozi: k(y0), koef };
   });
   const zakonny = zakonnyKoefVelikosti(zakon, kod, obyv);
   const koefVelikosti = koeficientVelikosti(pred, posledni, zakonny) ?? zakonny;
@@ -172,6 +174,7 @@ export const SKUPINY_DNV: { id: string; druh: 'stavba' | 'pozemek'; zemedelsky: 
   { id: 'po_j', druh: 'pozemek', zemedelsky: false, nazev: 'j) zastavěné plochy a nádvoří' },
 ];
 
+let medianCenyCache: number | undefined;
 let odhadCache: { zdroj: any; obce: Record<string, { dan: Record<string, number>; mira: Record<string, number>; cenaPudy: number | null }> } | null | undefined;
 
 /**
@@ -192,8 +195,11 @@ export function dnvZOdhadu(kod: string, ico: string, obyv: number, monitor: Moni
   const y0 = Math.max(...roky);
   const vynos = monitor.obdobi[`${y0}-12`]?.p['1511']?.[0] ?? 0;
   if (!(vynos > 0)) return null;
-  const ceny = Object.values(JSON.parse(readFileSync(join(DATA, 'dnv', 'ceny-pudy.json'), 'utf8')).ceny as Record<string, number>);
-  const cenaPudy = o.cenaPudy ?? [...ceny].sort((a, b) => a - b)[ceny.length >> 1];
+  medianCenyCache ??= (() => {
+    const c = Object.values(JSON.parse(readFileSync(join(DATA, 'dnv', 'ceny-pudy.json'), 'utf8')).ceny as Record<string, number>).sort((a, b) => a - b);
+    return c[c.length >> 1];
+  })();
+  const cenaPudy = o.cenaPudy ?? medianCenyCache;
   const fmt = (x: number) => Math.round(x).toLocaleString('cs-CZ');
   const cfg = {
     vychoziRok: y0,

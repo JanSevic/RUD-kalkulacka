@@ -1,0 +1,29 @@
+{
+ "ico": "00241075",
+ "datovaSchranka": "c2jakzm",
+ "vydavatel": "Obec Zvánovice, Středočeský kraj (ID DS: c2jakzm, IČO: 00241075)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/c2jakzm",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOLG5HS2HV7E56",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Platné",
+   "soubor": "200801.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

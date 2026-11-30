@@ -1,0 +1,38 @@
+{
+ "ico": "00244210",
+ "datovaSchranka": "sz4bn5c",
+ "vydavatel": "Městys Pavlíkov, Středočeský kraj (ID DS: sz4bn5c, IČO: 00244210)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/sz4bn5c",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2008",
+   "nazev": "Obecně závazná vyhláška č. 2/2008, kterou se mění Obecně závazná vyhláška č. 1/2008 městyse Pavlíkov o stanovení koeficientu pro výpočet daně z nemovitostí.",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLZV3YW7A75KZO",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-2-2008-kterou-se-meni-ozv-c.1-2008-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2008",
+   "nazev": "Obecně závazná vyhláška č. 1/2008, o stanovení koeficientu pro výpočet daně z nemovitostí.",
+   "url": "https://sbirkapp.gov.cz/detail/SPPAYDXC27A5TD5E",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-1.2008-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "ico": "00255611",
+ "datovaSchranka": "9hyb3f2",
+ "vydavatel": "Město Janovice nad Úhlavou, Plzeňský kraj (ID DS: 9hyb3f2, IČO: 00255611)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/9hyb3f2",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2009",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientů pro výpočet výše daně z nemovitostí pro jednotlivé místní části Města Janovice nad Úhlavou",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFTF3ZPUU5DIC4",
+   "ucinnostOd": "2010-01-01",
+   "platnost": "Zrušeno k 04.10.2024",
+   "soubor": "2009-01-ozv-stanoveni-koeficientu-dane-z-nemovitosti.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška města, kterou se zrušuje Obecně závazná vyhláška č. 01/2009 ze dne 25.6.2009 o stanovení koeficientu pro výpočet výše daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXJ236VRVHFYGY",
+   "ucinnostOd": "2024-10-04",
+   "platnost": "Platné",
+   "soubor": "2024-01-zruseni-01-2009-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "01/2009"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

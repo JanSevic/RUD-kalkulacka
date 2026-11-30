@@ -1,0 +1,88 @@
+{
+ "ico": "00241121",
+ "datovaSchranka": "u46bwy4",
+ "vydavatel": "MĚSTO ČERNOŠICE, Středočeský kraj (ID DS: u46bwy4, IČO: 00241121)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/u46bwy4",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "kterou se stanoví koeficient pro výpočet daně z nemovitostí u některých staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXLHXQDEETE2CA",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "2008-1-koeficient-dan-z-nemovitosti-nekt-stavby.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2011",
+   "nazev": "kterou se stanoví místní koeficient pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOT5LLKI3LMJIM",
+   "ucinnostOd": "2012-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "2011-4-koeficient-dan-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "5/2011",
+   "nazev": "kterou se mění obecně závazná vyhláška č. 1/2008, kterou se stanoví koeficient pro výpočet daně z nemovitostí u některých staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMMTAFY44Z47HQ",
+   "ucinnostOd": "2012-01-01",
+   "platnost": "Platné",
+   "soubor": "2011-5-zmena-2008-1.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJTJT6T2JAXD4I",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficient-dan-z-nemovitosti.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

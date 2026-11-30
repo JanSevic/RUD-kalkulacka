@@ -1,0 +1,84 @@
+{
+ "ico": "00240788",
+ "datovaSchranka": "juyajxi",
+ "vydavatel": "Obec Strančice, Středočeský kraj (ID DS: juyajxi, IČO: 00240788)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/juyajxi",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2019",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGGS7SGMTDTS66",
+   "ucinnostOd": "2020-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-c.-1-2019-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-1.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": 4,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2016"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJWIWZ7K5ZD2SY",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficient-dan-nemovitych-veci-zverejneni.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 4,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 4,
+     "po_d": 4,
+     "po_e": 5,
+     "po_g": 1,
+     "po_h": 4,
+     "po_i": 4,
+     "po_j": 4,
+     "st_b": 5,
+     "st_c": 4,
+     "st_d": 4,
+     "st_e": 5,
+     "st_f": 5,
+     "st_g": 4
+    },
+    "zrusuje": [
+     "1/2019"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (734225 PŘEDBOŘ U PRAHY 2,9, 761460 OTICE U SVOJŠOVIC 2,9, 761478 SVOJŠOVICE 2,9, 787094 VŠECHROMY 2,9) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "734225 PŘEDBOŘ U PRAHY": 2.9,
+     "761460 OTICE U SVOJŠOVIC": 2.9,
+     "761478 SVOJŠOVICE": 2.9,
+     "787094 VŠECHROMY": 2.9
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (734225 PŘEDBOŘ U PRAHY 2,9, 761460 OTICE U SVOJŠOVIC 2,9, 761478 SVOJŠOVICE 2,9, 787094 VŠECHROMY 2,9) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

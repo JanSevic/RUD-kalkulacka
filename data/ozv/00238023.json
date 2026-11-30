@@ -1,0 +1,36 @@
+{
+ "ico": "00238023",
+ "datovaSchranka": "299b5dh",
+ "vydavatel": "Obec Kněžmost, Středočeský kraj (ID DS: 299b5dh, IČO: 00238023)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/299b5dh",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Kněžmost o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5UMCVYKRS2LP6",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficient-knezmost.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.2,
+    "skupiny": {
+     "po_a": 1.2,
+     "po_b": 1.2,
+     "po_g": 1.2,
+     "st_b": 3
+    },
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

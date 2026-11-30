@@ -1,0 +1,54 @@
+{
+ "ico": "00240257",
+ "datovaSchranka": "5n5arx2",
+ "vydavatel": "Obec Jirny, Středočeský kraj (ID DS: 5n5arx2, IČO: 00240257)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5n5arx2",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6ADR6OBP3SH6I",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Zrušeno k 01.01.2026",
+   "soubor": "vyhlaska-mistni-koeficient-2025-fin.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2009",
+     "2/2020"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "3/2025",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVTDU74EGMZO5E",
+   "ucinnostOd": "2026-01-01",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-mistni-koeficient-2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "1/2024"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

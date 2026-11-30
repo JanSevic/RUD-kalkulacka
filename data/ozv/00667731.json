@@ -1,0 +1,33 @@
+{
+ "ico": "00667731",
+ "datovaSchranka": "xg6anbx",
+ "vydavatel": "Obec Němčice, Jihočeský kraj (PSČ 38719, ID DS: xg6anbx, IČO: 00667731)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/xg6anbx",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2020",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYH2KU6DGAB6Q2",
+   "ucinnostOd": "2021-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-c.1-2020koeficient.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

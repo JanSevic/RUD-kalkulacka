@@ -1,0 +1,35 @@
+{
+ "ico": "00240826",
+ "datovaSchranka": "tfzakyz",
+ "vydavatel": "Obec Světice, Středočeský kraj (ID DS: tfzakyz, IČO: 00240826)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/tfzakyz",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška č.2/2024, kterou se stanoví koeficienty daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2DJRVQZY7EWMY",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-dani-z-nemovitych-veci-svetice-2025-2-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2012"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

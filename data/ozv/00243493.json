@@ -1,0 +1,33 @@
+{
+ "ico": "00243493",
+ "datovaSchranka": "j6wbgmn",
+ "vydavatel": "Obec Věšín, Středočeský kraj (ID DS: j6wbgmn, IČO: 00243493)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/j6wbgmn",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2019",
+   "nazev": "Stanovení koeficientu pro výpočet daně z nemovitisti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEYFENT2GIHGQU",
+   "ucinnostOd": "2020-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-01-2019-u.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

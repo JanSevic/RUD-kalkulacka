@@ -1,0 +1,73 @@
+{
+ "ico": "00242021",
+ "datovaSchranka": "eg7azin",
+ "vydavatel": "Obec Buš, Středočeský kraj (ID DS: eg7azin, IČO: 00242021)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/eg7azin",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/1997",
+   "nazev": "Obecně závazná vyhláška o úpravě koeficientů pro výpočet daně z nemovitostí na rok 1998 a roky následující",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSALRQZZJVDDH6",
+   "ucinnostOd": "1998-01-01",
+   "platnost": "Zrušeno k 25.06.2025",
+   "soubor": "ozv-1-1997.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2011",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHWLMIQE63RWLU",
+   "ucinnostOd": "2012-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficient-dzne-1-2011.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2025",
+   "nazev": "Obecně závazná vyhláška obce Buš, kterou se zrušuje obecně závazná vyhláška č. 1/1997, o úpravě koeficientů pro výpočet daně z nemovitostí na rok 1998 a roky následující, ze dne 1. 7. 1997",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFI273DC3V5QDG",
+   "ucinnostOd": "2025-06-25",
+   "platnost": "Platné",
+   "soubor": "ozv-kterou-se-zrusuje-ozv-c.-1-1997.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/1997"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

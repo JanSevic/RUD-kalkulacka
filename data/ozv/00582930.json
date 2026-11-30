@@ -1,0 +1,33 @@
+{
+ "ico": "00582930",
+ "datovaSchranka": "nzmb7pb",
+ "vydavatel": "Obec Probulov, Jihočeský kraj (ID DS: nzmb7pb, IČO: 00582930)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/nzmb7pb",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2009",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSQXN2OWGQ2BH6",
+   "ucinnostOd": "2009-12-31",
+   "platnost": "Platné",
+   "soubor": "img-0001.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "ico": "00640816",
+ "datovaSchranka": "y36akxg",
+ "vydavatel": "Obec Nupaky, Středočeský kraj (ID DS: y36akxg, IČO: 00640816)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/y36akxg",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Nupaky o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIB7TMAO2CMZ2S",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "2025-01-01-ozv-koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_e": 5,
+     "st_d": 5,
+     "st_e": 5,
+     "st_f": 5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

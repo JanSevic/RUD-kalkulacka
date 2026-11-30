@@ -1,0 +1,33 @@
+{
+ "ico": "00240249",
+ "datovaSchranka": "8pkb6wz",
+ "vydavatel": "OBEC JENŠTEJN, Středočeský kraj (ID DS: 8pkb6wz, IČO: 00240249)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/8pkb6wz",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2023",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNW2M3VY7BUQ7E",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-mistnikoeficient-zastupko.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

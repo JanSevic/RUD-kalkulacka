@@ -1,0 +1,33 @@
+{
+ "ico": "00249653",
+ "datovaSchranka": "w2dbs9h",
+ "vydavatel": "Obec Heřmaň, Jihočeský kraj (PSČ 39811, ID DS: w2dbs9h, IČO: 00249653)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/w2dbs9h",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2021",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFBXUFTRSIGKQ4",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Zrušeno k 15.10.2025",
+   "soubor": "stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

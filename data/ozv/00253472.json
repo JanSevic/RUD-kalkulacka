@@ -1,0 +1,56 @@
+{
+ "ico": "00253472",
+ "datovaSchranka": "tkvbdnm",
+ "vydavatel": "Městys Klenčí pod Čerchovem, Plzeňský kraj (ID DS: tkvbdnm, IČO: 00253472)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/tkvbdnm",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "02/2021",
+   "nazev": "Stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEEGXUTFBMDR5K",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "ozv-02-2021-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2009"
+    ],
+    "varovani": [],
+    "katastralniUzemi": {
+     "městyse stanoví": 1.2
+    }
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "3/2023",
+   "nazev": "Stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDRYKZMI6XTXOY",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Platné",
+   "soubor": "stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2021"
+    ],
+    "varovani": [],
+    "katastralniUzemi": {
+     "městyse stanoví": 2
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

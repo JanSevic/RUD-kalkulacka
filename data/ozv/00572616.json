@@ -1,0 +1,29 @@
+{
+ "ico": "00572616",
+ "datovaSchranka": "spaau8h",
+ "vydavatel": "Obec Libkov, Plzeňský kraj (PSČ 34506, ID DS: spaau8h, IČO: 00572616)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/spaau8h",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2023",
+   "nazev": "Obecná závazná vyhláška obce Libkov o stanovení koeficientu pro",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXHEWHTHJP5RSS",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Zrušeno k 06.10.2026",
+   "soubor": "obecne-zavazna-vyhlaska-c.-1-2023.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

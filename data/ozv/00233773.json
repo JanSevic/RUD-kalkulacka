@@ -1,0 +1,33 @@
+{
+ "ico": "00233773",
+ "datovaSchranka": "yhybsn6",
+ "vydavatel": "Město Rudná, Středočeský kraj (PSČ 25219, ID DS: yhybsn6, IČO: 00233773)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/yhybsn6",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOYQ3PV2AC3JNE",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-vyse-koeficientu-dane-z-nemovitosti-09-2023.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 4 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 4 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

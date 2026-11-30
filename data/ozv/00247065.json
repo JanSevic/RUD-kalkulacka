@@ -1,0 +1,29 @@
+{
+ "ico": "00247065",
+ "datovaSchranka": "7hqawjb",
+ "vydavatel": "Obec Majdalena, Jihočeský kraj (ID DS: 7hqawjb, IČO: 00247065)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/7hqawjb",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2010",
+   "nazev": "Obecně závazná vyhláška č. 1/2010 o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEO74ISHMBW4BA",
+   "ucinnostOd": "2011-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-c-1-2010-o-stanoveni-mistniho-koeficientu-na-dan.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

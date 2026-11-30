@@ -1,0 +1,64 @@
+{
+ "ico": "00245976",
+ "datovaSchranka": "rjnamw9",
+ "vydavatel": "Obec Lipno nad Vltavou, Jihočeský kraj (ID DS: rjnamw9, IČO: 00245976)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/rjnamw9",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2014",
+   "nazev": "Obecně závazná vyhláška č. 1/2014 o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGCFNYY7NLCBEG",
+   "ucinnostOd": "2015-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "20231023113847664.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2020",
+   "nazev": "Obecně závazná vyhláška č. 2/2020 o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRUUMX6RIQLKF2",
+   "ucinnostOd": "2021-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "20231023115303465.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška obce Lipno nad Vltavou č. 2/2024, kterou se ruší Obecně závazná vyhláška obce Lipno nad Vltavou č. 1/2014, o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKYFV3GFUXZAVW",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "20240628103020691.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Lipno nad Vltavou č. 1/2024, o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWF57PSTHJQ4RK",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "20240628102244736.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

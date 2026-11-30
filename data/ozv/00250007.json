@@ -1,0 +1,29 @@
+{
+ "ico": "00250007",
+ "datovaSchranka": "gd2b67d",
+ "vydavatel": "Obec Podolí I, Jihočeský kraj (ID DS: gd2b67d, IČO: 00250007)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/gd2b67d",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2009",
+   "nazev": "Obecně závazná vyhláška obce Podolí I č.1/2009 o stanovení koeficientu pro výpočet daně z nemovitostí u staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPPH5ZMLSOLRQEUI",
+   "ucinnostOd": "2009-12-31",
+   "platnost": "Zrušeno k 15.05.2025",
+   "soubor": "vyhlaska-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

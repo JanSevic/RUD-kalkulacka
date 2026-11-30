@@ -1,0 +1,32 @@
+{
+ "ico": "00250121",
+ "datovaSchranka": "4wzbwfg",
+ "vydavatel": "Obec Smetanova Lhota, Jihočeský kraj (ID DS: 4wzbwfg, IČO: 00250121)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4wzbwfg",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "O stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5HJ64SDWPPOJM",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2021-koeficient-dan-nem.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "katastralniUzemi": {
+     "obce stanoví": 2
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

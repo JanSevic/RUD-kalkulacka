@@ -1,0 +1,36 @@
+{
+ "ico": "00241245",
+ "datovaSchranka": "fxtbd3h",
+ "vydavatel": "Obec Hradištko, Středočeský kraj (PSČ 25209, ID DS: fxtbd3h, IČO: 00241245)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/fxtbd3h",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2025",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3VGUHR567PV4Y",
+   "ucinnostOd": "2026-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-hradistko-2025-dan-z-nemovitosti-koeficienty.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 3,
+     "po_b": 3,
+     "po_g": 3,
+     "st_b": 5
+    },
+    "zrusuje": [
+     "03/2017"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

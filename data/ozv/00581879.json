@@ -1,0 +1,33 @@
+{
+ "ico": "00581879",
+ "datovaSchranka": "x7nb7cb",
+ "vydavatel": "Obec Radošovice, Jihočeský kraj (PSČ 37341, ID DS: x7nb7cb, IČO: 00581879)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/x7nb7cb",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "9/2024",
+   "nazev": "Obecně závazná vyhláška obce Radošovice o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSUO2KVJP7XDLA",
+   "ucinnostOd": "2026-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-radosovice-o-stanoveni-mistniho-koeficientu-pro-obec.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,2 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

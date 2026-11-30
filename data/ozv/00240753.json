@@ -1,0 +1,29 @@
+{
+ "ico": "00240753",
+ "datovaSchranka": "s4war4d",
+ "vydavatel": "Obec Sluhy, Středočeský kraj (ID DS: s4war4d, IČO: 00240753)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/s4war4d",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2026",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcíí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCLAR7BUSI6CEM",
+   "ucinnostOd": "2027-01-01",
+   "platnost": "Platné",
+   "soubor": "obec-sluhy.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

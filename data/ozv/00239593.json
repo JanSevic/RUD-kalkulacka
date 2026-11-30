@@ -1,0 +1,32 @@
+{
+ "ico": "00239593",
+ "datovaSchranka": "a7hb34q",
+ "vydavatel": "Obec Pátek, Středočeský kraj (ID DS: a7hb34q, IČO: 00239593)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/a7hb34q",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška obce Pátek číslo 1/2023, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí.",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVTTEYBURUTKQE",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2023-dan-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "katastralniUzemi": {
+     "obce stanoví": 2
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

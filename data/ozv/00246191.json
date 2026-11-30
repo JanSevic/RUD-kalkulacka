@@ -1,0 +1,32 @@
+{
+ "ico": "00246191",
+ "datovaSchranka": "7tnbs9d",
+ "vydavatel": "Město Vyšší Brod, Jihočeský kraj (ID DS: 7tnbs9d, IČO: 00246191)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/7tnbs9d",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHHGGMYVHKJU66",
+   "ucinnostOd": "2023-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficient-dane.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "katastralniUzemi": {
+     "města Vyšší Brod stanoví": 2
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "ico": "00640735",
+ "datovaSchranka": "npvanb3",
+ "vydavatel": "Obec Lichoceves, Středočeský kraj (ID DS: npvanb3, IČO: 00640735)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/npvanb3",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2020",
+   "nazev": "Obecně závazná vyhláška č. 3/2020 o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFACBHI3V2QOW2",
+   "ucinnostOd": "2021-08-30",
+   "platnost": "Platné",
+   "soubor": "ozv-lichoceves-2020-3-koeficient-dzn-dosbirky.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

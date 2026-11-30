@@ -1,0 +1,34 @@
+{
+ "ico": "00242861",
+ "datovaSchranka": "8hubgzm",
+ "vydavatel": "Obec Nová Ves pod Pleší, Středočeský kraj (ID DS: 8hubgzm, IČO: 00242861)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/8hubgzm",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška obce o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPY4OMMAKVY4NR2",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti-schvalena.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [],
+    "katastralniUzemi": {
+     "obce Nová Ves pod Pleší": 3
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

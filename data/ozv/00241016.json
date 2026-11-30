@@ -1,0 +1,32 @@
+{
+ "ico": "00241016",
+ "datovaSchranka": "mmqa8gh",
+ "vydavatel": "Obec Všestary, Středočeský kraj (PSČ 25163, ID DS: mmqa8gh, IČO: 00241016)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/mmqa8gh",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2023",
+   "nazev": "Obecně závazná vyhláška obce Všestary č. 1/2023, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5CSYIAEMTIS3K",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-vsestary-o-stanoveni-koeficientu-schvaleno-18.9.2023.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "katastralniUzemi": {
+     "obce Všestary stanoví": 4
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

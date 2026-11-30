@@ -1,0 +1,29 @@
+{
+ "ico": "00246212",
+ "datovaSchranka": "6uzb2aq",
+ "vydavatel": "Obec Zlatá Koruna, Jihočeský kraj (ID DS: 6uzb2aq, IČO: 00246212)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6uzb2aq",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2009",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFSYEOTNF5LV3W",
+   "ucinnostOd": "2010-01-01",
+   "platnost": "Platné",
+   "soubor": "02-ozv-c.1-2009-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

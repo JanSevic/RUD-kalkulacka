@@ -1,0 +1,25 @@
+{
+ "ico": "00240231",
+ "datovaSchranka": "hfbbpt6",
+ "vydavatel": "OBEC HUSINEC, Středočeský kraj (PSČ 25068, ID DS: hfbbpt6, IČO: 00240231)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hfbbpt6",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2015",
+   "nazev": "obecně závazná vyhláška č. 2/2015 o stanovení místního koeficientu pro výpočet daně z nemovitých věcí na území obce Husinec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSOSDHWZO6PODG",
+   "ucinnostOd": "2016-01-01",
+   "platnost": "Platné",
+   "soubor": "doc02404820230628131851.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

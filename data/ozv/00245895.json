@@ -1,0 +1,44 @@
+{
+ "ico": "00245895",
+ "datovaSchranka": "re7bd6q",
+ "vydavatel": "Město Horní Planá, Jihočeský kraj (ID DS: re7bd6q, IČO: 00245895)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/re7bd6q",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2007",
+   "nazev": "Obecně závazná vyhláška č. 1/2007 o stanovení koeficientu pro výpočet daně z nemovitostí.",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7SVV3LPYPM6WG",
+   "ucinnostOd": "2008-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-1-2007-koeficient-u-rekreacnich-staveb-15.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška města Horní Planá o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVCZSOXGA7ZQZQ",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficient-horni-plana-2025-schvaleno.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

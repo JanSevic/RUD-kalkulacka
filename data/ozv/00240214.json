@@ -1,0 +1,25 @@
+{
+ "ico": "00240214",
+ "datovaSchranka": "rjdbkxf",
+ "vydavatel": "Obec Hovorčovice, Středočeský kraj (ID DS: rjdbkxf, IČO: 00240214)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/rjdbkxf",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2008",
+   "nazev": "OZV č.2/2008 o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPX4GKIH5PNTBFU",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-2-2008.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

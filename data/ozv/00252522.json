@@ -1,0 +1,25 @@
+{
+ "ico": "00252522",
+ "datovaSchranka": "qi6bcu7",
+ "vydavatel": "Městys Malšice, Jihočeský kraj (ID DS: qi6bcu7, IČO: 00252522)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/qi6bcu7",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6ILNPS6IBV6BQ",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2008-o-stanoveni-koeficientu-pro-vypocet-dane-z-nem..pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

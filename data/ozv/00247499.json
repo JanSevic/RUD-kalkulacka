@@ -1,0 +1,48 @@
+{
+ "ico": "00247499",
+ "datovaSchranka": "xhxavvq",
+ "vydavatel": "Městys Staré Město pod Landštejnem, Jihočeský kraj (ID DS: xhxavvq, IČO: 00247499)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/xhxavvq",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPSPRVJMICNSTM",
+   "ucinnostOd": "2027-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_c": 5,
+     "po_d": 3,
+     "po_e": 1,
+     "po_f": 3,
+     "po_g": 1,
+     "po_h": 1,
+     "po_i": 1,
+     "po_j": 1,
+     "st_a": 1,
+     "st_b": 3,
+     "st_c": 2,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3,
+     "st_g": 3,
+     "st_h": 3
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

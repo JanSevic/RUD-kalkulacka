@@ -1,0 +1,32 @@
+{
+ "ico": "00640794",
+ "datovaSchranka": "fkzaj6q",
+ "vydavatel": "OBEC KYTÍN, Středočeský kraj (ID DS: fkzaj6q, IČO: 00640794)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/fkzaj6q",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška obce o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTIJYCMZR753TG",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Platné",
+   "soubor": "23-06-ozv1l2023-obce-kytin-koef-danem-3.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "katastralniUzemi": {
+     "obce Kytín stanoví": 3
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "ico": "00241334",
+ "datovaSchranka": "e8rbs4j",
+ "vydavatel": "Obec Jíloviště, Středočeský kraj (ID DS: e8rbs4j, IČO: 00241334)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/e8rbs4j",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2026",
+   "nazev": "Obecně závazná vyhláška obce Jíloviště č. 2/2026 o stanovení místního koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLT26MJB6N6IHO",
+   "ucinnostOd": "2027-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-2-2026-pro-koeficient-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2015"
+    ],
+    "varovani": [
+     "Vyhláška zmiňuje koeficient pro vymezené nemovité věci (OOP) – ten parser nezpracovává."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Vyhláška zmiňuje koeficient pro vymezené nemovité věci (OOP) – ten parser nezpracovává."
+   ]
+  }
+ ]
+}

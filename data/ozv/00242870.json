@@ -1,0 +1,33 @@
+{
+ "ico": "00242870",
+ "datovaSchranka": "bubam27",
+ "vydavatel": "Obec Nové Dvory, Středočeský kraj (PSČ 26203, ID DS: bubam27, IČO: 00242870)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/bubam27",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "9/2024",
+   "nazev": "Obecně závazná vyhláška obce Nové Dvory o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDSLTUHOJG4BN4",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "nd-ozv-3-2024-o-stanoveni-mistniho-koeficientu-nemovitosti-2025.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

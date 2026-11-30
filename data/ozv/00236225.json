@@ -1,0 +1,25 @@
+{
+ "ico": "00236225",
+ "datovaSchranka": "3b7ba5r",
+ "vydavatel": "Obec Svatý Mikuláš, Středočeský kraj (ID DS: 3b7ba5r, IČO: 00236225)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/3b7ba5r",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2011",
+   "nazev": "Obecně závazná vyhláška č. 2/2011, o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5J74KQVSQQETQ",
+   "ucinnostOd": "2012-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-c.-2-2011.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

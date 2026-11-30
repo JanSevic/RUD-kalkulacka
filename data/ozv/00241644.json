@@ -1,0 +1,47 @@
+{
+ "ico": "00241644",
+ "datovaSchranka": "q7ka76z",
+ "vydavatel": "Obec Řitka, Středočeský kraj (ID DS: q7ka76z, IČO: 00241644)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/q7ka76z",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška obce Řitka č. 1/2022 o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUNUHBMAKT4XGY",
+   "ucinnostOd": "2023-01-01",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "20220930110435.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška obce Řitka o stanovení koeficientu pro výpočet daně z nemovitých věcí a o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWTPG2W2NXNRM4",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-ritka-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-a-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {
+     "po_f": 1.6
+    },
+    "zrusuje": [],
+    "varovani": [],
+    "katastralniUzemi": {
+     "obce Řitka stanoví": 3
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

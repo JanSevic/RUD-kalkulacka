@@ -1,0 +1,92 @@
+{
+ "ico": "00239500",
+ "datovaSchranka": "86abcbd",
+ "vydavatel": "Město Nymburk, Středočeský kraj (ID DS: 86abcbd, IČO: 00239500)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/86abcbd",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2012",
+   "nazev": "Obecně závazná vyhláška č. 5/2012, která mění Obecně závaznou vyhlášku č. 3/2012, o stanovení koeficientu pro výpočet daně z nemovitostí a o stanovení místního koeficientu pro výpočet daně z nemovitostí daně",
+   "url": "https://sbirkapp.gov.cz/detail/SPP56W6OIH6FGM6W",
+   "ucinnostOd": "2013-01-01",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "ozv-5-2012.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2012",
+   "nazev": "Obecně závazná vyhláška č. 3/2012, o stanovení koeficientu pro výpočet daně z nemovitostí a o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3J3CXOZMKJP2W",
+   "ucinnostOd": "2013-01-01",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "ozv-3-2012.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "6/2022",
+   "nazev": "Obecně závazná vyhláška města Nymburka o stanovení koeficientu pro výpočet daně z nemovitých věcí a o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3HDCFEVJMLIXE",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Zrušeno k 01.01.2026",
+   "soubor": "2022-ozv-dan-z-nemovitosti.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 2.5,
+     "st_h": 2.5
+    },
+    "zrusuje": [
+     "3/2012"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ],
+    "katastralniUzemi": {
+     "města Nymburka a katastrální území části Drahelice": 1.6
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2025",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVBVXO5K5BE3MW",
+   "ucinnostOd": "2026-01-01",
+   "platnost": "Platné",
+   "soubor": "2025-ozv-dan-z-nemovitosti-pro-r.2026.odt",
+   "koeficienty": {
+    "koefVelikosti": 2,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "6/2022"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true,
+    "katastralniUzemi": {
+     "Drahelice": 2
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

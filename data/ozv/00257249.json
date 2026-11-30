@@ -1,0 +1,32 @@
+{
+ "ico": "00257249",
+ "datovaSchranka": "5m3bhef",
+ "vydavatel": "Město Spálené Poříčí, Plzeňský kraj (ID DS: 5m3bhef, IČO: 00257249)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5m3bhef",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška města Spálené Poříčí, kterou se zvyšuje koeficient, jímž se násobí sazba daně u vybraných skupin staveb a jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZLQRYAPCKLFII",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "navrh-pro-spalene-porici.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

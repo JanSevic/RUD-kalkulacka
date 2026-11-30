@@ -1,0 +1,33 @@
+{
+ "ico": "00253774",
+ "datovaSchranka": "s8zba87",
+ "vydavatel": "Obec Stráž, Plzeňský kraj (PSČ 34401, ID DS: s8zba87, IČO: 00253774)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/s8zba87",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEA75WGUTTZP7S",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistnich-koeficientu-dane-z-nemovitych-veci-obec-straz-u-domazlic.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 0.7,
+    "skupiny": {
+     "po_a": 0.7,
+     "po_b": 0.7,
+     "po_g": 0.7
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "ico": "00397342",
+ "datovaSchranka": "6znamc4",
+ "vydavatel": "Obec Volenice, Jihočeský kraj (PSČ 38716, ID DS: 6znamc4, IČO: 00397342)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6znamc4",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2023",
+   "nazev": "stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVF3KDDSOPJZVU",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Platné",
+   "soubor": "mistni-koeficient-1-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

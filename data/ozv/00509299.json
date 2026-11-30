@@ -1,0 +1,31 @@
+{
+ "ico": "00509299",
+ "datovaSchranka": "8a8avvk",
+ "vydavatel": "Obec Dobšín, Středočeský kraj (ID DS: 8a8avvk, IČO: 00509299)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/8a8avvk",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Dobšín o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3O7C2QTOHZT5I",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "obec-dobsin-vyhlaska-o-koeficientu-dane-z-nemovitosti-2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

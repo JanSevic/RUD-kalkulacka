@@ -1,0 +1,25 @@
+{
+ "ico": "00239739",
+ "datovaSchranka": "kt2bvub",
+ "vydavatel": "Obec Sány, Středočeský kraj (ID DS: kt2bvub, IČO: 00239739)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/kt2bvub",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2012",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXREFRSX5A4KP2",
+   "ucinnostOd": "2013-01-01",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-dan-z-nemovitosti.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

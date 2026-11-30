@@ -23,7 +23,7 @@
      "2/2008"
     ],
     "varovani": [
-     "Různé koeficienty pro katastrální území (Netvořice 2,5, Dunávice 2, Maskovice 2, Tuchyně 2, Všetice 2) – použit koeficient hlavního k. ú.; zkontrolujte."
+     "Různé koeficienty pro katastrální území (Netvořice 2,5, Dunávice 2, Maskovice 2, Tuchyně 2, Všetice 2) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
     ],
     "katastralniUzemi": {
      "Netvořice": 2.5,
@@ -35,7 +35,7 @@
    },
    "text": null,
    "varovani": [
-    "Různé koeficienty pro katastrální území (Netvořice 2,5, Dunávice 2, Maskovice 2, Tuchyně 2, Všetice 2) – použit koeficient hlavního k. ú.; zkontrolujte."
+    "Různé koeficienty pro katastrální území (Netvořice 2,5, Dunávice 2, Maskovice 2, Tuchyně 2, Všetice 2) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
    ]
   }
  ]

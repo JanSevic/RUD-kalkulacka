@@ -1,0 +1,25 @@
+{
+ "ico": "00238988",
+ "datovaSchranka": "z6waw2z",
+ "vydavatel": "Obec Běrunice, Středočeský kraj (ID DS: z6waw2z, IČO: 00238988)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/z6waw2z",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2003",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKRHF4BGUWKQDY",
+   "ucinnostOd": "2004-01-01",
+   "platnost": "Platné",
+   "soubor": "vyhl.c.1-03-koefic..doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

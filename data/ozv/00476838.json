@@ -1,0 +1,29 @@
+{
+ "ico": "00476838",
+ "datovaSchranka": "pmjaue4",
+ "vydavatel": "Obec Bezdědovice, Jihočeský kraj (ID DS: pmjaue4, IČO: 00476838)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/pmjaue4",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2012",
+   "nazev": "Obecně závazná vyhláška č. 1/2012 o stanovení koeficientu pro výpočet daně z nemovitosti u staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHSXUXQ7MJYMMW",
+   "ucinnostOd": "2013-01-01",
+   "platnost": "Platné",
+   "soubor": "1357388195-ozv-1-2012-o-stanoveni-koeficientu.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

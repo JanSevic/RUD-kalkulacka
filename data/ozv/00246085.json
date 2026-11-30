@@ -1,0 +1,31 @@
+{
+ "ico": "00246085",
+ "datovaSchranka": "sycbupv",
+ "vydavatel": "Obec Přední Výtoň, Jihočeský kraj (ID DS: sycbupv, IČO: 00246085)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/sycbupv",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2024",
+   "nazev": "o stanovení místního koeficientu pro obec Přední Výtoň",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYQ5BHIQYI2ZVS",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-4-2024-o-stanoveni-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2021"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

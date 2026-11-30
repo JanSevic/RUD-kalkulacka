@@ -1,0 +1,31 @@
+{
+ "ico": "00243957",
+ "datovaSchranka": "hucaqf4",
+ "vydavatel": "Obec Krupá, Středočeský kraj (PSČ 27009, ID DS: hucaqf4, IČO: 00243957)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hucaqf4",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení místního koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPISVVI6TDEKLKK",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "krupa-mistni-koef.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1,
+    "skupiny": {},
+    "zrusuje": [
+     "5/2020"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

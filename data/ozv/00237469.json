@@ -1,0 +1,35 @@
+{
+ "ico": "00237469",
+ "datovaSchranka": "7hcb7xj",
+ "vydavatel": "Městys Bezno, Středočeský kraj (ID DS: 7hcb7xj, IČO: 00237469)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/7hcb7xj",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "8/2012",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWDQYHDRRNX5U6",
+   "ucinnostOd": "2013-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-8-2012-bezno-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2009"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "ico": "00240524",
+ "datovaSchranka": "bgxbr7u",
+ "vydavatel": "Městys Nehvizdy, Středočeský kraj (ID DS: bgxbr7u, IČO: 00240524)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/bgxbr7u",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "OZV o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPAMJKRAYQ6LAJW",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-mistni-koeficient-dan-z-nemovitosti-uprava.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {
+     "po_f": 1.6
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

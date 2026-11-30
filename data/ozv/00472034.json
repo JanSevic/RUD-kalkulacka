@@ -1,0 +1,31 @@
+{
+ "ico": "00472034",
+ "datovaSchranka": "payb75h",
+ "vydavatel": "OBEC KLOKOČNÁ, Středočeský kraj (ID DS: payb75h, IČO: 00472034)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/payb75h",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška Obce Klokočná č. 1/2023 o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4O42FDOBVM6PU",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Platné",
+   "soubor": "2023.08.29.-ozv-c.1-2023-koeficient-pro-vypocet-dane-z-nemovitosti-vestnik.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2021"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

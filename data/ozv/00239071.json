@@ -1,0 +1,25 @@
+{
+ "ico": "00239071",
+ "datovaSchranka": "cq8akji",
+ "vydavatel": "Obec Dvory, Středočeský kraj (PSČ 28802, ID DS: cq8akji, IČO: 00239071)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/cq8akji",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2013",
+   "nazev": "Obecně závazná vyhláška č. 1/2013 o stanovení koeficientu pro výpočet daně z nemovitostí a o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKYJE3UHT6UFSS",
+   "ucinnostOd": "2014-01-01",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-dan-z-nemovitosti-doc-60852.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

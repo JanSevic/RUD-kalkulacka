@@ -1,0 +1,44 @@
+{
+ "ico": "00245941",
+ "datovaSchranka": "b3ib5e9",
+ "vydavatel": "Město Kaplice, Jihočeský kraj (ID DS: b3ib5e9, IČO: 00245941)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/b3ib5e9",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2008",
+   "nazev": "o dani z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2R55S3BS2Z7BE",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-c.-4-2008-o-dani-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "5/2024",
+   "nazev": "o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPC5EU46YJLFFE",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "o-stanoveni-mistniho-koeficientu-pro-obec.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "4/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

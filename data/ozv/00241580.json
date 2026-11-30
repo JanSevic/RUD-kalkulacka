@@ -1,0 +1,48 @@
+{
+ "ico": "00241580",
+ "datovaSchranka": "rvhbuxe",
+ "vydavatel": "OBEC PSÁRY, Středočeský kraj (ID DS: rvhbuxe, IČO: 00241580)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/rvhbuxe",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2011",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRO2YN3G6SQ7AG",
+   "ucinnostOd": "2012-01-01",
+   "platnost": "Platné",
+   "soubor": "110914-ozv-dan-nemovitost-2011.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPENN7TC2NVWWJ6",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "06-ozv-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2011"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

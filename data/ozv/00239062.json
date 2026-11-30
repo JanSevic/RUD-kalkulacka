@@ -1,0 +1,29 @@
+{
+ "ico": "00239062",
+ "datovaSchranka": "i7dbsf8",
+ "vydavatel": "Obec Dobšice, Středočeský kraj (PSČ 28905, ID DS: i7dbsf8, IČO: 00239062)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/i7dbsf8",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2012",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIZVRYTVVUTPQQ",
+   "ucinnostOd": "2013-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-2-2012-mistni-koeficient-1.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "ico": "00236519",
+ "datovaSchranka": "c8bbawx",
+ "vydavatel": "Obec Tupadly, Středočeský kraj (PSČ 28563, ID DS: c8bbawx, IČO: 00236519)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/c8bbawx",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2009",
+   "nazev": "Obecně závazná vyhláška číslo 1/2009 o stanovení koeficientu daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPC7FEC3E753WOW",
+   "ucinnostOd": "2010-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zav.vyhl.obce-koeficient-dane-z-nem..docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

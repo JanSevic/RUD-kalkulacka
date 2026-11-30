@@ -1,0 +1,41 @@
+{
+ "ico": "00256561",
+ "datovaSchranka": "vmha863",
+ "vydavatel": "Obec Dolní Lukavice, Plzeňský kraj (ID DS: vmha863, IČO: 00256561)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/vmha863",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "O stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWQXDQN3MXRJAM",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "dolni-lukavice-koeficient-na-dani-z-nem.-veci-varianta-4.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2004"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Dolní Lukavice 1,4, Lišice u Dolní Lukavice 1,4, Snopoušovy 1,4, Krasavce 1,4) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Dolní Lukavice": 1.4,
+     "Lišice u Dolní Lukavice": 1.4,
+     "Snopoušovy": 1.4,
+     "Krasavce": 1.4
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Dolní Lukavice 1,4, Lišice u Dolní Lukavice 1,4, Snopoušovy 1,4, Krasavce 1,4) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

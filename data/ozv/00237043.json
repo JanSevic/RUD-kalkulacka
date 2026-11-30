@@ -1,0 +1,35 @@
+{
+ "ico": "00237043",
+ "datovaSchranka": "j9ujdtq",
+ "vydavatel": "Obec Malý Újezd, Středočeský kraj (ID DS: j9ujdtq, IČO: 00237043)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/j9ujdtq",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška obce Malý Újezd č. 1/2022 o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5JI5H2F5365LK",
+   "ucinnostOd": "2023-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2022-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

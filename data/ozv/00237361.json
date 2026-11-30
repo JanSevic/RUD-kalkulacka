@@ -1,0 +1,39 @@
+{
+ "ico": "00237361",
+ "datovaSchranka": "ze6ar67",
+ "vydavatel": "Obec Záryby, Středočeský kraj (ID DS: ze6ar67, IČO: 00237361)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ze6ar67",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMXI4QD3S3S5EC",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2024-mist-koef-dane-z-nemov-veci-na-stranky.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2.2,
+    "skupiny": {
+     "st_e": 3.3
+    },
+    "zrusuje": [
+     "1/2019"
+    ],
+    "varovani": [
+     "Skupiny st_e rozpoznány jen podle názvu – zkontrolujte.",
+     "Nerozpoznaný koeficient 3,3 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Skupiny st_e rozpoznány jen podle názvu – zkontrolujte.",
+    "Nerozpoznaný koeficient 3,3 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

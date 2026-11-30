@@ -1,0 +1,52 @@
+{
+ "ico": "00250783",
+ "datovaSchranka": "6t5b43z",
+ "vydavatel": "Obec Vacov, Jihočeský kraj (ID DS: 6t5b43z, IČO: 00250783)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6t5b43z",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/1996",
+   "nazev": "O změně koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDB3DREQVVRLB6",
+   "ucinnostOd": "1997-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-1996-02-dan.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Vacov o stanovení koeficientu daně z nemovitých věcí.",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTAZFKGYACNX34",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-dan.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.1,
+    "skupiny": {},
+    "zrusuje": [
+     "2/1996"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

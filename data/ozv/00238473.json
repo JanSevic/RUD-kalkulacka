@@ -1,0 +1,25 @@
+{
+ "ico": "00238473",
+ "datovaSchranka": "va4bx7b",
+ "vydavatel": "Obec Předměřice nad Jizerou, Středočeský kraj (ID DS: va4bx7b, IČO: 00238473)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/va4bx7b",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2009",
+   "nazev": "daň z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPA6NVCKO3N3JMQ",
+   "ucinnostOd": "2010-01-01",
+   "platnost": "Platné",
+   "soubor": "skenovani0065.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

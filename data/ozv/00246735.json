@@ -1,0 +1,29 @@
+{
+ "ico": "00246735",
+ "datovaSchranka": "pena8b9",
+ "vydavatel": "Obec Horní Radouň, Jihočeský kraj (ID DS: pena8b9, IČO: 00246735)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/pena8b9",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška obce Horní Radouň kterou se stanovuje koeficient pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5ILRG3VHYSLWO",
+   "ucinnostOd": "2023-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-horni-radoun-c.12022.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.1,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "ico": "00239186",
+ "datovaSchranka": "vxfb5u5",
+ "vydavatel": "Obec Chotěšice, Středočeský kraj (ID DS: vxfb5u5, IČO: 00239186)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/vxfb5u5",
+  "datum": "2026-11-29"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "Obecně závazná vyhláška obce Chotěšice o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPP43YJINVQUGKGO",
+   "ucinnostOd": "2026-01-01",
+   "platnost": "Platné",
+   "soubor": "vv-6-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}
