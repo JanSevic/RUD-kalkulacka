@@ -28,7 +28,16 @@ export const UCTY_STAV_BU = ['231', '236', '241', '244', '261', '262', '068'];
 const OUT = process.env.MONITOR_OUT ?? join('.tmp', 'monitor');
 
 type Druh = 'FinM' | 'Rozvaha';
-export interface Sada { druh: Druh; rok: number; mesic: number; iri: string }
+export interface Sada { druh: Druh; rok: number; mesic: number; iri: string; /** přímá adresa zipu */ url?: string }
+
+/** Extrakt FIN 2-12 M za období podle pevné adresy (katalog od 30. 11. 2026 sady nevypisuje). */
+export function sadaFinM(rok: number, mesic: number): Sada {
+  const m = String(mesic).padStart(2, '0');
+  const url = rok >= 2026
+    ? `https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM${rok}/${rok}_${m}_Data_CSUIS_FINM${rok}.zip`
+    : `https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/${rok}_${m}_Data_CSUIS_FINM.zip`;
+  return { druh: 'FinM', rok, mesic, iri: url, url };
+}
 
 /** Datové sady z katalogu otevřených dat Monitoru (FIN 2-12 M a rozvaha po obdobích). */
 export async function sady(): Promise<Sada[]> {
@@ -44,6 +53,7 @@ export async function sady(): Promise<Sada[]> {
 }
 
 async function zip(s: Sada): Promise<string> {
+  if (s.url) return downloadFile(s.url, { cacheHours: s.mesic === 12 && s.rok < new Date().getFullYear() ? 24 * 60 : 24 });
   const d = await fetchJson<{ distribuce: { 'soubor_ke_stažení'?: string }[] }>(s.iri, { cacheHours: 24 * 7 });
   const url = d.distribuce.map((x) => x['soubor_ke_stažení']).find((u) => u?.endsWith('.zip'));
   if (!url) throw new Error(`Sada ${s.iri} nemá soubor ke stažení`);

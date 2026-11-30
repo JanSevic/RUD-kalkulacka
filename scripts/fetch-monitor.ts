@@ -8,7 +8,7 @@
 // hotové obce se přeskočí (navázání po přerušení), --force stáhne znovu.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fetchJson } from './http.ts';
-import { finm, sady, type Sada } from './monitor-extrakty.ts';
+import { finm, sadaFinM } from './monitor-extrakty.ts';
 import type { MonitorHodnota, MonitorObdobi, MonitorObec } from '../src/core/types.ts';
 
 const API = 'https://monitor.statnipokladna.gov.cz/api';
@@ -88,7 +88,6 @@ function ucjedPro(ico: string): string | null {
   return null;
 }
 
-let sadyCache: Sada[] | null = null;
 /**
  * Záloha, když API období nevrátí celé (u starších měsíců chybí výdaje a financování): otevřený extrakt
  * FIN 2-12 M se stejnou konsolidací (ověřeno proti API, shoda na haléř). Rozvahu extrakt neřeší.
@@ -96,9 +95,9 @@ let sadyCache: Sada[] | null = null;
 async function zExtraktu(ico: string, r: number, mm: number): Promise<Pick<MonitorObdobi, 'p' | 'v' | 'f'> | null> {
   const ucjed = ucjedPro(ico);
   if (!ucjed) return null;
-  sadyCache ??= await sady();
-  const s = sadyCache.find((x) => x.druh === 'FinM' && x.rok === r && x.mesic === mm);
-  if (!s) return null;
+  const s = sadaFinM(r, mm);
+  const h = await fetch(s.url!, { method: 'HEAD', signal: AbortSignal.timeout(60_000) }).catch(() => null);
+  if (!h?.ok) return null;
   return (await finm(s, new Map([[ico, ucjed]]))).get(ico) ?? null;
 }
 
