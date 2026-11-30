@@ -68,7 +68,8 @@ Monitor ani e-Sbírka nepovolují čtení z cizí domény (CORS). Prohlížeč p
 - **Výdaje:** výchozí bod bez jednorázových výkyvů.
   - Platy (seskupení 50) rostou s průměrnou mzdou, ostatní s CPI (predikce MF).
   - Za horizontem predikce: 2 % (cíl ČNB) + reálný růst mezd.
-- **Jednorázový výkyv:** výchozí bod je víc než 1,5× nad mediánem celých let a rozdíl přesahuje max(100 tis. Kč; 1 % příjmů/výdajů). Nová úroveň, která trvá už od loňska (např. nově zřízená školka), se bere jako trvalá – kromě přijatých transferů (projektové dotace). Obec může kteroukoli položku ručně označit nebo vyřadit; do výhledu pak jde medián celých let.
+- **Jednorázový výkyv:** automaticky jen u kapitálových příjmů (třída 3) a přijatých transferů (třída 4): výchozí bod víc než 1,5× nad mediánem celých let, bez prahu v Kč. U ostatních tříd zpětný test ukázal, že automatické vyřazování výhled zhoršuje (vyřadí i běžné kolísání). Obec může kteroukoli položku ručně označit nebo vyřadit; do výhledu pak jde medián celých let.
+  - Zpětný test 2017–2024 (výhled na rozpočtový rok, data do září): příjmy 11,3 % (pravidlo pro všechny třídy s prahem 11,8 %, bez prahu 12,8 %), saldo 21,5 % (22,1 %, 22,0 %).
 - **Stav účtů a dluh (rozvaha):** stav = účty 231, 236, 241, 244, 261, 262 a 068 (bez příspěvkových organizací), dluh = 281, 282, 283, 289, 322, 326, 451, 452, 453, 456, 459 – shodné s ukazateli Monitoru.
 - **Splátky úvěrů:** vyšší z mediánu splátek za poslední 3 roky a 5 % dluhu na začátku roku. Po horizontu se ukáže zbytek dluhu a rok splacení (§ 3 odst. 2 zákona 250/2000).
 - **Výkaz:** členění podle vyhlášky č. 412/2021 Sb., o rozpočtové skladbě (třídy 1–6 a 8). Změna stavu prostředků na účtech (8115) je vyrovnávací položka: přebytek se uloží na účet, schodek se kryje ze zůstatku nejvýš do jeho výše. Rozdíl (příjmy − výdaje + financování) je proto 0; záporný jen tehdy, když prostředky na účtech nestačí. 8115 lze po letech přepsat.

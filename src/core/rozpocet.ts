@@ -79,6 +79,8 @@ export function vypocetRozpoctu(args: {
   vstupy: Vstupy;
   /** Jen pro zpětné testy: „aditivni“ = zbytek roku bez přepočtu růstem třídy. */
   zbytek?: 'aditivni' | 'skalovany';
+  /** Jen pro zpětné testy: pravidlo jednorázovosti (poměr k mediánu, absolutní práh, násobek MAD, vypnuto). */
+  jednorazove?: { pomer?: number; prah?: boolean; prahPodil?: number; mad?: number; vypnuto?: boolean; tridy?: string[] };
 }): RozpocetVysledek {
   const { monitor, makro, vstupy: v } = args;
   const keys = Object.keys(monitor.obdobi).sort();
@@ -162,7 +164,15 @@ export function vypocetRozpoctu(args: {
     // Nová trvalá úroveň (např. nově zřízená školka): zvýšení bylo už v loňském celém roce aspoň v poloviční
     // výši. U přijatých transferů (třída 4) se neuplatní – opakovaná dotace bývá víceletý projekt.
     const trvala = !!letos && trida !== '4' && historie[posledniRok] >= 0.5 * vychozi;
-    const jednorazovaAuto = trida !== '6' && vychozi > 1.5 * med && vychozi - med > p && !trvala;
+    // Výchozí pravidlo (zpětný test 2017–2025): skok nad 1,5× medián celých let, bez prahu v Kč, jen u kapitálových
+    // příjmů a přijatých transferů (prodeje majetku, dotace). U ostatních tříd automatika výhled zhoršovala –
+    // vyřazovala i běžné kolísání; obec tam může položku označit ručně.
+    const J = args.jednorazove ?? { pomer: 1.5, tridy: ['3', '4'] };
+    const hodnoty = full.filter((y) => letos || y < posledniRok).map((y) => historie[y]);
+    const mad = median(hodnoty.map((x) => Math.abs(x - med)));
+    const skok = J.mad != null ? vychozi - med > J.mad * mad && vychozi > med : vychozi > (J.pomer ?? 1.5) * med;
+    const pp = J.prahPodil != null ? J.prahPodil * (part === 'p' ? (H['1'] ?? 0) + (H['2'] ?? 0) + (H['3'] ?? 0) + (H['4'] ?? 0) : (H['5'] ?? 0) + (H['6'] ?? 0)) : p;
+    const jednorazovaAuto = !J.vypnuto && trida !== '6' && (!J.tridy || J.tridy.includes(trida)) && skok && (!(J.prah || J.prahPodil != null) || vychozi - med > pp) && !trvala;
     const vyrazena = jednorazovaAuto && v.jednorazoveVypnute.includes(kod);
     const oznacena = !jednorazovaAuto && (v.jednorazovePridane ?? []).includes(kod);
     const jednorazova = (jednorazovaAuto && !vyrazena) || oznacena;
