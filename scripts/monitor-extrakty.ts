@@ -28,10 +28,10 @@ export const UCTY_STAV_BU = ['231', '236', '241', '244', '261', '262', '068'];
 const OUT = process.env.MONITOR_OUT ?? join('.tmp', 'monitor');
 
 type Druh = 'FinM' | 'Rozvaha';
-interface Sada { druh: Druh; rok: number; mesic: number; iri: string }
+export interface Sada { druh: Druh; rok: number; mesic: number; iri: string }
 
 /** Datové sady z katalogu otevřených dat Monitoru (FIN 2-12 M a rozvaha po obdobích). */
-async function sady(): Promise<Sada[]> {
+export async function sady(): Promise<Sada[]> {
   const kat = await fetchJson<{ 'datová_sada': string[] }>(KATALOG, { cacheHours: 12 });
   const out: Sada[] = [];
   for (const iri of kat['datová_sada']) {
@@ -94,7 +94,7 @@ function vycisti(m: Record<string, MonitorHodnota>): Record<string, MonitorHodno
   return out;
 }
 
-async function finm(s: Sada, ico: Map<string, string>): Promise<Map<string, MonitorObdobi>> {
+export async function finm(s: Sada, ico: Map<string, string>): Promise<Map<string, MonitorObdobi>> {
   const z = await zip(s);
   const res = new Map<string, MonitorObdobi>();
   const get = (i: string) => {
