@@ -63,10 +63,11 @@ Monitor ani e-Sbírka nepovolují čtení z cizí domény (CORS). Prohlížeč p
   - Inflační koeficient (§ 11f zákona 338/1992) = index cen za květen předchozího roku / květen 2023, zaokrouhlený dolů na 0,1. Zemědělské pozemky mají vždy 1,0.
   - Podíly skupin (obce bez ruční konfigurace): z RÚIAN – stavby podle způsobu využití, zastavěné plochy a podlaží, parcely podle druhu a výměry, sazby § 6 a § 11. Zemědělské pozemky (orná, zahrady, sady, TTP) se spočtou přesně (výměra × cena k. ú. × sazba) a ukotví ke skutečnému výnosu 1511; zbytek výnosu se rozdělí podle odhadu. RÚIAN nezná vlastníky (osvobození) ani zpevněné plochy, proto jsou podíly ostatních skupin orientační.
   - Koeficient velikosti obce: podle počtu obyvatel, statutární a lázeňská města 3,5, Praha 4,5 (§ 11 odst. 4); zvýšení vyhláškou obce (§ 11 odst. 5) se čte z vyhlášek.
-- **Výdaje:** skutečnost posledního roku bez jednorázových výkyvů.
+- **Výchozí bod (třídy 2–6 a ostatní daňové):** očekávaná skutečnost letoška po položkách = skutečnost leden–M (Monitor) + zbytek roku, tj. medián „celý rok − leden–M“ z předchozích let (medián nepřenese mimořádnost jednoho roku). Bez letošních dat poslední celý rok.
+- **Výdaje:** výchozí bod bez jednorázových výkyvů.
   - Platy (seskupení 50) rostou s průměrnou mzdou, ostatní s CPI (predikce MF).
   - Za horizontem predikce: 2 % (cíl ČNB) + reálný růst mezd.
-- **Jednorázový výkyv:** poslední rok je víc než 1,5× nad mediánem předchozích let, rozdíl přesahuje max(100 tis. Kč; 1 % příjmů/výdajů) a letošní schválený rozpočet ani čerpání ho nepotvrzují.
+- **Jednorázový výkyv:** výchozí bod je víc než 1,5× nad mediánem celých let a rozdíl přesahuje max(100 tis. Kč; 1 % příjmů/výdajů). Nová úroveň, která trvá už od loňska (např. nově zřízená školka), se bere jako trvalá – kromě přijatých transferů (projektové dotace). Obec může kteroukoli položku ručně označit nebo vyřadit; do výhledu pak jde medián celých let.
 - **Stav účtů a dluh (rozvaha):** stav = účty 231, 236, 241, 244, 261, 262 a 068 (bez příspěvkových organizací), dluh = 281, 282, 283, 289, 322, 326, 451, 452, 453, 456, 459 – shodné s ukazateli Monitoru.
 - **Splátky úvěrů:** vyšší z mediánu splátek za poslední 3 roky a 5 % dluhu na začátku roku. Po horizontu se ukáže zbytek dluhu a rok splacení (§ 3 odst. 2 zákona 250/2000).
 - **Výkaz:** členění podle vyhlášky č. 412/2021 Sb., o rozpočtové skladbě (třídy 1–6 a 8). Změna stavu prostředků na účtech (8115) je vyrovnávací položka: přebytek se uloží na účet, schodek se kryje ze zůstatku nejvýš do jeho výše. Rozdíl (příjmy − výdaje + financování) je proto 0; záporný jen tehdy, když prostředky na účtech nestačí. 8115 lze po letech přepsat.

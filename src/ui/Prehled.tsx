@@ -192,11 +192,14 @@ export function Prehled(props: Props) {
         <Vstup label="známé změny (+/−)" mapa={v.bezneZmeny} onChange={(m) => set('bezneZmeny', m)} />
         <Vstup label="přepsat celkem" mapa={v.beznePrepis} onChange={(m) => set('beznePrepis', m)} />
         <Polozky {...props} trida="5" Vstup={Vstup} Text={Text} bezPrepisu />
-        <Text>Výchozí bod = skutečnost {r.rozpocet.posledniRok} bez jednorázových výkyvů. Růst mezd a cen podle makroekonomické predikce MF, za jejím horizontem 2 % + reálný růst mezd. Průměrný historický růst: {pct(r.rozpocet.rustHistoricky)} ročně.</Text>
+        <Text>Výchozí bod = {r.rozpocet.letos ? `očekávaná skutečnost ${r.rozpocet.letos.rok} (leden–${r.rozpocet.letos.mesic}. měsíc + obvyklý zbytek roku)` : `skutečnost ${r.rozpocet.posledniRok}`} bez jednorázových výkyvů. Růst mezd a cen podle makroekonomické predikce MF, za jejím horizontem 2 % + reálný růst mezd. Průměrný historický růst: {pct(r.rozpocet.rustHistoricky)} ročně.</Text>
       </>
     ),
     kapitalove: () => (
       <>
+        {r.rozpocet.letos && (
+          <Det label={`očekávaná skutečnost ${r.rozpocet.letos.rok} (Monitor)`} f={(s) => (s.hist || s.rok !== r.rozpocet.letos!.rok || v.kapitalove[s.rok] != null ? null : s.b.kapitalove - soucetRoku(v.akce, s.rok))} />
+        )}
         <Det label="investiční akce" f={(s) => (s.hist || v.kapitalove[s.rok] != null ? null : soucetRoku(v.akce, s.rok))} />
         <Text><b>Investiční akce</b><SeznamEditor druh="akce" polozky={v.akce} roky={range(B, v.horizont)} onChange={(a) => set('akce', a)} /></Text>
         <Vstup label="přepsat celkem" mapa={v.kapitalove} onChange={(m) => set('kapitalove', m)} />
@@ -328,39 +331,57 @@ function sumPol(obec: ObecData, y: number, kody: string[]) {
   return kody.reduce((s, k) => s + (o?.p[k]?.[0] ?? 0), 0);
 }
 
+/** Rozbalené seznamy položek (přežijí překreslení výkazu po změně vstupu). */
+const OTEVRENE_POLOZKY = new Set<string>();
+
 function Polozky(props: Props & { trida: string; Vstup: any; Text: any; bezPrepisu?: boolean }) {
   const { r, v, set, trida, Vstup, Text } = props;
-  const pol = r.rozpocet.polozky.filter((p) => p.trida === trida && (p.historie[r.rozpocet.posledniRok] || p.zaklad));
+  const L = r.rozpocet.letos;
+  const pol = r.rozpocet.polozky.filter((p) => p.trida === trida && (p.historie[r.rozpocet.posledniRok] || p.zaklad || p.ocekavano || p.letosSkutecnost));
   const hist = Object.keys(r.rozpocet.historieTrid).map(Number).sort();
+  const pridane = v.jednorazovePridane ?? [];
+  const prepni = (p: (typeof pol)[number], on: boolean) => {
+    // Automaticky rozpoznanou jednorázovou lze vyřadit, kteroukoli jinou ručně označit.
+    if (p.jednorazovaAuto) set('jednorazoveVypnute', on ? v.jednorazoveVypnute.filter((k) => k !== p.kod) : [...v.jednorazoveVypnute, p.kod]);
+    else set('jednorazovePridane', on ? [...pridane, p.kod] : pridane.filter((k) => k !== p.kod));
+  };
   return (
     <>
       {!props.bezPrepisu && <Vstup label="přepsat celkem" mapa={v.prijmyPrepis[trida] ?? {}} onChange={(m: RokMapa) => set('prijmyPrepis', { ...v.prijmyPrepis, [trida]: m })} />}
       <Text>
-        <details>
+        <details open={OTEVRENE_POLOZKY.has(trida)} onToggle={(e) => { const o = (e.currentTarget as HTMLDetailsElement).open; o ? OTEVRENE_POLOZKY.add(trida) : OTEVRENE_POLOZKY.delete(trida); }}>
           <summary style="cursor:pointer">Položky ({pol.length}) a jednorázové výkyvy ({pol.filter((p) => p.jednorazova).length})</summary>
           <div class="scroll">
             <table class="mini" style="margin-top:6px">
-              <thead><tr><th>Položka</th>{hist.map((y) => <th key={y}>{y}</th>)}<th>do výhledu</th><th>jednorázová</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>Položka</th>{hist.map((y) => <th key={y}>{y}</th>)}
+                  {L && <><th title={`Skutečnost leden–${L.mesic}. měsíc`}>{L.rok} 1–{L.mesic}</th><th title={`Medián „celý rok − leden–${L.mesic}“ předchozích let`}>zbytek roku</th><th>{L.rok} očekáv.</th></>}
+                  <th>do výhledu</th><th>jednorázová</th>
+                </tr>
+              </thead>
               <tbody>
                 {pol.map((p) => (
                   <tr key={p.kod}>
                     <td>{p.kod}<Vysvetlivka kod={p.kod} rs={props.sp.polozky} /></td>
                     {hist.map((y) => <td key={y}>{kc(p.historie[y])}</td>)}
+                    {L && <><td>{kc(p.letosSkutecnost ?? 0)}</td><td>{kc(p.zbytekRoku ?? 0)}</td><td>{kc(p.ocekavano ?? 0)}</td></>}
                     <td>{kc(p.zaklad)}</td>
-                    <td>
-                      {p.jednorazova ? (
-                        <input type="checkbox" aria-label={`Položka ${p.kod} je jednorázová`} checked={!p.vyrazena} onChange={(e) => {
-                          const on = (e.target as HTMLInputElement).checked;
-                          set('jednorazoveVypnute', on ? v.jednorazoveVypnute.filter((k) => k !== p.kod) : [...v.jednorazoveVypnute, p.kod]);
-                        }} />
-                      ) : ''}
+                    <td title={p.jednorazovaAuto ? 'rozpoznáno automaticky' : p.oznacena ? 'označeno ručně' : ''}>
+                      <input type="checkbox" aria-label={`Položka ${p.kod} je jednorázová`} checked={p.jednorazova} onChange={(e) => prepni(p, (e.target as HTMLInputElement).checked)} />
+                      {p.jednorazovaAuto && <span class="small muted"> auto</span>}
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p class="pozn">Jednorázová = poslední rok víc než 1,5× nad mediánem předchozích let, rozdíl nad {kc(trida === '5' ? r.rozpocet.prah.vydaje : r.rozpocet.prah.prijmy)} Kč a letošní rozpočet ani čerpání ji nepotvrzují. Do výhledu jde medián předchozích let.</p>
+          <p class="pozn">
+            {L
+              ? `Výchozí bod = očekávaná skutečnost ${L.rok}: leden–${L.mesic}. měsíc + zbytek roku (medián toho, co na položku přišlo od ${L.mesic + 1}. měsíce do konce roku v letech ${hist[0]}–${hist[hist.length - 1]}). `
+              : `Výchozí bod = skutečnost ${r.rozpocet.posledniRok}. `}
+            Jednorázová (auto) = výchozí bod víc než 1,5× nad mediánem let {hist[0]}–{hist[hist.length - 1]} a rozdíl nad {kc(trida === '5' || trida === '6' ? r.rozpocet.prah.vydaje : r.rozpocet.prah.prijmy)} Kč; nová úroveň, která trvá už od loňska, se počítá jako trvalá (kromě dotací). Zaškrtnutím lze kteroukoli položku označit, odškrtnutím vyřadit. Do výhledu jde u jednorázové medián celých let.
+          </p>
         </details>
       </Text>
     </>

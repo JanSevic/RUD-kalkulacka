@@ -1,6 +1,9 @@
 // Rozpočtový výhled mimo sdílené daně a DNV: ostatní daňové, nedaňové a kapitálové příjmy,
-// transfery, běžné a kapitálové výdaje, financování a bilance. Výchozí bod = skutečnost
-// posledního celého roku z Monitoru.
+// transfery, běžné a kapitálové výdaje, financování a bilance.
+//
+// Výchozí bod = očekávaná skutečnost letoška po položkách: skutečnost leden–M (Monitor) + kolik na
+// položku obvykle přijde od M do konce roku (medián „celý rok − leden–M“ předchozích let). Bez dat
+// za letošek je výchozím bodem poslední celý rok.
 import type { MfMakro, MonitorHodnota, MonitorObec, MonitorObdobi, PolozkaSeznamu, Vstupy } from './types';
 import { input, median, range, sum } from './util';
 import { SDILENE } from './rud';
@@ -16,10 +19,16 @@ export interface Polozka {
   historie: Record<number, number>; // celé roky
   letosSkutecnost: number | null; // leden–(poslední měsíc) letošního roku
   letosSchvaleno: number | null; // schválený rozpočet letošního roku
-  medianPredchozich: number;
-  jednorazova: boolean; // výrazně vybočuje a letošek ji nepotvrzuje
-  vyrazena: boolean; // uživatel ji z jednorázových vyřadil
-  zaklad: number; // hodnota pro výhled
+  /** Leden–M předchozích celých let (stejný měsíc jako letošní data). */
+  obdobneLoni: Record<number, number>;
+  zbytekRoku: number | null; // medián (celý rok − leden–M) předchozích let
+  ocekavano: number | null; // očekávaná skutečnost letoška = letos leden–M + zbytek roku
+  medianPredchozich: number; // medián celých let (porovnání s výchozím bodem)
+  jednorazovaAuto: boolean; // výchozí bod výrazně vybočuje z mediánu
+  jednorazova: boolean; // platí po ruční volbě obce
+  vyrazena: boolean; // obec ji z automatických jednorázových vyřadila
+  oznacena: boolean; // obec ji sama označila jako jednorázovou
+  zaklad: number; // hodnota pro výhled (od roku po výchozím bodu)
 }
 
 export interface RadekRoky { [rok: number]: number }
@@ -28,6 +37,8 @@ export interface RozpocetVysledek {
   posledniRok: number;
   letos: { rok: number; mesic: number } | null;
   roky: number[]; // roky výhledu (od letoška)
+  /** Rok výchozího bodu: letošek (očekávaná skutečnost), nebo poslední celý rok, když letošní data nejsou. */
+  rokZakladu: number;
   polozky: Polozka[];
   prah: { prijmy: number; vydaje: number };
   prijmy: { '1o': RadekRoky; '2': RadekRoky; '3': RadekRoky; '4': RadekRoky };
@@ -102,38 +113,61 @@ export function vypocetRozpoctu(args: {
     vydaje: Math.max(100000, 0.01 * ((H['5'] ?? 0) + (H['6'] ?? 0))),
   };
 
+  // Stejný měsíc předchozích celých let (z nich „zbytek roku“).
+  const mm = letos ? String(letos.mesic).padStart(2, '0') : '';
+  const obdobneRoky = letos ? full.filter((y) => monitor.obdobi[`${y}-${mm}`]) : [];
+  const rokZakladu = letos ? letos.rok : posledniRok;
+
   const polozky: Polozka[] = [];
   const codes = new Set<string>();
   for (const y of full) for (const part of ['p', 'v'] as const) for (const k of Object.keys(O(y)[part])) codes.add(k);
+  if (cur) for (const part of ['p', 'v'] as const) for (const k of Object.keys(cur[part])) codes.add(k);
   for (const kod of [...codes].sort()) {
     const trida = tridaPolozky(kod);
     if (!trida) continue;
     const part = trida === '5' || trida === '6' ? 'v' : 'p';
     const historie: Record<number, number> = {};
     for (const y of full) historie[y] = val(O(y), part, kod);
-    const last = historie[posledniRok];
-    const prev = full.filter((y) => y < posledniRok).map((y) => historie[y]);
-    const med = median(prev);
     const letosSkutecnost = cur ? val(cur, part, kod) : null;
     const letosSchvaleno = cur ? val(cur, part, kod, 1) : null;
+    const obdobneLoni: Record<number, number> = {};
+    for (const y of obdobneRoky) obdobneLoni[y] = val(monitor.obdobi[`${y}-${mm}`], part, kod);
+    // Zbytek roku = medián „celý rok − leden–M“ (medián nepřenese mimořádnost jednoho roku);
+    // bez měsíčních dat předchozích let poměrem podle uplynulých měsíců.
+    const zbytekRoku = letos
+      ? obdobneRoky.length
+        ? median(obdobneRoky.map((y) => historie[y] - obdobneLoni[y]))
+        : ((letosSkutecnost ?? 0) * (12 - letos.mesic)) / letos.mesic
+      : null;
+    const ocekavano = letos ? (letosSkutecnost ?? 0) + zbytekRoku! : null;
+    const vychozi = ocekavano ?? historie[posledniRok];
+    // Jednorázový výkyv: výchozí bod > 1,5 × medián celých let (bez posledního, když výchozím bodem je on sám).
+    const med = median(full.filter((y) => letos || y < posledniRok).map((y) => historie[y]));
     const p = part === 'p' ? prah.prijmy : prah.vydaje;
-    // Letošek výkyv potvrzuje, pokud schválený rozpočet nebo dosavadní čerpání přepočtené na rok dosahuje aspoň poloviny.
-    const potvrzeno =
-      (letosSchvaleno ?? 0) >= 0.5 * last || (letos && letosSkutecnost != null ? (letosSkutecnost * 12) / letos.mesic >= 0.5 * last : false);
-    const jednorazova = trida !== '6' && last > 1.5 * med && last - med > p && !potvrzeno;
-    const vyrazena = v.jednorazoveVypnute.includes(kod);
-    const zaklad = jednorazova && v.bezJednorazovych && !vyrazena ? med : last;
-    polozky.push({ kod, trida, historie, letosSkutecnost, letosSchvaleno, medianPredchozich: med, jednorazova, vyrazena, zaklad });
+    // Nová trvalá úroveň (např. nově zřízená školka): zvýšení bylo už v loňském celém roce aspoň v poloviční
+    // výši. U přijatých transferů (třída 4) se neuplatní – opakovaná dotace bývá víceletý projekt.
+    const trvala = !!letos && trida !== '4' && historie[posledniRok] >= 0.5 * vychozi;
+    const jednorazovaAuto = trida !== '6' && vychozi > 1.5 * med && vychozi - med > p && !trvala;
+    const vyrazena = jednorazovaAuto && v.jednorazoveVypnute.includes(kod);
+    const oznacena = !jednorazovaAuto && (v.jednorazovePridane ?? []).includes(kod);
+    const jednorazova = (jednorazovaAuto && !vyrazena) || oznacena;
+    const zaklad = jednorazova && v.bezJednorazovych ? med : vychozi;
+    polozky.push({
+      kod, trida, historie, letosSkutecnost, letosSchvaleno, obdobneLoni, zbytekRoku, ocekavano,
+      medianPredchozich: med, jednorazovaAuto, jednorazova, vyrazena, oznacena, zaklad,
+    });
   }
+  /** Součet za třídu: v roce výchozího bodu očekávaná skutečnost, dál základ výhledu. */
+  const soucet = (filtr: (p: Polozka) => boolean, y: number) =>
+    sum(polozky.filter(filtr).map((p) => (letos && y === letos.rok ? p.ocekavano! : p.zaklad)));
 
   // Příjmy: konstantní na základu, přepis uživatele po letech.
   const prijmy = { '1o': {}, '2': {}, '3': {}, '4': {} } as RozpocetVysledek['prijmy'];
   for (const t of ['1o', '2', '3', '4'] as const) {
-    const z = sum(polozky.filter((p) => p.trida === t).map((p) => p.zaklad));
     for (const y of roky) {
       // Zadané dotace se přičtou k přijatým transferům (pokud třídu 4 uživatel nepřepsal).
       const dotace = t === '4' ? soucetRoku(v.dotace, y) : 0;
-      prijmy[t][y] = input(v.prijmyPrepis[t], y) ?? z + dotace;
+      prijmy[t][y] = input(v.prijmyPrepis[t], y) ?? soucet((p) => p.trida === t, y) + dotace;
     }
   }
 
@@ -142,8 +176,8 @@ export function vypocetRozpoctu(args: {
   const realMzdy = (1 + makro.mzdy[lastMakro]) / (1 + makro.cpi[lastMakro]) - 1;
   const gCeny = (y: number) => makro.cpi[y] ?? makro.cpiZaHorizontem;
   const gMzdy = (y: number) => makro.mzdy[y] ?? (1 + makro.cpiZaHorizontem) * (1 + realMzdy) - 1;
-  const zakladPlaty = sum(polozky.filter((p) => p.trida === '5' && p.kod.startsWith('50')).map((p) => p.zaklad));
-  const zakladOstatni = sum(polozky.filter((p) => p.trida === '5' && !p.kod.startsWith('50')).map((p) => p.zaklad));
+  const platy = (p: Polozka) => p.trida === '5' && p.kod.startsWith('50');
+  const ostatni = (p: Polozka) => p.trida === '5' && !p.kod.startsWith('50');
   const indexMzdy: RadekRoky = {};
   const indexCeny: RadekRoky = {};
   const beznePlaty: RadekRoky = {};
@@ -152,12 +186,15 @@ export function vypocetRozpoctu(args: {
   let im = 1;
   let ic = 1;
   for (const y of roky) {
-    im *= 1 + gMzdy(y);
-    ic *= 1 + gCeny(y);
+    // Růst od roku výchozího bodu (v něm je index 1).
+    if (y > rokZakladu) {
+      im *= 1 + gMzdy(y);
+      ic *= 1 + gCeny(y);
+    }
     indexMzdy[y] = im;
     indexCeny[y] = ic;
-    beznePlaty[y] = zakladPlaty * im;
-    bezneOstatni[y] = zakladOstatni * ic;
+    beznePlaty[y] = soucet(platy, y) * im;
+    bezneOstatni[y] = soucet(ostatni, y) * ic;
     bezne[y] = input(v.beznePrepis, y) ?? beznePlaty[y] + bezneOstatni[y] + (input(v.bezneZmeny, y) ?? 0);
   }
   const first = Math.min(...full);
@@ -167,7 +204,8 @@ export function vypocetRozpoctu(args: {
       : null;
 
   const kapitalove: RadekRoky = {};
-  for (const y of roky) kapitalove[y] = input(v.kapitalove, y) ?? soucetRoku(v.akce, y);
+  // Letos očekávaná skutečnost třídy 6 + zadané akce; dál jen zadané investiční akce.
+  for (const y of roky) kapitalove[y] = input(v.kapitalove, y) ?? (letos && y === letos.rok ? soucet((p) => p.trida === '6', y) : 0) + soucetRoku(v.akce, y);
 
   // Financování: pravidelná splátka = max(medián splátek dlouhodobých úvěrů za poslední 3 roky, 5 % dluhu).
   const posledni3 = full.filter((y) => y > posledniRok - 3);
@@ -206,6 +244,7 @@ export function vypocetRozpoctu(args: {
     posledniRok,
     letos,
     roky,
+    rokZakladu,
     polozky,
     prah,
     prijmy,

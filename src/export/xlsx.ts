@@ -632,44 +632,67 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     wsD.views = [{ state: 'frozen', xSplit: 1, ySplit: g0 - 1 }];
   }
 
-  // =================================================================== Položky (jednorázové výkyvy)
+  // =================================================================== Položky (výchozí bod a jednorázové výkyvy)
+  // Výchozí bod = očekávaná skutečnost letoška: leden–M + zbytek roku (medián „celý rok − leden–M“
+  // předchozích let). Bez letošních dat poslední celý rok.
   const pol = r.rozpocet.polozky;
   const hist = Object.keys(r.rozpocet.historieTrid).map(Number).sort();
-  const HC = (i: number) => col(3 + i); // C.. historie
   const nh = hist.length;
-  const cLet = col(3 + nh); // letos skutečnost
-  const cSch = col(4 + nh); // letos schváleno
-  const cMed = col(5 + nh);
-  const cJed = col(6 + nh);
-  const cVyr = col(7 + nh);
-  const cZak = col(8 + nh);
-  const cPla = col(9 + nh);
+  const HC = (i: number) => col(3 + i); // C.. celé roky
+  const MC = (i: number) => col(3 + nh + i); // leden–M týchž let
+  const DC = (i: number) => col(3 + 2 * nh + i); // celý rok − leden–M
+  const cLet = col(3 + 3 * nh); // letos leden–M
+  const cZbyt = col(4 + 3 * nh);
+  const cOS = col(5 + 3 * nh);
+  const cSch = col(6 + 3 * nh);
+  const cMed = col(7 + 3 * nh);
+  const cAuto = col(8 + 3 * nh);
+  const cRuc = col(9 + 3 * nh);
+  const cJed = col(10 + 3 * nh);
+  const cZak = col(11 + 3 * nh);
+  const cPla = col(12 + 3 * nh);
   const L = r.rozpocet.letos;
-  const wsP = b.sheet(P, { A: 10, B: 8, ...Object.fromEntries(range(3, 9 + nh).map((i) => [col(i), 12])) });
+  const wsP = b.sheet(P, { A: 10, B: 8, ...Object.fromEntries(range(3, 12 + 3 * nh).map((i) => [col(i), 12])) });
   b.put(wsP, 'A1', 'Položky rozpočtu – výchozí bod výhledu a jednorázové výkyvy', { font: fTitle });
-  b.put(wsP, 'A2', `Jednorázová = poslední rok > 1,5 × medián předchozích, rozdíl > práh a letošní schválený rozpočet ani čerpání (přepočtené na rok) nedosahují poloviny.`, { font: fNote });
+  b.put(wsP, 'A2', `Výchozí bod = očekávaná skutečnost ${L?.rok ?? ''} (leden–M + medián „celý rok − leden–M“ předchozích let). Jednorázová = výchozí bod > 1,5 × medián celých let a rozdíl > práh; nová úroveň trvající od loňska (kromě třídy 4) je trvalá. Sloupec „ručně“: ANO / NE přepíše automatiku.`, { font: fNote });
   b.put(wsP, 'A3', 'Práh příjmy / výdaje (Kč)');
   b.put(wsP, 'A4', `Letos: měsíc`);
   b.dat(wsP, 'C4', L?.mesic ?? null, '0');
   const lastCol = HC(nh - 1);
   const hdr = 6;
-  b.header(wsP, hdr, [...hist.map((y, i) => [HC(i), String(y)] as [string, string]), [cLet, `${L?.rok ?? ''} skut.`], [cSch, `${L?.rok ?? ''} schv.`], [cMed, 'medián předch.'], [cJed, 'jednorázová'], [cVyr, 'vyřadit (ANO)'], [cZak, 'do výhledu'], [cPla, 'platy']], 'Položka', 'Třída');
+  const mm = L ? `1–${L.mesic}` : '1–M';
+  b.header(wsP, hdr, [
+    ...hist.map((y, i) => [HC(i), String(y)] as [string, string]),
+    ...hist.map((y, i) => [MC(i), `${y} ${mm}`] as [string, string]),
+    ...hist.map((y, i) => [DC(i), `${y} zbytek`] as [string, string]),
+    [cLet, `${L?.rok ?? ''} ${mm}`], [cZbyt, 'zbytek roku'], [cOS, `${L?.rok ?? ''} očekáv.`], [cSch, `${L?.rok ?? ''} schv.`], [cMed, 'medián let'],
+    [cAuto, 'jednoráz. auto'], [cRuc, 'ručně (ANO/NE)'], [cJed, 'jednorázová'], [cZak, 'do výhledu'], [cPla, 'platy'],
+  ], 'Položka', 'Třída');
   const p0 = hdr + 1;
   const pl = p0 + pol.length - 1;
   pol.forEach((q, i) => {
     const row = p0 + i;
     b.dat(wsP, `A${row}`, q.kod);
     b.dat(wsP, `B${row}`, 'T' + q.trida);
-    hist.forEach((y, j) => b.dat(wsP, `${HC(j)}${row}`, q.historie[y] ?? 0, KC));
+    hist.forEach((y, j) => {
+      b.dat(wsP, `${HC(j)}${row}`, q.historie[y] ?? 0, KC);
+      const o = q.obdobneLoni[y];
+      b.dat(wsP, `${MC(j)}${row}`, L && o != null ? o : null, KC);
+      b.put(wsP, `${DC(j)}${row}`, { f: `=IF(${MC(j)}${row}="","",${HC(j)}${row}-${MC(j)}${row})`, v: L && o != null ? (q.historie[y] ?? 0) - o : '' }, { fmt: KC });
+    });
     b.dat(wsP, `${cLet}${row}`, q.letosSkutecnost, KC);
+    const dr = `${DC(0)}${row}:${DC(nh - 1)}${row}`;
+    b.put(wsP, `${cZbyt}${row}`, { f: `=IF(N($C$4)=0,"",IF(COUNT(${dr})=0,N(${cLet}${row})*(12-$C$4)/$C$4,MEDIAN(${dr})))`, v: q.zbytekRoku ?? '' }, { fmt: KC });
+    b.put(wsP, `${cOS}${row}`, { f: `=IF(N($C$4)=0,${lastCol}${row},N(${cLet}${row})+${cZbyt}${row})`, v: q.ocekavano ?? q.historie[r.rozpocet.posledniRok] ?? 0 }, { fmt: KC });
     b.dat(wsP, `${cSch}${row}`, q.letosSchvaleno, KC);
-    b.put(wsP, `${cMed}${row}`, { f: `=MEDIAN(${HC(0)}${row}:${HC(nh - 2)}${row})`, v: q.medianPredchozich }, { fmt: KC });
+    b.put(wsP, `${cMed}${row}`, { f: `=IF(N($C$4)=0,MEDIAN(${HC(0)}${row}:${HC(nh - 2)}${row}),MEDIAN(${HC(0)}${row}:${lastCol}${row}))`, v: q.medianPredchozich }, { fmt: KC });
     const prah = q.trida === '5' || q.trida === '6' ? '$D$3' : '$C$3';
-    const potvrzeno = `OR(N(${cSch}${row})>=0.5*${lastCol}${row},IF(N($C$4)>0,N(${cLet}${row})*12/$C$4>=0.5*${lastCol}${row},FALSE()))`;
-    b.put(wsP, `${cJed}${row}`, { f: `=IF(AND(B${row}<>"T6",${lastCol}${row}>1.5*${cMed}${row},${lastCol}${row}-${cMed}${row}>${prah},NOT(${potvrzeno})),"ANO","NE")`, v: ano(q.jednorazova) });
-    b.inp(wsP, `${cVyr}${row}`, q.vyrazena ? 'ANO' : null);
-    b.list(wsP, `${cVyr}${row}`, 'ANO,NE');
-    b.put(wsP, `${cZak}${row}`, { f: `=IF(AND(${cJed}${row}="ANO",${V}!$C$25="ANO",${cVyr}${row}<>"ANO"),${cMed}${row},${lastCol}${row})`, v: q.zaklad }, { fmt: KC });
+    const trvala = `AND(N($C$4)>0,B${row}<>"T4",${lastCol}${row}>=0.5*${cOS}${row})`;
+    b.put(wsP, `${cAuto}${row}`, { f: `=IF(AND(B${row}<>"T6",${cOS}${row}>1.5*${cMed}${row},${cOS}${row}-${cMed}${row}>${prah},NOT(${trvala})),"ANO","NE")`, v: ano(q.jednorazovaAuto) });
+    b.inp(wsP, `${cRuc}${row}`, q.oznacena ? 'ANO' : q.vyrazena ? 'NE' : null);
+    b.list(wsP, `${cRuc}${row}`, 'ANO,NE');
+    b.put(wsP, `${cJed}${row}`, { f: `=IF(${cRuc}${row}="ANO","ANO",IF(${cRuc}${row}="NE","NE",${cAuto}${row}))`, v: ano(q.jednorazova) });
+    b.put(wsP, `${cZak}${row}`, { f: `=IF(AND(${cJed}${row}="ANO",${V}!$C$25="ANO"),${cMed}${row},${cOS}${row})`, v: q.zaklad }, { fmt: KC });
     b.put(wsP, `${cPla}${row}`, { f: `=IF(LEFT(A${row},2)="50","ANO","NE")`, v: ano(q.kod.startsWith('50')) });
   });
   // Prahy z tříd posledního roku (list Rozpocet, historie).
@@ -683,7 +706,10 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
   const wsRZ = b.sheet(RZ, { A: 52, B: 8, C: 13, D: 13, ...Object.fromEntries(roky.map((y) => [YC(y), 13])) });
   b.put(wsRZ, 'A1', 'Rozpočtový výhled – příjmy, výdaje, financování, bilance', { font: fTitle });
   b.header(wsRZ, 3, [[YC(B - 1), `${B - 1} skut.`], ...yearCols(YC)], 'Kč', '');
-  const sumifs = (t: string) => `SUMIFS(${P}!$${cZak}$${p0}:$${cZak}$${pl},${P}!$B$${p0}:$B$${pl},"T${t}")`;
+  // V roce výchozího bodu (letos) očekávaná skutečnost, dál základ výhledu.
+  const rokZakladu = r.rozpocet.rokZakladu;
+  const sl = (y: number) => (L && y === L.rok ? cOS : cZak);
+  const sumifs = (t: string, y: number) => `SUMIFS(${P}!$${sl(y)}$${p0}:$${sl(y)}$${pl},${P}!$B$${p0}:$B$${pl},"T${t}")`;
   const rr = {
     t1: 5, sdil: 6, dnv: 7, o1: 8, t2: 9, t3: 10, t4: 11, prijmy: 12, bezne: 13, platy: 14, ostatni: 15, im: 16, ic: 17, kap: 18, vydaje: 19, saldo: 20,
     dluhZ: 22, splPrav: 23, spl: 24, nove: 25, zap: 26, dluhK: 27, fin: 28, bu: 29, zbyva: 31,
@@ -740,8 +766,8 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
   b.put(wsRZ, `${c0}${rr.fin}`, { f: `=${hc}46`, v: h0['8'] ?? 0 }, { fmt: KC });
   b.dat(wsRZ, `${c0}${rr.dluhK}`, fz.dluhPocatek, KC, fz.dluhZdroj);
   b.dat(wsRZ, `${c0}${rr.bu}`, fz.stavUctuPocatek, KC, 'Monitor – stav bankovních účtů k 31. 12.');
-  const zakladPlatyF = `SUMIFS(${P}!$${cZak}$${p0}:$${cZak}$${pl},${P}!$B$${p0}:$B$${pl},"T5",${P}!$${cPla}$${p0}:$${cPla}$${pl},"ANO")`;
-  const zakladOstatniF = `SUMIFS(${P}!$${cZak}$${p0}:$${cZak}$${pl},${P}!$B$${p0}:$B$${pl},"T5",${P}!$${cPla}$${p0}:$${cPla}$${pl},"NE")`;
+  const zakladPlatyF = (y: number) => `SUMIFS(${P}!$${sl(y)}$${p0}:$${sl(y)}$${pl},${P}!$B$${p0}:$B$${pl},"T5",${P}!$${cPla}$${p0}:$${cPla}$${pl},"ANO")`;
+  const zakladOstatniF = (y: number) => `SUMIFS(${P}!$${sl(y)}$${p0}:$${sl(y)}$${pl},${P}!$B$${p0}:$B$${pl},"T5",${P}!$${cPla}$${p0}:$${cPla}$${pl},"NE")`;
   for (const y of roky) {
     const c = YC(y);
     const pc = YC(y - 1);
@@ -749,18 +775,21 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     const zc = ZC(y);
     b.put(wsRZ, `${c}${rr.sdil}`, { f: `=${R}!${c}10`, v: bl.sdilene }, { font: fLink, fmt: KC });
     b.put(wsRZ, `${c}${rr.dnv}`, { f: `=${R}!${c}11`, v: bl.dnv }, { font: fLink, fmt: KC });
-    b.put(wsRZ, `${c}${rr.o1}`, { f: `=IF(${V}!${c}36="",${sumifs('1o')},${V}!${c}36)`, v: bl.ostatniDanove }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.o1}`, { f: `=IF(${V}!${c}36="",${sumifs('1o', y)},${V}!${c}36)`, v: bl.ostatniDanove }, { fmt: KC });
     b.put(wsRZ, `${c}${rr.t1}`, { f: `=${c}${rr.sdil}+${c}${rr.dnv}+${c}${rr.o1}`, v: bl.trida1 }, { font: fBold, fmt: KC });
-    b.put(wsRZ, `${c}${rr.t2}`, { f: `=IF(${V}!${c}37="",${sumifs('2')},${V}!${c}37)`, v: bl.trida2 }, { fmt: KC });
-    b.put(wsRZ, `${c}${rr.t3}`, { f: `=IF(${V}!${c}38="",${sumifs('3')},${V}!${c}38)`, v: bl.trida3 }, { fmt: KC });
-    b.put(wsRZ, `${c}${rr.t4}`, { f: `=IF(${V}!${c}39="",${sumifs('4')}+SUMIFS(${dotaceRng('D')},${dotaceRng('C')},${y}),${V}!${c}39)`, v: bl.trida4 }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.t2}`, { f: `=IF(${V}!${c}37="",${sumifs('2', y)},${V}!${c}37)`, v: bl.trida2 }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.t3}`, { f: `=IF(${V}!${c}38="",${sumifs('3', y)},${V}!${c}38)`, v: bl.trida3 }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.t4}`, { f: `=IF(${V}!${c}39="",${sumifs('4', y)}+SUMIFS(${dotaceRng('D')},${dotaceRng('C')},${y}),${V}!${c}39)`, v: bl.trida4 }, { fmt: KC });
     b.put(wsRZ, `${c}${rr.prijmy}`, { f: `=${c}${rr.t1}+${c}${rr.t2}+${c}${rr.t3}+${c}${rr.t4}`, v: bl.prijmy }, { font: fBold, fmt: KC });
-    b.put(wsRZ, `${c}${rr.im}`, { f: y === B ? `=1+${Z}!${zc}44` : `=${pc}${rr.im}*(1+${Z}!${zc}44)`, v: r.rozpocet.indexMzdy[y] }, { fmt: '0.0000' });
-    b.put(wsRZ, `${c}${rr.ic}`, { f: y === B ? `=1+${Z}!${zc}43` : `=${pc}${rr.ic}*(1+${Z}!${zc}43)`, v: r.rozpocet.indexCeny[y] }, { fmt: '0.0000' });
-    b.put(wsRZ, `${c}${rr.platy}`, { f: `=${zakladPlatyF}*${c}${rr.im}`, v: r.rozpocet.beznePlaty[y] }, { fmt: KC });
-    b.put(wsRZ, `${c}${rr.ostatni}`, { f: `=${zakladOstatniF}*${c}${rr.ic}`, v: r.rozpocet.bezneOstatni[y] }, { fmt: KC });
+    // Index růstu od roku výchozího bodu (v něm 1).
+    const idx = (radek: number, g: number) => (y <= rokZakladu ? '=1' : y === B ? `=1+${Z}!${zc}${g}` : `=${pc}${radek}*(1+${Z}!${zc}${g})`);
+    b.put(wsRZ, `${c}${rr.im}`, { f: idx(rr.im, 44), v: r.rozpocet.indexMzdy[y] }, { fmt: '0.0000' });
+    b.put(wsRZ, `${c}${rr.ic}`, { f: idx(rr.ic, 43), v: r.rozpocet.indexCeny[y] }, { fmt: '0.0000' });
+    b.put(wsRZ, `${c}${rr.platy}`, { f: `=${zakladPlatyF(y)}*${c}${rr.im}`, v: r.rozpocet.beznePlaty[y] }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.ostatni}`, { f: `=${zakladOstatniF(y)}*${c}${rr.ic}`, v: r.rozpocet.bezneOstatni[y] }, { fmt: KC });
     b.put(wsRZ, `${c}${rr.bezne}`, { f: `=IF(${V}!${c}35="",${c}${rr.platy}+${c}${rr.ostatni}+N(${V}!${c}34),${V}!${c}35)`, v: bl.bezne }, { fmt: KC });
-    b.put(wsRZ, `${c}${rr.kap}`, { f: `=IF(${V}!${c}33="",SUMIFS(${akceRng('D')},${akceRng('C')},${y}),${V}!${c}33)`, v: bl.kapitalove }, { fmt: KC });
+    const kapLetos = L && y === L.rok ? `${sumifs('6', y)}+` : '';
+    b.put(wsRZ, `${c}${rr.kap}`, { f: `=IF(${V}!${c}33="",${kapLetos}SUMIFS(${akceRng('D')},${akceRng('C')},${y}),${V}!${c}33)`, v: bl.kapitalove }, { fmt: KC });
     b.put(wsRZ, `${c}${rr.vydaje}`, { f: `=${c}${rr.bezne}+${c}${rr.kap}`, v: bl.vydaje }, { font: fBold, fmt: KC });
     b.put(wsRZ, `${c}${rr.saldo}`, { f: `=${c}${rr.prijmy}-${c}${rr.vydaje}`, v: bl.saldo }, { font: fBold, fmt: KC });
     const dz = y === B ? fz.dluhPocatek : fz.dluhKonec[y - 1];

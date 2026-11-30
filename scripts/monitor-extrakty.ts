@@ -193,13 +193,14 @@ if (process.argv[1]?.endsWith('monitor-extrakty.ts')) {
   for (let r = PRVNI_ROK; ma(fin, r, 12) && ma(roz, r, 12); r++) roky.push(r);
   if (!roky.length) throw new Error('V katalogu Monitoru chybí roční extrakty');
   const posledni = roky[roky.length - 1];
-  // Rozpracovaný rok: poslední měsíc, ke kterému existuje i stejný měsíc loňského roku.
+  // Rozpracovaný rok: poslední měsíc, ke kterému existuje stejný měsíc ve všech celých rocích
+  // (z nich se počítá, kolik na položku obvykle přijde do konce roku).
   const letos = fin
-    .filter((s) => s.rok === posledni + 1 && s.mesic < 12 && ma(fin, s.rok - 1, s.mesic))
+    .filter((s) => s.rok === posledni + 1 && s.mesic < 12 && roky.every((r) => ma(fin, r, s.mesic)))
     .sort((a, b) => a.mesic - b.mesic)
     .pop();
   const obdobi: [Sada, Sada | undefined][] = roky.map((r) => [ma(fin, r, 12)!, ma(roz, r, 12)]);
-  if (letos) obdobi.push([letos, undefined], [ma(fin, letos.rok - 1, letos.mesic)!, undefined]);
+  if (letos) obdobi.push([letos, undefined], ...roky.map((r) => [ma(fin, r, letos.mesic)!, undefined] as [Sada, undefined]));
 
   const data = new Map<string, MonitorObec>();
   const dnes = new Date().toISOString().slice(0, 10);
