@@ -33,6 +33,7 @@ export function vychoziVstupy(obec: ObecData): Vstupy {
     dnvDum: {},
     bezJednorazovych: true,
     jednorazoveVypnute: [],
+    jednorazovePridane: [],
     prijmyPrepis: {},
     bezneZmeny: {},
     beznePrepis: {},

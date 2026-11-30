@@ -73,7 +73,8 @@ async function obec(ico: string): Promise<MonitorObec> {
   const m = await posledniMesic(ico, letos);
   // Letošní rozpracovaný rok a loňské stejné období (průběžná kontrola, dolní odhad DNV).
   if (m) periods.push([letos, m]);
-  if (m && m !== 12) periods.push([letos - 1, m]);
+  // Stejný měsíc předchozích let: kolik na položku obvykle přijde do konce roku (očekávaná skutečnost).
+  if (m && m !== 12) for (let r = PRVNI_ROK; r < letos; r++) periods.push([r, m]);
   for (const [r, mm] of periods) {
     const o = `${String(r % 100).padStart(2, '0')}${String(mm).padStart(2, '0')}`;
     const p = await druhovy(ico, o, 'p');

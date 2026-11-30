@@ -221,6 +221,8 @@ export interface Vstupy {
   /** Rozpočet */
   bezJednorazovych: boolean;
   jednorazoveVypnute: string[]; // položky, které uživatel z jednorázových vyřadil
+  /** Položky, které obec sama označila jako jednorázové (do výhledu jde medián celých let). */
+  jednorazovePridane?: string[];
   prijmyPrepis: Record<string, RokMapa>; // třídy "1o" (ostatní daňové), "2", "3", "4"
   bezneZmeny: RokMapa; // známé změny běžných výdajů (+/−)
   beznePrepis: RokMapa; // přepis běžných výdajů celkem
