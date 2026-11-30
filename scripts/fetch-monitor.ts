@@ -97,9 +97,17 @@ async function obec(ico: string, stare?: MonitorObec): Promise<MonitorObec> {
     }
     // Uzavřená období se nemění – mezipaměť na měsíc; poslední období znovu.
     if (!(r === lr && mm === lm) && !(await existuje(ico, r, mm, 24 * 30))) continue;
-    const p = await druhovy(ico, o, 'p');
-    const v = await druhovy(ico, o, 'v');
-    const f = await druhovy(ico, o, 'f');
+    let p, v, f;
+    try {
+      p = await druhovy(ico, o, 'p');
+      v = await druhovy(ico, o, 'v');
+      f = await druhovy(ico, o, 'f');
+    } catch (e) {
+      // API některá starší období nevrací (chyba 500) – ponechá se uložené období, případně se vynechá.
+      console.warn(`${ico} ${klic}: ${(e as Error).message}`);
+      if (stare?.obdobi[klic]) obdobi[klic] = stare.obdobi[klic];
+      continue;
+    }
     // Rozvaha je čtvrtletní: pro rozpracovaný rok vezmi poslední skončené čtvrtletí.
     const q = Math.floor(mm / 3) * 3;
     const uq = mm === 12 ? o : q ? kodObdobi(r, q) : kodObdobi(r - 1, 12); // leden, únor: loňský prosinec
