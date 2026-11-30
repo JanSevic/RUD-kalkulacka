@@ -1,0 +1,29 @@
+{
+ "ico": "00572888",
+ "datovaSchranka": "m26br2g",
+ "vydavatel": "Obec Krašovice, Plzeňský kraj (ID DS: m26br2g, IČO: 00572888)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/m26br2g",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2026",
+   "nazev": "Obecně závazná vyhláška obce Krašovice o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOUG6SLLXCZ36E",
+   "ucinnostOd": "2027-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-krasovice-o-stanoveni-mistniho-koeficientu-pro-obec.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}
