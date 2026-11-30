@@ -1,0 +1,70 @@
+{
+ "ico": "00573922",
+ "datovaSchranka": "usxbzb7",
+ "vydavatel": "Obec Němčovice, Plzeňský kraj (ID DS: usxbzb7, IČO: 00573922)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/usxbzb7",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "Obecně závazná vyhláška obce Němčovice o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3NHMSYGNRZ5PK",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Bude zrušeno k 01.01.2027",
+   "soubor": "vyhlaska-obce-nemcovice-c.-1-2008.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2026",
+   "nazev": "Stanovení místního poplatku koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4PUVNXJRY6RBG",
+   "ucinnostOd": "2027-01-01",
+   "platnost": "Platné",
+   "soubor": "vyhlaska.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 2,
+     "po_d": 2,
+     "po_f": 2,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 2,
+     "st_a": 2,
+     "st_c": 2,
+     "st_d": 2,
+     "st_e": 2,
+     "st_f": 2,
+     "st_g": 2,
+     "st_h": 2
+    },
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

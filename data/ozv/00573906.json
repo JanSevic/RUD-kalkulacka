@@ -1,0 +1,29 @@
+{
+ "ico": "00573906",
+ "datovaSchranka": "dftbs9t",
+ "vydavatel": "Obec Skomelno, Plzeňský kraj (ID DS: dftbs9t, IČO: 00573906)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/dftbs9t",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Skomelno o stanovení místního koeficientu pro obec Skomelno",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBQZWWR6Q6MROW",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-stanoveni-mistniho-koeficientu-dan-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 0.9,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

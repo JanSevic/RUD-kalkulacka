@@ -1,0 +1,52 @@
+{
+ "ico": "00258491",
+ "datovaSchranka": "mhcbndt",
+ "vydavatel": "Obec Vochov, Plzeňský kraj (ID DS: mhcbndt, IČO: 00258491)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/mhcbndt",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2023",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTEUOPKJFNWNBU",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhlaska-obce-vochov-stanoveni-mistniho-koeficientu-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPAFHYILBTUX5DO",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "navrh-ozv-mistni-dan.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

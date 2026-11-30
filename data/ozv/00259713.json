@@ -1,0 +1,101 @@
+{
+ "ico": "00259713",
+ "datovaSchranka": "7ibbst7",
+ "vydavatel": "Město Bor, Plzeňský kraj (ID DS: 7ibbst7, IČO: 00259713)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/7ibbst7",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2020",
+   "nazev": "Stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2HHGUUT7EC5JI",
+   "ucinnostOd": "2021-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-02-2020.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "OZV města Bor o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBPATZAEXK7YWY",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-mesta-bor-o-stanoveni-mistnich-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 1,
+     "po_d": 1,
+     "po_e": 1,
+     "po_h": 1,
+     "po_i": 1,
+     "po_j": 1,
+     "st_d": 3,
+     "st_e": 3.5,
+     "st_f": 3,
+     "st_g": 3,
+     "st_h": 3
+    },
+    "zrusuje": [
+     "2/2020"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (607291 Boječnice 0,7, 607304 Bor u Tachova 0,9, 607312 Borovany u Boru 0,7, 607321 Čečkovice 0,7, 607339 Doly u Boru 0,7, 607347 Kosov u Boru 0,7, 607355 Lužná u Boru 0,7, 607380 Skviřín 0,7, 607398 Vysočany u Boru 0,7, 624705 Bezděkov u Damnova 0,7, 624713 Damnov 0,7, 624721 Velká Ves u Damnova 0,7, 641308 Holostřevy 0,7, 677604 Kurojedy 0,7, 677612 Málkovice 0,7, 715964 Lhota u Tachova 0,7, 715972 Ostrov u Tachova 0,7) – použit koeficient hlavního k. ú.; zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "607291 Boječnice": 0.7,
+     "607304 Bor u Tachova": 0.9,
+     "607312 Borovany u Boru": 0.7,
+     "607321 Čečkovice": 0.7,
+     "607339 Doly u Boru": 0.7,
+     "607347 Kosov u Boru": 0.7,
+     "607355 Lužná u Boru": 0.7,
+     "607380 Skviřín": 0.7,
+     "607398 Vysočany u Boru": 0.7,
+     "624705 Bezděkov u Damnova": 0.7,
+     "624713 Damnov": 0.7,
+     "624721 Velká Ves u Damnova": 0.7,
+     "641308 Holostřevy": 0.7,
+     "677604 Kurojedy": 0.7,
+     "677612 Málkovice": 0.7,
+     "715964 Lhota u Tachova": 0.7,
+     "715972 Ostrov u Tachova": 0.7
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (607291 Boječnice 0,7, 607304 Bor u Tachova 0,9, 607312 Borovany u Boru 0,7, 607321 Čečkovice 0,7, 607339 Doly u Boru 0,7, 607347 Kosov u Boru 0,7, 607355 Lužná u Boru 0,7, 607380 Skviřín 0,7, 607398 Vysočany u Boru 0,7, 624705 Bezděkov u Damnova 0,7, 624713 Damnov 0,7, 624721 Velká Ves u Damnova 0,7, 641308 Holostřevy 0,7, 677604 Kurojedy 0,7, 677612 Málkovice 0,7, 715964 Lhota u Tachova 0,7, 715972 Ostrov u Tachova 0,7) – použit koeficient hlavního k. ú.; zkontrolujte."
+   ]
+  },
+  {
+   "cislo": "1/2025",
+   "nazev": "OZV města Bor, kterou se mění OZV č. 1/2024 o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPI6SMNC5NVJJ5Q",
+   "ucinnostOd": "2026-01-01",
+   "platnost": "Platné",
+   "soubor": "nozv-bor-zmena-ozv-c.-1-2024-schvalena-verze.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "katastralniUzemi": {
+     "715972 Ostrov u Tachova": 4
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

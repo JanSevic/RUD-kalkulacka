@@ -1,0 +1,25 @@
+{
+ "ico": "00258679",
+ "datovaSchranka": "8jpay42",
+ "vydavatel": "Obec Dobřív, Plzeňský kraj (ID DS: 8jpay42, IČO: 00258679)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/8jpay42",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2009",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNHYVTCIA32PU6",
+   "ucinnostOd": "2010-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

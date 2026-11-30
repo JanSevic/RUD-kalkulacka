@@ -1,0 +1,77 @@
+{
+ "ico": "00258628",
+ "datovaSchranka": "p8ubrid",
+ "vydavatel": "Obec Břasy, Plzeňský kraj (ID DS: p8ubrid, IČO: 00258628)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/p8ubrid",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYADVIN23AOZGY",
+   "ucinnostOd": "2023-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "2022-1-ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": 1.3,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Břasy 1,6, Stupno 1,6, Kříše 1,4, Vranovice u Břas 1,4) – použit koeficient hlavního k. ú.; zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Břasy": 1.6,
+     "Stupno": 1.6,
+     "Kříše": 1.4,
+     "Vranovice u Břas": 1.4
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Břasy 1,6, Stupno 1,6, Kříše 1,4, Vranovice u Břas 1,4) – použit koeficient hlavního k. ú.; zkontrolujte."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPA5A7H7WTP3EWE",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "08-1-ozv-o-stanoveni-mistniho-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 1.4,
+     "po_d": 1.4,
+     "po_e": 1.4,
+     "po_f": 1.4,
+     "po_g": 1.4,
+     "po_h": 1.4,
+     "po_i": 1.4,
+     "po_j": 1.4,
+     "st_a": 1.4,
+     "st_b": 2,
+     "st_c": 2,
+     "st_d": 2,
+     "st_e": 2,
+     "st_f": 2,
+     "st_g": 1.4,
+     "st_h": 2
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

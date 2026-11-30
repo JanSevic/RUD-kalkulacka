@@ -1,0 +1,33 @@
+{
+ "ico": "00258156",
+ "datovaSchranka": "ngvbcj9",
+ "vydavatel": "Obec Nečtiny, Plzeňský kraj (ID DS: ngvbcj9, IČO: 00258156)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ngvbcj9",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "O stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOI25VLSUDRHQS",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Platné",
+   "soubor": "o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

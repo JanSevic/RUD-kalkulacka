@@ -1,0 +1,36 @@
+{
+ "ico": "00259225",
+ "datovaSchranka": "vtfbad7",
+ "vydavatel": "Město Zbiroh, Plzeňský kraj (ID DS: vtfbad7, IČO: 00259225)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/vtfbad7",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé katastrální území",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXMJSF67KX72OS",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistniho-koeficientu-pro-jednotlive-katastralni-uzemi.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "katastralniUzemi": {
+     "č. 791504 města Zbiroh": 2,
+     "č. 631787 obce Chotětín": 2,
+     "č. 655872 obce Jablečno": 2,
+     "č. 655881 obce Přísednice": 2,
+     "č. 631795 obce Třebnuška": 2
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

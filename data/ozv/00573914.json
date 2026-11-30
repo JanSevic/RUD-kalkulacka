@@ -1,0 +1,48 @@
+{
+ "ico": "00573914",
+ "datovaSchranka": "hg3bh9n",
+ "vydavatel": "Obec Sebečice, Plzeňský kraj (ID DS: hg3bh9n, IČO: 00573914)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hg3bh9n",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "OZV obce Sebečice č.1/2024 o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPS6Q3VAE4THRQY",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-dane.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_c": 3,
+     "po_d": 5,
+     "po_e": 1,
+     "po_f": 1,
+     "po_g": 1,
+     "po_h": 1,
+     "po_i": 1,
+     "po_j": 1,
+     "st_a": 0.5,
+     "st_b": 3.5,
+     "st_c": 1,
+     "st_d": 1,
+     "st_e": 1,
+     "st_f": 1,
+     "st_g": 1,
+     "st_h": 1
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

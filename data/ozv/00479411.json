@@ -1,0 +1,38 @@
+{
+ "ico": "00479411",
+ "datovaSchranka": "yghay7g",
+ "vydavatel": "Městys Liblín, Plzeňský kraj (ID DS: yghay7g, IČO: 00479411)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/yghay7g",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/1995",
+   "nazev": "OZV č. 1/1995 o stanovení koeficientu 1,5 pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIUE5XWGCUNIUK",
+   "ucinnostOd": "1996-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-1-1995.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2021",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2POVIGRL7VEIE",
+   "ucinnostOd": "2022-01-01",
+   "platnost": "Platné",
+   "soubor": "nozv-1-2021-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "ico": "00258601",
+ "datovaSchranka": "ksja4dn",
+ "vydavatel": "Obec Úherce, Plzeňský kraj (PSČ 33023, ID DS: ksja4dn, IČO: 00258601)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ksja4dn",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPS74NIJ5DT4IHM",
+   "ucinnostOd": "2024-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-mistni-koeficient-pro-vypocet-dane-z-nemovitych-veci-k-1.1.2024.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Úherce u Nýřan se stanoví": 3
+    }
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška obce Úherce, kterou se zrušuje obecně závazná vyhláška č. 1/2023, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí, ze dne 20.09.2023",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUAG2PSMQRV2OM",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-zruseni-1-2023.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2023"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

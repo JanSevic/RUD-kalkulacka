@@ -1,0 +1,30 @@
+{
+ "ico": "00573647",
+ "datovaSchranka": "k2xbhx6",
+ "vydavatel": "Obec Kokašice, Plzeňský kraj (ID DS: k2xbhx6, IČO: 00573647)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/k2xbhx6",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška obce Kokašice o stanovení místního koeficientu a o zvýšení koeficientu, jímž se násobí sazba daně u vybraných skupin staveb a jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPRWXEYQTBCN6S",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti-kokasice-od-2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.3,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "ico": "00259705",
+ "datovaSchranka": "b7tbzux",
+ "vydavatel": "Město Bezdružice, Plzeňský kraj (ID DS: b7tbzux, IČO: 00259705)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/b7tbzux",
+  "datum": "2026-11-30"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2008",
+   "nazev": "Obecně závazná vyhláška č. 02/2008 o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNMQPDCFUPPVYY",
+   "ucinnostOd": "2009-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-c.-02-2008-dan-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška města Bezdružice, o stanovení místního koeficientu a o zvýšení koeficientu u skupiny stavebních pozemků a obytných budov",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLQYBMGCF4LJZY",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Platné",
+   "soubor": "ozv-dane-z-nemovitosti-2025-bezdruzice.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5,
+     "st_g": 1.5,
+     "st_h": 1.5
+    },
+    "zrusuje": [
+     "2/2008",
+     "2/2024"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška města Bezdružice, o stanovení místního koeficientu a o zvýšení koeficientu u skupiny stavebních pozemků a obytných budov",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZEN3WTIWMDONM",
+   "ucinnostOd": "2025-01-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-dane-z-nemovitosti-2025-bezdruzice-revize.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5,
+     "st_g": 1.5,
+     "st_h": 1.5
+    },
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}
