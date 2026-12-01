@@ -3,7 +3,7 @@
 // přepočtu). Test tests/export-libreoffice.test.ts soubor přepočte v LibreOffice a ověří,
 // že vzorce dávají totéž co jádro.
 import { sdileneSkutecnost, vahyPro } from '../core/rud';
-import { kvDomuPomer, velikostPomer } from '../core/dnv';
+import { kvDomuPomer, parametryDomu, velikostPomer } from '../core/dnv';
 import ExcelJS from 'exceljs';
 import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
 import type { Vysledek } from '../core/vyhled';
@@ -632,7 +632,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     b.put(wsD, `A${rDum}`, '  daň z jednoho domu');
     b.put(wsD, `A${rDomy}`, '  nové domy kumulativně');
     b.put(wsD, `A${rTot}`, 'Daň z nemovitých věcí celkem', { font: fBold });
-    const dum = { ...dn.dum, ...v.dnvDum };
+    const dum = parametryDomu(dn, v);
     const params: [string, string, number, string][] = [
       ['B', 'plocha m²', dum.zastavenaPlocha, '#,##0.0'],
       ['C', 'další podlaží', dum.dalsichPodlazi, '0'],
@@ -654,7 +654,8 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
       b.put(wsD, `${c}${rZakl}`, { f: `=IF(AND(${V}!$C$26="ANO",N($D$4)>0),IF(N($C$4)<N($D$4),$C$3*N($C$4)/N($D$4),$C$3),$C$3)`, v: ry.zaklad }, { fmt: KC });
       // × koeficient velikosti roku proti hodnotě v parametrech (řada z registru, jen když se mění)
       const kd = kvDomuPomer(dn, v, y);
-      const kdf = Math.abs(kd - 1) > 1e-12 ? `*${kd}` : '';
+      // Přepíše-li uživatel koeficient velikosti v parametrech (buňka D), platí jeho hodnota beze změny po letech.
+      const kdf = Math.abs(kd - 1) > 1e-12 ? `*IF($D$${pr}=${dum.koefVelikosti},${kd},1)` : '';
       b.put(wsD, `${c}${rStavba}`, { f: `=$B$${pr}*(${Z}!$C$50+${Z}!$C$51*$C$${pr})*$D$${pr}*${c}${stRow}*(${c}${rInf}/$C$${rInf})${kdf}`, v: ry.danDomuStavba }, { fmt: KC });
       b.put(wsD, `${c}${rZahrada}`, { f: `=$E$${pr}*$F$${pr}*${Z}!$C$52*${c}${zaRow}*IF($D$${zaRow}="ANO",1,${c}${rInf}/$C$${rInf})`, v: ry.danDomuZahrada }, { fmt: KC });
       b.put(wsD, `${c}${rDum}`, { f: `=${c}${rStavba}+${c}${rZahrada}`, v: ry.danDomu }, { fmt: KC });

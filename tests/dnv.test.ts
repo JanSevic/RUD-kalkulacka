@@ -64,3 +64,14 @@ describe('DNV – detailní výpočet', () => {
     expect(r.roky[0].celkem).toBeCloseTo(1582712 * r.ytd!.pomer, 0);
   });
 });
+
+describe('parametry nového domu', () => {
+  it('vymazané pole (undefined/null) znamená výchozí hodnotu, ne NaN', async () => {
+    const { vypocet } = await import('../src/core/vyhled');
+    const { vychoziVstupy } = await import('../src/core/vstupy');
+    const { spolecna, drinov } = await import('./helpers');
+    const zaklad = vypocet(spolecna, drinov, vychoziVstupy(drinov));
+    const r = vypocet(spolecna, drinov, { ...vychoziVstupy(drinov), dnvDum: { zastavenaPlocha: undefined, koefVelikosti: null as unknown as number } });
+    expect(r.dnv!.roky.map((x) => x.celkem)).toEqual(zaklad.dnv!.roky.map((x) => x.celkem));
+  });
+});

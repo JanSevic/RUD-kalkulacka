@@ -1,4 +1,5 @@
 import { RUCNI_RADKY } from '../core/mc';
+import { parametryDomu } from '../core/dnv';
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import type { ObecData, PolozkaSeznamu, RokMapa, SpolecnaData, Vstupy } from '../core/types';
@@ -433,7 +434,7 @@ function DnvDetail(props: Props & { Det: any; Text: any }) {
   const d = r.dnv!;
   const B = r.prvniRok;
   const roky = range(B, v.horizont);
-  const dum = { ...obec.dnv!.dum, ...v.dnvDum };
+  const dum = parametryDomu(obec.dnv!, v);
   return (
     <>
       <Det label="stávající nemovitosti" f={(s: Sloupec) => { const x = d.roky.find((q) => q.rok === s.rok); return s.hist ? null : x && x.zaklad * x.faktorSkupin * x.indexZakona; }} />
@@ -477,7 +478,7 @@ function DnvDetail(props: Props & { Det: any; Text: any }) {
           <div style="display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px">
             {([['zastavenaPlocha', 'Zastavěná plocha m²', undefined], ['dalsichPodlazi', 'Další podlaží', undefined], ['koefVelikosti', 'Koef. velikosti obce', 1], ['zahrada', 'Zahrada m²', undefined], ['cenaPudy', 'Cena půdy Kč/m²', 2]] as const).map(([k, l, dec]) => (
               <label key={k} class="small" style="display:flex;flex-direction:column;gap:2px">{l}
-                <NumIn label={l} decimals={dec} value={(dum as any)[k]} onChange={(x) => set('dnvDum', { ...v.dnvDum, [k]: x ?? undefined })} />
+                <NumIn label={l} decimals={dec} value={(dum as any)[k]} onChange={(x) => { const n: Record<string, unknown> = { ...v.dnvDum }; if (x == null) delete n[k]; else n[k] = x; set('dnvDum', n as Vstupy['dnvDum']); }} />
               </label>
             ))}
           </div>

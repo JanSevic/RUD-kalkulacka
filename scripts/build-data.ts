@@ -6,7 +6,7 @@ import type { DnvObec, KonstantyVyhlasky, MonitorObec, ObecData, SpolecnaData, V
 import { nasobekPP } from '../src/core/rud.ts';
 import { makroKDatu } from '../src/core/stav.ts';
 import { koeficientSkupiny, koeficientVelikosti, kuHlavni, odRoku, type FsKoeficienty, type OzvPredpis } from '../src/core/ozv.ts';
-import { zakonnyKoefVelikosti } from '../src/core/dnv.ts';
+import { velikostVRoce, zakonnyKoefVelikosti } from '../src/core/dnv.ts';
 import { vypocet } from '../src/core/vyhled.ts';
 import { vychoziVstupy } from '../src/core/vstupy.ts';
 import { obecSRucnimRozpoctem, pravidloMesta, rokRucnihoZadani } from '../src/core/mc.ts';
@@ -320,16 +320,18 @@ export function dnvZOdhadu(kod: string, ico: string, obyv: number, monitor: Moni
   const cfg = {
     odhadRuian: true,
     vychoziRok: y0,
-    zdroj: [{ nazev: `Podíly skupin: odhad z RÚIAN a cen půdy (vyhláška č. 298/2014 Sb.), zemědělské pozemky ukotveny ke skutečnému výnosu ${y0}`, url: odhadCache!.zdroj?.url, datum: odhadCache!.zdroj?.datum }],
+    zdroj: [{ nazev: `Podíly skupin: odhad z RÚIAN a cen půdy (vyhláška č. 298/2014 Sb.), ${odhadKod !== kod ? 'za celé město (podíl zemědělských pozemků podle struktury města)' : `zemědělské pozemky ukotveny ke skutečnému výnosu ${y0}`}`, url: odhadCache!.zdroj?.url, datum: odhadCache!.zdroj?.datum }],
     skupiny: SKUPINY_DNV.map((s) => ({ ...s, podil: 0, poznamka: o.mira[s.id] ? `RÚIAN: ${fmt(o.mira[s.id])} m²${s.druh === 'stavba' ? '' : ' výměry'}, odhad daně bez koeficientů ${fmt(o.dan[s.id] ?? 0)} Kč` : 'V RÚIAN nezjištěno.' })),
     dum: { zastavenaPlocha: 130, dalsichPodlazi: 0, zahrada: 600, cenaPudy, skupinaStavby: 'st_a', skupinaZahrady: 'po_a' },
   };
   const d = dnvSKoeficienty(cfg, ico, obyv, kod, nazev, odhadKod);
   // Koeficient velikosti podle zákona platí pro celé město (i jeho části) – kód města.
   const zakonny = zakonnyKoefVelikosti(loadSpolecna().zakon, odhadKod, obyv);
+  // Váhy skupin ve výchozím roce: koeficient velikosti toho roku (řada z registru), ne posledního.
+  const kvY0 = (id: string) => velikostVRoce(d, id, y0) ?? d.dum.koefVelikosti;
   const vaha = (id: string) => {
     const s = d.skupiny.find((x) => x.id === id)!;
-    const kv = id === 'st_a' || id === 'st_h' ? d.dum.koefVelikosti / zakonny : 1;
+    const kv = id === 'st_a' || id === 'st_h' ? kvY0(id) / zakonny : 1;
     return (o.dan[id] ?? 0) * s.koefVychozi * kv;
   };
   const ostatni = d.skupiny.filter((s) => !s.zemedelsky).reduce((a, s) => a + vaha(s.id), 0);

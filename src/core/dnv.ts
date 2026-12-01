@@ -115,9 +115,15 @@ export function velikostVRoce(dnv: DnvObec, id: string, y: number): number | und
  * budov); zadá-li ho uživatel, platí jeho hodnota (poměr 1).
  */
 export function kvDomuPomer(dnv: DnvObec, v: Pick<Vstupy, 'dnvDum'>, y: number): number {
-  const dum = { ...dnv.dum, ...v.dnvDum };
+  const dum = parametryDomu(dnv, v);
   const k = velikostVRoce(dnv, dum.skupinaStavby, y);
-  return k == null || v.dnvDum?.koefVelikosti != null || !dum.koefVelikosti ? 1 : k / dum.koefVelikosti;
+  return k == null || (v.dnvDum?.koefVelikosti != null && Number.isFinite(v.dnvDum.koefVelikosti)) || !dum.koefVelikosti ? 1 : k / dum.koefVelikosti;
+}
+
+/** Parametry nového domu: výchozí hodnoty obce, přepsané zadanými (prázdné pole = výchozí hodnota). */
+export function parametryDomu(dnv: DnvObec, v: Pick<Vstupy, 'dnvDum'>): DnvObec['dum'] {
+  const zadane = Object.fromEntries(Object.entries(v.dnvDum ?? {}).filter(([, x]) => x != null && (typeof x !== 'number' || Number.isFinite(x))));
+  return { ...dnv.dum, ...zadane };
 }
 
 export function vypocetDnv(args: {
@@ -147,7 +153,7 @@ export function vypocetDnv(args: {
   const zaklad = dolniOdhadPouzit ? vynosVychozi * ytd!.pomer : vynosVychozi;
   const inflace = inflacniKoeficienty(makro, zakon, dnv.vychoziRok, E);
   const inf0 = inflace[dnv.vychoziRok]?.koef ?? 1;
-  const dum = { ...dnv.dum, ...v.dnvDum };
+  const dum = parametryDomu(dnv, v);
   const kvDomu = (y: number) => kvDomuPomer(dnv, v, y);
   const roky: DnvRok[] = [];
   for (const y of range(od, E)) {
