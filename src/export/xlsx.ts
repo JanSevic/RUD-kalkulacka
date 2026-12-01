@@ -160,7 +160,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     ['t', 'Daň z nemovitých věcí: výnos výchozího roku × změna místních koeficientů a inflačního koeficientu (§ 11f) po skupinách + nové domy.'],
     ['t', 'Inflační koeficient: index cen za květen předchozího roku / květen 2023, dolů na 0,1; zemědělské pozemky vždy 1,0.'],
     ['t', 'Ostatní příjmy a výdaje: hodnota posledního roku, u vybraných položek medián; platy rostou s mzdami, ostatní běžné výdaje s inflací.'],
-    ['t', 'Splátky úvěrů: vyšší z mediánu splátek posledních 3 let a 5 % dluhu na začátku roku.'],
+    ['t', 'Splátky úvěrů: vyšší z mediánu splátek posledních 3 let a 5 % úvěrů na začátku roku; jiné dlouhodobé závazky z rozvahy se nesplácejí.'],
     ['t', 'Změna stavu prostředků na účtech (8115) vyrovnává výkaz: přebytek se uloží, schodek se kryje ze zůstatku nejvýš do jeho výše. Rozdíl má být 0.'],
     ['t', '' + POZNAMKA_SKLADBA + ''],
     ['t', ''],
@@ -785,7 +785,9 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
   b.put(wsRZ, 'A37', L ? `Letos načerpané úvěry (leden–${L.mesic}) – výchozí čerpání letoška` : 'Letos načerpané úvěry – výchozí čerpání letoška');
   b.dat(wsRZ, 'C37', fz.letosNacerpano, KC);
   b.put(wsRZ, 'A36', 'Minimální roční splátka v % dluhu');
-  b.inp(wsRZ, 'C36', fz.podilSplatky, PCT, fz.podilSplatky ? undefined : 'Obec v datech nemá úvěry (dluh v rozvaze jsou jiné závazky) – pravidelná splátka 0 %; při novém úvěru zadejte např. 5 %.');
+  b.inp(wsRZ, 'C36', fz.podilSplatky, PCT);
+  b.put(wsRZ, 'A33', 'Jiné dlouhodobé závazky (ne úvěry) – nesplácejí se');
+  b.inp(wsRZ, 'C33', fz.ostatniZavazky, KC, 'Obec v datech úvěry nečerpala ani nesplácela – dluh z rozvahy jsou jiné závazky (např. přijaté zálohy na transfery).');
   b.put(wsRZ, 'A38', 'Historie po třídách (Monitor, konsolidováno)', { font: fBold });
   b.header(wsRZ, 39, hist.map((y, i) => [col(4 + i), String(y)] as [string, string]), 'Třída', '');
   // historie tříd: D.. = roky hist (pozor: sloupec D zde = první rok historie)
@@ -821,7 +823,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     return !rr.zdroj || chybi.includes(id) ? 'zadáno uživatelem' : `výchozí rozpočet ${rr.rok}: ${popisZdroje(rr)}`;
   };
   b.dat(wsRZ, `${c0}${rr.dluhK}`, fz.dluhPocatek, KC, mc?.rucni ? `Dluh k 31. 12.: ${puvodRadku('dluh')}` : fz.dluhZdroj);
-  b.dat(wsRZ, `${c0}${rr.bu}`, fz.stavUctuPocatek, KC, mc?.rucni ? `Stav účtů k 31. 12.: ${puvodRadku('stav_bu')}` : 'Monitor – stav bankovních účtů k 31. 12.');
+  b.dat(wsRZ, `${c0}${rr.bu}`, fz.stavUctuPocatek, KC, mc?.rucni ? `Stav účtů k 31. 12.: ${puvodRadku('stav_bu')}` : fz.rozvahaRok != null && fz.rozvahaRok < r.rozpocet.posledniRok ? `Dopočteno z rozvahy k 31. 12. ${fz.rozvahaRok} a změny stavu účtů (8115)` : 'Monitor – stav bankovních účtů k 31. 12.');
   const zakladPlatyF = (y: number) => `SUMIFS(${P}!$${sl(y)}$${p0}:$${sl(y)}$${pl},${P}!$B$${p0}:$B$${pl},"T5",${P}!$${cPla}$${p0}:$${cPla}$${pl},"ANO")`;
   const zakladOstatniF = (y: number) => `SUMIFS(${P}!$${sl(y)}$${p0}:$${sl(y)}$${pl},${P}!$B$${p0}:$B$${pl},"T5",${P}!$${cPla}$${p0}:$${cPla}$${pl},"NE")`;
   for (const y of rokyV) {
@@ -854,10 +856,11 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     b.put(wsRZ, `${c}${rr.saldo}`, { f: `=${c}${rr.prijmy}-${c}${rr.vydaje}`, v: bl.saldo }, { font: fBold, fmt: KC });
     const dz = y === PR ? fz.dluhPocatek : fz.dluhKonec[y - 1];
     b.put(wsRZ, `${c}${rr.dluhZ}`, { f: `=${pc}${rr.dluhK}`, v: dz }, { fmt: KC });
-    const rule = `MIN(${c}${rr.dluhZ},MAX($C$34,$C$36*${c}${rr.dluhZ}))`;
+    const uv = `MAX(0,${c}${rr.dluhZ}-$C$33)`; // úvěrová část dluhu
+    const rule = `MIN(${uv},MAX($C$34,$C$36*${uv}))`;
     const withLetos = L && y === L.rok ? `MAX(${rule},N($C$35))` : rule;
     b.put(wsRZ, `${c}${rr.nove}`, { f: L && y === L.rok ? `=IF(${V}!${c}41="",N($C$37),${V}!${c}41)` : `=N(${V}!${c}41)`, v: fz.noveUvery[y] }, { fmt: KC });
-    b.put(wsRZ, `${c}${rr.splPrav}`, { f: `=MIN(${withLetos},${c}${rr.dluhZ}+${c}${rr.nove})`, v: fz.splatkyPravidlo[y] }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.splPrav}`, { f: `=MIN(${withLetos},${uv}+${c}${rr.nove})`, v: fz.splatkyPravidlo[y] }, { fmt: KC });
     b.put(wsRZ, `${c}${rr.spl}`, { f: `=IF(${V}!${c}40="",${c}${rr.splPrav},${V}!${c}40)`, v: fz.splatky[y] }, { fmt: KC });
     const auto = `-(${c}${rr.saldo}+${c}${rr.nove}-${c}${rr.spl})`;
     b.put(wsRZ, `${c}${rr.zap}`, { f: `=IF(${V}!${c}42="",IF(${pc}${rr.bu}="",${auto},MIN(${auto},MAX(${pc}${rr.bu},0))),${V}!${c}42)`, v: bl.zmenaStavuUctu }, { fmt: KC });

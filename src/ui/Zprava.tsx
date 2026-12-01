@@ -120,9 +120,9 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
 
         <h2>3. Dlouhodobé závazky</h2>
         <p>
-          Zůstatek úvěrů k 31. 12. {r.rozpocet.posledniRok} činil {kc(f.dluhPocatek)} Kč. Do konce roku {v.horizont} obec splatí {kc(r.bilance.reduce((s, b) => s + b.splatky, 0))} Kč
+          Zůstatek úvěrů k 31. 12. {r.rozpocet.posledniRok} činil {kc(Math.max(0, f.dluhPocatek - f.ostatniZavazky))} Kč{f.ostatniZavazky > 0.5 && ` (jiné dlouhodobé závazky ${kc(f.ostatniZavazky)} Kč se nesplácejí)`}. Do konce roku {v.horizont} obec splatí {kc(r.bilance.reduce((s, b) => s + b.splatky, 0))} Kč
           {r.bilance.some((b) => b.noveUvery) && ` a načerpá nové úvěry ${kc(r.bilance.reduce((s, b) => s + b.noveUvery, 0))} Kč`}; zůstatek k 31. 12. {v.horizont} bude {kc(posl.dluh)} Kč.
-          {f.poHorizontu.zbyva > 0.5 && ` Při stejném tempu splácení bude dluh splacen v roce ${f.poHorizontu.splacenoVRoce ?? '?'} (§ 3 odst. 2 zákona č. 250/2000 Sb.).`}
+          {f.poHorizontu.zbyva > 0.5 && ` Při splátce ${kc(f.poHorizontu.splatka)} Kč ročně budou úvěry splaceny v roce ${f.poHorizontu.splacenoVRoce} (§ 3 odst. 2 zákona č. 250/2000 Sb.).`}
           {posl.stavUctu != null && ` Prostředky na účtech k 31. 12. ${v.horizont}: ${kc(posl.stavUctu)} Kč.`}
         </p>
 

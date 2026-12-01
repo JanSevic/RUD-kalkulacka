@@ -262,9 +262,10 @@ export function Prehled(props: Props) {
           <Det label="podle pravidla" f={(s) => (s.hist ? null : -f.splatkyPravidlo[s.rok])} />
           <Vstup label="vlastní splátkový kalendář" mapa={v.splatkyPrepis} onChange={(m) => set('splatkyPrepis', m)} />
           <Text>
-            Pravidlo: vyšší z mediánu splátek {r.rozpocet.posledniRok - 2}–{r.rozpocet.posledniRok} ({kc(f.medianSplatek)} Kč) a 5 % dluhu na začátku roku.
+            Pravidlo: vyšší z mediánu splátek {r.rozpocet.posledniRok - 2}–{r.rozpocet.posledniRok} ({kc(f.medianSplatek)} Kč) a 5 % úvěrů na začátku roku.
+            {f.ostatniZavazky > 0.5 && ` Dluh z rozvahy (${kc(f.ostatniZavazky)} Kč) nejsou úvěry – nesplácí se.`}
             {f.letosSplaceno != null && r.rozpocet.letos && ` Letos splaceno do ${r.rozpocet.letos.mesic}. měsíce: ${kc(f.letosSplaceno)} Kč.`}
-            {f.poHorizontu.zbyva > 0.5 && ` Po roce ${v.horizont} zbývá ${kc(f.poHorizontu.zbyva)} Kč, při stejném pravidle splaceno v roce ${f.poHorizontu.splacenoVRoce ?? '?'} (§ 3 odst. 2 zákona 250/2000 Sb.).`}
+            {f.poHorizontu.zbyva > 0.5 && ` Po roce ${v.horizont} zbývá ${kc(f.poHorizontu.zbyva)} Kč úvěrů, při splátce ${kc(f.poHorizontu.splatka)} Kč ročně splaceno v roce ${f.poHorizontu.splacenoVRoce} (§ 3 odst. 2 zákona 250/2000 Sb.).`}
           </Text>
         </>
       );

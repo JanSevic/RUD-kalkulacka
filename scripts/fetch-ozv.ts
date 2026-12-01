@@ -51,10 +51,10 @@ async function textPrilohy(id: string): Promise<{ soubor: string; text: string |
   if (existsSync(cache)) return JSON.parse(readFileSync(cache, 'utf8'));
   const v = await textPrilohyStahnout(id);
   // Dočasná chyba serveru se neukládá – příště se text stáhne znovu (jinak by vyhláška vypadala jako sken).
-  if (!v.docasnaChyba) {
-    mkdirSync(TEXTY, { recursive: true });
-    writeFileSync(cache, JSON.stringify(v));
-  }
+  // Obec se pak započítá jako chyba a ponechá se její dosavadní soubor (nepřepíše se „nečitelnou“ vyhláškou).
+  if (v.docasnaChyba) throw new Error(`Sbírka: příloha ${id} dočasně nedostupná (server)`);
+  mkdirSync(TEXTY, { recursive: true });
+  writeFileSync(cache, JSON.stringify(v));
   return { soubor: v.soubor, text: v.text };
 }
 

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { vypocet } from '../src/core/vyhled';
+import { vypocetRozpoctu } from '../src/core/rozpocet';
 import { vychoziVstupy } from '../src/core/vstupy';
 import { zaokrouhlenyVykaz } from '../src/core/vykaz';
 import { drinov, drinovPlne, spolecna, spolecnaPlna } from './helpers';
-import { loadMc, loadObec } from '../scripts/build-data';
 import { keStavu } from '../src/core/stav';
 
 const o2025 = drinov.monitor.obdobi['2025-12'];
@@ -150,19 +150,39 @@ describe('výchozí vstupy', () => {
   });
 });
 
-describe('financování: dluh z rozvahy a splátky (kontrola A)', () => {
-  it('obec bez úvěrů v historii (jen jiné dlouhodobé závazky) nesplácí 5 % dluhu', () => {
-    const o = loadMc('500178'); // Praha 6
-    const r = vypocet(spolecnaPlna, o, vychoziVstupy(o));
-    expect(r.rozpocet.financovani.podilSplatky).toBe(0);
-    expect(r.bilance.every((b) => b.splatky === 0)).toBe(true);
+describe('financování: dluh z rozvahy a splátky (syntetická data)', () => {
+  // Čtyři celé roky; dluh 1 mil. Kč v rozvaze. Bez/s čerpáním a splátkami úvěrů, s chybějící rozvahou.
+  const obdobi = (f: Record<string, [number, number, number]>, u: Record<string, number> = { dluh: 1e6, stav_bu: 5e5 }) => ({ p: { '1111': [1e6, 0, 0] as [number, number, number] }, v: { '5169': [8e5, 0, 0] as [number, number, number] }, f, u });
+  const monitor = (o: Record<string, ReturnType<typeof obdobi>>) => ({ ico: 'x', nazev: 'x', zdroj: { nazev: 'test', url: '', datum: '' }, obdobi: o });
+  const v = { ...vychoziVstupy(drinov), horizont: 2030 };
+  const roky = ['2022-12', '2023-12', '2024-12', '2025-12'];
+
+  it('dluh bez úvěrů v historii (jiné závazky) se nesplácí; nový úvěr se splácí jen sám', () => {
+    const m = monitor(Object.fromEntries(roky.map((k) => [k, obdobi({})])));
+    const r = vypocetRozpoctu({ monitor: m, makro: spolecna.makro, vstupy: v });
+    expect(r.financovani.ostatniZavazky).toBe(1e6);
+    expect(Object.values(r.financovani.splatky).every((x) => x === 0)).toBe(true);
+    const r2 = vypocetRozpoctu({ monitor: m, makro: spolecna.makro, vstupy: { ...v, noveUvery: { 2028: 2e5 } } });
+    expect(r2.financovani.splatky[2027]).toBe(0);
+    expect(r2.financovani.splatky[2029]).toBeCloseTo(0.05 * 2e5, 6);
   });
-  it('chybí-li rozvaha posledního roku, dluh se dopočte z předchozí rozvahy a splátek', () => {
-    const o = loadObec('598160'); // Hnojník
-    const r = vypocet(spolecnaPlna, o, vychoziVstupy(o));
-    expect(r.rozpocet.financovani.dluhPocatek).toBeGreaterThan(0);
-    expect(r.rozpocet.financovani.rozvahaRok).toBeLessThan(r.rozpocet.posledniRok);
-    expect(r.bilance[0].splatky).toBeGreaterThan(0);
+
+  it('úvěry v historii: 5 % / medián; po horizontu splaceno (nejdéle 20 let)', () => {
+    const m = monitor(Object.fromEntries(roky.map((k) => [k, obdobi({ '8124': [-5e4, 0, 0] })])));
+    const r = vypocetRozpoctu({ monitor: m, makro: spolecna.makro, vstupy: v });
+    expect(r.financovani.ostatniZavazky).toBe(0);
+    expect(r.financovani.splatky[2026]).toBe(5e4);
+    expect(r.financovani.poHorizontu.splacenoVRoce).not.toBeNull();
+    expect(r.financovani.poHorizontu.splacenoVRoce! - 2030).toBeLessThanOrEqual(20);
+  });
+
+  it('chybí-li rozvaha posledního roku, dluh a stav účtů se dopočtou z předchozí a financování', () => {
+    const o = Object.fromEntries(roky.map((k) => [k, obdobi({ '8124': [-1e5, 0, 0], '8115': [5e4, 0, 0] })]));
+    o['2025-12'] = obdobi({ '8124': [-1e5, 0, 0], '8115': [5e4, 0, 0] }, {});
+    const r = vypocetRozpoctu({ monitor: monitor(o), makro: spolecna.makro, vstupy: v });
+    expect(r.financovani.rozvahaRok).toBe(2024);
+    expect(r.financovani.dluhPocatek).toBe(9e5);
+    expect(r.financovani.stavUctuPocatek).toBe(4.5e5);
   });
 });
 

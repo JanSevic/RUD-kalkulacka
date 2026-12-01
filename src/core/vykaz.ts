@@ -46,7 +46,7 @@ export const RADKY_VYKAZU: RadekVykazu[] = [
   { klic: 'financovani', nazev: 'Financování celkem', kod: 'třída 8', oddil: 'financovani', uroven: 0, soucet: true },
   { klic: 'rozdil', nazev: 'Rozdíl (příjmy − výdaje + financování)', oddil: 'rozdil', uroven: 0, soucet: true },
   { klic: 'stavUctu', nazev: 'Stav prostředků na účtech k 31. 12.', oddil: 'stav', uroven: 0 },
-  { klic: 'dluh', nazev: 'Dluh (úvěry) k 31. 12.', oddil: 'stav', uroven: 0 },
+  { klic: 'dluh', nazev: 'Dluh k 31. 12.', oddil: 'stav', uroven: 0 },
 ];
 
 export type HodnotyVykazu = Record<KlicRadku, number | null>;

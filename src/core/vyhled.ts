@@ -79,7 +79,9 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
   const domy = (y: number) => rud.roky.find((r) => r.rok === y)?.domyKumul ?? 0;
   // Daň z nového domu: výchozí rok DNV (poslední celý rok Monitoru) už obsahuje domy dokončené dřív – od února
   // do srpna je o rok novější než vyhláška MF, dům dokončený v roce vyhlášky − 1 by se jinak započítal dvakrát.
-  const domyDnv = (y: number) => domy(y) - (rozpocetPosledniRok(obec) > B - 1 ? input(v.domyDokoncene, B - 1) ?? 0 : 0);
+  const zakladDnv = rozpocetPosledniRok(obec);
+  const domyVZakladu = range(B - 1, zakladDnv - 1).reduce((a, t) => a + (input(v.domyDokoncene, t) ?? 0), 0);
+  const domyDnv = (y: number) => Math.max(0, domy(y) - domyVZakladu);
   const sdileneMesta = (y: number) => rud.roky.find((r) => r.rok === y)?.celkem ?? (mc && mc.mestoMonitor.obdobi[`${y}-12`] ? sdileneSkutecnost(mc.mestoMonitor.obdobi[`${y}-12`]) : 0);
   const pravidlo = mc ? pravidloMesta(mc.mesto) ?? null : null;
   const rokZakladuMc = (() => {
@@ -148,15 +150,27 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
   // Koeficienty zadané uživatelem se nekontrolují (upozornění se týká vyhlášek obce).
   const zadane = !!L0 && Object.values(v0.dnvKoef ?? {}).some((m) => m && (m[String(L0.rok)] != null || m[String(L0.rok - 1)] != null));
   const zmenaKoef = !!L0 && !zadane && (obec.dnv?.skupiny ?? []).some((s) => s.koef && (s.koef[L0.rok] ?? 1) !== (s.koef[L0.rok - 1] ?? 1));
-  if (dnv?.ytd && dnvLetos && dnv.vynosVychozi > 0 && zmenaKoef) {
+  if (dnv?.ytd && dnvLetos && dnv.vynosVychozi > 0 && !zadane) {
     const podleSkutecnosti = dnv.vynosVychozi * dnv.ytd.pomer;
     const rozdil = dnvLetos.celkem / podleSkutecnosti - 1;
-    if (Math.abs(rozdil) > 0.3 && Math.abs(dnvLetos.celkem - podleSkutecnosti) > 50000) {
+    // Beze změny koeficientů může být rozdíl i v termínech plátek – proto vyšší práh v Kč.
+    if (Math.abs(rozdil) > 0.3 && Math.abs(dnvLetos.celkem - podleSkutecnosti) > (zmenaKoef ? 50000 : 100000)) {
       upozorneni.push({
-        uroven: 'varovani',
-        text: `Daň z nemovitých věcí ${L0!.rok}: výpočet podle koeficientů (${Math.round(dnvLetos.celkem).toLocaleString('cs-CZ')} Kč) se o ${Math.round(Math.abs(rozdil) * 100)} % liší od letošní skutečnosti (leden–${dnv.ytd.mesic}. měsíc ${dnv.ytd.pomer >= 1 ? '+' : ''}${Math.round((dnv.ytd.pomer - 1) * 100)} % proti loňsku). Zkontrolujte koeficienty z vyhlášek obce (rozbalte Daň z nemovitých věcí).`,
+        uroven: zmenaKoef ? 'varovani' : 'info',
+        text: `Daň z nemovitých věcí ${L0!.rok}: výpočet podle koeficientů (${Math.round(dnvLetos.celkem).toLocaleString('cs-CZ')} Kč) se o ${Math.round(Math.abs(rozdil) * 100)} % liší od letošní skutečnosti (leden–${dnv.ytd.mesic}. měsíc ${dnv.ytd.pomer >= 1 ? '+' : ''}${Math.round((dnv.ytd.pomer - 1) * 100)} % proti loňsku). Zkontrolujte koeficienty (rozbalte Daň z nemovitých věcí)${zmenaKoef ? '' : '; rozdíl může být i v termínech plateb'}.`,
       });
     }
+  }
+  // Výrazně vyšší běžný výdaj, než bývá (např. jednorázová oprava): ve výhledu se drží i v dalších letech.
+  const T5 = rozpocet.polozky.filter((p) => p.trida === '5');
+  const zaklad5 = T5.reduce((a, p) => a + p.zaklad, 0);
+  const skoky = T5.filter((p) => !p.jednorazova && p.medianPredchozich >= 0 && p.zaklad > 3 * p.medianPredchozich && p.zaklad - p.medianPredchozich > 0.1 * zaklad5);
+  if (skoky.length) {
+    const nazev = (k: string) => sp.polozky?.polozky[k]?.nazev ?? k;
+    upozorneni.push({
+      uroven: 'info',
+      text: `Běžné výdaje: ${skoky.map((p) => `${p.kod} ${nazev(p.kod)} ${Math.round(p.zaklad).toLocaleString('cs-CZ')} Kč (obvykle ${Math.round(p.medianPredchozich).toLocaleString('cs-CZ')} Kč)`).join('; ')} – ve výhledu se drží i v dalších letech. Je-li výdaj jednorázový, označte ho v rozbalených běžných výdajích.`,
+    });
   }
   if (obec.dnv?.varovani?.length) {
     upozorneni.push({
@@ -323,6 +337,9 @@ export function skutecnostRoku(obec: ObecData, rozpocet: RozpocetVysledek, y: nu
     rok: y, sdilene: h.sdilene, dnv: h['1511'], ostatniDanove: h['1o'], trida1: h['1'] ?? 0, trida2: h['2'] ?? 0, trida3: h['3'] ?? 0,
     trida4: h['4'] ?? 0, prijmy, bezne: h['5'] ?? 0, kapitalove: h['6'] ?? 0, vydaje, saldo: prijmy - vydaje, noveUvery, splatky,
     zmenaStavuUctu: financovani - noveUvery + splatky, zmenaStavuUctuPrepsana: false, financovani, rozdil: prijmy - vydaje + financovani,
-    stavUctu: o?.u?.stav_bu ?? null, dluh: o?.u?.dluh ?? 0,
+    // Chybí-li rozvaha posledního roku, platí dopočet z předchozí rozvahy a financování (jako výchozí bod výhledu).
+    ...(y === rozpocet.posledniRok && rozpocet.financovani.rozvahaRok != null && rozpocet.financovani.rozvahaRok < y
+      ? { stavUctu: rozpocet.financovani.stavUctuPocatek, dluh: rozpocet.financovani.dluhPocatek }
+      : { stavUctu: o?.u?.stav_bu ?? null, dluh: o?.u?.dluh ?? 0 }),
   };
 }

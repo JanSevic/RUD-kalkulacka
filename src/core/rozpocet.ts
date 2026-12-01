@@ -69,7 +69,10 @@ export interface RozpocetVysledek {
     letosNacerpano: number | null;
     noveUvery: RadekRoky;
     dluhKonec: RadekRoky;
-    poHorizontu: { zbyva: number; splacenoVRoce: number | null; splatkyCelkem: number };
+    /** Úvěry po horizontu: zbývá, rok splacení a roční splátka (stejná každý rok). */
+    poHorizontu: { zbyva: number; splacenoVRoce: number | null; splatkyCelkem: number; splatka: number };
+    /** Jiné dlouhodobé závazky z rozvahy (ne úvěry) – ve výhledu se nesplácejí. */
+    ostatniZavazky: number;
     stavUctuPocatek: number | null;
   };
 }
@@ -258,7 +261,7 @@ export function vypocetRozpoctu(args: {
   // Letos očekávaná skutečnost třídy 6 + zadané akce; dál jen zadané investiční akce.
   for (const y of roky) kapitalove[y] = input(v.kapitalove, y) ?? (letos && y === letos.rok ? soucet((p) => p.trida === '6', y) : 0) + soucetRoku(v.akce, y);
 
-  // Financování: pravidelná splátka = max(medián splátek dlouhodobých úvěrů za poslední 3 roky, 5 % dluhu).
+  // Financování: pravidelná splátka = max(medián splátek dlouhodobých úvěrů za poslední 3 roky, 5 % úvěrů).
   const posledni3 = full.filter((y) => y > posledniRok - 3);
   const splatkyRok = (y: number) => -sum(SPLATKY_DLOUHODOBE.map((c) => val(O(y), 'f', c)));
   const medianSplatek = median(posledni3.map(splatkyRok));
@@ -274,11 +277,13 @@ export function vypocetRozpoctu(args: {
     }
   }
   const dluhPocatek = uk.dluh ?? 0;
-  // Pravidelné splátky jen u obce, která v datech úvěry čerpala nebo splácela (ukazatel „dluh“ zahrnuje i jiné
-  // dlouhodobé závazky, např. přijaté zálohy na transfery – ty se nesplácejí); jinak jen nové úvěry výhledu.
+  // Ukazatel „dluh“ z rozvahy zahrnuje i jiné dlouhodobé závazky (např. přijaté zálohy na transfery), které se
+  // nesplácejí. Za úvěry se bere, jen když obec v datech úvěry čerpala nebo splácela (nebo jde o úvěry zadané
+  // městskou částí); jinak zůstává jako stálý závazek a splácejí se jen nové úvěry výhledu.
   const maUvery = [...full.map(O), cur].some((o) => o && [...CERPANI, ...SPLATKY_VSE].some((c) => val(o, 'f', c) !== 0))
-    || Object.values(v.noveUvery ?? {}).some((x) => (x ?? 0) > 0);
-  const podilSplatky = maUvery ? 0.05 : 0;
+    || O(rokRozvahy ?? posledniRok)?.u?._dluhUvery === 1;
+  const ostatniZavazky = maUvery ? 0 : dluhPocatek;
+  const podilSplatky = 0.05;
   const letosSplaceno = cur ? -sum(SPLATKY_DLOUHODOBE.map((c) => val(cur, 'f', c))) : null;
   // Letos už načerpané úvěry a dluhopisy (leden–M) – bez nich by výdaje letoška kryté úvěrem vypadaly jako schodek.
   // Krátkodobé (překlenovací) jen v rozsahu, v jakém ještě nejsou splacené.
@@ -291,22 +296,26 @@ export function vypocetRozpoctu(args: {
   const dluhKonec: RadekRoky = {};
   const stavUctuPocatek = uk.stav_bu ?? null;
   let dluh = dluhPocatek;
-  const pravidlo = (d: number) => Math.min(d, Math.max(medianSplatek, podilSplatky * d));
+  /** Úvěrová část dluhu (bez jiných dlouhodobých závazků). */
+  const uvery = (d: number) => Math.max(0, d - ostatniZavazky);
+  const pravidlo = (d: number) => Math.min(uvery(d), Math.max(medianSplatek, podilSplatky * uvery(d)));
   for (const y of roky) {
     noveUvery[y] = input(v.noveUvery, y) ?? (letos && y === letos.rok ? letosNacerpano ?? 0 : 0);
     let s = pravidlo(dluh);
     if (letos && y === letos.rok && letosSplaceno != null) s = Math.max(s, letosSplaceno);
-    splatkyPravidlo[y] = Math.min(s, dluh + noveUvery[y]);
+    splatkyPravidlo[y] = Math.min(s, uvery(dluh) + noveUvery[y]);
     splatky[y] = input(v.splatkyPrepis, y) ?? splatkyPravidlo[y];
     dluh = Math.max(0, dluh + noveUvery[y] - splatky[y]);
     dluhKonec[y] = dluh;
   }
-  // § 3 odst. 2 zákona 250/2000: dopady dlouhodobých závazků po celou dobu trvání.
-  let zbyva = dluh;
+  // § 3 odst. 2 zákona 250/2000: dopady dlouhodobých závazků po celou dobu trvání. Po horizontu stejná splátka
+  // každý rok – vyšší z mediánu splátek a 5 % úvěrů na konci výhledu (nejdéle 20 let).
+  let zbyva = uvery(dluh);
   let splatkyCelkem = 0;
+  const splatkaPoHorizontu = Math.max(medianSplatek, podilSplatky * zbyva);
   let splacenoVRoce: number | null = zbyva <= 0.5 ? v.horizont : null;
   for (let y = v.horizont + 1; zbyva > 0.5 && y < v.horizont + 100; y++) {
-    const s = pravidlo(zbyva);
+    const s = Math.min(zbyva, splatkaPoHorizontu);
     zbyva -= s;
     splatkyCelkem += s;
     if (zbyva <= 0.5) splacenoVRoce = y;
@@ -341,7 +350,8 @@ export function vypocetRozpoctu(args: {
       letosNacerpano,
       noveUvery,
       dluhKonec,
-      poHorizontu: { zbyva: dluh, splacenoVRoce, splatkyCelkem },
+      poHorizontu: { zbyva: uvery(dluh), splacenoVRoce, splatkyCelkem, splatka: splatkaPoHorizontu },
+      ostatniZavazky,
       stavUctuPocatek,
     },
   };

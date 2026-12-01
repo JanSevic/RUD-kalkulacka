@@ -250,6 +250,8 @@ export function obecSRucnimRozpoctem(obec: ObecData, rr: RucniRozpocet): ObecDat
     if (r.cast === 'u') o.u[r.kod] = x;
     else if (r.cast === 'f') o.f[r.kod] = [-Math.abs(x), 0, 0];
     else o[r.cast][r.kod] = [x, 0, 0];
+    // Zadaný dluh části jsou úvěry a půjčky (splácejí se podle pravidla).
+    if (r.kod === 'dluh' && x > 0) o.u._dluhUvery = 1;
   }
   // Skutečnost roku je vyrovnaná: rozdíl příjmů, výdajů a úvěrů jde na změnu stavu účtů (8115).
   const soucet = (x: Record<string, MonitorHodnota>) => Object.values(x).reduce((a, q) => a + q[0], 0);

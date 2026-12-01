@@ -3,7 +3,8 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 /** Index obcí: [kód, název, okres]. */
 export type IndexObci = [string, string, string][];
 
-const bezDiakritiky = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+// Spojovník = mezera („brno stred“ najde Brno-Střed).
+const bezDiakritiky = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s*-\s*/g, ' ');
 
 /**
  * Hledání obce podle názvu (bez ohledu na diakritiku). Stejně pojmenované obce rozliší okres

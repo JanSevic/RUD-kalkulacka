@@ -140,7 +140,7 @@ export function Pruvodce(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; s
           {krok === 3 && (
             <>
               <h3>Plánujete nový úvěr?</h3>
-              <p class="muted" style="margin:0">Dluh k 31. 12. {r.rozpocet.posledniRok}: {kc(r.rozpocet.financovani.dluhPocatek)} Kč. Stávající úvěry se splácejí podle pravidla (vyšší z mediánu splátek a 5 % dluhu); vlastní splátkový kalendář lze zadat v Přehledu.</p>
+              <p class="muted" style="margin:0">Dluh k 31. 12. {r.rozpocet.posledniRok}: {kc(r.rozpocet.financovani.dluhPocatek)} Kč. Stávající úvěry se splácejí podle pravidla (vyšší z mediánu splátek a 5 % úvěrů){r.rozpocet.financovani.ostatniZavazky > 0.5 ? ', jiné dlouhodobé závazky se nesplácejí' : ''}; vlastní splátkový kalendář lze zadat v Přehledu.</p>
               <RokyVstup label="Čerpání nového úvěru" roky={range(P, H)} mapa={v.noveUvery} onChange={(m) => set('noveUvery', m)} placeholder="0" />
               {(r.rozpocet.financovani.letosNacerpano ?? 0) > 0 && r.rozpocet.letos && (
                 <p class="pozn">V roce {r.rozpocet.letos.rok} obec už načerpala {kc(r.rozpocet.financovani.letosNacerpano)} Kč (Monitor, leden–{r.rozpocet.letos.mesic}. měsíc) – s tím se počítá. Zadáte-li částku, je to čerpání za celý rok.</p>

@@ -17,7 +17,7 @@ const VYPOCET: Record<string, string> = {
   '8115':
     'Ve výkazu vyrovnává rozpočet: přebytek se uloží na účet (záporné číslo), schodek se kryje z prostředků na účtech (kladné číslo), nejvýš do jejich výše.',
   '8123': 'Kalkulačka nové úvěry neodhaduje – čerpání zadejte sami.',
-  '8124': 'Záporné číslo. Ve výhledu vyšší z mediánu splátek za poslední 3 roky a 5 % dluhu na začátku roku.',
+  '8124': 'Záporné číslo. Ve výhledu vyšší z mediánu splátek za poslední 3 roky a 5 % úvěrů na začátku roku.',
   '2': 'Ve výhledu hodnota posledního roku (u vybraných položek medián).',
   '3': 'Ve výhledu hodnota posledního roku, u mimořádných prodejů majetku medián.',
   '4': 'Ve výhledu hodnota posledního roku, u mimořádných dotací medián, plus zadané dotace.',
