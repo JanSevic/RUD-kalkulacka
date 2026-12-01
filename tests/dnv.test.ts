@@ -66,12 +66,25 @@ describe('DNV – detailní výpočet', () => {
 });
 
 describe('parametry nového domu', () => {
-  it('vymazané pole (undefined/null) znamená výchozí hodnotu, ne NaN', async () => {
+  it('vymazané pole (null) znamená 0, nečíselná hodnota se ignoruje – nikdy NaN', async () => {
     const { vypocet } = await import('../src/core/vyhled');
-    const { vychoziVstupy } = await import('../src/core/vstupy');
+    const { vychoziVstupy } = await import('./../src/core/vstupy');
     const { spolecna, drinov } = await import('./helpers');
-    const zaklad = vypocet(spolecna, drinov, vychoziVstupy(drinov));
-    const r = vypocet(spolecna, drinov, { ...vychoziVstupy(drinov), dnvDum: { zastavenaPlocha: undefined, koefVelikosti: null as unknown as number } });
-    expect(r.dnv!.roky.map((x) => x.celkem)).toEqual(zaklad.dnv!.roky.map((x) => x.celkem));
+    const v0 = { ...vychoziVstupy(drinov), domyDokoncene: { 2026: 5 } };
+    const zaklad = vypocet(spolecna, drinov, v0);
+    // Nečíselná hodnota (undefined) = výchozí.
+    const r1 = vypocet(spolecna, drinov, { ...v0, dnvDum: { zastavenaPlocha: undefined } });
+    expect(r1.dnv!.roky.map((x) => x.celkem)).toEqual(zaklad.dnv!.roky.map((x) => x.celkem));
+    // Vymazaná plocha (null) = 0 m²: daň ze stavby nového domu je 0, zahrada zůstává.
+    const r2 = vypocet(spolecna, drinov, { ...v0, dnvDum: { zastavenaPlocha: null as unknown as number } });
+    for (const x of r2.dnv!.roky) {
+      expect(x.danDomuStavba).toBe(0);
+      expect(Number.isFinite(x.celkem)).toBe(true);
+    }
+    expect(r2.dnv!.roky.at(-1)!.danDomuZahrada).toBe(zaklad.dnv!.roky.at(-1)!.danDomuZahrada);
+    // Vymazaný koeficient velikosti = 0 se chová stejně jako zadaná nula.
+    const r3 = vypocet(spolecna, drinov, { ...v0, dnvDum: { koefVelikosti: null as unknown as number } });
+    const r4 = vypocet(spolecna, drinov, { ...v0, dnvDum: { koefVelikosti: 0 } });
+    expect(r3.dnv!.roky.map((x) => x.celkem)).toEqual(r4.dnv!.roky.map((x) => x.celkem));
   });
 });

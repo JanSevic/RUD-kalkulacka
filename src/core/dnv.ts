@@ -118,14 +118,21 @@ export function kvDomuPomer(dnv: DnvObec, v: Pick<Vstupy, 'dnvDum'>, y: number):
   const dum = parametryDomu(dnv, v);
   const k = velikostVRoce(dnv, dum.skupinaStavby, y);
   // Zadaná hodnota odlišná od výchozí platí beze změny po letech (stejně jako v Excelu: IF(D=výchozí; …)).
-  const zadana = v.dnvDum?.koefVelikosti;
+  const zadana = v.dnvDum?.koefVelikosti === null ? 0 : v.dnvDum?.koefVelikosti;
   const vlastni = zadana != null && Number.isFinite(zadana) && Math.abs(zadana - dnv.dum.koefVelikosti) > 1e-12;
   return k == null || vlastni || !dum.koefVelikosti ? 1 : k / dum.koefVelikosti;
 }
 
-/** Parametry nového domu: výchozí hodnoty obce, přepsané zadanými (prázdné pole = výchozí hodnota). */
+/**
+ * Parametry nového domu: výchozí hodnoty obce, přepsané zadanými. Vymazané pole (null) = 0 – lidé starou
+ * hodnotu často jen smažou a nulu nepíšou. Nečíselné hodnoty (undefined, NaN) se ignorují.
+ */
 export function parametryDomu(dnv: DnvObec, v: Pick<Vstupy, 'dnvDum'>): DnvObec['dum'] {
-  const zadane = Object.fromEntries(Object.entries(v.dnvDum ?? {}).filter(([, x]) => x != null && (typeof x !== 'number' || Number.isFinite(x))));
+  const zadane = Object.fromEntries(
+    Object.entries(v.dnvDum ?? {})
+      .map(([k, x]) => [k, x === null ? 0 : x] as const)
+      .filter(([, x]) => x !== undefined && (typeof x !== 'number' || Number.isFinite(x))),
+  );
   return { ...dnv.dum, ...zadane };
 }
 

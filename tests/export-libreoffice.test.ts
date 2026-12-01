@@ -173,11 +173,14 @@ describe.skipIf(!soffice)('export do Excelu – přepočet v LibreOffice = výpo
       ['straz', '561207', null, { 2025: 20 }],
       ['kamyk', '540439', null, { 2025: 20 }],
       ['radoun_2025_09', '509108', '2025-09', { 2025: 10 }],
+      ['straz_vymazano', '561207', null, { 2025: 20 }],
     ];
     for (const [nazev, kod, stav, domy] of pripady) {
       if (!ciselnik().get(kod) || !monitorSoubor(ciselnik().get(kod)!.ico)) continue;
       const d = stav ? keStavu(spolecnaPlna, loadObec(kod), stavZKlice(stav)!) : { sp: spolecnaPlna, obec: loadObec(kod) };
-      const v = { ...vychoziVstupy(d.obec), domyDokoncene: domy } as Vstupy;
+      // Vymazaná pole parametrů domu (null) = 0.
+      const dnvDum = nazev.endsWith('vymazano') ? ({ zastavenaPlocha: null, koefVelikosti: null } as unknown as Vstupy['dnvDum']) : {};
+      const v = { ...vychoziVstupy(d.obec), domyDokoncene: domy, dnvDum } as Vstupy;
       const r = vypocet(d.sp, d.obec, v);
       const { buffer, ocekavane } = await vytvorExcel(d.sp, d.obec, v, r, { cacheHodnoty: false });
       const wb = await prepocti(`kv_${nazev}`, buffer);

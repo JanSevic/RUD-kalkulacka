@@ -478,7 +478,7 @@ function DnvDetail(props: Props & { Det: any; Text: any }) {
           <div style="display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px">
             {([['zastavenaPlocha', 'Zastavěná plocha m²', undefined], ['dalsichPodlazi', 'Další podlaží', undefined], ['koefVelikosti', 'Koef. velikosti obce', 1], ['zahrada', 'Zahrada m²', undefined], ['cenaPudy', 'Cena půdy Kč/m²', 2]] as const).map(([k, l, dec]) => (
               <label key={k} class="small" style="display:flex;flex-direction:column;gap:2px">{l}
-                <NumIn label={l} decimals={dec} value={(dum as any)[k]} onChange={(x) => { const n: Record<string, unknown> = { ...v.dnvDum }; if (x == null) delete n[k]; else n[k] = x; set('dnvDum', n as Vstupy['dnvDum']); }} />
+                <NumIn label={l} decimals={dec} value={(dum as any)[k]} onChange={(x) => set('dnvDum', { ...v.dnvDum, [k]: x ?? 0 })} />
               </label>
             ))}
           </div>
