@@ -1,4 +1,4 @@
-import { popisZdroje } from '../core/mc';
+import { druhCasti, dluhNezadan, mestaGen, mestoNom, popisZdroje } from '../core/mc';
 import { useState } from 'preact/hooks';
 import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
 import type { Vysledek } from '../core/vyhled';
@@ -21,6 +21,11 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
   const domy = domyVHorizontu.map(([y, x]) => `${x} v roce ${y}`);
   const domyCelkem = domyVHorizontu.reduce<number>((s, [, x]) => s + (x ?? 0), 0);
   const bt = r.rud.backtest.roky;
+  // 1 rodinný dům, 2–4 rodinné domy, 5 a více rodinných domů
+  const domuText = (n: number) => (n === 1 ? 'rodinný dům' : n >= 2 && n <= 4 ? 'rodinné domy' : 'rodinných domů');
+  const kdo = obec.mc ? druhCasti(obec.mc.mesto) : 'obec';
+  const oznaceniB = r.rozpocet.letos ? `očekávané skutečnosti ${B}` : `odhadu ${B}`;
+  const vyhlaskyDnv = obec.mc ? `vyhlášek ${mestaGen(obec.mc.mesto, obec.mc.mestoNazev)}` : 'vyhlášek obce';
   const f = r.rozpocet.financovani;
   const posl = r.bilance[r.bilance.length - 1];
 
@@ -60,38 +65,42 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
       </div>
 
       <article class="dokument">
-        <div class="small muted" style="text-transform:uppercase;letter-spacing:.06em">{obec.mc ? `Městská část ${obec.nazev} · statutární město ${obec.mc.mestoNazev}` : `Obec ${obec.nazev} · okres ${obec.okres}`}</div>
-        <h1>Střednědobý výhled rozpočtu na roky {B + 2}–{v.horizont}</h1>
-        <p class="muted">včetně rozpočtu na rok {B + 1}{odRoku <= B ? ` a očekávané skutečnosti ${B}` : ''}</p>
+        <div class="small muted" style="text-transform:uppercase;letter-spacing:.06em">{obec.mc ? `${kdo} ${obec.nazev} · ${mestoNom(obec.mc.mesto, obec.mc.mestoNazev)}` : `Obec ${obec.nazev} · okres ${obec.okres}`}</div>
+        <h1>Střednědobý výhled rozpočtu na {v.horizont > B + 2 ? `roky ${B + 2}–${v.horizont}` : `rok ${v.horizont}`}</h1>
+        <p class="muted">včetně rozpočtu na rok {B + 1}{odRoku <= B ? ` a ${oznaceniB}` : ''}</p>
 
         <h2>1. Výchozí předpoklady</h2>
         <p class="veta">
           {!obec.mc && (
             <>
-              Mateřskou školu obce navštěvuje{' '}
-              <NumIn label="Děti v MŠ" value={v.detiMS} onChange={(x) => set('detiMS', x ?? 0)} /> dětí a základní školu{' '}
+              Mateřské školy obce navštěvuje{' '}
+              <NumIn label="Děti v MŠ" value={v.detiMS} onChange={(x) => set('detiMS', x ?? 0)} /> dětí a základní školy{' '}
               <NumIn label="Žáci ZŠ" value={v.zaciZS} onChange={(x) => set('zaciZS', x ?? 0)} /> žáků.{' '}
             </>
           )}
           {domyCelkem > 0
-            ? <>Dokončí se {domyCelkem} rodinných domů ({domy.join(', ')}), v každém bydlí v průměru <NumIn label="Obyvatel na dům" decimals={1} value={v.obyvatelNaDum} onChange={(x) => set('obyvatelNaDum', x ?? 0)} /> obyvatele.{' '}</>
+            ? <>Dokončí se {domyCelkem} {domuText(domyCelkem)} ({domy.join(', ')}), v každém bydlí v průměru <NumIn label="Obyvatel na dům" decimals={1} value={v.obyvatelNaDum} onChange={(x) => set('obyvatelNaDum', x ?? 0)} /> obyvatele.{' '}</>
             : 'Nepočítá se s novými rodinnými domy. '}
           {v.akce.length ? `Plánované investice: ${v.akce.map((a) => `${a.nazev || 'akce'} (${a.rok}, ${kc(a.castka)} Kč)`).join('; ')}.` : 'Investiční akce zatím nejsou zadané.'}{' '}
           {v.dotace.length ? `Očekávané dotace: ${v.dotace.map((a) => `${a.nazev || 'dotace'} (${a.rok}, ${kc(a.castka)} Kč)`).join('; ')}.` : ''}
         </p>
         <p class="muted" style="margin-top:8px;font-size:14px">
           {obec.mc
-            ? `Městská část sdílené daně nedostává přímo (dostává je město, zákon č. 243/2000 Sb., § 4). Převody od města ${obec.mc.mestoNazev} (položka 4137) se odvozují od sdílených daní města${r.pravidloMesta?.prevody.zpozdeni ? ` roku t − ${r.pravidloMesta.prevody.zpozdeni}` : ''} podle predikce Ministerstva financí (${datum(sp.predikce.zdroj[0].datum)}) a vyhlášky MF č. ${obec.vychoziVyhlaska.cislo} Sb.${r.pravidloMesta ? ` ${r.pravidloMesta.prevody.popis}` : ''}${r.prevodyMesta?.some((x) => x.prepsano) ? ` Převody v letech ${r.prevodyMesta.filter((x) => x.prepsano).map((x) => x.rok).join(', ')} jsou zadané ručně.` : ''}`
+            ? `Sdílené daně dostává město (zákon č. 243/2000 Sb., § 4). Převody od ${mestaGen(obec.mc.mesto, obec.mc.mestoNazev)} (položka 4137) se odvozují od sdílených daní města podle predikce Ministerstva financí (${datum(sp.predikce.zdroj[0].datum)}) a vyhlášky MF č. ${obec.vychoziVyhlaska.cislo} Sb.${r.pravidloMesta ? ` ${r.pravidloMesta.prevody.popis}` : ''}${r.prevodyMesta?.some((x) => x.prepsano) ? ` Převody v letech ${r.prevodyMesta.filter((x) => x.prepsano).map((x) => x.rok).join(', ')} jsou zadané ručně.` : ''}`
             : <>Sdílené daně vycházejí z predikce Ministerstva financí ({datum(sp.predikce.zdroj[0].datum)}) a z procenta obce podle vyhlášky MF č. {obec.vychoziVyhlaska.cislo} Sb.
               {bt.length > 0 && ` Model se za roky ${bt[0].rok}–${bt[bt.length - 1].rok} od skutečnosti liší nejvýš o ${num(Math.max(...bt.map((x) => Math.abs(1 - x.pomer))) * 100, 1)} %.`}</>}
           {' '}Ostatní příjmy a výdaje vycházejí {r.rozpocet.letos ? `z očekávané skutečnosti ${r.rozpocet.letos.rok} (${odLedna(r.rozpocet.letos.mesic)} podle Monitoru a obvyklý zbytek roku)` : `ze skutečnosti ${r.rozpocet.posledniRok}`}, u mimořádných položek z mediánu předchozích let; běžné výdaje dál rostou s inflací a mzdami podle predikce MF.
-          {r.dnv && (obec.mc ? ` Daň z nemovitých věcí odpovídá koeficientům podle registru Finanční správy a vyhlášek města ${obec.mc.mestoNazev}.` : ' Daň z nemovitých věcí odpovídá platným vyhláškám obce o koeficientech.')}
+          {r.dnv && (obec.dnv?.bezVyhlasek
+            ? ` Daň z nemovitých věcí: ${vyhlaskyDnv} o koeficientech nejsou načtené – ${obec.dnv.koefFs ? 'koeficienty podle registru Finanční správy' : 'počítá se s místním koeficientem 1,0'}.`
+            : obec.dnv?.varovani?.length
+              ? ` Daň z nemovitých věcí: koeficienty podle ${vyhlaskyDnv}; ${obec.dnv.varovani.length > 1 ? 'vyhlášky' : 'vyhlášku'} ${obec.dnv.varovani.map((x) => x.vyhlaska).join(', ')} je třeba ověřit.`
+              : ` Daň z nemovitých věcí odpovídá platným ${obec.mc ? `vyhláškám ${mestaGen(obec.mc.mesto, obec.mc.mestoNazev)}` : 'vyhláškám obce'} o koeficientech.`)}
         </p>
 
         <h2>2. Rekapitulace ({J.zkratka})</h2>
         <div class="scroll">
           <table class="vykaz">
-            <thead><tr><th>Ukazatel</th>{roky.map((b) => <th key={b.rok}>{b.rok === B ? `${b.rok} oček.` : b.rok === B + 1 ? `${b.rok} rozpočet` : b.rok}</th>)}</tr></thead>
+            <thead><tr><th>Ukazatel</th>{roky.map((b) => <th key={b.rok}>{b.rok === B ? `${b.rok} ${r.rozpocet.letos ? 'oček.' : 'odhad'}` : b.rok === B + 1 ? `${b.rok} rozpočet` : b.rok}</th>)}</tr></thead>
             <tbody>
               {RADKY_VYKAZU.map((rd) => {
                 const head = rd.oddil !== oddil && oddily[rd.oddil];
@@ -104,7 +113,7 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
                     <tr class={cls} key={rd.klic}>
                       <td>{rd.nazev}</td>
                       {roky.map((b) => {
-                        const x = zaokrouhlenyVykaz(b, jednotka)[rd.klic];
+                        const x = rd.klic === 'dluh' && dluhNezadan(obec) ? null : zaokrouhlenyVykaz(b, jednotka)[rd.klic];
                         if (EDITOVATELNE[rd.klic]) {
                           return <td key={b.rok} class="n"><NumIn label={`${rd.nazev} ${b.rok}`} value={x} zmeneno={prepsano(rd.klic, b.rok)} onChange={(y) => ulozPrepis(rd.klic, b.rok, y)} /></td>;
                         }
@@ -121,9 +130,13 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
 
         <h2>3. Dlouhodobé závazky</h2>
         <p>
-          Zůstatek úvěrů k 31. 12. {r.rozpocet.posledniRok} činil {kc(Math.max(0, f.dluhPocatek - f.ostatniZavazky))} Kč{f.ostatniZavazky > 0.5 && ` (jiné dlouhodobé závazky ${kc(f.ostatniZavazky)} Kč se nesplácejí)`}. Do konce roku {v.horizont} obec splatí {kc(r.bilance.reduce((s, b) => s + b.splatky, 0))} Kč
-          {r.bilance.some((b) => b.noveUvery) && ` a načerpá nové úvěry ${kc(r.bilance.reduce((s, b) => s + b.noveUvery, 0))} Kč`}; zůstatek k 31. 12. {v.horizont} bude {kc(Math.max(0, posl.dluh - f.ostatniZavazky))} Kč.
-          {f.poHorizontu.zbyva > 0.5 && ` Při splátce ${kc(f.poHorizontu.splatka)} Kč ročně budou úvěry splaceny v roce ${f.poHorizontu.splacenoVRoce} (§ 3 odst. 2 zákona č. 250/2000 Sb.).`}
+          {dluhNezadan(obec) && !r.bilance.some((b) => b.noveUvery || b.splatky)
+            ? 'Úvěry výchozí rozpočet neuvádí.'
+            : f.dluhPocatek - f.ostatniZavazky < 0.5 && !r.bilance.some((b) => b.noveUvery || b.splatky)
+              ? `${kdo[0].toUpperCase()}${kdo.slice(1)} nemá úvěry${f.ostatniZavazky > 0.5 ? ` (jiné dlouhodobé závazky ${kc(f.ostatniZavazky)} Kč se nesplácejí)` : ''}.`
+              : <>Zůstatek úvěrů k 31. 12. {r.rozpocet.posledniRok} činil {kc(Math.max(0, f.dluhPocatek - f.ostatniZavazky))} Kč{f.ostatniZavazky > 0.5 && ` (jiné dlouhodobé závazky ${kc(f.ostatniZavazky)} Kč se nesplácejí)`}. Do konce roku {v.horizont} {kdo} splatí {kc(r.bilance.reduce((s, b) => s + b.splatky, 0))} Kč
+              {r.bilance.some((b) => b.noveUvery) && ` a načerpá nové úvěry ${kc(r.bilance.reduce((s, b) => s + b.noveUvery, 0))} Kč`}; zůstatek k 31. 12. {v.horizont} bude {kc(Math.max(0, posl.dluh - f.ostatniZavazky))} Kč.
+              {f.poHorizontu.zbyva > 0.5 && ` Při splátce ${kc(f.poHorizontu.splatka)} Kč ročně budou úvěry splaceny v roce ${f.poHorizontu.splacenoVRoce} (§ 3 odst. 2 zákona č. 250/2000 Sb.).`}</>}
           {posl.stavUctu != null && ` Prostředky na účtech k 31. 12. ${v.horizont}: ${kc(posl.stavUctu)} Kč.`}
         </p>
 

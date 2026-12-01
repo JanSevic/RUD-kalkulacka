@@ -1,4 +1,4 @@
-import { popisZdroje } from '../core/mc';
+import { druhCasti, popisZdroje } from '../core/mc';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { dostupneStavy, keStavu, klicStavu, nejnovejsiStav, stavZKlice, type StavDat } from '../core/stav';
 import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
@@ -81,7 +81,7 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
         <span class="brand">Kalkulačka RUD</span>
         <div class="obec-vyber">
           <button type="button" class="obec" aria-expanded={hledat} onClick={() => setHledat(!hledat)} title="Změnit obec">
-            {obec.nazev} <span class="muted small">{obec.mc ? `městská část · ${obec.mc.mestoNazev}` : `okres ${obec.okres}`}{dvojice.has(obec.kod) && ` · kód ${obec.kod}`}</span> <span aria-hidden="true" class="sipka-dolu">▾</span>
+            {obec.nazev} <span class="muted small">{obec.mc ? `${druhCasti(obec.mc.mesto)} · ${obec.mc.mesto === '554782' ? 'hl. m. Praha' : obec.mc.mestoNazev}` : `okres ${obec.okres}`}{dvojice.has(obec.kod) && ` · kód ${obec.kod}`}</span> <span aria-hidden="true" class="sipka-dolu">▾</span>
           </button>
           {hledat && (
             <div class="obec-popover">
@@ -148,7 +148,7 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
       </footer>
 
       {okno === 'pruvodce' && <Pruvodce sp={sp} obec={obec} v={v} setV={setVUzivatel} zavrit={() => setOkno(null)} />}
-      {okno === 'nastaveni' && <Nastaveni v={v} set={set} r={r} zavrit={() => setOkno(null)} />}
+      {okno === 'nastaveni' && <Nastaveni sp={sp} v={v} set={set} r={r} zavrit={() => setOkno(null)} />}
       {okno === 'export' && <ExportDialog sp={sp} obec={obec} v={v} r={r} vychozi={exportVolby} zavrit={() => setOkno(null)} />}
     </>
   );

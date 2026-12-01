@@ -119,9 +119,9 @@ async function obec(ico: string, stare?: MonitorObec): Promise<MonitorObec> {
   if (ulozene && ulozene > `${lr}-${String(lm).padStart(2, '0')}`) [lr, lm] = [Number(ulozene.slice(0, 4)), Number(ulozene.slice(5))];
   const periods: [number, number][] = [];
   for (let r = PRVNI_ROK; r <= lr; r++) for (let mm = 1; mm <= (r === lr ? lm : 12); mm++) periods.push([r, mm]);
-  // Znovu se stahují jen poslední 4 měsíce a do dubna loňský prosinec (roční uzávěrka); starší
-  // období se převezmou z uloženého souboru.
-  const znovu = (r: number, mm: number) => r * 12 + mm > lr * 12 + lm - 4 || (r === lr - 1 && mm === 12 && lm <= 4);
+  // Znovu se stahují jen poslední 4 měsíce a do dubna loňský prosinec (roční uzávěrka), s --force i prosince
+  // posledních 3 let (opravy uzavřených období); starší období se převezmou z uloženého souboru.
+  const znovu = (r: number, mm: number) => r * 12 + mm > lr * 12 + lm - 4 || (r === lr - 1 && mm === 12 && lm <= 4) || (force && mm === 12 && r >= lr - 3);
   for (const [r, mm] of periods) {
     // --rocne: jen prosince a poslední zveřejněný měsíc (s týmž měsícem předchozích let) – jako hromadné
     // zpracování obcí; pro městské části (API, bez extraktů).

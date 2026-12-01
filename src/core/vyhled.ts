@@ -6,7 +6,7 @@ import { sdileneSkutecnost, vypocetRud, type RudVysledek } from './rud';
 import { chybejiciRadky, indexPrevodu, pravidloMesta, type PravidloMesta } from './mc';
 import { posunDnv, prvniRokVyhledu, rozsahHorizontu } from './roky';
 import { vychoziVstupy } from './vstupy';
-import type { DnvObec, ObecData, SpolecnaData, Vstupy } from './types';
+import type { DnvObec, ObecData, RokMapa, SpolecnaData, Vstupy } from './types';
 import { input, range } from './util';
 
 const MESICE_PO = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
@@ -112,6 +112,7 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
   };
   const prepisPolozek = mc ? { '4137': prevodyRok } : undefined;
   const rozpocet = vypocetRozpoctu({ monitor: obec.monitor, makro: sp.makro, vstupy: v, indexPolozek, prepisPolozek });
+  if (rozpocet.roky[0] !== P) throw new Error(`Výhled od roku ${P}, ale Monitor končí rokem ${rozpocet.posledniRok} – data nenavazují.`);
   // Daň z nemovitostí vychází z výnosu posledního celého roku v Monitoru.
   // Části, kterým statut daň z nemovitých věcí nepřiznává (nebo ji má ve společném základu převodů), ji nepočítají.
   const dnvCasti = !pravidlo || pravidlo.dnv.druh === 'vlastni' || pravidlo.dnv.druh === 'cast';
@@ -134,7 +135,7 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
     if (odlisne.length) {
       upozorneni.push({
         uroven: 'info',
-        text: `Sdílené daně: skutečnost se od modelu liší v ${odlisne.length > 1 ? 'letech' : 'roce'} ${odlisne.map((x) => `${x.rok} (${proc(x.pomer)}, ostatní roky ${proc(medianOstatnich(x.rok))})`).join(', ')}. Mimořádný rok vynechte ze zpřesnění v „rozpis“ pod výkazem.`,
+        text: `Sdílené daně: skutečnost se od modelu liší v ${odlisne.length > 1 ? 'letech' : 'roce'} ${odlisne.map((x) => `${x.rok} (${proc(x.pomer)}, ostatní roky ${proc(medianOstatnich(x.rok))})`).join(', ')}. Mimořádný rok vynechte ze zpřesnění (odkaz „rozpis“ pod výkazem).`,
       });
     }
   }
@@ -181,19 +182,26 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
   if (obec.dnv?.varovani?.length) {
     upozorneni.push({
       uroven: 'info',
-      text: `Daň z nemovitých věcí: koeficienty z vyhlášky ${vyhlaskyKoho} ${obec.dnv.varovani.map((x) => x.vyhlaska).join(', ')} se nepodařilo spolehlivě přečíst – zkontrolujte je (rozbalte Daň z nemovitých věcí).`,
+      text: `Daň z nemovitých věcí: koeficienty z ${obec.dnv.varovani.length > 1 ? 'vyhlášek' : 'vyhlášky'} ${vyhlaskyKoho} ${obec.dnv.varovani.map((x) => x.vyhlaska).join(', ')} se nepodařilo spolehlivě přečíst – zkontrolujte je (rozbalte Daň z nemovitých věcí).`,
     });
   }
 
   if (P === B + 1) {
-    upozorneni.push({
+    // Městská část procento nemá (týká se města a projeví se jen v indexu převodů).
+    if (!mc) upozorneni.push({
       uroven: 'info',
-      text: `Vyhláška MF o podílu obcí na daních pro rok ${P} vyjde v září ${P}. Do té doby je procento obce pro rok ${P} odhad modelu z vyhlášky ${obec.vychoziVyhlaska.cislo} a údajů o dětech a obyvatelích.`,
+      text: `Vyhláška MF o podílu obcí na daních pro rok ${P} vyjde v září ${P}. Do té doby je procento obce pro rok ${P} odhad modelu z vyhlášky č. ${obec.vychoziVyhlaska.cislo} Sb. a údajů o dětech a obyvatelích.`,
     });
   } else if (P > B + 1) {
     upozorneni.push({
       uroven: 'varovani',
-      text: `Chybí vyhláška MF o podílu obcí na daních pro roky ${B + 1}–${P - 1} (poslední v datech je ${obec.vychoziVyhlaska.cislo}). Sdílené daně se odhadují modelem; data je potřeba aktualizovat.`,
+      text: `Chybí vyhláška MF o podílu obcí na daních pro ${P - 1 > B + 1 ? `roky ${B + 1}–${P - 1}` : `rok ${B + 1}`} (poslední v datech je ${obec.vychoziVyhlaska.cislo}). Sdílené daně se odhadují modelem; data je potřeba aktualizovat.`,
+    });
+  }
+  if (!rozpocet.letos) {
+    upozorneni.push({
+      uroven: 'info',
+      text: `Rok ${P} vychází ze skutečnosti ${rozpocet.posledniRok}${mc?.rucni ? '' : ` (Monitor za rok ${P} zatím data nemá)`}; kapitálové výdaje jen ze zadaných investičních akcí.`,
     });
   }
   if (rozpocet.posledniRok + 1 < B) {
@@ -235,6 +243,17 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
       uroven: 'varovani',
       text: `Mimo roky výhledu ${P}–${v.horizont} (nezapočítá se): ${mimo.map((a) => `${a.druh} „${a.nazev || 'bez názvu'}“ ${a.rok}`).join(', ')}. Změňte rok, nebo položku smažte.`,
     });
+  }
+
+  // Částky zadané po letech před prvním rokem výhledu (starší odkaz po posunu na nová data) se nezapočítají.
+  const mapy: [string, RokMapa | undefined][] = [
+    ['nové úvěry', v.noveUvery], ['splátky', v.splatkyPrepis], ['běžné výdaje', v.beznePrepis], ['změny běžných výdajů', v.bezneZmeny],
+    ['kapitálové výdaje', v.kapitalove], ['změna stavu účtů', v.zmenaStavuUctu], ['převody od města', v.prevodyPrepis],
+    ...Object.entries(v.prijmyPrepis ?? {}).map(([t, m]): [string, RokMapa] => [t === '1o' ? 'ostatní daňové příjmy' : `třída ${t}`, m]),
+  ];
+  const stare = mapy.filter(([, m]) => m && Object.entries(m).some(([y, x]) => x != null && Number(y) < P)).map(([n]) => n);
+  if (stare.length) {
+    upozorneni.push({ uroven: 'varovani', text: `Částky zadané před rokem ${P} se nezapočítají (${stare.join(', ')}). Zkontrolujte zadání pro roky ${P}–${v.horizont}.` });
   }
 
   // Schodky bez krytí jedním upozorněním (rok: částka), ať výpis není dlouhý.
@@ -281,7 +300,7 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
       const rozdil = s - vyhled;
       const velky = Math.abs(rozdil) > Math.max(100000, 0.1 * Math.abs(vyhled));
       srovnaniSchvaleny.push({ trida: t, schvaleno: s, vyhled, rozdil, velky });
-      if (velky) upozorneni.push({ uroven: 'varovani', text: `Třída ${t}: schválený rozpočet ${rokSchvaleny} se od výhledu liší o ${Math.round(rozdil).toLocaleString('cs-CZ')} Kč.` });
+      if (velky) upozorneni.push({ uroven: 'varovani', text: `Třída ${t}: schválený rozpočet ${rokSchvaleny} je o ${Math.round(Math.abs(rozdil)).toLocaleString('cs-CZ')} Kč ${rozdil > 0 ? 'vyšší' : 'nižší'} než výhled.` });
     }
   }
 
@@ -292,7 +311,7 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
   if (zadaneDeti && !mc && Math.abs(rud.odchylkaModelu) > 0.001) {
     upozorneni.push({
       uroven: 'varovani',
-      text: `Model procenta obce se od vyhlášky liší o ${(rud.odchylkaModelu * 100).toLocaleString('cs-CZ', { maximumFractionDigits: 2 })} %. Zkontrolujte počet dětí a žáků (z vašich údajů vychází přepočtený počet ${rud.zaciVychoziVypocet.toLocaleString('cs-CZ')}, vyhláška uvádí ${rud.zaciVychoziVyhlaska.toLocaleString('cs-CZ')}).`,
+      text: `Model procenta obce je o ${Math.abs(rud.odchylkaModelu * 100).toLocaleString('cs-CZ', { maximumFractionDigits: 1 })} % ${rud.odchylkaModelu > 0 ? 'vyšší' : 'nižší'} než vyhláška – zkontrolujte počet dětí a žáků (přepočtený počet ${rud.zaciVychoziVypocet.toLocaleString('cs-CZ')}, vyhláška ${rud.zaciVychoziVyhlaska.toLocaleString('cs-CZ')}).`,
     });
   }
   // Inflační koeficient DNV se jako upozornění nezobrazuje (obec ho neovlivní); je vidět v podrobnostech DNV.
@@ -317,7 +336,7 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
       ].filter(Boolean);
       upozorneni.push({
         uroven: proc.length ? 'varovani' : 'info',
-        text: `Výchozí rozpočet${mc.rucni.zdroj ? ` (${mc.rucni.zdroj.nazev})` : ''} neobsahuje ${nazvy.join(', ')}${proc.length ? ` – ${proc.join(', ')}` : ''}. Doplňte v „Upravit zadání“.`,
+        text: `Výchozí rozpočet${mc.rucni.zdroj ? ` (${mc.rucni.zdroj.nazev})` : ''} neobsahuje ${nazvy.join(', ')}${proc.length ? ` – ${proc.join(', ')}` : ''}.`,
         akce: 'upravitRucni',
       });
     }

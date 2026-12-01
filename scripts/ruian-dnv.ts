@@ -196,7 +196,11 @@ if (process.argv[1]?.endsWith('ruian-dnv.ts')) {
   const { zakonnyKoefVelikosti } = await import('../src/core/dnv.ts');
   const zakon = JSON.parse(readFileSync('data/zakon.json', 'utf8'));
   const ceny = JSON.parse(readFileSync('data/dnv/ceny-pudy.json', 'utf8')).ceny as Record<string, number>;
-  const vyhl = JSON.parse(readFileSync('data/vyhlasky/145-2026.json', 'utf8'));
+  // Obyvatelé z nejnovější zářijové vyhlášky MF (prahy koeficientu velikosti obce).
+  const seznamV = JSON.parse(readFileSync('data/vyhlasky/seznam.json', 'utf8')).vyhlasky as { cislo: string; rokPrijmu: number | null }[];
+  const soubV = (c: string) => `data/vyhlasky/${c.replace('/', '-')}.json`;
+  const poslV = seznamV.filter((x) => x.rokPrijmu && existsSync(soubV(x.cislo))).sort((a, b) => a.rokPrijmu! - b.rokPrijmu!).pop()!;
+  const vyhl = JSON.parse(readFileSync(soubV(poslV.cislo), 'utf8'));
   const obyv = new Map<string, number>(vyhl.obce.map((o: any) => [o.kod, o.obyv]));
   const ciselnik = JSON.parse(readFileSync('data/obce/ico.json', 'utf8')).obce as { kod: string; nazev: string }[];
   const vyber = process.argv.slice(2).filter((a) => /^\d{6}$/.test(a));

@@ -113,4 +113,11 @@ describe('pravidla zákona a NV', () => {
     expect(d).toBeGreaterThan(0.001);
     expect(d).toBeLessThan(0.002);
   });
+  it('výchozí vyhláška už bez zvýšení +10: celostátní součet se neupravuje', () => {
+    // Simulace: zvýšení skončilo před výchozí vyhláškou → přepínač nesmí odečítat.
+    const z2 = { ...spolecna.zakon, zaci: { ...spolecna.zakon.zaci, posledniVyhlaskaSeZvysenim: drinov.vychoziVyhlaska.rok - 1 } };
+    const a = vypocetRud({ ...ctx(), zakon: z2 });
+    const b = vypocetRud({ ...ctx({ prepocetSumyZaku: true }), zakon: z2 });
+    b.roky.forEach((x, i) => expect(x.celkem).toBeCloseTo(a.roky[i].celkem, 6));
+  });
 });

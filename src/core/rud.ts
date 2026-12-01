@@ -205,7 +205,8 @@ export function vypocetRud(ctx: RudVstupKontext): RudVysledek {
     let zaci = vv.uhrn.zaci;
     // Výchozí vyhláška s prostým počtem, rok už s přepočteným: celostátní součet se přepočte poměrem.
     if (B < odPrepoctu && rokVyhlasky >= odPrepoctu) zaci *= z.zaci.pomerPrepoctu ?? 1;
-    if (v.prepocetSumyZaku && rokVyhlasky > z.zaci.posledniVyhlaskaSeZvysenim) zaci -= z.zaci.zvyseni * vv.obciSeZvysenim;
+    // Jen když výchozí vyhláška zvýšení ještě obsahuje (novější vyhlášky ho v součtu nemají).
+    if (v.prepocetSumyZaku && B <= z.zaci.posledniVyhlaskaSeZvysenim && rokVyhlasky > z.zaci.posledniVyhlaskaSeZvysenim) zaci -= z.zaci.zvyseni * vv.obciSeZvysenim;
     return { vymera: vv.uhrn.vymera, obyv: vv.uhrn.obyv, zaci, pp: vv.sumPPostatni };
   };
 

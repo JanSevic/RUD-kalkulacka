@@ -57,8 +57,8 @@ export function kandidatiFinM(rok: number, mesic: number): string[] {
   return rok >= 2026 ? [novy, stary] : [stary, novy];
 }
 
-/** Datové sady FIN 2-12 M a rozvahy po obdobích: z katalogu, a když ho katalog nevypisuje
- * (od 30. 11. 2026), podle pevných adres souborů ověřených dotazem HEAD. */
+/** Datové sady FIN 2-12 M a rozvahy po obdobích: z katalogu, a období, která katalog nevypisuje, podle
+ * pevných adres souborů ověřených dotazem HEAD. */
 export async function sady(): Promise<Sada[]> {
   const kat = await fetchJson<{ 'datová_sada': string[] }>(KATALOG, { cacheHours: 12 }).catch(() => ({ 'datová_sada': [] as string[] }));
   const out: Sada[] = [];
@@ -68,7 +68,8 @@ export async function sady(): Promise<Sada[]> {
     m = iri.match(/\/Rozvaha\/(\d{4})_(\d{2})_Data_CSUIS_ROZV$/);
     if (m) out.push({ druh: 'Rozvaha', rok: +m[1], mesic: +m[2], iri });
   }
-  if (out.some((s) => s.druh === 'FinM')) return out;
+  // Období, která katalog nevypisuje (výpadek katalogu, změna pojmenování sad), se ověří na pevných adresách
+  // souborů – jinak by data potichu zamrzla na posledním vypsaném období.
   // 404 = soubor není; jiná chyba se zkusí znovu a nakonec ukončí běh (jinak by chybělo období).
   const existuje = async (url: string) => {
     for (let pokus = 1; ; pokus++) {
@@ -80,13 +81,17 @@ export async function sady(): Promise<Sada[]> {
     }
   };
   const letos = new Date().getFullYear();
+  const mesicTed = new Date().getMonth() + 1;
+  const vypsano = (druh: string, rok: number, mesic: number) => out.some((s) => s.druh === druh && s.rok === rok && s.mesic === mesic);
   for (let rok = PRVNI_ROK; rok <= letos; rok++) {
-    for (let mesic = 1; mesic <= 12; mesic++) {
+    for (let mesic = 1; mesic <= (rok === letos ? mesicTed : 12); mesic++) {
+      if (vypsano('FinM', rok, mesic)) continue;
       for (let i = 0; i < 2; i++) {
         const s = sadaFinM(rok, mesic, i);
         if (await existuje(s.url!)) { out.push(s); break; }
       }
     }
+    if (rok === letos || vypsano('Rozvaha', rok, 12)) continue;
     for (const url of [
       `https://monitor.statnipokladna.gov.cz/data/extrakty/csv/Rozvaha/${rok}_12_Data_CSUIS_ROZV.zip`,
       `https://monitor.statnipokladna.gov.cz/data/extrakty/csv/Rozvaha${rok}/${rok}_12_Data_CSUIS_ROZV${rok}.zip`,
@@ -346,6 +351,14 @@ if (process.argv[1]?.endsWith('monitor-extrakty.ts')) {
     writeFileSync(join(OUT, `${i}.json`), JSON.stringify(o));
   }
   console.log(`${OUT}: ${data.size} obcí, bez dat za ${posledni}: ${bezDat}`);
+  // Aktuálnost: od července má být uzavřený loňský rok a letošní data nejvýš 3 měsíce stará.
+  const ted = new Date();
+  const [Y, M] = [ted.getFullYear(), ted.getMonth() + 1];
+  if (M >= 7 && (posledni < Y - 1 || !letos || letos.rok !== Y || letos.mesic < M - 3)) {
+    const zprava = `Monitor: extrakty končí rokem ${posledni}${letos ? ` a obdobím ${letos.rok}-${String(letos.mesic).padStart(2, '0')}` : ''} – prověřte katalog a adresy extraktů.`;
+    if (args.includes('--jen-varovat')) console.log(`::warning::${zprava}`);
+    else { console.error(zprava); process.exitCode = 1; }
+  }
   if (args.includes('--overit')) {
     let chyb = 0;
     for (const f of ciselnik.obce.map((o) => o.ico).filter((i) => existsSync(`data/monitor/${i}.json`))) {

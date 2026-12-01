@@ -2,7 +2,7 @@
 // vyhlášky č. 412/2021 Sb., o rozpočtové skladbě (příloha č. 2), její upřesnění a u položek, se kterými
 // kalkulačka počítá, i to, jak s nimi zachází výpočet.
 import { createPortal } from 'preact/compat';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { RozpoctovaSkladba } from '../core/types';
 
 /** Jak s položkou nebo třídou zachází výpočet (krátce, pro obec). */
@@ -72,7 +72,8 @@ export function Vysvetlivka(props: { kod: string; rs: RozpoctovaSkladba | undefi
         if (e instanceof KeyboardEvent) btn.current?.focus();
       }
     };
-    const posun = () => setOtevreno(false);
+    // Posun stránky okno zavře (jinak by odjelo od tlačítka); posun obsahu okna ne.
+    const posun = (e: Event) => { if (!okno.current?.contains(e.target as Node)) setOtevreno(false); };
     document.addEventListener('mousedown', zavri);
     document.addEventListener('keydown', zavri);
     addEventListener('scroll', posun, true);
@@ -83,6 +84,15 @@ export function Vysvetlivka(props: { kod: string; rs: RozpoctovaSkladba | undefi
       removeEventListener('scroll', posun, true);
     };
   }, [otevreno]);
+
+  // Okno se nevejde pod tlačítko: nad něj, jinak co nejvýš (vždy celé na obrazovce).
+  useLayoutEffect(() => {
+    if (!otevreno || !okno.current || !btn.current) return;
+    const r = btn.current.getBoundingClientRect();
+    const h = okno.current.offsetHeight;
+    const top = r.bottom + 6 + h <= innerHeight - 12 ? r.bottom + 6 : r.top - 6 - h >= 12 ? r.top - 6 - h : Math.max(12, innerHeight - 12 - h);
+    if (Math.abs(top - poz.top) > 0.5) setPoz((p) => ({ ...p, top }));
+  }, [otevreno, poz.top]);
 
   if (!props.rs || !cile.length) return null;
   const otevri = () => {
@@ -100,6 +110,7 @@ export function Vysvetlivka(props: { kod: string; rs: RozpoctovaSkladba | undefi
       <button ref={btn} type="button" class="otaznik" aria-label={`Vysvětlení: ${props.kod}`} aria-expanded={otevreno} aria-controls={otevreno ? id : undefined} onClick={otevri}>?</button>
       {otevreno && createPortal(
         <div ref={okno} id={id} class="vysvetlivka" role="dialog" aria-label={`Rozpočtová skladba: ${props.kod}`} tabIndex={-1} style={{ top: `${poz.top}px`, left: `${poz.left}px` }}>
+          {[...new Set(cile.flatMap(vypocet))].map((p, i) => <p key={'v' + i} class="small"><b>Ve výpočtu:</b> {p}</p>)}
           {cile.map((c) => {
             const z = c.typ === 'polozka' ? props.rs!.polozky[c.kod] : props.rs!.skupiny[c.kod];
             const zarazeni = nadrazene(c.kod);
@@ -113,7 +124,6 @@ export function Vysvetlivka(props: { kod: string; rs: RozpoctovaSkladba | undefi
               </section>
             );
           })}
-          {[...new Set(cile.flatMap(vypocet))].map((p, i) => <p key={'v' + i} class="small"><b>Ve výpočtu:</b> {p}</p>)}
           <p class="small muted">Zdroj: <a href={props.rs.zdroj.url} target="_blank" rel="noopener">{props.rs.zdroj.nazev}</a></p>
         </div>,
         document.body,

@@ -1,4 +1,4 @@
-import { popisZdroje, RUCNI_RADKY } from '../core/mc';
+import { druhCasti, dluhNezadan, mestaGen, popisZdroje, RUCNI_RADKY } from '../core/mc';
 import { parametryDomu } from '../core/dnv';
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
@@ -36,12 +36,12 @@ export function CoVite(props: { obec: ObecData; v: Vstupy; set: Nastav; r: Vysle
     <>
       {obec.mc && (
         <div class="blok">
-          <h3>Městská část</h3>
-          <p class="small" style="margin:0">{obec.nazev} je {obec.mc.mesto === '554782' ? 'městská část hl. m. Prahy' : `část statutárního města ${obec.mc.mestoNazev}`}. Sdílené daně dostává město (zákon č. 243/2000 Sb., § 4); části patří jen příjmy, které jí přizná statut města.</p>
+          <h3>{druhCasti(obec.mc.mesto) === 'městský obvod' ? 'Městský obvod' : 'Městská část'}</h3>
+          <p class="small" style="margin:0">{obec.nazev} je {druhCasti(obec.mc.mesto)} {obec.mc.mesto === '554782' ? 'hl. m. Prahy' : `statutárního ${mestaGen(obec.mc.mesto, obec.mc.mestoNazev)}`}. Sdílené daně dostává město (zákon č. 243/2000 Sb., § 4).</p>
           {r.pravidloMesta && (
             <>
               <p class="small"><b>Převody od města (4137):</b> {r.pravidloMesta.prevody.popis}</p>
-              <p class="small"><b>Daň z nemovitých věcí:</b> {r.pravidloMesta.dnv.popis}</p>
+              <p class="small">{r.pravidloMesta.dnv.popis}</p>
               <p class="pozn">Zdroj: {r.pravidloMesta.statut}.</p>
             </>
           )}
@@ -71,8 +71,8 @@ export function CoVite(props: { obec: ObecData; v: Vstupy; set: Nastav; r: Vysle
         )}
         <details>
           <summary class="small muted" style="cursor:pointer">Výhled po letech (prázdné = jako předchozí rok)</summary>
-          <RokyVstup label="Děti v MŠ k 30. 9." roky={range(B, v.horizont - 1)} mapa={v.detiMSRoky} onChange={(m) => set('detiMSRoky', m)} />
-          <RokyVstup label="Žáci ZŠ k 30. 9." roky={range(B, v.horizont - 1)} mapa={v.zaciZSRoky} onChange={(m) => set('zaciZSRoky', m)} />
+          <RokyVstup label="Děti v MŠ k 30. 9." popsat roky={range(B, v.horizont - 1)} mapa={v.detiMSRoky} onChange={(m) => set('detiMSRoky', m)} />
+          <RokyVstup label="Žáci ZŠ k 30. 9." popsat roky={range(B, v.horizont - 1)} mapa={v.zaciZSRoky} onChange={(m) => set('zaciZSRoky', m)} />
         </details>
         {r.rud.zaciVychoziVypocet !== r.rud.zaciVychoziVyhlaska && (
           <p class="small" style="margin:0">Z vašich počtů vychází přepočtený počet {num(r.rud.zaciVychoziVypocet, 1)}, vyhláška MF uvádí {num(r.rud.zaciVychoziVyhlaska, 1)}.</p>
@@ -81,7 +81,7 @@ export function CoVite(props: { obec: ObecData; v: Vstupy; set: Nastav; r: Vysle
       {/* Městské části bez daně z nemovitých věcí nové domy neovlivní (sdílené daně dostává město). */}
       {(!obec.mc || r.dnv) && <div class="blok">
         <h3>Výstavba – dokončené rodinné domy</h3>
-        <RokyVstup label="" roky={range(B - 1, v.horizont - 1)} mapa={v.domyDokoncene} onChange={(m) => set('domyDokoncene', m)} placeholder="0" />
+        <RokyVstup label="Dokončené domy" roky={range(B - 1, v.horizont - 1)} mapa={v.domyDokoncene} onChange={(m) => set('domyDokoncene', m)} placeholder="0" />
         <Pole label="Obyvatel na jeden dům" id="obd"><NumIn id="obd" label="Obyvatel na dům" decimals={1} value={v.obyvatelNaDum} onChange={(x) => set('obyvatelNaDum', x ?? 0)} /></Pole>
         <p class="small muted" style="margin:0">Dům se daní a jeho obyvatelé se počítají od 1. ledna po roce dokončení.</p>
       </div>}
@@ -101,7 +101,7 @@ export function CoVite(props: { obec: ObecData; v: Vstupy; set: Nastav; r: Vysle
   // Na mobilu jsou vstupy sbalené nad výkazem (jako v drátěném modelu), jinak panel vedle výkazu.
   return uzky ? (
     <details class="aside-mobil">
-      <summary>Co víte jen vy (školka, výstavba, investice, dotace)</summary>
+      <summary>Co víte jen vy ({[!obec.mc && 'školka', (!obec.mc || r.dnv) && 'výstavba', 'investice', 'dotace'].filter(Boolean).join(', ')})</summary>
       <div class="aside">{obsah}</div>
     </details>
   ) : (
@@ -112,9 +112,11 @@ export function CoVite(props: { obec: ObecData; v: Vstupy; set: Nastav; r: Vysle
   );
 }
 
-export function RokyVstup(props: { label: string; roky: number[]; mapa: RokMapa; onChange: (m: RokMapa) => void; placeholder?: string }) {
+export function RokyVstup(props: { label: string; roky: number[]; mapa: RokMapa; onChange: (m: RokMapa) => void; placeholder?: string; popsat?: boolean }) {
   return (
-    <div class="roky" role="group" aria-label={props.label || undefined}>
+    <>
+    {props.popsat && <div class="small muted" style="margin-top:6px">{props.label}</div>}
+    <div class="roky" role="group" aria-label={props.label}>
       {props.roky.map((y) => (
         <label key={y}>
           {y}
@@ -123,6 +125,7 @@ export function RokyVstup(props: { label: string; roky: number[]; mapa: RokMapa;
         </label>
       ))}
     </div>
+    </>
   );
 }
 
@@ -199,7 +202,7 @@ export function Prehled(props: Props) {
 
   const rozbalitelne: Partial<Record<KlicRadku, () => ComponentChildren>> = {
     sdilene: () => obec.mc ? (
-      <Text>Městská část sdílené daně nedostává přímo. Převody od města {obec.mc.mestoNazev} (položka 4137) jsou v přijatých transferech a odvozují se od sdílených daní města{r.pravidloMesta?.prevody.zpozdeni ? ` roku t − ${r.pravidloMesta.prevody.zpozdeni}` : ''} podle statutu.</Text>
+      <Text>Sdílené daně dostává město. Převody od {mestaGen(obec.mc.mesto, obec.mc.mestoNazev)} (položka 4137) jsou v přijatých transferech a odvozují se od sdílených daní města podle statutu.</Text>
     ) : (
       <>
         <Det label="DPFO (1111–1113)" f={(s) => (s.hist ? sumPol(obec, s.rok, ['1111', '1112', '1113']) : rudRok(r, s.rok)?.dpfo)} />
@@ -214,7 +217,8 @@ export function Prehled(props: Props) {
         </Text>
       </>
     ),
-    dnv: () => (r.dnv ? <DnvDetail {...props} Det={Det} Text={Text} /> : <Text>Podrobný výpočet daně z nemovitých věcí není pro obec k dispozici – výnos se drží na skutečnosti posledního roku.</Text>),
+    dnv: () => (r.dnv ? <DnvDetail {...props} Det={Det} Text={Text} />
+      : <Text>{r.pravidloMesta && r.pravidloMesta.dnv.druh !== 'vlastni' && r.pravidloMesta.dnv.druh !== 'cast' ? r.pravidloMesta.dnv.popis : 'Podrobný výpočet daně z nemovitých věcí není k dispozici – výnos se drží na skutečnosti posledního roku.'}</Text>),
     ostatniDanove: () => <Polozky {...props} trida="1o" Vstup={Vstup} Text={Text} />,
     trida2: () => <Polozky {...props} trida="2" Vstup={Vstup} Text={Text} />,
     trida3: () => <Polozky {...props} trida="3" Vstup={Vstup} Text={Text} />,
@@ -223,7 +227,7 @@ export function Prehled(props: Props) {
         {r.prevodyMesta && (
           <>
             <Det label={`převody od ${obec.mc?.mesto === '554782' ? 'hl. m. Prahy' : 'města'} (4137)`} f={(s) => (s.hist ? sumPol(obec, s.rok, ['4137']) : v.prijmyPrepis['4']?.[s.rok] != null ? null : r.prevodyMesta!.find((x) => x.rok === s.rok)?.castka)} />
-            <Det label={`index sdílených daní města${r.pravidloMesta?.prevody.zpozdeni ? ` (t − ${r.pravidloMesta.prevody.zpozdeni})` : ''}`} f={(s) => (s.hist ? null : r.prevodyMesta!.find((x) => x.rok === s.rok)?.index)} fmt={(x) => num(x, 3)} />
+            <Det label={`index sdílených daní města${r.pravidloMesta?.prevody.zpozdeni === 2 ? ' (předloňský rok)' : ''}`} f={(s) => (s.hist ? null : r.prevodyMesta!.find((x) => x.rok === s.rok)?.index)} fmt={(x) => num(x, 3)} />
             <Vstup label="převody od města – známé částky (návrh rozpočtu města)" mapa={v.prevodyPrepis ?? {}} onChange={(m) => set('prevodyPrepis', m)} />
             {r.pravidloMesta && <Text>{r.pravidloMesta.prevody.popis}</Text>}
           </>
@@ -241,7 +245,7 @@ export function Prehled(props: Props) {
         <Vstup label="známé změny (+/−)" mapa={v.bezneZmeny} onChange={(m) => set('bezneZmeny', m)} />
         <Vstup label="přepsat celkem" mapa={v.beznePrepis} onChange={(m) => set('beznePrepis', m)} />
         <Polozky {...props} trida="5" Vstup={Vstup} Text={Text} bezPrepisu />
-        <Text>Růst mezd a cen podle predikce MF, za jejím horizontem 2 % + reálný růst mezd.{r.rozpocet.rustHistoricky != null && ` V letech ${Math.min(...Object.keys(r.rozpocet.historieTrid).map(Number))}–${r.rozpocet.posledniRok} rostly v průměru o ${pct(r.rozpocet.rustHistoricky)} ročně.`}</Text>
+        <Text>Růst mezd a cen podle predikce MF, za jejím horizontem 2 % + reálný růst mezd.{r.rozpocet.rustHistoricky != null && ` Běžné výdaje rostly v letech ${Math.min(...Object.keys(r.rozpocet.historieTrid).map(Number))}–${r.rozpocet.posledniRok} v průměru o ${pct(r.rozpocet.rustHistoricky)} ročně.`}</Text>
       </>
     ),
     kapitalove: () => (
@@ -257,12 +261,13 @@ export function Prehled(props: Props) {
     noveUvery: () => <Vstup label="čerpání nového úvěru" mapa={v.noveUvery} onChange={(m) => set('noveUvery', m)} />,
     splatky: () => {
       const f = r.rozpocet.financovani;
+      const rokySplatek = Object.keys(r.rozpocet.historieTrid).map(Number).filter((y) => y > r.rozpocet.posledniRok - 3).sort();
       return (
         <>
           <Det label="podle pravidla" f={(s) => (s.hist ? null : -f.splatkyPravidlo[s.rok])} />
           <Vstup label="vlastní splátkový kalendář" mapa={v.splatkyPrepis} onChange={(m) => set('splatkyPrepis', m)} />
           <Text>
-            Pravidlo: vyšší z mediánu splátek {r.rozpocet.posledniRok - 2}–{r.rozpocet.posledniRok} ({kc(f.medianSplatek)} Kč) a 5 % úvěrů na začátku roku.
+            Pravidlo: vyšší z {rokySplatek.length > 1 ? `mediánu splátek ${rokySplatek[0]}–${rokySplatek.at(-1)}` : `splátek ${rokySplatek[0]}`} ({kc(f.medianSplatek)} Kč) a 5 % úvěrů na začátku roku.
             {f.ostatniZavazky > 0.5 && ` Dluh z rozvahy (${kc(f.ostatniZavazky)} Kč) nejsou úvěry – nesplácí se.`}
             {f.letosSplaceno != null && r.rozpocet.letos && ` Letos splaceno (${odLedna(r.rozpocet.letos.mesic)}): ${kc(f.letosSplaceno)} Kč.`}
             {f.poHorizontu.zbyva > 0.5 && ` Po roce ${v.horizont} zbývá ${kc(f.poHorizontu.zbyva)} Kč úvěrů, při splátce ${kc(f.poHorizontu.splatka)} Kč ročně splaceno v roce ${f.poHorizontu.splacenoVRoce} (§ 3 odst. 2 zákona 250/2000 Sb.).`}
@@ -319,9 +324,9 @@ export function Prehled(props: Props) {
           <table class="vykaz">
             <thead>
               <tr>
-                <th>Rozpočtový výhled, Kč</th>
+                <th>Výhled rozpočtu, Kč</th>
                 {sloupce.map((s) => (
-                  <th key={s.rok} class={s.hist ? 'hist' : ''}>{s.hist ? `${s.rok} skut.` : s.rok === P ? `${s.rok} oček.` : s.rok === P + 1 ? `${s.rok} rozpočet` : s.rok}</th>
+                  <th key={s.rok} class={s.hist ? 'hist' : ''}>{s.hist ? `${s.rok} skut.` : s.rok === P ? `${s.rok} ${r.rozpocet.letos ? 'oček.' : 'odhad'}` : s.rok === P + 1 ? `${s.rok} rozpočet` : s.rok}</th>
                 ))}
               </tr>
             </thead>
@@ -329,7 +334,7 @@ export function Prehled(props: Props) {
             <tbody class="stavove">
               <tr class="mezera"><td colSpan={ncol} /></tr>
               {RADKY_VYKAZU.filter((x) => x.oddil === 'stav').map((rd) => (
-                <tr key={rd.klic}><td>{rd.nazev}</td>{sloupce.map((s) => { const x = hodnotyVykazu(s.b)[rd.klic]; return <td key={s.rok} class={`n ${s.hist ? 'hist' : ''}`}>{x == null ? '' : kc(x)}</td>; })}</tr>
+                <tr key={rd.klic}><td>{rd.nazev}</td>{sloupce.map((s) => { const x = rd.klic === 'dluh' && dluhNezadan(obec) ? null : hodnotyVykazu(s.b)[rd.klic]; return <td key={s.rok} class={`n ${s.hist ? 'hist' : ''}`}>{x == null ? '' : kc(x)}</td>; })}</tr>
               ))}
             </tbody>
           </table>
@@ -405,7 +410,7 @@ function Polozky(props: Props & { trida: string; Vstup: any; Text: any; bezPrepi
                 <tr>
                   <th>Položka</th>{hist.map((y) => <th key={y}>{y}</th>)}
                   {L && <><th title="Skutečnost od začátku roku">{L.rok} {odLedna(L.mesic)}</th><th title="Skutečnost od začátku roku + obvyklý zbytek roku">{L.rok} oček.</th></>}
-                  <th>do výhledu</th><th>mimořádná (medián)</th>
+                  <th>do výhledu</th>{hist.length > 1 && <th>mimořádná (medián)</th>}
                 </tr>
               </thead>
               <tbody>
@@ -415,17 +420,19 @@ function Polozky(props: Props & { trida: string; Vstup: any; Text: any; bezPrepi
                     {hist.map((y) => <td key={y}>{kc(p.historie[y])}</td>)}
                     {L && <><td>{kc(p.letosSkutecnost ?? 0)}</td><td>{kc(p.ocekavano ?? 0)}</td></>}
                     <td>{kc(p.zaklad)}</td>
-                    <td title={p.jednorazovaAuto ? 'zapnuto automaticky' : ''}>
-                      <input type="checkbox" aria-label={`Položka ${p.kod}: mimořádná (medián)`} checked={p.jednorazova} onChange={(e) => prepni(p, (e.target as HTMLInputElement).checked)} />
-                    </td>
+                    {hist.length > 1 && (
+                      <td title={p.jednorazovaAuto ? 'zapnuto automaticky' : ''}>
+                        <input type="checkbox" aria-label={`Položka ${p.kod}: mimořádná (medián)`} checked={p.jednorazova} onChange={(e) => prepni(p, (e.target as HTMLInputElement).checked)} />
+                      </td>
+                    )}
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <p class="pozn">
-            Do výhledu jde {L ? `odhad ${L.rok}` : `rok ${r.rozpocet.posledniRok}`}, se zaškrtnutím medián let {hist[0]}–{hist[hist.length - 1]}.
-            {(trida === '3' || trida === '4') && ' Zaškrtne se samo, když je poslední rok víc než 1,5× nad mediánem.'}
+            Do výhledu jde {L ? `očekávaná skutečnost ${L.rok}` : `skutečnost ${r.rozpocet.posledniRok}`}{hist.length > 1 && `, se zaškrtnutím medián let ${hist[0]}–${hist[hist.length - 1]}`}.
+            {hist.length > 1 && (trida === '3' || trida === '4') && ' Zaškrtne se samo, když je poslední rok víc než 1,5× nad mediánem.'}
           </p>
         </details>
       </Text>
@@ -487,9 +494,9 @@ function DnvDetail(props: Props & { Det: any; Text: any }) {
             ))}
           </div>
         </details>
-        {d.ytd && (
+        {d.ytd && d.ytd.pomer < 1 && (
           <Check checked={v.dnvDolniOdhad} onChange={(x) => set('dnvDolniOdhad', x)}>
-            Počítat s letošním poklesem výběru ({odLedna(d.ytd.mesic)} {pct(d.ytd.pomer - 1)} proti loňsku)
+            Počítat s letošním poklesem výběru ({odLedna(d.ytd.mesic)} −{pct(1 - d.ytd.pomer)} proti loňsku)
           </Check>
         )}
       </Text>

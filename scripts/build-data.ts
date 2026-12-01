@@ -121,7 +121,8 @@ function vyhlaskyIndex() {
  * Data obce pro výpočet. Ručně připravená konfigurace (data/obce/<kód>.json: výchozí vstupy, podíly
  * skupin DNV) je volitelná; jinak se IČO vezme z číselníku a DNV se drží na skutečnosti.
  */
-export function loadObec(kod: string): ObecData {
+/** `posledniCelyMax`: výchozí vyhláška nejvýš pro rok po tomto roce (městská část s opožděným Monitorem). */
+export function loadObec(kod: string, posledniCelyMax = Infinity): ObecData {
   const cfgFile = join(DATA, 'obce', `${kod}.json`);
   const cfg = existsSync(cfgFile) ? read(`obce/${kod}.json`) : { kod, ico: ciselnik().get(kod)?.ico };
   if (!cfg.ico) throw new Error(`Obec ${kod} není v číselníku data/obce/ico.json`);
@@ -135,7 +136,7 @@ export function loadObec(kod: string): ObecData {
   if (!monitorFile) throw new Error(`Chybí data Monitoru pro IČO ${cfg.ico} – spusťte npm run data:monitor-hromadne (nebo data:monitor -- ${cfg.ico})`);
   const monitor: MonitorObec = JSON.parse(readFileSync(monitorFile, 'utf8'));
   // Výchozí vyhláška nejvýš pro rok navazující na Monitor (když se Monitor opozdí za novou vyhláškou).
-  const posledniCely = Math.max(...Object.keys(monitor.obdobi).filter((k) => k.endsWith('-12')).map((k) => Number(k.slice(0, 4))));
+  const posledniCely = Math.min(posledniCelyMax, Math.max(...Object.keys(monitor.obdobi).filter((k) => k.endsWith('-12')).map((k) => Number(k.slice(0, 4)))));
   const base = ([...idx].reverse().find((x) => x.v.rokPrijmu! <= posledniCely + 1) ?? idx[idx.length - 1]).v;
   for (const y of Object.keys(vyhlasky)) if (Number(y) > base.rokPrijmu!) delete vyhlasky[y];
   const row = vyhlasky[base.rokPrijmu!]?.obec;
@@ -383,9 +384,11 @@ function predvyplneni() {
 export function loadMc(kod: string): ObecData {
   const c = casti().get(kod);
   if (!c) throw new Error(`Městská část ${kod} není v data/obce/mc.json`);
-  const mesto = loadObec(c.mesto);
   const prazdny: MonitorObec = { ico: c.ico ?? '', nazev: c.nazev, zdroj: { nazev: 'Rozpočet zadaný ručně (městská část v Monitoru samostatně není)', url: '', datum: '' }, obdobi: {} };
   const monitor: MonitorObec = c.data === 'monitor' && c.ico ? JSON.parse(readFileSync(monitorSoubor(c.ico)!, 'utf8')) : prazdny;
+  // Vyhlášky města nejvýš pro rok navazující na poslední celý rok části (Monitor části se může opozdit).
+  const celeCasti = Object.keys(monitor.obdobi).filter((k) => k.endsWith('-12')).map((k) => Number(k.slice(0, 4)));
+  const mesto = loadObec(c.mesto, c.data === 'monitor' && celeCasti.length ? Math.max(...celeCasti) : Infinity);
   // Sdílené daně města po obdobích (jen položky sdílených daní – zbytek Monitoru města část nepotřebuje).
   const mestoMonitor: MonitorObec = {
     ...mesto.monitor,

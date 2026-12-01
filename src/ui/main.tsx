@@ -127,7 +127,7 @@ function Uvod(props: { index: IndexObci; onVyber: (kod: string) => void }) {
       <main class="uvod">
         <label for="uvod-obec" class="uvod-popis">Obec</label>
         <HledaniObce id="uvod-obec" index={props.index} onVyber={props.onVyber} autoFocus />
-        <p class="small muted">Výhled rozpočtu obce: sdílené daně podle zákona č. 243/2000 Sb. a predikce MF, daň z nemovitých věcí, výdaje a financování podle Monitoru státní pokladny. {props.index.length.toLocaleString('cs-CZ')} obcí.</p>
+        <p class="small muted">Výhled rozpočtu obce: sdílené daně podle zákona č. 243/2000 Sb. a predikce MF, daň z nemovitých věcí, výdaje a financování podle Monitoru státní pokladny. {props.index.length.toLocaleString('cs-CZ')} obcí a městských částí.</p>
       </main>
     </>
   );

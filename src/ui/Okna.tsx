@@ -4,6 +4,7 @@ import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
 import { vypocet, type Vysledek } from '../core/vyhled';
 import { rozsahHorizontu } from '../core/roky';
 import { JEDNOTKY, type Jednotka } from '../core/vykaz';
+import { dluhNezadan } from '../core/mc';
 import { range } from '../core/util';
 import { RokyVstup, SeznamEditor, type Nastav } from './Prehled';
 import { Check, Krokovac, NumIn, Pole } from './components';
@@ -33,7 +34,7 @@ function Dialog(props: { titulek: string; zavrit: () => void; children: Componen
 }
 
 // ------------------------------------------------------------------ nastavení výpočtu
-export function Nastaveni(props: { v: Vstupy; set: Nastav; r: Vysledek; zavrit: () => void }) {
+export function Nastaveni(props: { sp: SpolecnaData; v: Vstupy; set: Nastav; r: Vysledek; zavrit: () => void }) {
   const { v, set, r } = props;
   useEsc(props.zavrit);
   return (
@@ -54,10 +55,10 @@ export function Nastaveni(props: { v: Vstupy; set: Nastav; r: Vysledek; zavrit: 
         </Pole>
         <p class="pozn" style="margin-top:-8px">Zákon č. 250/2000 Sb., § 3: zpravidla 2 až 5 let po rozpočtovém roce.</p>
         {!r.prevodyMesta && <Check checked={v.kalibrace} onChange={(x) => set('kalibrace', x)}>Zpřesnit sdílené daně podle skutečnosti minulých let (koeficient {num(r.rud.backtest.koeficient, 4)})</Check>}
-        {!r.prevodyMesta && <Check checked={v.prepocetSumyZaku} onChange={(x) => set('prepocetSumyZaku', x)}>Konec zvýšení +10 dětí promítnout i do celostátního součtu (od 2027)</Check>}
+        {!r.prevodyMesta && r.rud.vychoziRok <= props.sp.zakon.zaci.posledniVyhlaskaSeZvysenim && <Check checked={v.prepocetSumyZaku} onChange={(x) => set('prepocetSumyZaku', x)}>Konec zvýšení +10 dětí promítnout i do celostátního součtu (od {props.sp.zakon.zaci.posledniVyhlaskaSeZvysenim + 1})</Check>}
         <Check checked={v.bezJednorazovych} onChange={(x) => set('bezJednorazovych', x)}>Mimořádné položky počítat mediánem</Check>
         <Check checked={v.dnvInflacniKoef} onChange={(x) => set('dnvInflacniKoef', x)}>Daň z nemovitých věcí: inflační koeficient podle predikce cen (§ 11f)</Check>
-        <p class="pozn">Další přepisy (splátky, změna stavu účtů, třídy příjmů a výdajů, koeficienty daně z nemovitostí) jsou v rozbalených řádcích výkazu.</p>
+        <p class="pozn">Další přepisy (splátky, změna stavu účtů, třídy příjmů a výdajů, koeficienty daně z nemovitých věcí) jsou v rozbalených řádcích výkazu.</p>
       </div>
     </>
   );
@@ -108,11 +109,12 @@ export function Pruvodce(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; s
           {krok === 0 && (
             <>
               <h3>Kolik dětí chodí do školy a školky obce?</h3>
-              <p class="muted" style="margin:0">Stav k 30. září {B - 1} z výkazu S 1-01. Děti a žáci zvyšují podíl obce na daních.</p>
+              <p class="muted" style="margin:0">Stav k 30. září {B - 1} (školní výkazy). Děti a žáci zvyšují podíl obce na daních.</p>
               <Pole label="Děti v mateřské škole" id="p-ms"><Krokovac id="p-ms" label="Děti v MŠ" value={v.detiMS} onChange={(x) => set('detiMS', x)} /></Pole>
               <Pole label="Žáci základní školy" id="p-zs"><Krokovac id="p-zs" label="Žáci ZŠ" value={v.zaciZS} onChange={(x) => set('zaciZS', x)} /></Pole>
-              <details><summary style="cursor:pointer">Změní se počet dětí v dalších letech?</summary>
-                <RokyVstup label="Děti v MŠ k 30. 9." roky={range(B, H - 1)} mapa={v.detiMSRoky} onChange={(m) => set('detiMSRoky', m)} />
+              <details><summary style="cursor:pointer">Změní se počet dětí a žáků v dalších letech?</summary>
+                <RokyVstup label="Děti v MŠ k 30. 9." popsat roky={range(B, H - 1)} mapa={v.detiMSRoky} onChange={(m) => set('detiMSRoky', m)} />
+                <RokyVstup label="Žáci ZŠ k 30. 9." popsat roky={range(B, H - 1)} mapa={v.zaciZSRoky} onChange={(m) => set('zaciZSRoky', m)} />
               </details>
             </>
           )}
@@ -139,7 +141,7 @@ export function Pruvodce(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; s
           {krok === 3 && (
             <>
               <h3>Plánujete nový úvěr?</h3>
-              <p class="muted" style="margin:0">Dluh k 31. 12. {r.rozpocet.posledniRok}: {kc(r.rozpocet.financovani.dluhPocatek)} Kč. Stávající úvěry se splácejí jako v posledních letech; vlastní splátky zadáte v Přehledu.</p>
+              <p class="muted" style="margin:0">{dluhNezadan(props.obec) ? 'Úvěry výchozí rozpočet neuvádí.' : `Úvěry k 31. 12. ${r.rozpocet.posledniRok}: ${kc(Math.max(0, r.rozpocet.financovani.dluhPocatek - r.rozpocet.financovani.ostatniZavazky))} Kč.`} Stávající úvěry se splácejí jako v posledních letech; vlastní splátky zadáte v Přehledu.</p>
               <RokyVstup label="Čerpání nového úvěru" roky={range(P, H)} mapa={v.noveUvery} onChange={(m) => set('noveUvery', m)} placeholder="0" />
               {(r.rozpocet.financovani.letosNacerpano ?? 0) > 0 && r.rozpocet.letos && (
                 <p class="pozn">V roce {r.rozpocet.letos.rok} obec už načerpala {kc(r.rozpocet.financovani.letosNacerpano)} Kč (Monitor, {odLedna(r.rozpocet.letos.mesic)}) – s tím se počítá. Zadáte-li částku, je to čerpání za celý rok.</p>
@@ -183,6 +185,7 @@ function popisZmen(a: Vstupy, b: Vstupy): string[] {
   if (a.detiMS !== b.detiMS) out.push(`Děti v MŠ: ${a.detiMS} → ${b.detiMS}`);
   if (a.zaciZS !== b.zaciZS) out.push(`Žáci ZŠ: ${a.zaciZS} → ${b.zaciZS}`);
   if (JSON.stringify(a.detiMSRoky) !== JSON.stringify(b.detiMSRoky)) out.push('Výhled dětí v MŠ po letech');
+  if (JSON.stringify(a.zaciZSRoky) !== JSON.stringify(b.zaciZSRoky)) out.push('Výhled žáků ZŠ po letech');
   if (JSON.stringify(a.domyDokoncene) !== JSON.stringify(b.domyDokoncene)) {
     const s = (m: Vstupy['domyDokoncene']) => Object.values(m).reduce<number>((x, y) => x + (y ?? 0), 0);
     out.push(`Dokončené domy celkem: ${s(a.domyDokoncene)} → ${s(b.domyDokoncene)}`);
@@ -215,7 +218,7 @@ export function ExportDialog(props: { sp: SpolecnaData; obec: ObecData; v: Vstup
         : await m.excelSeVzorci(props.sp, props.obec, props.v, r);
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
-      a.download = co === 'vyhled' ? `vyhled_rozpoctu_${ascii}_${B + 1}-${props.v.horizont}.xlsx` : `kalkulacka_RUD_${ascii}_${B}.xlsx`;
+      a.download = co === 'vyhled' ? `vyhled_rozpoctu_${ascii}_${odRoku}-${props.v.horizont}.xlsx` : `kalkulacka_RUD_${ascii}_${B}.xlsx`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -250,7 +253,7 @@ export function ExportDialog(props: { sp: SpolecnaData; obec: ObecData; v: Vstup
           </Pole>
           <Pole label="Období" id="e-r">
             <select id="e-r" class="in" value={odRoku} onChange={(e) => setOdRoku(Number((e.target as HTMLSelectElement).value))}>
-              <option value={B}>{B} (oček.) – {props.v.horizont}</option>
+              <option value={B}>{B} ({r.rozpocet.letos ? 'oček.' : 'odhad'}) – {props.v.horizont}</option>
               <option value={B + 1}>{B + 1} (rozpočet) – {props.v.horizont}</option>
             </select>
           </Pole>

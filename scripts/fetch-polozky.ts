@@ -17,9 +17,13 @@ for (const f of frags.filter((x) => x.eli.includes('/prilohy/priloha_2'))) {
   const t = stripTags(f.xhtml ?? '');
   if (!t || /^Příloha č\.|^Druhové třídění$|^Poznámka:?$/.test(t)) continue;
   const p = t.match(/^Položka (\d{4}) – (.+)$/);
-  const h = t.match(/^(?:Třída|Seskupení položek|Podseskupení položek) (\d{1,3}) – (.+)$/);
+  // Společný nadpis dvou podseskupení („Podseskupení položek 122 a 123 – …“) platí pro obě.
+  const h = t.match(/^(?:Třída|Seskupení položek|Podseskupení položek) (\d{1,3})(?: a (\d{1,3}))? – (.+)$/);
   if (p) cur = polozky[p[1]] = { nazev: p[2], pozn: [] };
-  else if (h) cur = skupiny[h[1]] = { nazev: h[2], pozn: [] };
+  else if (h) {
+    cur = skupiny[h[1]] = { nazev: h[3], pozn: [] };
+    if (h[2]) skupiny[h[2]] = cur;
+  }
   else if (cur) cur.pozn.push(t.replace(/\s+([,.)])/g, '$1'));
 }
 const n = Object.keys(polozky).length;
@@ -28,7 +32,7 @@ for (const k of ['1111', '1511', '2111', '4116', '5169', '6121', '8115', '8124']
 writeFileSync(
   'data/polozky.json',
   JSON.stringify({
-    zdroj: { nazev: `Vyhláška č. 412/2021 Sb., o rozpočtové skladbě (znění k ${den}), příloha č. 2 – druhové třídění`, url: `https://e-sbirka.gov.cz${eli}`, datum: den },
+    zdroj: { nazev: `Vyhláška č. 412/2021 Sb., o rozpočtové skladbě (znění k ${den.split('-').reverse().map(Number).join('. ')}), příloha č. 2 – druhové třídění`, url: `https://e-sbirka.gov.cz${eli}`, datum: den },
     skupiny,
     polozky,
   }).replace(/\},"/g, '},\n"') + '\n',

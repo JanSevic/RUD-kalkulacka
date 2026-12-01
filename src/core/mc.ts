@@ -12,6 +12,10 @@ export interface PravidloMesta {
   /** Kód obce statutárního města. */
   mesto: string;
   nazev: string;
+  /** Název města ve 2. pádě („města Brna“). */
+  genitiv: string;
+  /** Statut zřizuje městské obvody (jinak městské části). */
+  obvody?: boolean;
   statut: string;
   prevody: {
     /** Převody roku t vycházejí ze sdílených daní města roku t − zpozdeni. */
@@ -33,6 +37,7 @@ export const PRAVIDLA_MEST: PravidloMesta[] = [
   {
     mesto: '554782',
     nazev: 'Hlavní město Praha',
+    genitiv: 'Prahy',
     statut: 'Statut hl. m. Prahy (obecně závazná vyhláška č. 55/2000 Sb. hl. m. Prahy), příloha č. 6 a 11',
     prevody: {
       zpozdeni: 0,
@@ -44,6 +49,7 @@ export const PRAVIDLA_MEST: PravidloMesta[] = [
   {
     mesto: '582786',
     nazev: 'Brno',
+    genitiv: 'Brna',
     statut: 'Statut města Brna (obecně závazná vyhláška č. 20/2001), čl. 76',
     prevody: {
       zpozdeni: 2,
@@ -56,6 +62,8 @@ export const PRAVIDLA_MEST: PravidloMesta[] = [
   {
     mesto: '554821',
     nazev: 'Ostrava',
+    genitiv: 'Ostravy',
+    obvody: true,
     statut: 'Statut města Ostravy (obecně závazná vyhláška č. 10/2022, ve znění č. 12/2023), čl. 10',
     prevody: {
       zpozdeni: 0,
@@ -70,6 +78,8 @@ export const PRAVIDLA_MEST: PravidloMesta[] = [
   {
     mesto: '554791',
     nazev: 'Plzeň',
+    genitiv: 'Plzně',
+    obvody: true,
     statut: 'Statut města Plzně (obecně závazná vyhláška č. 8/2001)',
     prevody: {
       zpozdeni: 0,
@@ -81,6 +91,8 @@ export const PRAVIDLA_MEST: PravidloMesta[] = [
   {
     mesto: '554804',
     nazev: 'Ústí nad Labem',
+    genitiv: 'Ústí nad Labem',
+    obvody: true,
     statut: 'Statut města Ústí nad Labem',
     prevody: {
       zpozdeni: 0,
@@ -92,6 +104,8 @@ export const PRAVIDLA_MEST: PravidloMesta[] = [
   {
     mesto: '555134',
     nazev: 'Pardubice',
+    genitiv: 'Pardubic',
+    obvody: true,
     statut: 'Statut města Pardubic (obecně závazná vyhláška č. 4/2019), příloha č. 3',
     prevody: {
       zpozdeni: 0,
@@ -103,6 +117,8 @@ export const PRAVIDLA_MEST: PravidloMesta[] = [
   {
     mesto: '563889',
     nazev: 'Liberec',
+    genitiv: 'Liberce',
+    obvody: true,
     statut: 'Statut města Liberec (obecně závazná vyhláška č. 3/2021), čl. 24',
     prevody: {
       zpozdeni: 0,
@@ -114,6 +130,7 @@ export const PRAVIDLA_MEST: PravidloMesta[] = [
   {
     mesto: '505927',
     nazev: 'Opava',
+    genitiv: 'Opavy',
     statut: 'Statut města Opavy (obecně závazná vyhláška č. 5/2024), příloha č. 3',
     prevody: {
       zpozdeni: 2,
@@ -123,6 +140,25 @@ export const PRAVIDLA_MEST: PravidloMesta[] = [
     dnv: { druh: 'zadna', popis: 'Daň z nemovitých věcí je příjmem města, městské části ji nedostávají.' },
   },
 ];
+
+const PRAHA = '554782';
+/** Část s ručním zadáním bez dluhu (zdroj ho neuvádí): dluh se neukazuje jako 0. */
+export function dluhNezadan(obec: ObecData): boolean {
+  return !!obec.mc?.rucni && obec.mc.rucni.hodnoty['dluh'] == null;
+}
+/** „městská část“, nebo „městský obvod“ podle statutu města. */
+export function druhCasti(kodMesta: string): string {
+  return pravidloMesta(kodMesta)?.obvody ? 'městský obvod' : 'městská část';
+}
+/** Město ve 2. pádě: „hl. m. Prahy“, „města Brna“. */
+export function mestaGen(kodMesta: string, nazev: string): string {
+  if (kodMesta === PRAHA) return 'hl. m. Prahy';
+  return `města ${pravidloMesta(kodMesta)?.genitiv ?? nazev}`;
+}
+/** Město v 1. pádě pro záhlaví: „hl. m. Praha“, „statutární město Brno“. */
+export function mestoNom(kodMesta: string, nazev: string): string {
+  return kodMesta === PRAHA ? 'hl. m. Praha' : `statutární město ${nazev}`;
+}
 
 export function pravidloMesta(kodMesta: string): PravidloMesta | undefined {
   return PRAVIDLA_MEST.find((p) => p.mesto === kodMesta);

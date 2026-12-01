@@ -166,7 +166,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     ['t', ''],
     ['h', 'Zdroje'],
     ...[...z.zdroj, ...p.zdroj, p.windfallZdroj, ...mk.zdroj, mk.cpiKvetenZdroj, obec.monitor.zdroj, ...(obec.dnv?.zdroj ?? [])].map(
-      (s) => ['t', `${s.nazev}${s.datum ? ` (${s.datum})` : ''}${s.url ? ` – ${s.url}` : ''}`] as [string, string],
+      (s) => ['t', `${s.nazev}${s.datum ? ` (${datumCz(s.datum)})` : ''}${s.url ? ` – ${s.url}` : ''}`] as [string, string],
     ),
     ['t', 'Data Monitoru: zdroj dat MF ČR, podmínky užití https://monitor.statnipokladna.gov.cz/datovy-katalog/licence. MF tento sešit nevydává ani nepodporuje.'],
   ];
@@ -463,7 +463,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
   // Σ žáků: výchozí vyhláška s prostým počtem a rok s přepočteným → přepočet poměrem; po skončení +10 bez zvýšení.
   const sumZf = (year: number) => {
     const zaklad = `${Z}!$C$35*IF(AND(${B}<${Z}!$C$31,${year}>=${Z}!$C$31),${Z}!$D$31,1)`;
-    return `IF(AND(${V}!$C$23="ANO",${year}>${Z}!$C$30),${zaklad}-${Z}!$C$28*${Z}!$C$37,${zaklad})`;
+    return `IF(AND(${V}!$C$23="ANO",${B}<=${Z}!$C$30,${year}>${Z}!$C$30),${zaklad}-${Z}!$C$28*${Z}!$C$37,${zaklad})`;
   };
 
   b.put(wsR, 'C37', { f: '=' + pp(`${V}!C10`), v: obec.vyhlasky[B] ? r.rud.roky[0].nasobekPP : 0 }, { fmt: '#,##0.00' });
@@ -515,7 +515,8 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
       // Rok vyhlášky, který je už v Monitoru uzavřený: daň z nemovitostí = skutečnost.
       b.dat(wsR, `${c}11`, r.rozpocet.historieTrid[y]?.['1511'] ?? 0, KC, `Monitor – skutečnost ${y}`);
     } else {
-      b.put(wsR, `${c}11`, obec.dnv ? { f: `=${D}!${c}${dnvRowTotal(obec)}`, v: bl.dnv } : { f: `=${YC(B - 1)}11`, v: bl.dnv }, { font: fLink, fmt: KC });
+      if (obec.dnv) b.put(wsR, `${c}11`, { f: `=${D}!${c}${dnvRowTotal(obec)}`, v: bl.dnv }, { font: fLink, fmt: KC });
+      else b.dat(wsR, `${c}11`, bl.dnv, KC, y === r.prvniRok ? `Skutečnost ${r.rozpocet.posledniRok} (Monitor) – bez podrobného výpočtu se drží.` : undefined);
     }
     b.put(wsR, `${c}12`, { f: `=${c}10/${pc}10-1`, v: x.celkem / (y === B ? sdileneHist(B - 1)! : rudY(y - 1).celkem) - 1 }, { fmt: PCT });
   }
@@ -661,8 +662,8 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
       b.put(wsD, `${c}${rZahrada}`, { f: `=$E$${pr}*$F$${pr}*${Z}!$C$52*${c}${zaRow}*IF($D$${zaRow}="ANO",1,${c}${rInf}/$C$${rInf})`, v: ry.danDomuZahrada }, { fmt: KC });
       b.put(wsD, `${c}${rDum}`, { f: `=${c}${rStavba}+${c}${rZahrada}`, v: ry.danDomu }, { fmt: KC });
       // Výchozí rok DNV novější než vyhláška − 1 (únor–srpen): domy dokončené v roce vyhlášky − 1 už jsou v základu.
-      const odecist = dn.vychoziRok > B - 1 ? `-N(${V}!${YC(B - 1)}32)` : '';
-      b.put(wsD, `${c}${rDomy}`, { f: `=${R}!${c}28${odecist}`, v: ry.domyKumul }, { font: fLink, fmt: '#,##0' });
+      const vZakladu = range(B - 1, dn.vychoziRok - 1).map((t) => `N(${V}!${YC(t)}32)`);
+      b.put(wsD, `${c}${rDomy}`, { f: vZakladu.length ? `=MAX(0,${R}!${c}28-${vZakladu.join('-')})` : `=${R}!${c}28`, v: ry.domyKumul }, { font: fLink, fmt: '#,##0' });
       b.put(wsD, `${c}${rTot}`, { f: `=(${c}${rZakl}*${c}${rFak}+${c}${rDomy}*${c}${rDum})*${Z}!${zc}41`, v: ry.celkem }, { font: fBold, fmt: KC });
     }
     wsD.views = [{ state: 'frozen', xSplit: 1, ySplit: g0 - 1 }];
@@ -1021,13 +1022,15 @@ function vyhledList(b: Builder, ws: ExcelJS.Worksheet, obec: ObecData, v: Vstupy
   b.put(ws, `A${n++}`, POZNAMKA_SKLADBA, { font: fNote });
   if (vol.jednotka !== 'Kc') b.put(ws, `A${n++}`, `Každý řádek je zaokrouhlen samostatně; součty jsou součty zaokrouhlených řádků a změna stavu na účtech (8115) je dopočtena tak, aby rozdíl byl 0.`, { font: fNote });
   if (vol.zdroje) {
-    b.put(ws, `A${n++}`, `Zdroje: sdílené daně podle predikce MF (${sp_datum(r)}) a vyhlášky MF č. ${obec.vychoziVyhlaska.cislo} Sb.; ${obec.mc?.rucni ? `výchozí rozpočet ${obec.mc.rucni.rok}: ${popisZdroje(obec.mc.rucni)}` : `skutečnost a stav účtů z Monitoru státní pokladny – zdroj dat MF ČR (${obec.monitor.zdroj.datum})`}; daň z nemovitých věcí podle vyhlášek obce.`, { font: fNote });
+    b.put(ws, `A${n++}`, `Zdroje: sdílené daně podle predikce MF (${sp_datum(r)}) a vyhlášky MF č. ${obec.vychoziVyhlaska.cislo} Sb.; ${obec.mc?.rucni ? `výchozí rozpočet ${obec.mc.rucni.rok}: ${popisZdroje(obec.mc.rucni)}` : `skutečnost a stav účtů z Monitoru státní pokladny – zdroj dat MF ČR (${datumCz(obec.monitor.zdroj.datum)})`}; daň z nemovitých věcí podle vyhlášek obce.`, { font: fNote });
     b.put(ws, `A${n++}`, 'Zpracováno kalkulačkou RUD; MF ji nevydává ani nepodporuje.', { font: fNote });
   }
   ws.pageSetup = { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 1 } as any;
   ws.views = [{ state: 'frozen', xSplit: 2, ySplit: 4 }];
 }
 
+/** 2026-12-01 → 1. 12. 2026 (jiný text beze změny). */
+const datumCz = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? d.split('-').reverse().map(Number).join('. ') : d);
 const sp_datum = (r: Vysledek) => {
   const d = r.predikceDatum;
   return d ? new Date(d).toLocaleDateString('cs-CZ', { month: 'long', year: 'numeric' }) : 'MF';
