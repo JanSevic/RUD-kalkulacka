@@ -95,10 +95,12 @@ function ucjedPro(ico: string): string | null {
 async function zExtraktu(ico: string, r: number, mm: number): Promise<Pick<MonitorObdobi, 'p' | 'v' | 'f'> | null> {
   const ucjed = ucjedPro(ico);
   if (!ucjed) return null;
-  const s = sadaFinM(r, mm);
-  const h = await fetch(s.url!, { method: 'HEAD', signal: AbortSignal.timeout(60_000) }).catch(() => null);
-  if (!h?.ok) return null;
-  return (await finm(s, new Map([[ico, ucjed]]))).get(ico) ?? null;
+  for (let i = 0; i < 2; i++) {
+    const s = sadaFinM(r, mm, i);
+    const h = await fetch(s.url!, { method: 'HEAD', signal: AbortSignal.timeout(60_000) }).catch(() => null);
+    if (h?.ok) return (await finm(s, new Map([[ico, ucjed]]))).get(ico) ?? null;
+  }
+  return null;
 }
 
 async function obec(ico: string, stare?: MonitorObec): Promise<MonitorObec> {

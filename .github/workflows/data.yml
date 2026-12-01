@@ -51,7 +51,8 @@ jobs:
         id: ulohy
         run: |
           U="${{ github.event.inputs.ulohy }}"; D=$(date -u +%-d); M=$(date -u +%m)
-          if [ "$D" -le 7 ]; then
+          # Jen plánovaný běh první pondělí v měsíci (ruční spuštění dělá jen vybrané úlohy).
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$D" -le 7 ]; then
             U="$U,ciselnik,ozv"
             case "$M" in 01|04|07|10) U="$U,ruian";; esac
             [ "$M" = "01" ] && U="$U,ceny"

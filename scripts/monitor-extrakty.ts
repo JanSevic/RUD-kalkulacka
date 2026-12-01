@@ -35,12 +35,17 @@ type Druh = 'FinM' | 'Rozvaha';
 export interface Sada { druh: Druh; rok: number; mesic: number; iri: string; /** přímá adresa zipu */ url?: string }
 
 /** Extrakt FIN 2-12 M za období podle pevné adresy (katalog od 30. 11. 2026 sady nevypisuje). */
-export function sadaFinM(rok: number, mesic: number): Sada {
-  const m = String(mesic).padStart(2, '0');
-  const url = rok >= 2026
-    ? `https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM${rok}/${rok}_${m}_Data_CSUIS_FINM${rok}.zip`
-    : `https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/${rok}_${m}_Data_CSUIS_FINM.zip`;
+export function sadaFinM(rok: number, mesic: number, varianta = 0): Sada {
+  const url = kandidatiFinM(rok, mesic)[varianta];
   return { druh: 'FinM', rok, mesic, iri: url, url };
+}
+
+/** Možné adresy extraktu (od 2026 složka FinM<rok>; pro jistotu i starší tvar). */
+export function kandidatiFinM(rok: number, mesic: number): string[] {
+  const m = String(mesic).padStart(2, '0');
+  const novy = `https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM${rok}/${rok}_${m}_Data_CSUIS_FINM${rok}.zip`;
+  const stary = `https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/${rok}_${m}_Data_CSUIS_FINM.zip`;
+  return rok >= 2026 ? [novy, stary] : [stary, novy];
 }
 
 /** Datové sady FIN 2-12 M a rozvahy po obdobích: z katalogu, a když ho katalog nevypisuje
@@ -63,8 +68,10 @@ export async function sady(): Promise<Sada[]> {
   const letos = new Date().getFullYear();
   for (let rok = PRVNI_ROK; rok <= letos; rok++) {
     for (let mesic = 1; mesic <= 12; mesic++) {
-      const s = sadaFinM(rok, mesic);
-      if (await existuje(s.url!)) out.push(s);
+      for (let i = 0; i < 2; i++) {
+        const s = sadaFinM(rok, mesic, i);
+        if (await existuje(s.url!)) { out.push(s); break; }
+      }
     }
     for (const url of [
       `https://monitor.statnipokladna.gov.cz/data/extrakty/csv/Rozvaha/${rok}_12_Data_CSUIS_ROZV.zip`,
@@ -80,12 +87,12 @@ export async function sady(): Promise<Sada[]> {
 }
 
 async function zip(s: Sada): Promise<string> {
-  if (s.url) return downloadFile(s.url, { cacheHours: s.mesic === 12 && s.rok < new Date().getFullYear() ? 24 * 60 : 24 });
+  if (s.url) return downloadFile(s.url, { cacheHours: s.mesic === 12 && s.rok < new Date().getFullYear() ? 24 * 6 : 24 });
   const d = await fetchJson<{ distribuce: { 'soubor_ke_stažení'?: string }[] }>(s.iri, { cacheHours: 24 * 7 });
   const url = d.distribuce.map((x) => x['soubor_ke_stažení']).find((u) => u?.endsWith('.zip'));
   if (!url) throw new Error(`Sada ${s.iri} nemá soubor ke stažení`);
   // Uzavřené období se už nemění (týden mezipaměti stačí); rozpracovaný rok stahujeme znovu po dni.
-  return downloadFile(url, { cacheHours: s.mesic === 12 && s.rok < new Date().getFullYear() ? 24 * 60 : 24 });
+  return downloadFile(url, { cacheHours: s.mesic === 12 && s.rok < new Date().getFullYear() ? 24 * 6 : 24 });
 }
 
 /** Řádky CSV souboru v zipu (podle začátku názvu), bez hlavičky, rozdělené středníkem. */
