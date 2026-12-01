@@ -295,7 +295,9 @@ function zrusenaOdRoku(p: OzvPredpis, predpisy: OzvPredpis[]): number | null {
   if (!d) return null;
   const rusici = predpisy.filter((q) => q !== p && (q.ucinnostOd === d || q.koeficienty?.zrusuje.includes(p.cislo)) && q.ucinnostOd <= d && !nikdyNeplatila(q));
   if (rusici.length) return Math.min(...rusici.map(odRoku));
-  return Number(d.slice(0, 4)) + (d.slice(5) === '01-01' ? 0 : 1);
+  // Bez rušící vyhlášky: zrušení k datu d se projeví jako změna koeficientu – nejdřív od roku, kdy by
+  // platila vyhláška účinná k d (§ 12: vyhlášená do 1. 10. předchozího roku).
+  return odRoku({ ucinnostOd: d });
 }
 
 /** Zrušená dřív, než nabyla účinnosti (nebo k témuž dni) – nikdy neplatila. */

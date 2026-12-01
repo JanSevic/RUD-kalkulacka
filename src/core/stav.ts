@@ -26,8 +26,14 @@ const predchozi = (s: StavDat): StavDat => (s.mesic === 1 ? { rok: s.rok - 1, me
 export const mesicMonitoru = (s: StavDat): StavDat => (s.mesic === 1 ? { rok: s.rok - 1, mesic: 11 } : predchozi(s));
 
 /** Stav nejnovějších dat: měsíc, ve kterém je poslední měsíc Monitoru k dispozici (prosinec v únoru). */
-export function nejnovejsiStav(obec: Pick<ObecData, 'monitor'>): StavDat {
-  const m = stavZKlice(Object.keys(obec.monitor.obdobi).sort().pop()!)!;
+/**
+ * Monitor, podle kterého se určuje stav dat: u městské části Monitor města (sdílené daně, převody) –
+ * vlastní výkazy pražských částí jsou jen roční a části mimo Prahu mají rozpočet zadaný za celý rok.
+ */
+const monitorStavu = (obec: Pick<ObecData, 'monitor' | 'mc'>) => obec.mc?.mestoMonitor ?? obec.monitor;
+
+export function nejnovejsiStav(obec: Pick<ObecData, 'monitor' | 'mc'>): StavDat {
+  const m = stavZKlice(Object.keys(monitorStavu(obec).obdobi).sort().pop()!)!;
   return m.mesic === 12 ? { rok: m.rok + 1, mesic: 2 } : dalsi(m);
 }
 
@@ -39,7 +45,7 @@ export function dostupneStavy(sp: SpolecnaData, obec: ObecData): StavDat[] {
     // Jen měsíce, kdy má obec data Monitoru za předchozí měsíc (leden a červenec se nezveřejňují –
     // pak platí měsíc před nimi). Obce z hromadného zpracování mají jen prosince a aktuální měsíc.
     const M = mesicMonitoru(s);
-    const ma = (x: StavDat) => !!obec.monitor.obdobi[klicStavu(x)];
+    const ma = (x: StavDat) => !!monitorStavu(obec).obdobi[klicStavu(x)];
     if (!ma(M) && !((M.mesic === 1 || M.mesic === 7) && ma(predchozi(M)))) continue;
     try {
       keStavu(sp, obec, s);

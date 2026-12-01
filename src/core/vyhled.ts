@@ -61,6 +61,11 @@ export interface Vysledek {
   pravidloMesta: PravidloMesta | null;
 }
 
+/** Poslední celý rok v Monitoru (výchozí rok daně z nemovitých věcí). */
+function rozpocetPosledniRok(obec: ObecData): number {
+  return Math.max(...Object.keys(obec.monitor.obdobi).filter((k) => k.endsWith('-12')).map((k) => Number(k.slice(0, 4))));
+}
+
 export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek {
   // Roky z dat: první rok výhledu a povolený konec výhledu (starší sdílený odkaz se posune do rozsahu).
   const P = prvniRokVyhledu(obec);
@@ -72,6 +77,9 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
   const rud = vypocetRud({ zakon: sp.zakon, predikce: sp.predikce, obec: mc ? { ...obec, monitor: mc.mestoMonitor } : obec, vstupy: v });
   const B = rud.vychoziRok;
   const domy = (y: number) => rud.roky.find((r) => r.rok === y)?.domyKumul ?? 0;
+  // Daň z nového domu: výchozí rok DNV (poslední celý rok Monitoru) už obsahuje domy dokončené dřív – od února
+  // do srpna je o rok novější než vyhláška MF, dům dokončený v roce vyhlášky − 1 by se jinak započítal dvakrát.
+  const domyDnv = (y: number) => domy(y) - (rozpocetPosledniRok(obec) > B - 1 ? input(v.domyDokoncene, B - 1) ?? 0 : 0);
   const sdileneMesta = (y: number) => rud.roky.find((r) => r.rok === y)?.celkem ?? (mc && mc.mestoMonitor.obdobi[`${y}-12`] ? sdileneSkutecnost(mc.mestoMonitor.obdobi[`${y}-12`]) : 0);
   const pravidlo = mc ? pravidloMesta(mc.mesto) ?? null : null;
   const rokZakladuMc = (() => {
@@ -104,7 +112,7 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
   const dnvCasti = !pravidlo || pravidlo.dnv.druh === 'vlastni' || pravidlo.dnv.druh === 'cast';
   const dnvObec = obec.dnv && dnvCasti ? posunDnv(obec.dnv, rozpocet.posledniRok) : null;
   const dnv = dnvObec
-    ? vypocetDnv({ dnv: dnvObec, monitor: obec.monitor, zakon: sp.zakon, makro: sp.makro, vstupy: v, od: P, domyKumul: domy })
+    ? vypocetDnv({ dnv: dnvObec, monitor: obec.monitor, zakon: sp.zakon, makro: sp.makro, vstupy: v, od: P, domyKumul: domyDnv })
     : null;
   const upozorneni: Upozorneni[] = [];
 

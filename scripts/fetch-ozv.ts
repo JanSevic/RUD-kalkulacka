@@ -50,13 +50,22 @@ async function textPrilohy(id: string): Promise<{ soubor: string; text: string |
   const cache = join(TEXTY, `${id}.json`);
   if (existsSync(cache)) return JSON.parse(readFileSync(cache, 'utf8'));
   const v = await textPrilohyStahnout(id);
-  mkdirSync(TEXTY, { recursive: true });
-  writeFileSync(cache, JSON.stringify(v));
-  return v;
+  // Dočasná chyba serveru se neukládá – příště se text stáhne znovu (jinak by vyhláška vypadala jako sken).
+  if (!v.docasnaChyba) {
+    mkdirSync(TEXTY, { recursive: true });
+    writeFileSync(cache, JSON.stringify(v));
+  }
+  return { soubor: v.soubor, text: v.text };
 }
 
-async function textPrilohyStahnout(id: string): Promise<{ soubor: string; text: string | null }> {
-  const res = await fetch(`${BASE}/detail/${id}/text`, { headers: { 'User-Agent': 'rud-kalkulacka (open-source data job)' }, signal: AbortSignal.timeout(120e3) });
+async function textPrilohyStahnout(id: string): Promise<{ soubor: string; text: string | null; docasnaChyba?: boolean }> {
+  let res: Response | undefined;
+  for (let i = 0; i < 3; i++) {
+    res = await fetch(`${BASE}/detail/${id}/text`, { headers: { 'User-Agent': 'rud-kalkulacka (open-source data job)' }, signal: AbortSignal.timeout(120e3) }).catch(() => undefined);
+    if (res && res.status !== 429 && res.status < 500) break;
+    await new Promise((r) => setTimeout(r, 2000 * 2 ** i));
+  }
+  if (!res || res.status === 429 || res.status >= 500) return { soubor: '', text: null, docasnaChyba: true };
   if (!res.ok) return { soubor: '', text: null };
   const soubor = res.headers.get('content-disposition')?.match(/filename\*?=(?:UTF-8'')?"?([^";]+)/)?.[1] ?? 'priloha';
   const buf = Buffer.from(await res.arrayBuffer());

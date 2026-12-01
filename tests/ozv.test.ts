@@ -171,9 +171,12 @@ describe('kontrola etapy 2, 6. kolo: k. ú., výjimky, „pro město“, zrušen
     ];
     expect([2023, 2024, 2025].map((y) => koeficientSkupiny(pred, y, 'st_a'))).toEqual([2, 2, 2.5]);
   });
-  it('zrušení bez rušící vyhlášky v seznamu: k 1. 1. téhož roku, jinak od následujícího', () => {
-    const pred = [v('3/2021', '2022-01-01', '2021-11-01', { obec: 1.5 }, 'Zrušeno k 15.10.2025')];
-    expect([2025, 2026].map((y) => koeficientSkupiny(pred, y, 'st_a'))).toEqual([1.5, 1]);
+  it('zrušení bez rušící vyhlášky v seznamu: jako účinnost vyhlášky (do 1. 10. → od dalšího roku, později o rok dál)', () => {
+    // Pozdní zrušení se v dani projeví až po roce (Opatovice n. L. 2026, Úherce, Blatnice – Monitor).
+    const pozde = [v('3/2021', '2022-01-01', '2021-11-01', { obec: 1.5 }, 'Zrušeno k 15.10.2025')];
+    expect([2025, 2026, 2027].map((y) => koeficientSkupiny(pozde, y, 'st_a'))).toEqual([1.5, 1.5, 1]);
+    const vcas = [v('3/2021', '2022-01-01', '2021-11-01', { obec: 1.5 }, 'Zrušeno k 01.01.2026')];
+    expect([2025, 2026].map((y) => koeficientSkupiny(vcas, y, 'st_a'))).toEqual([1.5, 1]);
   });
   it('vyhláška, která ruší neznámou předchozí: dřívější roky s jejími koeficienty', () => {
     const pred = [v('1/2024', '2025-01-01', '2024-09-09', { obec: 4, zrusuje: ['1/2012'] })];

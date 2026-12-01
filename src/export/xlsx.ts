@@ -660,7 +660,9 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
       b.put(wsD, `${c}${rStavba}`, { f: `=$B$${pr}*(${Z}!$C$50+${Z}!$C$51*$C$${pr})*$D$${pr}*${c}${stRow}*(${c}${rInf}/$C$${rInf})${kdf}`, v: ry.danDomuStavba }, { fmt: KC });
       b.put(wsD, `${c}${rZahrada}`, { f: `=$E$${pr}*$F$${pr}*${Z}!$C$52*${c}${zaRow}*IF($D$${zaRow}="ANO",1,${c}${rInf}/$C$${rInf})`, v: ry.danDomuZahrada }, { fmt: KC });
       b.put(wsD, `${c}${rDum}`, { f: `=${c}${rStavba}+${c}${rZahrada}`, v: ry.danDomu }, { fmt: KC });
-      b.put(wsD, `${c}${rDomy}`, { f: `=${R}!${c}28`, v: ry.domyKumul }, { font: fLink, fmt: '#,##0' });
+      // Výchozí rok DNV novější než vyhláška − 1 (únor–srpen): domy dokončené v roce vyhlášky − 1 už jsou v základu.
+      const odecist = dn.vychoziRok > B - 1 ? `-N(${V}!${YC(B - 1)}32)` : '';
+      b.put(wsD, `${c}${rDomy}`, { f: `=${R}!${c}28${odecist}`, v: ry.domyKumul }, { font: fLink, fmt: '#,##0' });
       b.put(wsD, `${c}${rTot}`, { f: `=(${c}${rZakl}*${c}${rFak}+${c}${rDomy}*${c}${rDum})*${Z}!${zc}41`, v: ry.celkem }, { font: fBold, fmt: KC });
     }
     wsD.views = [{ state: 'frozen', xSplit: 1, ySplit: g0 - 1 }];
@@ -783,7 +785,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
   b.put(wsRZ, 'A37', L ? `Letos načerpané úvěry (leden–${L.mesic}) – výchozí čerpání letoška` : 'Letos načerpané úvěry – výchozí čerpání letoška');
   b.dat(wsRZ, 'C37', fz.letosNacerpano, KC);
   b.put(wsRZ, 'A36', 'Minimální roční splátka v % dluhu');
-  b.inp(wsRZ, 'C36', 0.05, PCT);
+  b.inp(wsRZ, 'C36', fz.podilSplatky, PCT, fz.podilSplatky ? undefined : 'Obec v datech nemá úvěry (dluh v rozvaze jsou jiné závazky) – pravidelná splátka 0 %; při novém úvěru zadejte např. 5 %.');
   b.put(wsRZ, 'A38', 'Historie po třídách (Monitor, konsolidováno)', { font: fBold });
   b.header(wsRZ, 39, hist.map((y, i) => [col(4 + i), String(y)] as [string, string]), 'Třída', '');
   // historie tříd: D.. = roky hist (pozor: sloupec D zde = první rok historie)

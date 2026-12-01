@@ -57,6 +57,10 @@ export interface RozpocetVysledek {
   financovani: {
     dluhPocatek: number;
     dluhZdroj: string;
+    /** Rok poslední dostupné rozvahy (null = žádná). */
+    rozvahaRok: number | null;
+    /** Minimální roční splátka v % dluhu (0 u obce bez úvěrů v historii). */
+    podilSplatky: number;
     medianSplatek: number;
     splatky: RadekRoky;
     splatkyPravidlo: RadekRoky;
@@ -258,8 +262,23 @@ export function vypocetRozpoctu(args: {
   const posledni3 = full.filter((y) => y > posledniRok - 3);
   const splatkyRok = (y: number) => -sum(SPLATKY_DLOUHODOBE.map((c) => val(O(y), 'f', c)));
   const medianSplatek = median(posledni3.map(splatkyRok));
-  const uk = O(posledniRok)?.u ?? {};
+  // Rozvaha k 31. 12. posledního roku; chybí-li (obec ji nedodala), dopočte se z poslední dostupné
+  // rozvahy a financování dalších let (dluh + čerpání − splátky, stav účtů − změna stavu 8115).
+  const rokRozvahy = [...celeRoky].sort((a, b) => b - a).find((y) => O(y)?.u?.dluh != null || O(y)?.u?.stav_bu != null) ?? null;
+  const uk: Record<string, number> = { ...(O(rokRozvahy ?? posledniRok)?.u ?? {}) };
+  if (rokRozvahy != null && rokRozvahy < posledniRok) {
+    for (let t = rokRozvahy + 1; t <= posledniRok; t++) {
+      const f = (c: string) => val(O(t), 'f', c);
+      if (uk.dluh != null) uk.dluh = Math.max(0, uk.dluh + sum(CERPANI.map(f)) + sum(SPLATKY_VSE.map(f)));
+      if (uk.stav_bu != null) uk.stav_bu = uk.stav_bu - f('8115');
+    }
+  }
   const dluhPocatek = uk.dluh ?? 0;
+  // Pravidelné splátky jen u obce, která v datech úvěry čerpala nebo splácela (ukazatel „dluh“ zahrnuje i jiné
+  // dlouhodobé závazky, např. přijaté zálohy na transfery – ty se nesplácejí); jinak jen nové úvěry výhledu.
+  const maUvery = [...full.map(O), cur].some((o) => o && [...CERPANI, ...SPLATKY_VSE].some((c) => val(o, 'f', c) !== 0))
+    || Object.values(v.noveUvery ?? {}).some((x) => (x ?? 0) > 0);
+  const podilSplatky = maUvery ? 0.05 : 0;
   const letosSplaceno = cur ? -sum(SPLATKY_DLOUHODOBE.map((c) => val(cur, 'f', c))) : null;
   // Letos už načerpané úvěry a dluhopisy (leden–M) – bez nich by výdaje letoška kryté úvěrem vypadaly jako schodek.
   // Krátkodobé (překlenovací) jen v rozsahu, v jakém ještě nejsou splacené.
@@ -272,7 +291,7 @@ export function vypocetRozpoctu(args: {
   const dluhKonec: RadekRoky = {};
   const stavUctuPocatek = uk.stav_bu ?? null;
   let dluh = dluhPocatek;
-  const pravidlo = (d: number) => Math.min(d, Math.max(medianSplatek, 0.05 * d));
+  const pravidlo = (d: number) => Math.min(d, Math.max(medianSplatek, podilSplatky * d));
   for (const y of roky) {
     noveUvery[y] = input(v.noveUvery, y) ?? (letos && y === letos.rok ? letosNacerpano ?? 0 : 0);
     let s = pravidlo(dluh);
@@ -310,7 +329,11 @@ export function vypocetRozpoctu(args: {
     historieTrid,
     financovani: {
       dluhPocatek,
-      dluhZdroj: `Monitor – rozvaha k 31. 12. ${posledniRok} (ukazatel „dluh“)`,
+      dluhZdroj: rokRozvahy != null && rokRozvahy < posledniRok
+        ? `Monitor – rozvaha k 31. 12. ${rokRozvahy} a financování do roku ${posledniRok} (rozvaha za ${posledniRok} chybí)`
+        : `Monitor – rozvaha k 31. 12. ${posledniRok} (ukazatel „dluh“)`,
+      rozvahaRok: rokRozvahy,
+      podilSplatky,
       medianSplatek,
       splatky,
       splatkyPravidlo,

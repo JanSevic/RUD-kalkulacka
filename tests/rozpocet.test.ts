@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { vypocet } from '../src/core/vyhled';
 import { vychoziVstupy } from '../src/core/vstupy';
 import { zaokrouhlenyVykaz } from '../src/core/vykaz';
-import { drinov, spolecna } from './helpers';
+import { drinov, drinovPlne, spolecna, spolecnaPlna } from './helpers';
+import { loadMc, loadObec } from '../scripts/build-data';
+import { keStavu } from '../src/core/stav';
 
 const o2025 = drinov.monitor.obdobi['2025-12'];
 const tridy = (part: 'p' | 'v' | 'f', pref: string) =>
@@ -145,5 +147,32 @@ describe('rozpočtový výhled Dřínova', () => {
 describe('výchozí vstupy', () => {
   it('nové domy jsou ve výchozím stavu 0 u všech obcí (vyplňuje obec)', () => {
     expect(vychoziVstupy(drinov).domyDokoncene).toEqual({});
+  });
+});
+
+describe('financování: dluh z rozvahy a splátky (kontrola A)', () => {
+  it('obec bez úvěrů v historii (jen jiné dlouhodobé závazky) nesplácí 5 % dluhu', () => {
+    const o = loadMc('500178'); // Praha 6
+    const r = vypocet(spolecnaPlna, o, vychoziVstupy(o));
+    expect(r.rozpocet.financovani.podilSplatky).toBe(0);
+    expect(r.bilance.every((b) => b.splatky === 0)).toBe(true);
+  });
+  it('chybí-li rozvaha posledního roku, dluh se dopočte z předchozí rozvahy a splátek', () => {
+    const o = loadObec('598160'); // Hnojník
+    const r = vypocet(spolecnaPlna, o, vychoziVstupy(o));
+    expect(r.rozpocet.financovani.dluhPocatek).toBeGreaterThan(0);
+    expect(r.rozpocet.financovani.rozvahaRok).toBeLessThan(r.rozpocet.posledniRok);
+    expect(r.bilance[0].splatky).toBeGreaterThan(0);
+  });
+});
+
+describe('daň z nemovitých věcí: nové domy od února do srpna (kontrola A)', () => {
+  it('dům dokončený v roce vyhlášky − 1 se nepřičte k základu, který ho už obsahuje', () => {
+    const d = keStavu(spolecnaPlna, drinovPlne, { rok: 2026, mesic: 3 });
+    const B = d.obec.vychoziVyhlaska.rok;
+    const bez = vypocet(d.sp, d.obec, vychoziVstupy(d.obec));
+    const s = vypocet(d.sp, d.obec, { ...vychoziVstupy(d.obec), domyDokoncene: { [B - 1]: 10 } });
+    expect(bez.dnv!.vychoziRok).toBeGreaterThan(B - 1);
+    expect(s.dnv!.roky.map((x) => x.celkem)).toEqual(bez.dnv!.roky.map((x) => x.celkem));
   });
 });
