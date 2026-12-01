@@ -1,0 +1,33 @@
+{
+ "ico": "00280518",
+ "datovaSchranka": "kzabc6k",
+ "vydavatel": "Město Letovice, Jihomoravský kraj (ID DS: kzabc6k, IČO: 00280518)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/kzabc6k",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGKNAEGTNIQ7QE",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-18",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

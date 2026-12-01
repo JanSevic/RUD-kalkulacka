@@ -1,0 +1,34 @@
+{
+ "ico": "00295451",
+ "datovaSchranka": "uk7bbeu",
+ "vydavatel": "Městys Sněžné, Kraj Vysočina (PSČ 59203, ID DS: uk7bbeu, IČO: 00295451)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/uk7bbeu",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška městyse Sněžné o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5R6AQUZLYXHNU",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-04-22",
+   "platnost": "Platné",
+   "soubor": "snezne-ozv-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2.3,
+    "skupiny": {
+     "st_b": 3.5
+    },
+    "zrusuje": [
+     "2/2021"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

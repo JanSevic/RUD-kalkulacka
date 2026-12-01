@@ -1,0 +1,54 @@
+{
+ "ico": "00281697",
+ "datovaSchranka": "izibevw",
+ "vydavatel": "Městys Deblín, Jihomoravský kraj (ID DS: izibevw, IČO: 00281697)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/izibevw",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "Nařízení, kterým se zrušuje nařízení, kterým se stanoví koeficient pro výpočet daně z nemovitostí v katastru obce Deblín",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKS75KWZ3HYXDU",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-04-09",
+   "platnost": "Platné",
+   "soubor": "narizeni-kterym-se-zrusuje-narizeni-kterym-se-stanovi-koeficient-pro-vypocet-dane-z-nemovitosti-v-katastru-obce-deblin.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška městyse Deblín o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5CG6WNJFFYJSK",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-04-09",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistniho-koeficientu-pro-jednotlive-skupiny-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

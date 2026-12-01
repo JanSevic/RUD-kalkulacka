@@ -1,0 +1,36 @@
+{
+ "ico": "00280429",
+ "datovaSchranka": "ssbb5tq",
+ "vydavatel": "Městys Křtiny, Jihomoravský kraj (ID DS: ssbb5tq, IČO: 00280429)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ssbb5tq",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPA2PXLMTBRIQBA",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-09-17",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci-krtiny.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2.7,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_g": 1.5,
+     "st_b": 3,
+     "st_e": 5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

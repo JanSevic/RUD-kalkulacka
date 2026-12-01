@@ -1,0 +1,32 @@
+{
+ "ico": "00637513",
+ "datovaSchranka": "c96asze",
+ "vydavatel": "Obec Biskoupky, Jihomoravský kraj (ID DS: c96asze, IČO: 00637513)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/c96asze",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2026",
+   "nazev": "Koeficienty daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6M4KBOVWPATIU",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-06-30",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 3
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

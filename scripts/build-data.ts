@@ -160,8 +160,6 @@ export function loadObec(kod: string): ObecData {
  * (data/ozv/<IČO>.json ze Sbírky právních předpisů ÚSC). Bez vyhlášky platí zákon: místní koeficient 1,0
  * a koeficient velikosti podle počtu obyvatel (§ 11 odst. 4).
  */
-/** Statutární města s městskými částmi / obvody: registr je po částech; bez hodnoty za celé město se nepoužije. */
-const MESTA_S_CASTMI = new Set(['554782', '582786', '554821', '554791', '554804', '555134', '563889', '505927']);
 let fsCache: { od: number; do: number; zdroj: any; roky: Record<string, Record<string, any>> } | null | undefined;
 
 /**
@@ -179,8 +177,6 @@ export function fsKoeficienty(kod: string): (FsKoeficienty & { zdroj: any; kv?: 
   for (let y = fsCache.od; y <= fsCache.do; y++) roky[y] = fsCache.roky[y]?.[kod];
   const hodnoty = (x: any) => x && (x.o || x.ku || x.sk);
   if (Object.values(roky).some((x) => x?.parcely && !hodnoty(x))) return undefined;
-  // Města s částmi: registr je po částech (každá s vlastními skupinami) – počítá se z vyhlášek ve Sbírce.
-  if (MESTA_S_CASTMI.has(kod)) return undefined;
   const posl = fsCache.roky[fsCache.do]?.[kod];
   return { od: fsCache.od, do: fsCache.do, roky, zdroj: fsCache.zdroj, kv: posl?.kv, kvKu: posl?.kvKu };
 }

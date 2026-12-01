@@ -1,0 +1,32 @@
+{
+ "ico": "00637211",
+ "datovaSchranka": "dswbm5e",
+ "vydavatel": "Obec Vilémovice, Jihomoravský kraj (PSČ 67906, ID DS: dswbm5e, IČO: 00637211)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/dswbm5e",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška obce Vilémovice č. 4/2024 o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDG2EMNNERQKTI",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-23",
+   "platnost": "Platné",
+   "soubor": "ozv-4-2024-koeficienty-vilemovice-26-8-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "ico": "00532100",
+ "datovaSchranka": "rvvajj6",
+ "vydavatel": "OBEC BUKOVINKA, Jihomoravský kraj (ID DS: rvvajj6, IČO: 00532100)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/rvvajj6",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2009",
+   "nazev": "Obecně závazná vyhláška č. 4/2009, kterou se zrušuje obecně závazná vyhláška č. 2/2008 o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6BBELYAUHDJQ4",
+   "ucinnostOd": "2009-11-26",
+   "zverejneno": "2022-01-25",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-4-2009-zruseni-vyhlasky-c.-2-2008-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "ico": "00295761",
+ "datovaSchranka": "ekebmfp",
+ "vydavatel": "Městys Vojnův Městec, Kraj Vysočina (ID DS: ekebmfp, IČO: 00295761)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ekebmfp",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "Obecně závazná vyhláška městyse Vojnův Městec o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3THYCPRZKZDMK",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-09-17",
+   "platnost": "Platné",
+   "soubor": "mestys-vojnuv-mestec-vyhlaska-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

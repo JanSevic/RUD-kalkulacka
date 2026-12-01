@@ -1,0 +1,32 @@
+{
+ "ico": "00542881",
+ "datovaSchranka": "h8za2fd",
+ "vydavatel": "Obec Rozsíčka, Jihomoravský kraj (ID DS: h8za2fd, IČO: 00542881)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/h8za2fd",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPI5FSS7V2C5LU6",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-04-09",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2024-mistni-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2012"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

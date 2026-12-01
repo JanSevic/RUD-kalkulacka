@@ -1,0 +1,35 @@
+{
+ "ico": "00280836",
+ "datovaSchranka": "2ipbbtf",
+ "vydavatel": "Město Rájec - Jestřebí, Jihomoravský kraj (ID DS: 2ipbbtf, IČO: 00280836)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/2ipbbtf",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7OYHVK2WAD7WU",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-20",
+   "platnost": "Platné",
+   "soubor": "navrh-ozv-rajec-jestrebi-stanoveni-mistniho-koeficientu-2025-final-vr.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "ico": "00280402",
+ "datovaSchranka": "4ajb25n",
+ "vydavatel": "Obec Křetín, Jihomoravský kraj (ID DS: 4ajb25n, IČO: 00280402)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4ajb25n",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "O stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLFFQSJ7TDEAAC",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-15",
+   "platnost": "Platné",
+   "soubor": "mistni-koeficient-2024.2odt.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "ico": "00280020",
+ "datovaSchranka": "3h8azzx",
+ "vydavatel": "Obec Březina, Jihomoravský kraj (PSČ 67905, ID DS: 3h8azzx, IČO: 00280020)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/3h8azzx",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2019",
+   "nazev": "O stanovení koeficientu pro výpočet daně z nemovitých věcí a o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQZY6DZB5YEJ4C",
+   "ucinnostOd": "2020-01-01",
+   "zverejneno": "2022-01-03",
+   "platnost": "Platné",
+   "soubor": "ozv-c-1-2019-koeficient-dane-z-nemoviosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

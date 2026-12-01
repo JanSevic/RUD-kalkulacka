@@ -1,0 +1,86 @@
+{
+ "ico": "00280763",
+ "datovaSchranka": "w6ua2z4",
+ "vydavatel": "Obec Olomučany, Jihomoravský kraj (ID DS: w6ua2z4, IČO: 00280763)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/w6ua2z4",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKCW3T5BZCYCYI",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-24",
+   "platnost": "Bude zrušeno k 01.01.2027",
+   "soubor": "ozv-o-stanoveni-mistniho-koeficientu-pro-jednotlive-skupiny-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 2,
+     "po_d": 2,
+     "po_e": 2,
+     "po_f": 2,
+     "po_g": 1,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 2,
+     "st_a": 1,
+     "st_b": 4,
+     "st_c": 2,
+     "st_d": 2,
+     "st_e": 2,
+     "st_f": 2,
+     "st_g": 2,
+     "st_h": 2
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2026",
+   "nazev": "Obecně závazná vyhláška obce Olomučany o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQGFMWW4MM72B6",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-09-01",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistniho-koeficientu-pro-jednotlive-skupiny-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 2,
+     "po_d": 2,
+     "po_e": 2,
+     "po_f": 2,
+     "po_g": 1,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 2,
+     "st_a": 2,
+     "st_b": 4,
+     "st_c": 2,
+     "st_d": 2,
+     "st_e": 2,
+     "st_f": 2,
+     "st_g": 2,
+     "st_h": 2
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

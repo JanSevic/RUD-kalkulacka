@@ -1,0 +1,32 @@
+{
+ "ico": "00280283",
+ "datovaSchranka": "5scbdu2",
+ "vydavatel": "Městys Jedovnice, Jihomoravský kraj (ID DS: 5scbdu2, IČO: 00280283)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5scbdu2",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška městyse Jedovnice č. 4/2024 o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDU2W4Y2SMTI6G",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-08",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-4-2024-koeficient-dane-z-nemovitosti.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

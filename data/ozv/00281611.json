@@ -1,0 +1,33 @@
+{
+ "ico": "00281611",
+ "datovaSchranka": "24hbfg3",
+ "vydavatel": "Obec Blučina, Jihomoravský kraj (ID DS: 24hbfg3, IČO: 00281611)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/24hbfg3",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "o stanovení místního koeficientu daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOXSSWXTX7VEOM",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-10-04",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nv-blucina-mistni-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Blučina": 5
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

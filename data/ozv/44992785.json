@@ -1,0 +1,36 @@
+{
+ "ico": "44992785",
+ "datovaSchranka": "a7kbrrn",
+ "vydavatel": "Statutární město Brno, Jihomoravský kraj (ID DS: a7kbrrn, IČO: 44992785)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/a7kbrrn",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "28/2024",
+   "nazev": "kterou se zrušuje vyhláška č. 10/1996, o použití koeficientu pro výpočet sazby daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDAP6XFYHUWERA",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-12-12",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-smb-c-28-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "10/1996"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

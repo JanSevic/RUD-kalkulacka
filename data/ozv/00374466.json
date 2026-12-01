@@ -1,0 +1,62 @@
+{
+ "ico": "00374466",
+ "datovaSchranka": "qjcap62",
+ "vydavatel": "Obec Sázava, Kraj Vysočina (PSČ 59211, ID DS: qjcap62, IČO: 00374466)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/qjcap62",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKXI757QAZJRAC",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-12-20",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti-od-r.2024.docx",
+   "koeficienty": {
+    "koefVelikosti": 1,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Koeficient 1 pro k. ú. Sázava u Žďáru nad Sázavou násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1 pro k. ú. Česká Mez násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1 pro k. ú. Česká Mez násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 1 pro k. ú. Sázava u Žďáru nad Sázavou násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1 pro k. ú. Česká Mez násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1 pro k. ú. Česká Mez násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o zrušení stanovení koeficientu",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXSVLMG5BSCRCS",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-24",
+   "platnost": "Platné",
+   "soubor": "ozv-zrkoef-od-1.1.2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/1995"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

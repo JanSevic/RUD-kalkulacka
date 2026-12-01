@@ -1,0 +1,26 @@
+{
+ "ico": "00279943",
+ "datovaSchranka": "ecmb355",
+ "vydavatel": "Město Blansko, Jihomoravský kraj (ID DS: ecmb355, IČO: 00279943)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ecmb355",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2004",
+   "nazev": "Obecně závazná vyhláška č. 4/2004 o stanovení koeficientů pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSJM7QONDUYHAI",
+   "ucinnostOd": "2005-01-01",
+   "zverejneno": "2022-07-18",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-c.-4-2004.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

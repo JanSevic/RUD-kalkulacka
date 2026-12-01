@@ -1,0 +1,30 @@
+{
+ "ico": "00281204",
+ "datovaSchranka": "s9sbisy",
+ "vydavatel": "Obec Vavřinec, Jihomoravský kraj (PSČ 67913, ID DS: s9sbisy, IČO: 00281204)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/s9sbisy",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPG43JOGYBXQMPA",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-03-03",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

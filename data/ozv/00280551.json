@@ -1,0 +1,58 @@
+{
+ "ico": "00280551",
+ "datovaSchranka": "rxcbc2r",
+ "vydavatel": "Obec Lipovec, Jihomoravský kraj (PSČ 67915, ID DS: rxcbc2r, IČO: 00280551)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/rxcbc2r",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2009",
+   "nazev": "o použití koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNIF64EUZJKRIY",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2023-06-30",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhl.2009-1-opouziti-koeficientu-pro-vypocet-dane-z-nemovitsoti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "kterou se zrušuje Obecně závazná vyhláška obce Lipovec č. 1/2009, o použití koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP545PWNJ4FA4BI",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-21",
+   "platnost": "Platné",
+   "soubor": "ozv-2024-1-kterou-se-rusi-ozv-o-pouziti-koef.-pro-vypocet-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2009"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -4,7 +4,8 @@
 //  - č. 17 koef_k15 – koeficient 1,5 (§ 11 odst. 3 písm. b, do 2024) podle kódu stavby / jednotky,
 //  - č. 39 koef_sta – koeficient podle velikosti obce pro stavby (§ 11 odst. 4, zvýšený vyhláškou),
 //  - č. 38 koef_poz – koeficient podle velikosti obce pro stavební pozemky (§ 6 odst. 3),
-//  - č. 34 katuz – katastrální území (názvy, příslušnost k obci / statutárnímu městu),
+//  - č. 34 katuz – katastrální území (názvy, příslušnost k obci),
+//  - č. 4 obce – městské části / obvody statutárních měst (typ 1),
 //  - č. 36 drnem – kódy nemovitých věcí (převod na skupiny § 5a / § 10a).
 // Registr obsahuje i vyhlášky, které obce do Sbírky právních předpisů ÚSC nevložily, a je to stav, podle
 // kterého správce daně daň vyměřuje. Výstup data/dnv/fs-koeficienty.json – po letech od..do:
@@ -41,9 +42,28 @@ const k = (s: string) => { const x = Number(s.replace(',', '.')); return Number.
 const titulek = (s: string) =>
   s.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (_, a: string, b: string) => a + b.toUpperCase()).replace(/(?<=\s)(U|Nad|Pod|V|Na|Ve|Při)(?=\s)/gu, (x) => x.toLowerCase());
 
-type Obec = { o?: number; ku?: Record<string, number>; mc?: number[]; sk?: Record<string, number>; k15?: string[]; kv?: number; kvKu?: Record<string, number>; pz?: number; pzKu?: Record<string, number>; parcely?: boolean };
+type Obec = { o?: number; ku?: Record<string, number>; mc?: number[]; sk?: Record<string, number>; k15?: string[]; kv?: number; kvKu?: Record<string, number>; pz?: number; pzKu?: Record<string, number>; parcely?: boolean; mestoCasti?: number };
 
-const [mistni, k15, sta, poz, katuz] = await Promise.all([ciselnik('koef_mistni'), ciselnik('koef_k15'), ciselnik('koef_sta'), ciselnik('koef_poz'), ciselnik('katuz')]);
+const [mistni, k15, sta, poz, katuz, obceCis] = await Promise.all([ciselnik('koef_mistni'), ciselnik('koef_k15'), ciselnik('koef_sta'), ciselnik('koef_poz'), ciselnik('katuz'), ciselnik('obce')]);
+
+/** Skupiny, na které se koeficient pro obec nevztahuje (do 2024 § 5 odst. 1, od 2025 § 12ab odst. 6). */
+const bezKoefObce = (y: number) => (y <= 2024 ? ['po_a', 'po_b', 'po_c'] : ['po_a', 'po_b', 'po_g']);
+const median = (a: number[]) => { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+/** Statutární města dělená na městské části / obvody (kód obce → začátek názvu části, okres pro části bez jména města). */
+const DELENA_MESTA: [string, string, string | null][] = [
+  ['554782', 'PRAHA', null], ['582786', 'BRNO', null], ['554821', 'OSTRAVA', 'OKRES OSTRAVA-MĚSTO'], ['554791', 'PLZEŇ', null],
+  ['554804', 'ÚSTÍ NAD LABEM', null], ['555134', 'PARDUBICE', null], ['563889', 'LIBEREC', null], ['505927', 'OPAVA', 'OKRES OPAVA'],
+];
+/** Městské části / obvody (číselník obcí, typ 1) platné k 1. 1. roku, podle města. */
+function castiMest(y: number): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  for (const r of obceCis) {
+    if (r.typ_obce !== '1' || !platiVRoce(r, y)) continue;
+    const m = DELENA_MESTA.find(([, nazev]) => r.naz_obce.startsWith(nazev)) ?? DELENA_MESTA.find(([, , okres]) => okres && r.naz_zko === okres);
+    if (m) (out.get(m[0]) ?? out.set(m[0], []).get(m[0])!).push(r.c_obce);
+  }
+  return out;
+}
 // Poslední úplný rok registru: počet obcí s místním koeficientem (bez výčtu parcel) platným k 1. 1.
 // aspoň 80 % předchozího roku – rozpracovaný rok (registr se plní postupně) se ještě nepoužije.
 const obciVRoce = (y: number) => new Set(mistni.filter((r) => r.typ_cobce !== 'V' && platiVRoce(r, y)).map((r) => r.c_obce)).size;
@@ -107,9 +127,26 @@ for (let y = OD; y <= DO; y++) {
     const h = new Set(Object.values(o.ku));
     if (vsechna.length && h.size === 1 && vsechna.every((n) => n in o.ku!)) o.o = [...h][0];
   }
-  // Statutární města s městskými částmi / obvody se z registru nepočítají (build je přeskočí) – záznamy
-  // M a části s vlastním kódem zůstávají, jak jsou.
   for (const o of Object.values(out)) delete o.mc;
+  // Statutární města s městskými částmi / obvody: registr je vede jen po částech. Za město se pro každou
+  // skupinu vezme medián účinného koeficientu všech jeho částí (část bez záznamu = 1,0; váhy částí na dani
+  // neznáme, medián je vůči nim nejodolnější); stejně koeficient velikosti.
+  for (const [mesto, casti] of castiMest(y)) {
+    const ucinny = (o: Obec | undefined, id: string) => {
+      let v = o?.sk?.[id] ?? (bezKoefObce(y).includes(id) ? 1 : o?.o ?? 1);
+      if (o?.k15?.includes(id)) v *= 1.5;
+      return v;
+    };
+    // Část se jménem města (Opava, Liberec – jádro města) se vezme sama, jinak medián všech částí.
+    const nazev = DELENA_MESTA.find(([k]) => k === mesto)![1];
+    const jadro = obceCis.find((r) => r.typ_obce === '1' && platiVRoce(r, y) && r.naz_obce === nazev && casti.includes(r.c_obce))?.c_obce;
+    const zdroje = jadro ? [jadro] : casti;
+    const sk: Record<string, number> = {};
+    for (const id of new Set(Object.values(KOD_SKUPINY))) sk[id] = median(zdroje.map((c) => ucinny(out[c], id)));
+    const kv = zdroje.map((c) => out[c]?.kv).filter((x): x is number => x != null);
+    const pz = zdroje.map((c) => out[c]?.pz).filter((x): x is number => x != null);
+    out[mesto] = { sk, ...(kv.length ? { kv: median(kv) } : {}), ...(pz.length ? { pz: median(pz) } : {}), mestoCasti: casti.length } as Obec;
+  }
   // Jen obce, které mají nějaký koeficient (velikost bez místního koeficientu stačí).
   for (const [kod, o] of Object.entries(out)) if (!Object.keys(o).length) delete out[kod];
   roky[y] = out;

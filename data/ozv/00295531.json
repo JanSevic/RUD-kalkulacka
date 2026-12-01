@@ -1,0 +1,80 @@
+{
+ "ico": "00295531",
+ "datovaSchranka": "ekhba4k",
+ "vydavatel": "Město Svratka, Kraj Vysočina (ID DS: ekhba4k, IČO: 00295531)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ekhba4k",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2023",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGKH2H4TZ27OYI",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-13",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci-01-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGBUAZAZQKUCJI",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-03",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci-15.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [
+     "1/1994"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška města Svratky, kterou se zrušuje obecně závazná vyhláška č. 4/2023, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí, ze dne 12.9.2023",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHLK73WNPXHCH4",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-04-11",
+   "platnost": "Platné",
+   "soubor": "ozv-zruseni-ozv-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "4/2023"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

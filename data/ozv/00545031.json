@@ -1,0 +1,32 @@
+{
+ "ico": "00545031",
+ "datovaSchranka": "je9azet",
+ "vydavatel": "Obec Světnov, Kraj Vysočina (ID DS: je9azet, IČO: 00545031)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/je9azet",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2025",
+   "nazev": "Obecně závazná vyhláška obce Světnov o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBPNUNCTMSTTOW",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-12-23",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci-schvaleno-22.12.2025.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

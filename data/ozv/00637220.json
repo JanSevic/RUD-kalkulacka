@@ -1,0 +1,26 @@
+{
+ "ico": "00637220",
+ "datovaSchranka": "8rma2b9",
+ "vydavatel": "Obec Habrůvka, Jihomoravský kraj (ID DS: 8rma2b9, IČO: 00637220)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/8rma2b9",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2012",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPP2AVUANI5ZD4Y",
+   "ucinnostOd": "2013-01-01",
+   "zverejneno": "2024-12-17",
+   "platnost": "Platné",
+   "soubor": "20241217101512407.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}
