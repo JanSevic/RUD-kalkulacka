@@ -93,7 +93,7 @@ export function vypocetRozpoctu(args: {
    */
   indexPolozek?: Record<string, (rok: number) => number>;
   /** Přepis položky po letech (např. převody od města 4137 zadané městskou částí); null = podle modelu. */
-  prepisPolozek?: Record<string, (rok: number) => number | null | undefined>;
+  prepisPolozek?: Record<string, (rok: number, polozka?: Polozka) => number | null | undefined>;
 }): RozpocetVysledek {
   const { monitor, makro, vstupy: v } = args;
   const keys = Object.keys(monitor.obdobi).sort();
@@ -201,9 +201,9 @@ export function vypocetRozpoctu(args: {
   }
   /** Součet za třídu: v roce výchozího bodu očekávaná skutečnost, dál základ výhledu. */
   const ix = (kod: string, y: number) => (y > rokZakladu ? args.indexPolozek?.[kod]?.(y) ?? 1 : 1);
-  const prepis = (kod: string, y: number) => args.prepisPolozek?.[kod]?.(y) ?? null;
+  const prepis = (kod: string, y: number, p?: Polozka) => args.prepisPolozek?.[kod]?.(y, p) ?? null;
   const soucet = (filtr: (p: Polozka) => boolean, y: number) =>
-    sum(polozky.filter(filtr).map((p) => prepis(p.kod, y) ?? (letos && y === letos.rok ? p.ocekavano! : p.zaklad * ix(p.kod, y))));
+    sum(polozky.filter(filtr).map((p) => prepis(p.kod, y, p) ?? (letos && y === letos.rok ? p.ocekavano! : p.zaklad * ix(p.kod, y))));
   // Přepsané položky, které v historii nejsou (např. převody od města zadané nově).
   const prepisNove = (t: string, y: number) =>
     sum(Object.keys(args.prepisPolozek ?? {}).filter((k) => tridaPolozky(k) === t && !polozky.some((p) => p.kod === k)).map((k) => prepis(k, y) ?? 0));

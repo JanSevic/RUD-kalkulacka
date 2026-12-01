@@ -20,16 +20,27 @@ export function odhadDetiAZaku(zaci: number, rokVyhlasky: number, kapacity?: { m
     const ms = Math.round(c * kapacity.ms);
     return { ms, zs: Math.round(zaci) - ms };
   }
-  const bez = zaci > 10 && zaci <= 610 ? zaci - 10 : zaci;
-  const c = bez / (1.2 * kapacity.ms + kapacity.zs);
-  return { ms: Math.round(c * kapacity.ms), zs: Math.round(c * kapacity.zs) };
+  const rozdel = (bez: number) => {
+    const c = bez / (1.2 * kapacity.ms + kapacity.zs);
+    return { ms: Math.round(c * kapacity.ms), zs: Math.round(c * kapacity.zs) };
+  };
+  // Zvýšení +10 (NV 427/2025 Sb.) jen do vyhlášky 2026 a jen u obcí s nejvýš 500 dětmi a žáky.
+  if (rokVyhlasky <= ZVYSENI_DO && zaci > ZVYSENI) {
+    const s10 = rozdel(zaci - ZVYSENI);
+    if (s10.ms + s10.zs <= HRANICE_ZVYSENI) return s10;
+  }
+  return rozdel(zaci);
 }
+
+const ZVYSENI = 10;
+const HRANICE_ZVYSENI = 500;
+const ZVYSENI_DO = 2026;
 
 export function odhadDetiMS(zaci: number, rokVyhlasky = 2026): number {
   if (zaci <= 0) return 0;
   if (rokVyhlasky < 2026) return Math.round(zaci); // dřívější znění: prostý počet dětí a žáků
-  const bez = zaci > 10 && zaci <= 610 ? zaci - 10 : zaci;
-  return Math.round(bez / 1.2);
+  if (rokVyhlasky <= ZVYSENI_DO && zaci > ZVYSENI && (zaci - ZVYSENI) / 1.2 <= HRANICE_ZVYSENI) return Math.round((zaci - ZVYSENI) / 1.2);
+  return Math.round(zaci / 1.2);
 }
 
 /** Konec výhledu v povoleném rozsahu (starší sdílený odkaz po roce může mít rok mimo rozsah). */

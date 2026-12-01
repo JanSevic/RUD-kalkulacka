@@ -202,8 +202,9 @@ export function rokRucnihoZadani(obec: ObecData): number {
 export function obecSRucnimRozpoctem(obec: ObecData, rr: RucniRozpocet): ObecData {
   const o: MonitorObdobi = { p: {}, v: {}, f: {}, u: {} };
   for (const r of rucniRadky(obec.mc!.mesto)) {
-    const x = rr.hodnoty[r.id];
-    if (x == null || !Number.isFinite(x)) continue;
+    // Řádky jsou kladné částky (splátky i dluh se zadávají jako kladné); záporné se berou jako 0.
+    const x = Math.max(0, rr.hodnoty[r.id] ?? NaN);
+    if (!Number.isFinite(x)) continue;
     if (r.cast === 'u') o.u[r.kod] = x;
     else if (r.cast === 'f') o.f[r.kod] = [-Math.abs(x), 0, 0];
     else o[r.cast][r.kod] = [x, 0, 0];

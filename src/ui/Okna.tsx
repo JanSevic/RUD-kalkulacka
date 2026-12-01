@@ -69,9 +69,14 @@ const KROKY = ['Školka a škola', 'Výstavba', 'Investice a dotace', 'Úvěry',
 export function Pruvodce(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; setV: (v: Vstupy) => void; zavrit: () => void }) {
   const { v, setV } = props;
   const pocatek = useMemo(() => v, []);
-  // Městská část nemá krok „Školka a škola“ (podíl na sdílených daních se jí netýká).
-  const [krok, setKrok] = useState(props.obec.mc ? 1 : 0);
   const r = useMemo(() => vypocet(props.sp, props.obec, v), [v]);
+  // Městská část nemá krok „Školka a škola“ (podíl na sdílených daních se jí netýká) a bez daně
+  // z nemovitých věcí ani „Výstavbu“ (nové domy by měnily jen sdílené daně města).
+  const viditelne = KROKY.map((_, i) => i).filter((i) => !(props.obec.mc && (i === 0 || (i === 1 && !r.dnv))));
+  const [krok, setKrok] = useState(viditelne[0]);
+  const poradi = viditelne.indexOf(krok);
+  const dalsi = viditelne[poradi + 1];
+  const predchozi = viditelne[poradi - 1];
   const set: Nastav = (k, val) => setV({ ...v, [k]: val });
   const B = r.rud.vychoziRok; // rok výchozí vyhlášky (děti, domy)
   const P = r.prvniRok; // první rok výhledu
@@ -84,19 +89,19 @@ export function Pruvodce(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; s
       zavrit={props.zavrit}
       paticka={
         <>
-          <button type="button" class="btn" disabled={krok === 0} onClick={() => setKrok(krok - 1)}>← Zpět</button>
+          <button type="button" class="btn" disabled={predchozi == null} onClick={() => predchozi != null && setKrok(predchozi)}>← Zpět</button>
           <div style="display:flex;gap:8px">
-            {krok < KROKY.length - 1 && <button type="button" class="btn" onClick={() => setKrok(krok + 1)}>Přeskočit</button>}
-            {krok < KROKY.length - 1
-              ? <button type="button" class="btn primary" onClick={() => setKrok(krok + 1)}>Další →</button>
+            {dalsi != null && <button type="button" class="btn" onClick={() => setKrok(dalsi)}>Přeskočit</button>}
+            {dalsi != null
+              ? <button type="button" class="btn primary" onClick={() => setKrok(dalsi)}>Další →</button>
               : <button type="button" class="btn primary" onClick={props.zavrit}>Hotovo</button>}
           </div>
         </>
       }
     >
       <ol class="kroky" aria-label="Kroky">
-        {KROKY.map((k, i) => (props.obec.mc && i === 0 ? null :
-          <li key={k}><button type="button" aria-current={i === krok ? 'step' : undefined} onClick={() => setKrok(i)}>{i < krok ? '✓ ' : ''}{i + 1} {k}</button></li>
+        {viditelne.map((i, n) => (
+          <li key={KROKY[i]}><button type="button" aria-current={i === krok ? 'step' : undefined} onClick={() => setKrok(i)}>{i < krok ? '✓ ' : ''}{n + 1} {KROKY[i]}</button></li>
         ))}
       </ol>
       <div class="telo pruvodce-telo">

@@ -147,7 +147,15 @@ describe.skipIf(!soffice)('export do Excelu – přepočet v LibreOffice = výpo
     const brno = [...casti().values()].find((c) => c.nazev === 'Brno-Střed')!;
     const bs0 = loadMc(brno.kod);
     const bs = obecSRucnimRozpoctem(bs0, { rok: rokRucnihoZadani(bs0), hodnoty: { '4137': 180e6, '1o': 12e6, '2': 40e6, '4o': 15e6, '50': 120e6, '5o': 110e6, '6': 20e6, stav_bu: 60e6 } });
-    for (const [nazev, obec, over] of [['praha1', p1, { prevodyPrepis: { [prvniRokVyhledu(p1) + 1]: 9e8 } }], ['brno_stred', bs, {}]] as const) {
+    const P1 = prvniRokVyhledu(p1);
+    const PB = prvniRokVyhledu(bs);
+    const scen: [string, typeof p1, Partial<Vstupy>][] = [
+      ['praha1', p1, { prevodyPrepis: { [P1 + 1]: 9e8 } }],
+      ['praha1_konz', p1, { scenar: 'konzervativni', kalibrace: false, prevodyPrepis: { [P1]: 8e8, [P1 + 2]: 1e9 } }],
+      ['brno_stred', bs, {}],
+      ['brno_stred_prepis', bs, { prevodyPrepis: { [PB]: 200e6 }, scenar: 'konzervativni' }],
+    ];
+    for (const [nazev, obec, over] of scen) {
       const v = { ...vychoziVstupy(obec), ...over } as Vstupy;
       const r = vypocet(spolecnaPlna, obec, v);
       const { buffer, ocekavane } = await vytvorExcel(spolecnaPlna, obec, v, r, { cacheHodnoty: false });

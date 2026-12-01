@@ -91,6 +91,22 @@ describe('část s ručně zadaným rozpočtem (Brno-střed)', () => {
     expect(r.prevodyMesta![0].castka).toBeCloseTo(180e6 * ix[0]);
   });
 
+  it('zadaný převod se přenese do dalších let; u Brna další rok neklesne pod zadanou částku', () => {
+    const P = r.prvniRok;
+    const r2 = vypocet(spolecnaPlna, obec, { ...vychoziVstupy(obec), prevodyPrepis: { [P]: 200e6 } });
+    const a = r2.prevodyMesta!;
+    expect(a[0].castka).toBe(200e6);
+    for (let i = 1; i < a.length; i++) {
+      expect(a[i].castka).toBeGreaterThanOrEqual(a[i - 1].castka - 1e-6);
+      expect(a[i].castka).toBeCloseTo((200e6 * a[i].index) / a[0].index, 0);
+    }
+  });
+
+  it('záporné částky se berou jako nula', () => {
+    const z = obecSRucnimRozpoctem(o0, { rok, hodnoty: { '4137': 100e6, '5o': 90e6, dluh: -5e6 } });
+    expect(z.monitor.obdobi[`${rok}-12`].u.dluh).toBe(0);
+  });
+
   it('Liberec-Vratislavice: DNV z vlastního území se zadaným výnosem', () => {
     const k = [...casti().values()].find((c) => c.nazev.startsWith('Liberec-Vratislavice'))!.kod;
     const l0 = loadMc(k);

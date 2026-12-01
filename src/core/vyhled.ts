@@ -74,15 +74,30 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
   const domy = (y: number) => rud.roky.find((r) => r.rok === y)?.domyKumul ?? 0;
   const sdileneMesta = (y: number) => rud.roky.find((r) => r.rok === y)?.celkem ?? (mc && mc.mestoMonitor.obdobi[`${y}-12`] ? sdileneSkutecnost(mc.mestoMonitor.obdobi[`${y}-12`]) : 0);
   const pravidlo = mc ? pravidloMesta(mc.mesto) ?? null : null;
-  const indexPolozek = mc
-    ? (() => {
-        const roky = Object.keys(obec.monitor.obdobi).sort();
-        const posl = roky.filter((k) => k.endsWith('-12')).pop()!;
-        const letos = roky.filter((k) => !k.endsWith('-12') && k > posl).pop();
-        return { '4137': indexPrevodu(pravidlo ?? undefined, sdileneMesta, Number((letos ?? posl).slice(0, 4))) };
-      })()
-    : undefined;
-  const prepisPolozek = mc ? { '4137': (y: number) => input(v.prevodyPrepis, y) } : undefined;
+  const rokZakladuMc = (() => {
+    const roky = Object.keys(obec.monitor.obdobi).sort();
+    const posl = roky.filter((k) => k.endsWith('-12')).pop();
+    const letos = posl ? roky.filter((k) => !k.endsWith('-12') && k > posl).pop() : undefined;
+    return Number((letos ?? posl ?? '0').slice(0, 4));
+  })();
+  const ixPrevodu = mc ? indexPrevodu(pravidlo ?? undefined, sdileneMesta, rokZakladuMc) : null;
+  const indexPolozek = ixPrevodu ? { '4137': ixPrevodu } : undefined;
+  // Převody od města po letech: zadaná částka, jinak předchozí rok × změna indexu (zadaná částka se tak
+  // přenese do dalších let a u Brna převod neklesne pod zadanou úroveň). Bez zadání = základ × index.
+  const prevodyRok = (y: number, p?: { zaklad: number; ocekavano: number | null }): number | null => {
+    const pr = input(v.prevodyPrepis, y);
+    if (pr != null) return pr;
+    if (!p || !ixPrevodu || y <= rokZakladuMc) return null; // rok výchozího bodu: očekávaná skutečnost
+    let ref = p.zaklad;
+    let t0 = rokZakladuMc;
+    for (let t = y - 1; t >= rokZakladuMc; t--) {
+      const q = input(v.prevodyPrepis, t);
+      if (q != null) { ref = q; t0 = t; break; }
+    }
+    const i0 = ixPrevodu(t0);
+    return i0 > 0 ? (ref * ixPrevodu(y)) / i0 : ref;
+  };
+  const prepisPolozek = mc ? { '4137': prevodyRok } : undefined;
   const rozpocet = vypocetRozpoctu({ monitor: obec.monitor, makro: sp.makro, vstupy: v, indexPolozek, prepisPolozek });
   // Daň z nemovitostí vychází z výnosu posledního celého roku v Monitoru.
   // Části, kterým statut daň z nemovitých věcí nepřiznává (nebo ji má ve společném základu převodů), ji nepočítají.
@@ -255,12 +270,11 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
   // Inflační koeficient DNV se jako upozornění nezobrazuje (obec ho neovlivní); je vidět v podrobnostech DNV.
   const skutecnost = Object.keys(rozpocet.historieTrid).map(Number).sort().map((y) => skutecnostRoku(obec, rozpocet, y));
   const p4137 = rozpocet.polozky.find((p) => p.kod === '4137');
-  const prevodyMesta = mc && indexPolozek
+  const prevodyMesta = mc && ixPrevodu
     ? range(P, v.horizont).map((y) => {
-        const index = y > rozpocet.rokZakladu ? indexPolozek['4137'](y) : 1;
-        const prepis = input(v.prevodyPrepis, y);
-        const castka = prepis ?? (p4137 ? (rozpocet.letos && y === rozpocet.letos.rok ? p4137.ocekavano! : p4137.zaklad * index) : 0);
-        return { rok: y, castka, index, prepsano: prepis != null };
+        const index = ixPrevodu(y);
+        const castka = prevodyRok(y, p4137) ?? (p4137 ? (rozpocet.letos && y === rozpocet.letos.rok ? p4137.ocekavano! : p4137.zaklad * index) : 0);
+        return { rok: y, castka, index, prepsano: input(v.prevodyPrepis, y) != null };
       })
     : null;
   if (mc && pravidlo?.prevody.rozhodnuti && !range(P + 1, v.horizont).every((y) => input(v.prevodyPrepis, y) != null)) {

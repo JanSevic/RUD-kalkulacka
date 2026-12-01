@@ -193,7 +193,7 @@ export function fsKoeficienty(kod: string): (FsKoeficienty & { zdroj: any; kv?: 
   return { od: fsCache.od, do: fsCache.do, roky, zdroj: fsCache.zdroj, kv: posl?.kv, kvKu: posl?.kvKu };
 }
 
-export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string, nazev?: string): DnvObec {
+export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string, nazev?: string, kodMesta = kod): DnvObec {
   const nazevObce = nazev ?? ciselnik().get(kod)?.nazev;
   const zakon = loadSpolecna().zakon;
   const file = join(DATA, 'ozv', `${ico}.json`);
@@ -207,7 +207,7 @@ export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string
   // § 6 odst. 3): obce ho v roce 2025 často zvýšily a místní koeficient snížily (Mladá Boleslav 2 × 3 →
   // 3,5 × 1,7). Samostatná řada `velikost` skupiny (výpočet ji násobí poměrem k výchozímu roku); místní
   // koeficient `koef` zůstává čistě místní.
-  const zakonnyKv = zakonnyKoefVelikosti(zakon, kod, obyv);
+  const zakonnyKv = zakonnyKoefVelikosti(zakon, kodMesta, obyv);
   const velikost = (druh: 'kv' | 'pz', y: number): number => {
     if (!fs) return 1;
     const yy = Math.max(fs.od, Math.min(fs.do, y));
@@ -234,7 +234,7 @@ export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string
     const meniSe = new Set(Object.values(vel)).size > 1;
     return { ...s, koefVychozi: k(y0), koef, ...(meniSe ? { velikost: vel } : {}) };
   });
-  const zakonny = zakonnyKoefVelikosti(zakon, kod, obyv);
+  const zakonny = zakonnyKoefVelikosti(zakon, kodMesta, obyv);
   // Koeficient velikosti: z vyhlášky platné po posledním roce registru, jinak z registru (k. ú. se jménem
   // obce, jinak obec), jinak ze zákona.
   const kvVyhlaska = fs && !pred.some((p) => odRoku(p) > fs.do && (p.koeficienty?.koefVelikosti != null || p.koeficienty?.velikostOKategorii)) ? null : koeficientVelikosti(pred, posledni, zakonny);
@@ -319,8 +319,9 @@ export function dnvZOdhadu(kod: string, ico: string, obyv: number, monitor: Moni
     skupiny: SKUPINY_DNV.map((s) => ({ ...s, podil: 0, poznamka: o.mira[s.id] ? `RÚIAN: ${fmt(o.mira[s.id])} m²${s.druh === 'stavba' ? '' : ' výměry'}, odhad daně bez koeficientů ${fmt(o.dan[s.id] ?? 0)} Kč` : 'V RÚIAN nezjištěno.' })),
     dum: { zastavenaPlocha: 130, dalsichPodlazi: 0, zahrada: 600, cenaPudy, skupinaStavby: 'st_a', skupinaZahrady: 'po_a' },
   };
-  const d = dnvSKoeficienty(cfg, ico, obyv, kod, nazev);
-  const zakonny = zakonnyKoefVelikosti(loadSpolecna().zakon, kod, obyv);
+  const d = dnvSKoeficienty(cfg, ico, obyv, kod, nazev, odhadKod);
+  // Koeficient velikosti podle zákona platí pro celé město (i jeho části) – kód města.
+  const zakonny = zakonnyKoefVelikosti(loadSpolecna().zakon, odhadKod, obyv);
   const vaha = (id: string) => {
     const s = d.skupiny.find((x) => x.id === id)!;
     const kv = id === 'st_a' || id === 'st_h' ? d.dum.koefVelikosti / zakonny : 1;
@@ -331,7 +332,9 @@ export function dnvZOdhadu(kod: string, ico: string, obyv: number, monitor: Moni
   if (!ostatni && !zemOdhad) return null;
   if (!(vynos > 0)) vynos = ostatni + zemOdhad;
   // Podíl zemědělských pozemků: jejich odhadnutá daň / skutečný výnos (nejvýš 90 %, bez ostatních 100 %).
-  const zem = ostatni ? Math.min(0.9, zemOdhad / vynos) : 1;
+  // Městská část: odhad z RÚIAN je za celé město – podíl zemědělských pozemků podle jeho struktury,
+  // ne proti výnosu části (výnos části by ho mnohonásobně nadsadil).
+  const zem = !ostatni ? 1 : odhadKod !== kod ? zemOdhad / (ostatni + zemOdhad) : Math.min(0.9, zemOdhad / vynos);
   for (const s of d.skupiny) {
     if (s.zemedelsky) s.podil = zem ? (vaha(s.id) / (vaha('po_a') + vaha('po_b'))) * zem : 0;
     else s.podil = ostatni ? ((1 - zem) * vaha(s.id)) / ostatni : 0;

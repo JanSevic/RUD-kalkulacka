@@ -422,14 +422,18 @@ function fsKoef(fs: FsKoeficienty, rok: number, id: string, nazevObce?: string):
 }
 
 const SKUPINY_VSE = [...SKUPINY_STAVBY, ...SKUPINY_POZEMKY];
-const vysvetlenoCache = new WeakMap<OzvPredpis[], boolean>();
+const vysvetlenoCache = new WeakMap<OzvPredpis[], WeakMap<FsKoeficienty, Map<string, boolean>>>();
 /** Popisují vyhlášky ve Sbírce stav posledního roku registru (všechny skupiny stejně)? */
 function vysvetleno(predpisy: OzvPredpis[], fs: FsKoeficienty, nazevObce?: string): boolean {
-  let v = vysvetlenoCache.get(predpisy);
+  let podleFs = vysvetlenoCache.get(predpisy);
+  if (!podleFs) vysvetlenoCache.set(predpisy, (podleFs = new WeakMap()));
+  let podleNazvu = podleFs.get(fs);
+  if (!podleNazvu) podleFs.set(fs, (podleNazvu = new Map()));
+  let v = podleNazvu.get(nazevObce ?? '');
   if (v === undefined) {
     const y = rokKoeficientu(predpisy, fs.do, false);
     v = SKUPINY_VSE.every((id) => Math.abs(zVyhlasek(predpisy, y, id, nazevObce) - fsKoef(fs, fs.do, id, nazevObce)) < 1e-9);
-    vysvetlenoCache.set(predpisy, v);
+    podleNazvu.set(nazevObce ?? '', v);
   }
   return v;
 }
@@ -468,7 +472,7 @@ function zVyhlasek(predpisy: OzvPredpis[], rok: number, id: string, nazevObce?: 
     else if (k.katastralniUzemi && Object.keys(k.katastralniUzemi).length) obec = koeficientKu(k.katastralniUzemi, nazevObce) ?? obec;
   }
   if (skupina != null) return skupina; // § 12 odst. 5 – koeficient skupiny má přednost
-  if (obec != null && !BEZ_KOEFICIENTU_OBCE.includes(id)) return obec;
+  if (obec != null && !bezKoeficientuObce(rok).includes(id)) return obec;
   return 1.0;
 }
 

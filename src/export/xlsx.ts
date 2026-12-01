@@ -748,7 +748,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
   const sl = (y: number) => (L && y === L.rok ? cOS : cZak);
   const sumifs = (t: string, y: number) => `SUMIFS(${P}!$${sl(y)}$${p0}:$${sl(y)}$${pl},${P}!$B$${p0}:$B$${pl},"T${t}")`;
   const zaklad4137 = (y: number) => `SUMIFS(${P}!$${sl(y)}$${p0}:$${sl(y)}$${pl},${P}!$A$${p0}:$A$${pl},"4137")`;
-  const MC_R = { nadpis: 48, index: 49, prepis: 50, prevody: 51, zdroj: 52 };
+  const MC_R = { nadpis: 48, index: 49, prepis: 50, prevody: 51, sdil: 52, zdroj: 53 };
   const rr = {
     t1: 5, sdil: 6, dnv: 7, o1: 8, t2: 9, t3: 10, t4: 11, prijmy: 12, bezne: 13, platy: 14, ostatni: 15, im: 16, ic: 17, kap: 18, vydaje: 19, saldo: 20,
     dluhZ: 22, splPrav: 23, spl: 24, nove: 25, zap: 26, dluhK: 27, fin: 28, bu: 29, zbyva: 31,
@@ -857,11 +857,39 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     b.put(wsRZ, `A${MC_R.index}`, `  index sdílených daní města${r.pravidloMesta?.prevody.zpozdeni ? ` (roku t − ${r.pravidloMesta.prevody.zpozdeni})` : ''}`);
     b.put(wsRZ, `A${MC_R.prepis}`, '  zadané převody (návrh rozpočtu města)');
     b.put(wsRZ, `A${MC_R.prevody}`, '  převody od města ve výhledu');
+    // Sdílené daně města roku t − zpoždění: z listu Vysledek (od skutečnosti roku před vyhláškou), starší
+    // roky jako skutečnost z Monitoru města.
+    const Lz = r.pravidloMesta?.prevody.zpozdeni ?? 0;
+    const sdilMesta = (y: number): { f?: string; v: number } => {
+      if (y >= B - 1 && y <= H) return { f: `${R}!${YC(y)}10`, v: y === B - 1 ? sdileneHist(y)! : rudY(y).celkem };
+      return { v: sdileneHist(y) ?? 0 };
+    };
+    b.put(wsRZ, `A${MC_R.sdil}`, `  sdílené daně města roku t${Lz ? ` − ${Lz}` : ''} (sloupec C: výchozí bod ${rokZakladu - Lz})`);
+    const s0 = sdilMesta(rokZakladu - Lz);
+    if (s0.f) b.put(wsRZ, `C${MC_R.sdil}`, { f: `=${s0.f}`, v: s0.v }, { font: fLink, fmt: KC });
+    else b.dat(wsRZ, `C${MC_R.sdil}`, s0.v, KC, `Monitor města – sdílené daně ${rokZakladu - Lz}`);
+    const neklesa = !!r.pravidloMesta?.prevody.neklesa;
     for (const x of r.prevodyMesta) {
-      const c = YC(x.rok);
-      b.dat(wsRZ, `${c}${MC_R.index}`, x.index, '0.0000', r.pravidloMesta ? `Podle statutu: ${r.pravidloMesta.prevody.popis}` : undefined);
-      b.inp(wsRZ, `${c}${MC_R.prepis}`, input(v.prevodyPrepis, x.rok), KC);
-      b.put(wsRZ, `${c}${MC_R.prevody}`, { f: `=IF(${c}${MC_R.prepis}="",${zaklad4137(x.rok)}*${c}${MC_R.index},${c}${MC_R.prepis})`, v: x.castka }, { fmt: KC });
+      const y = x.rok;
+      const c = YC(y);
+      const pc = YC(y - 1);
+      const vTabulce = y - 1 >= PR; // předchozí rok je ve výhledu
+      const sy = sdilMesta(y - Lz);
+      if (sy.f) b.put(wsRZ, `${c}${MC_R.sdil}`, { f: `=${sy.f}`, v: sy.v }, { font: fLink, fmt: KC });
+      else b.dat(wsRZ, `${c}${MC_R.sdil}`, sy.v, KC, `Monitor města – sdílené daně ${y - Lz}`);
+      const raw = `IF($C$${MC_R.sdil}>0,${c}${MC_R.sdil}/$C$${MC_R.sdil},1)`;
+      const ixF = y <= rokZakladu ? '=1' : !neklesa ? `=${raw}` : `=MAX(${raw},${vTabulce && y - 1 > rokZakladu ? `${pc}${MC_R.index}` : '1'})`;
+      b.put(wsRZ, `${c}${MC_R.index}`, { f: ixF, v: x.index }, { fmt: '0.0000' });
+      b.inp(wsRZ, `${c}${MC_R.prepis}`, input(v.prevodyPrepis, y), KC);
+      // Bez zadání: předchozí rok × změna indexu (zadaná částka se přenese dál); rok výchozího bodu = očekávaná skutečnost.
+      let auto: string;
+      if (y <= rokZakladu) auto = zaklad4137(y);
+      else {
+        const ref = !vTabulce || y - 1 === rokZakladu ? (vTabulce ? `IF(${pc}${MC_R.prepis}="",${zaklad4137(y)},${pc}${MC_R.prepis})` : zaklad4137(y)) : `${pc}${MC_R.prevody}`;
+        const i0 = vTabulce && y - 1 > rokZakladu ? `${pc}${MC_R.index}` : '1';
+        auto = `IF(${i0}>0,${ref}*${c}${MC_R.index}/${i0},${ref})`;
+      }
+      b.put(wsRZ, `${c}${MC_R.prevody}`, { f: `=IF(${c}${MC_R.prepis}="",${auto},${c}${MC_R.prepis})`, v: x.castka }, { fmt: KC });
     }
     if (r.pravidloMesta) b.note(wsRZ, `A${MC_R.zdroj}`, `${r.pravidloMesta.prevody.popis} Zdroj: ${r.pravidloMesta.statut}.`);
   }
