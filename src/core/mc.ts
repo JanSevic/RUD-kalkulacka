@@ -1,4 +1,4 @@
-import type { MonitorHodnota, MonitorObdobi, ObecData } from './types';
+import type { MonitorHodnota, MonitorObdobi, ObecData, RucniZadani } from './types';
 
 // Městské části a městské obvody: jak jim město dělí příjmy (statuty měst, stav 2026).
 //
@@ -152,11 +152,16 @@ export function indexPrevodu(pravidlo: Pick<PravidloMesta, 'prevody'> | undefine
 // rozpočet zadá část sama ze svého výkazu FIN 2-12 M za prosinec (závěrečného účtu) po souhrnných
 // řádcích; z nich se sestaví jednoroční „Monitor“ a výhled se počítá stejně jako u obce.
 
-export interface RucniRozpocet {
-  /** Rok skutečnosti (poslední celý rok, který má Monitor města). */
-  rok: number;
-  /** Řádek → Kč (kladná čísla). */
-  hodnoty: Record<string, number>;
+/** Rok skutečnosti (poslední celý rok, který má Monitor města), řádek → Kč (kladná čísla), případně zdroj. */
+export type RucniRozpocet = RucniZadani;
+
+/** Předvyplnění z veřejného zdroje pro rok, za který část zadává skutečnost (jinak null). */
+export function predvyplneniCasti(obec: ObecData): RucniRozpocet | null {
+  const p = obec.mc?.predvyplneni;
+  if (!p) return null;
+  const rok = rokRucnihoZadani(obec);
+  const r = p.roky[rok];
+  return r ? { rok, hodnoty: { ...r.hodnoty }, zdroj: { nazev: p.zdroj.nazev, url: p.zdroj.url } } : null;
 }
 
 export interface RucniRadek {
@@ -216,7 +221,13 @@ export function obecSRucnimRozpoctem(obec: ObecData, rr: RucniRozpocet): ObecDat
     ...obec,
     // Bez zadané daně z nemovitých věcí (nebo když ji statut části nepřiznává) se počítat nedá.
     dnv: o.p['1511']?.[0] ? obec.dnv && { ...obec.dnv, vychoziRok: rr.rok } : null,
-    monitor: { ...obec.monitor, zdroj: { nazev: `Rozpočet zadaný městskou částí (skutečnost ${rr.rok})`, url: '', datum: '' }, obdobi: { [`${rr.rok}-12`]: o } },
+    monitor: {
+      ...obec.monitor,
+      zdroj: rr.zdroj
+        ? { nazev: `${rr.zdroj.nazev}${rr.zdroj.upraveno ? ', upraveno' : ''} – skutečnost ${rr.rok}`, url: rr.zdroj.url, datum: obec.mc!.predvyplneni?.zdroj.datum ?? '' }
+        : { nazev: `Rozpočet zadaný městskou částí (skutečnost ${rr.rok})`, url: '', datum: '' },
+      obdobi: { [`${rr.rok}-12`]: o },
+    },
     mc: { ...obec.mc!, rucni: rr },
   };
 }

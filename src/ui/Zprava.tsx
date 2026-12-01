@@ -131,7 +131,7 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
 
         <p class="pozn" style="margin-top:28px;border-top:1px solid var(--line);padding-top:10px">
           Zdroje: vyhláška MF č. {obec.vychoziVyhlaska.cislo} Sb.; predikce MF ({datum(sp.predikce.zdroj[0].datum)}, makro {datum(sp.makro.zdroj[0].datum)});
-          Monitor státní pokladny – zdroj dat MF ČR ({datum(obec.monitor.zdroj.datum)}); vyhlášky obce o dani z nemovitých věcí. Zpracováno kalkulačkou RUD; MF ji nevydává ani nepodporuje.
+          Monitor státní pokladny – zdroj dat MF ČR ({datum((obec.mc?.mestoMonitor ?? obec.monitor).zdroj.datum)}){obec.mc?.rucni ? `; výchozí rozpočet ${obec.mc.rucni.rok}: ${obec.mc.rucni.zdroj ? `${obec.mc.rucni.zdroj.nazev}${obec.mc.rucni.zdroj.upraveno ? ', upraveno' : ''}` : 'zadaný městskou částí'}` : ''}; vyhlášky obce o dani z nemovitých věcí. Zpracováno kalkulačkou RUD; MF ji nevydává ani nepodporuje.
         </p>
       </article>
     </div>

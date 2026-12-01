@@ -1004,7 +1004,7 @@ function vyhledList(b: Builder, ws: ExcelJS.Worksheet, obec: ObecData, v: Vstupy
   b.put(ws, `A${n++}`, POZNAMKA_SKLADBA, { font: fNote });
   if (vol.jednotka !== 'Kc') b.put(ws, `A${n++}`, `Každý řádek je zaokrouhlen samostatně; součty jsou součty zaokrouhlených řádků a změna stavu na účtech (8115) je dopočtena tak, aby rozdíl byl 0.`, { font: fNote });
   if (vol.zdroje) {
-    b.put(ws, `A${n++}`, `Zdroje: sdílené daně podle predikce MF (${sp_datum(r)}) a vyhlášky MF č. ${obec.vychoziVyhlaska.cislo} Sb.; skutečnost a stav účtů z Monitoru státní pokladny – zdroj dat MF ČR (${obec.monitor.zdroj.datum}); daň z nemovitých věcí podle vyhlášek obce.`, { font: fNote });
+    b.put(ws, `A${n++}`, `Zdroje: sdílené daně podle predikce MF (${sp_datum(r)}) a vyhlášky MF č. ${obec.vychoziVyhlaska.cislo} Sb.; ${obec.mc?.rucni ? `výchozí rozpočet ${obec.mc.rucni.rok}: ${obec.mc.rucni.zdroj ? `${obec.mc.rucni.zdroj.nazev}${obec.mc.rucni.zdroj.upraveno ? ', upraveno' : ''}` : 'zadaný městskou částí'}` : `skutečnost a stav účtů z Monitoru státní pokladny – zdroj dat MF ČR (${obec.monitor.zdroj.datum})`}; daň z nemovitých věcí podle vyhlášek obce.`, { font: fNote });
     b.put(ws, `A${n++}`, 'Zpracováno kalkulačkou RUD; MF ji nevydává ani nepodporuje.', { font: fNote });
   }
   ws.pageSetup = { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 1 } as any;

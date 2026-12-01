@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
 import { App } from './App';
 import { HledaniObce, type IndexObci } from './HledaniObce';
-import { obecSRucnimRozpoctem, rokRucnihoZadani, type RucniRozpocet } from '../core/mc';
+import { obecSRucnimRozpoctem, predvyplneniCasti, rokRucnihoZadani, type RucniRozpocet } from '../core/mc';
 import { RucniRozpocetForm, ulozenyRucni } from './RucniRozpocet';
 import { ctiZUrl, posledniHash, type Pohled } from './stav';
 // Písma z vlastního webu (žádné požadavky na cizí servery); jen latinka a latinka s diakritikou.
@@ -16,6 +16,13 @@ import '@fontsource/source-sans-3/latin-ext-700.css';
 import '@fontsource/source-serif-4/latin-600.css';
 import '@fontsource/source-serif-4/latin-ext-600.css';
 import './styles.css';
+
+/** Výchozí rozpočet části: z odkazu, z tohoto prohlížeče, jinak z veřejného zdroje (Cityvizor, rozpočet Plzně). */
+function vychoziRucni(obec: ObecData, zOdkazu: RucniRozpocet | null): RucniRozpocet | null {
+  const rok = rokRucnihoZadani(obec);
+  const ulozeny = ulozenyRucni(obec.kod);
+  return [zOdkazu, ulozeny].find((x) => x?.rok === rok) ?? predvyplneniCasti(obec) ?? zOdkazu ?? ulozeny;
+}
 
 // Bez obce v odkazu se ukáže úvodní výběr obce. Stav (obec, stav dat, vstupy, pohled) je v části URL za #.
 function Root(props: { sp: SpolecnaData; index: IndexObci }) {
@@ -38,7 +45,7 @@ function Root(props: { sp: SpolecnaData; index: IndexObci }) {
     fetch(`./data/obce/${kod}.json`)
       .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json() as Promise<ObecData>; })
       // Městská část s ručním zadáním: rozpočet z odkazu, jinak naposledy zadaný v tomto prohlížeči.
-      .then((obec) => { if (!zruseno) { setUpravaRucni(false); setStav({ obec, ...zmeny, rucni: obec.mc?.data === 'rucne' ? zmeny.rucni ?? ulozenyRucni(obec.kod) : null }); } })
+      .then((obec) => { if (!zruseno) { setUpravaRucni(false); setStav({ obec, ...zmeny, rucni: obec.mc?.data === 'rucne' ? vychoziRucni(obec, zmeny.rucni) : null }); } })
       .catch((e) => !zruseno && setChyba((e as Error).message));
     return () => { zruseno = true; };
   }, [kod]);

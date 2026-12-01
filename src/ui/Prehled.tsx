@@ -47,7 +47,10 @@ export function CoVite(props: { obec: ObecData; v: Vstupy; set: Nastav; r: Vysle
           )}
           {obec.mc.rucni && (
             <p class="small">
-              Výchozí rozpočet: skutečnost {obec.mc.rucni.rok} zadaná ručně (Monitor vykazuje část společně s městem).{' '}
+              Výchozí rozpočet (skutečnost {obec.mc.rucni.rok}):{' '}
+              {obec.mc.rucni.zdroj
+                ? <><a href={obec.mc.rucni.zdroj.url} target="_blank" rel="noopener">{obec.mc.rucni.zdroj.nazev}</a>{obec.mc.rucni.zdroj.upraveno ? ', upraveno' : ''}.</>
+                : 'zadaný ručně.'}{' '}
               {props.upravitRucni && <button type="button" class="btn link" onClick={props.upravitRucni}>Upravit zadání</button>}
             </p>
           )}

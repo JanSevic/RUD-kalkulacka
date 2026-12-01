@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { casti, loadMc } from '../scripts/build-data';
-import { indexPrevodu, obecSRucnimRozpoctem, pravidloMesta, PRAVIDLA_MEST, rokRucnihoZadani, rucniRadky } from '../src/core/mc';
+import { indexPrevodu, obecSRucnimRozpoctem, pravidloMesta, PRAVIDLA_MEST, predvyplneniCasti, rokRucnihoZadani, rucniRadky } from '../src/core/mc';
 import { vychoziVstupy } from '../src/core/vstupy';
 import { vypocet } from '../src/core/vyhled';
 import { spolecnaPlna } from './helpers';
@@ -115,5 +115,46 @@ describe('část s ručně zadaným rozpočtem (Brno-střed)', () => {
     const rl = vypocet(spolecnaPlna, l, vychoziVstupy(l));
     expect(rl.dnv).not.toBeNull();
     expect(rl.dnv!.vynosVychozi).toBe(8e6);
+  });
+});
+
+describe('předvyplnění částí mimo Prahu (Cityvizor, rozpočet Plzně)', () => {
+  const najdi = (nazev: string) => loadMc([...casti().values()].find((c) => c.nazev === nazev)!.kod);
+
+  it('Moravská Ostrava a Přívoz: skutečnost roku zadání z Cityvizoru, výhled se spočítá', () => {
+    const o = najdi('Ostrava-Moravská Ostrava a Přívoz');
+    const p = predvyplneniCasti(o)!;
+    expect(p.rok).toBe(rokRucnihoZadani(o));
+    expect(p.zdroj?.nazev).toMatch(/^Cityvizor/);
+    expect(p.hodnoty['4137']).toBeGreaterThan(0);
+    const t = obecSRucnimRozpoctem(o, p);
+    const r = vypocet(spolecnaPlna, t, vychoziVstupy(t));
+    expect(t.monitor.zdroj.nazev).toMatch(/^Cityvizor/);
+    expect(r.rozpocet.polozky.find((x) => x.kod === '4137')!.zaklad).toBe(p.hodnoty['4137']);
+    expect(r.bilance.every((b) => Number.isFinite(b.prijmy) && Number.isFinite(b.vydaje))).toBe(true);
+  });
+
+  it('Plzeň 1: rozpočet města bez platů zvlášť a bez daně z nemovitých věcí', () => {
+    const o = najdi('Plzeň 1');
+    const p = predvyplneniCasti(o)!;
+    expect(p.zdroj?.nazev).toMatch(/^Rozpočet města Plzně/);
+    expect(p.hodnoty['50']).toBeUndefined();
+    const t = obecSRucnimRozpoctem(o, p);
+    const r = vypocet(spolecnaPlna, t, vychoziVstupy(t));
+    expect(r.dnv).toBeNull();
+    expect(r.bilance.every((b) => Number.isFinite(b.saldo))).toBe(true);
+  });
+
+  it('všechna předvyplnění: převody od města > 0, žádné záporné ani nečíselné částky', () => {
+    let n = 0;
+    for (const c of [...casti().values()].filter((x) => x.data === 'rucne')) {
+      const o = loadMc(c.kod);
+      for (const [rok, x] of Object.entries(o.mc!.predvyplneni?.roky ?? {})) {
+        n++;
+        expect(x.hodnoty['4137'], `${c.nazev} ${rok}`).toBeGreaterThan(0);
+        for (const [k, v] of Object.entries(x.hodnoty)) expect(Number.isFinite(v) && v >= 0, `${c.nazev} ${rok} ${k}`).toBe(true);
+      }
+    }
+    expect(n).toBeGreaterThan(0);
   });
 });

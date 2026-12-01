@@ -120,6 +120,13 @@ export interface MonitorObdobi {
   u: Record<string, number>; // ukazatele z rozvahy: dluh, stav_bu (bankovní účty, vklady a pokladna obce bez příspěvkových organizací)
 }
 
+export interface RucniZadani {
+  rok: number;
+  hodnoty: Record<string, number>;
+  /** Převzato z veřejného zdroje; upraveno = uživatel částky změnil. */
+  zdroj?: { nazev: string; url: string; upraveno?: boolean };
+}
+
 export interface MonitorObec {
   ico: string;
   nazev: string;
@@ -200,7 +207,16 @@ export interface ObecData {
    * (4137) rostou se sdílenými daněmi města. Vyhlášky MF a vstupy pro sdílené daně jsou města,
    * `mestoMonitor` jsou sdílené daně města z Monitoru (pro model města).
    */
-  mc?: { mesto: string; mestoNazev: string; data: 'monitor' | 'rucne'; mestoMonitor: MonitorObec; /** Ručně zadaný výchozí rozpočet (části mimo Prahu). */ rucni?: { rok: number; hodnoty: Record<string, number> } };
+  mc?: {
+    mesto: string;
+    mestoNazev: string;
+    data: 'monitor' | 'rucne';
+    mestoMonitor: MonitorObec;
+    /** Výchozí rozpočet zadaný (nebo převzatý) pro části mimo Prahu. */
+    rucni?: RucniZadani;
+    /** Skutečnost části z veřejného zdroje (Cityvizor, rozpočet Plzně) po letech – předvyplnění zadání. */
+    predvyplneni?: { zdroj: { nazev: string; url: string; datum: string }; roky: Record<string, { hodnoty: Record<string, number>; chybi: string[] }> };
+  };
   /**
    * Děti v MŠ a žáci ZŠ obce: skutečné počty z tabulky MF k 30. 9. („mf“), jinak kapacity škol podle
    * rejstříku MŠMT („kapacity“) – rozdělení přepočteného počtu z vyhlášky MF na MŠ a ZŠ.

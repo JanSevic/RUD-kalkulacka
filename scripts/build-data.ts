@@ -368,6 +368,16 @@ export function dostupneCasti(): string[] {
  * a vyhlášky MF města (model převodů od města), DNV podle registru Finanční správy pro část s podíly
  * skupin odhadnutými za celé město.
  */
+let predvyplneniCache: Record<string, NonNullable<NonNullable<ObecData['mc']>['predvyplneni']>> | undefined;
+/** Skutečnost částí mimo Prahu z veřejných zdrojů (scripts/fetch-predvyplneni-mc.ts). */
+function predvyplneni() {
+  if (!predvyplneniCache) {
+    const f = join(DATA, 'obce', 'mc-predvyplneni.json');
+    predvyplneniCache = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')).casti : {};
+  }
+  return predvyplneniCache!;
+}
+
 export function loadMc(kod: string): ObecData {
   const c = casti().get(kod);
   if (!c) throw new Error(`Městská část ${kod} není v data/obce/mc.json`);
@@ -393,7 +403,7 @@ export function loadMc(kod: string): ObecData {
     nazev: c.nazev,
     monitor,
     dnv,
-    mc: { mesto: c.mesto, mestoNazev: c.mestoNazev, data: c.data, mestoMonitor },
+    mc: { mesto: c.mesto, mestoNazev: c.mestoNazev, data: c.data, mestoMonitor, ...(c.data === 'rucne' && predvyplneni()[kod] ? { predvyplneni: predvyplneni()[kod] } : {}) },
   };
 }
 

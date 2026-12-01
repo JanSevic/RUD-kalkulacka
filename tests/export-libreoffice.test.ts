@@ -14,7 +14,7 @@ import type { Vstupy } from '../src/core/types';
 import { drinov, drinovPlne, spolecna, spolecnaPlna } from './helpers';
 import { keStavu, stavZKlice } from '../src/core/stav';
 import { casti, ciselnik, loadMc, loadObec, monitorSoubor } from '../scripts/build-data';
-import { obecSRucnimRozpoctem, rokRucnihoZadani } from '../src/core/mc';
+import { obecSRucnimRozpoctem, predvyplneniCasti, rokRucnihoZadani } from '../src/core/mc';
 import { prvniRokVyhledu } from '../src/core/roky';
 
 const soffice = ['/usr/bin/soffice', '/usr/bin/libreoffice', '/Applications/LibreOffice.app/Contents/MacOS/soffice'].find(existsSync);
@@ -154,6 +154,11 @@ describe.skipIf(!soffice)('export do Excelu – přepočet v LibreOffice = výpo
       ['praha1_konz', p1, { scenar: 'konzervativni', kalibrace: false, prevodyPrepis: { [P1]: 8e8, [P1 + 2]: 1e9 } }],
       ['brno_stred', bs, {}],
       ['brno_stred_prepis', bs, { prevodyPrepis: { [PB]: 200e6 }, scenar: 'konzervativni' }],
+      ...([['moap_cityvizor', 'Ostrava-Moravská Ostrava a Přívoz'], ['plzen1', 'Plzeň 1']] as const).flatMap(([n, nazev]) => {
+        const o = loadMc([...casti().values()].find((c) => c.nazev === nazev)!.kod);
+        const p = predvyplneniCasti(o);
+        return p ? [[n, obecSRucnimRozpoctem(o, p), { domyDokoncene: { [PB]: 10 } }] as [string, typeof p1, Partial<Vstupy>]] : [];
+      }),
     ];
     for (const [nazev, obec, over] of scen) {
       const v = { ...vychoziVstupy(obec), ...over } as Vstupy;

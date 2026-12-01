@@ -73,6 +73,10 @@ jobs:
         id: vyhlasky
         continue-on-error: true
         run: npm run data:vyhlasky-nove
+      - name: Rozpočty městských částí mimo Prahu (Cityvizor, rozpočet Plzně)
+        id: mcpredv
+        continue-on-error: true
+        run: npm run data:mc-predvyplneni
       - name: Koeficienty daně z nemovitých věcí (registr Finanční správy, MOJE daně)
         id: fskoef
         continue-on-error: true
@@ -139,7 +143,7 @@ jobs:
           # Push tokenem akce nespouští další workflow – nasazení se spustí ručně.
           gh workflow run ci-deploy.yml --ref main
       - name: Některý zdroj se nepodařilo stáhnout
-        if: steps.hromadne.outcome == 'failure' || steps.monitor.outcome == 'failure' || steps.monitormc.outcome == 'failure' || steps.vyhlasky.outcome == 'failure' || steps.predikce.outcome == 'failure' || steps.fskoef.outcome == 'failure' || steps.cpi.outcome == 'failure' || steps.ceny.outcome == 'failure' || steps.ciselnik.outcome == 'failure' || steps.skoly.outcome == 'failure' || steps.ruian.outcome == 'failure' || steps.ozv.outcome == 'failure'
+        if: steps.hromadne.outcome == 'failure' || steps.monitor.outcome == 'failure' || steps.monitormc.outcome == 'failure' || steps.vyhlasky.outcome == 'failure' || steps.predikce.outcome == 'failure' || steps.fskoef.outcome == 'failure' || steps.mcpredv.outcome == 'failure' || steps.cpi.outcome == 'failure' || steps.ceny.outcome == 'failure' || steps.ciselnik.outcome == 'failure' || steps.skoly.outcome == 'failure' || steps.ruian.outcome == 'failure' || steps.ozv.outcome == 'failure'
         run: |
-          echo "hromadne=${{ steps.hromadne.outcome }} monitor=${{ steps.monitor.outcome }} monitormc=${{ steps.monitormc.outcome }} vyhlasky=${{ steps.vyhlasky.outcome }} predikce=${{ steps.predikce.outcome }} fskoef=${{ steps.fskoef.outcome }} cpi=${{ steps.cpi.outcome }} ceny=${{ steps.ceny.outcome }} ciselnik=${{ steps.ciselnik.outcome }} skoly=${{ steps.skoly.outcome }} ruian=${{ steps.ruian.outcome }} ozv=${{ steps.ozv.outcome }}"
+          echo "hromadne=${{ steps.hromadne.outcome }} monitor=${{ steps.monitor.outcome }} monitormc=${{ steps.monitormc.outcome }} vyhlasky=${{ steps.vyhlasky.outcome }} predikce=${{ steps.predikce.outcome }} fskoef=${{ steps.fskoef.outcome }} mcpredv=${{ steps.mcpredv.outcome }} cpi=${{ steps.cpi.outcome }} ceny=${{ steps.ceny.outcome }} ciselnik=${{ steps.ciselnik.outcome }} skoly=${{ steps.skoly.outcome }} ruian=${{ steps.ruian.outcome }} ozv=${{ steps.ozv.outcome }}"
           exit 1

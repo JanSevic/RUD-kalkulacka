@@ -1,7 +1,7 @@
 // Výchozí rozpočet městské části / obvodu mimo Prahu: Monitor je vykazuje společně s městem, část proto
 // zadá skutečnost posledního roku ze svého výkazu FIN 2-12 M za prosinec (nebo závěrečného účtu).
 import { useState } from 'preact/hooks';
-import { pravidloMesta, rokRucnihoZadani, rucniRadky, type RucniRozpocet } from '../core/mc';
+import { predvyplneniCasti, pravidloMesta, rokRucnihoZadani, rucniRadky, type RucniRozpocet } from '../core/mc';
 import type { ObecData } from '../core/types';
 import { NumIn } from './components';
 
@@ -31,13 +31,18 @@ export function RucniRozpocetForm(props: { obec: ObecData; puvodni: RucniRozpoce
   const radky = rucniRadky(mc.mesto);
   const pravidlo = pravidloMesta(mc.mesto);
   // Zadání k jinému roku (starší odkaz) se nabídne k úpravě, ale rok se posune na aktuální.
-  const [h, setH] = useState<Record<string, number>>(() => ({ ...(props.puvodni?.hodnoty ?? {}) }));
+  const predv = predvyplneniCasti(obec);
+  const chybi = predv ? obec.mc!.predvyplneni!.roky[rok].chybi : [];
+  const [h, setH] = useState<Record<string, number>>(() => ({ ...(props.puvodni?.hodnoty ?? predv?.hodnoty ?? {}) }));
   const stary = props.puvodni && props.puvodni.rok !== rok;
   const ok = (h['4137'] ?? 0) > 0 && radky.filter((r) => r.cast === 'v').some((r) => (h[r.id] ?? 0) > 0);
   const ulozit = (e: Event) => {
     e.preventDefault();
     if (!ok) return;
-    const rr: RucniRozpocet = { rok, hodnoty: Object.fromEntries(Object.entries(h).filter(([, x]) => x != null && Number.isFinite(x))) };
+    const hodnoty = Object.fromEntries(Object.entries(h).filter(([, x]) => x != null && Number.isFinite(x)));
+    // Zdroj zůstane uvedený; změní-li uživatel některou převzatou částku, je označený jako upravený.
+    const upraveno = !!predv && Object.keys({ ...predv.hodnoty, ...hodnoty }).some((k) => (k in predv.hodnoty) && Math.abs((hodnoty[k] ?? 0) - predv.hodnoty[k]) > 0.5);
+    const rr: RucniRozpocet = { rok, hodnoty, ...(predv?.zdroj ? { zdroj: { ...predv.zdroj, ...(upraveno ? { upraveno: true } : {}) } } : {}) };
     ulozRucni(obec.kod, rr);
     props.onUlozit(rr);
   };
@@ -50,6 +55,11 @@ export function RucniRozpocetForm(props: { obec: ObecData; puvodni: RucniRozpoce
           Městská část / obvod statutárního města {mc.mestoNazev}. Monitor státní pokladny vykazuje části společně s městem, proto zadejte
           skutečnost roku <b>{rok}</b> ze svého výkazu FIN 2-12 M za prosinec nebo ze závěrečného účtu (v Kč, bez konsolidace s městem).
         </p>
+        {predv?.zdroj && (
+          <p class="small">
+            Předvyplněno: <a href={predv.zdroj.url} target="_blank" rel="noopener">{predv.zdroj.nazev}</a>. Zkontrolujte a doplňte prázdné řádky.
+          </p>
+        )}
         {pravidlo && <p class="small muted">{pravidlo.prevody.popis} {pravidlo.dnv.popis}</p>}
         {stary && <p class="small" role="status">Odkaz obsahuje rozpočet za rok {props.puvodni!.rok}; zkontrolujte částky a doplňte skutečnost {rok}.</p>}
         <form onSubmit={ulozit}>
@@ -64,7 +74,7 @@ export function RucniRozpocetForm(props: { obec: ObecData; puvodni: RucniRozpoce
                         <label for={`rr-${r.id}`}>{r.nazev}</label>
                         <div class="pozn">{r.napoveda}</div>
                       </td>
-                      <td><NumIn id={`rr-${r.id}`} label={r.nazev} value={h[r.id]} onChange={(x) => setH((s) => ({ ...s, [r.id]: x ?? (undefined as unknown as number) }))} /></td>
+                      <td><NumIn id={`rr-${r.id}`} label={r.nazev} value={h[r.id]} placeholder={chybi.includes(r.id) ? 'zdroj neuvádí' : undefined} onChange={(x) => setH((s) => ({ ...s, [r.id]: x ?? (undefined as unknown as number) }))} /></td>
                     </tr>
                   ))}
                 </>

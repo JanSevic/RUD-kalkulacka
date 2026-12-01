@@ -65,7 +65,9 @@ function ctiRucni(r: string | null): RucniRozpocet | null {
     const x = JSON.parse(b64urlDecode(r));
     if (!Number.isInteger(x?.rok) || typeof x.hodnoty !== 'object' || !x.hodnoty) return null;
     const hodnoty = Object.fromEntries(Object.entries(x.hodnoty).filter(([, v]) => typeof v === 'number' && Number.isFinite(v))) as Record<string, number>;
-    return { rok: x.rok, hodnoty };
+    const z = x.zdroj;
+    const zdroj = z && typeof z.nazev === 'string' && typeof z.url === 'string' && /^https:\/\//.test(z.url) ? { nazev: z.nazev, url: z.url, ...(z.upraveno ? { upraveno: true } : {}) } : undefined;
+    return { rok: x.rok, hodnoty, ...(zdroj ? { zdroj } : {}) };
   } catch {
     return null;
   }

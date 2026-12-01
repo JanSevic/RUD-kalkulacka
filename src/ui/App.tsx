@@ -103,7 +103,9 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
           { nazev: `vyhláška MF č. ${vv.cislo} Sb.`, url: vv.url, datum: vv.ucinnostOd },
           { nazev: 'predikce MF', url: sp.predikce.zdroj[0].url, datum: sp.predikce.zdroj[0].datum },
           { nazev: 'makro MF', url: sp.makro.zdroj[0].url, datum: sp.makro.zdroj[0].datum },
-          { nazev: 'Monitor státní pokladny', url: obec.monitor.zdroj.url, datum: obec.monitor.zdroj.datum },
+          obec.mc?.rucni
+            ? { nazev: obec.mc.rucni.zdroj ? obec.mc.rucni.zdroj.nazev : 'rozpočet zadaný městskou částí', url: obec.mc.rucni.zdroj?.url, datum: obec.mc.predvyplneni && obec.mc.rucni.zdroj ? obec.mc.predvyplneni.zdroj.datum : '' }
+            : { nazev: 'Monitor státní pokladny', url: obec.monitor.zdroj.url, datum: obec.monitor.zdroj.datum },
           ...(obec.dnv && !obec.dnv.bezVyhlasek ? [{ nazev: 'vyhlášky obce o dani z nemovitých věcí', url: obec.dnv.zdroj.find((z) => z.url?.includes('sbirkapp'))?.url, datum: '' }] : []),
         ]} />
         {stavy.length > 1 && (
@@ -138,7 +140,7 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
         <p class="autor">
           <b>Kalkulačka RUD</b> · vytvořil <a href={AUTOR_WEB} target="_blank" rel="noopener">Ing. Jan Ševic</a>
         </p>
-        Data: vyhlášky MF (e-Sbírka), predikce MF, Monitor státní pokladny – zdroj dat MF ČR (<a href="https://monitor.statnipokladna.gov.cz/datovy-katalog/licence" target="_blank" rel="noopener">podmínky užití</a>, staženo {datum(obec.monitor.zdroj.datum)}), ČSÚ, Sbírka právních předpisů ÚSC.
+        Data: vyhlášky MF (e-Sbírka), predikce MF, Monitor státní pokladny – zdroj dat MF ČR (<a href="https://monitor.statnipokladna.gov.cz/datovy-katalog/licence" target="_blank" rel="noopener">podmínky užití</a>, staženo {datum((obec.mc?.mestoMonitor ?? obec.monitor).zdroj.datum)}), ČSÚ, Sbírka právních předpisů ÚSC{obec.mc?.rucni?.zdroj ? `, ${obec.mc.rucni.zdroj.nazev}` : ''}.
         Ministerstvo financí kalkulačku nevydává ani nepodporuje. Výpočet je odhad, nenahrazuje rozpočtovou odpovědnost obce. Členění výkazu podle vyhlášky č. 412/2021 Sb., o rozpočtové skladbě.
         {' '}<button type="button" class="btn link" onClick={obnovit}>Obnovit výchozí hodnoty</button>
       </footer>
