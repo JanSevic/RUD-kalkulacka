@@ -117,7 +117,10 @@ export function velikostVRoce(dnv: DnvObec, id: string, y: number): number | und
 export function kvDomuPomer(dnv: DnvObec, v: Pick<Vstupy, 'dnvDum'>, y: number): number {
   const dum = parametryDomu(dnv, v);
   const k = velikostVRoce(dnv, dum.skupinaStavby, y);
-  return k == null || (v.dnvDum?.koefVelikosti != null && Number.isFinite(v.dnvDum.koefVelikosti)) || !dum.koefVelikosti ? 1 : k / dum.koefVelikosti;
+  // Zadaná hodnota odlišná od výchozí platí beze změny po letech (stejně jako v Excelu: IF(D=výchozí; …)).
+  const zadana = v.dnvDum?.koefVelikosti;
+  const vlastni = zadana != null && Number.isFinite(zadana) && Math.abs(zadana - dnv.dum.koefVelikosti) > 1e-12;
+  return k == null || vlastni || !dum.koefVelikosti ? 1 : k / dum.koefVelikosti;
 }
 
 /** Parametry nového domu: výchozí hodnoty obce, přepsané zadanými (prázdné pole = výchozí hodnota). */
