@@ -1,0 +1,30 @@
+{
+ "ico": "00573213",
+ "datovaSchranka": "tw7ayyg",
+ "vydavatel": "Obec Dalovice, Karlovarský kraj (PSČ 36263, ID DS: tw7ayyg, IČO: 00573213)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/tw7ayyg",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2015",
+   "nazev": "OZV o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHSEI3DXS5XUFQ",
+   "ucinnostOd": "2016-01-01",
+   "zverejneno": "2022-07-29",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

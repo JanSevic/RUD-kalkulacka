@@ -1,0 +1,63 @@
+{
+ "ico": "00255181",
+ "datovaSchranka": "q9xbwud",
+ "vydavatel": "Město Žlutice, Karlovarský kraj (ID DS: q9xbwud, IČO: 00255181)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/q9xbwud",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2008",
+   "nazev": "Obecně závazná vyhláška města Žlutice o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMJUCHM7UTD55A",
+   "ucinnostOd": "2008-12-31",
+   "zverejneno": "2023-07-13",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "2008-2-stanoveni-koeficientu.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJ557IBIJBDLSE",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-18",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_c": 2,
+     "po_d": 2,
+     "po_e": 2,
+     "po_f": 2,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 2,
+     "st_a": 2,
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3,
+     "st_g": 2,
+     "st_h": 2
+    },
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

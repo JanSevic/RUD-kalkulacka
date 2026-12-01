@@ -1,0 +1,36 @@
+{
+ "ico": "00573809",
+ "datovaSchranka": "syfbics",
+ "vydavatel": "Obec Tisová, Plzeňský kraj (PSČ 34801, ID DS: syfbics, IČO: 00573809)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/syfbics",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška obce Tisová č. 1/2023, kterou se zrušuje obecně závazná vyhláška obce Tisová o použití nižšího koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTCI7IAKLYDZ3U",
+   "ucinnostOd": "2023-05-25",
+   "zverejneno": "2023-05-23",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2023-zruseni-pouziti-nizsiho-koeficientu.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "128/2000"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

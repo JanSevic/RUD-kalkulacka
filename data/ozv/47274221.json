@@ -1,0 +1,26 @@
+{
+ "ico": "47274221",
+ "datovaSchranka": "qngbne8",
+ "vydavatel": "Obec Janská, Ústecký kraj (ID DS: qngbne8, IČO: 47274221)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/qngbne8",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2014",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7LK3QIWBKAWS6",
+   "ucinnostOd": "2015-01-01",
+   "zverejneno": "2024-05-27",
+   "platnost": "Platné",
+   "soubor": "ozv1-14.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "ico": "00254843",
+ "datovaSchranka": "d5zbgz2",
+ "vydavatel": "Město Ostrov, Karlovarský kraj (PSČ 36301, ID DS: d5zbgz2, IČO: 00254843)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/d5zbgz2",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "7/2011",
+   "nazev": "OZV o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXCW6ECSYNBYBG",
+   "ucinnostOd": "2011-12-31",
+   "zverejneno": "2022-06-27",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-7-2011.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "5/1996"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "5/2023",
+   "nazev": "Obecně závazná vyhláška města Ostrov, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBDZZ3JGRNHMAQ",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-22",
+   "platnost": "Zrušeno k 21.08.2024",
+   "soubor": "ozv-mistni-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška města Ostrov o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZUOMJCXTSYTEG",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-30",
+   "platnost": "Platné",
+   "soubor": "ozv-dnv-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "7/2011"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

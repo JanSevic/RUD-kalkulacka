@@ -1,0 +1,74 @@
+{
+ "ico": "00259322",
+ "datovaSchranka": "pm6bqn3",
+ "vydavatel": "Město Horní Slavkov, Karlovarský kraj (ID DS: pm6bqn3, IČO: 00259322)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/pm6bqn3",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2009",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitostí pro město Horní Slavkov",
+   "url": "https://sbirkapp.gov.cz/detail/SPPP65SY2WQYUJM4",
+   "ucinnostOd": "2010-12-11",
+   "zverejneno": "2024-09-26",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "2009-4.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYX6BK6QXCYQJM",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-26",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitych-veci-od-01.01.-2025.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 1.2,
+     "st_b": 1.1,
+     "st_c": 1.1,
+     "st_d": 1.1,
+     "st_e": 1.1,
+     "st_f": 1.1
+    },
+    "zrusuje": [
+     "4/2009"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 0,7 – zkontrolujte ručně.",
+     "Různé koeficienty pro katastrální území (Horní Slavkov 1,2, Třídomí 1,2, Ležnice 0,7, Ležnička 0,7, Kfely u Horního Slavkova 0,7) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Horní Slavkov": 1.2,
+     "Třídomí": 1.2,
+     "Ležnice": 0.7,
+     "Ležnička": 0.7,
+     "Kfely u Horního Slavkova": 0.7
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 0,7 – zkontrolujte ručně.",
+    "Různé koeficienty pro katastrální území (Horní Slavkov 1,2, Třídomí 1,2, Ležnice 0,7, Ležnička 0,7, Kfely u Horního Slavkova 0,7) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

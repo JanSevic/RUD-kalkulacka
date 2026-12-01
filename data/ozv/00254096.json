@@ -1,0 +1,26 @@
+{
+ "ico": "00254096",
+ "datovaSchranka": "wb7b5hc",
+ "vydavatel": "Obec Mnichov, Karlovarský kraj (PSČ 35301, ID DS: wb7b5hc, IČO: 00254096)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/wb7b5hc",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2019",
+   "nazev": "OZV č.2/2019 O stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5YMGTPLZJHNDE",
+   "ucinnostOd": "2020-01-01",
+   "zverejneno": "2024-09-30",
+   "platnost": "Platné",
+   "soubor": "ozv-c.2-2019-kterou-se-stanovuje-koeficient-dane-z-nemovitosti.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

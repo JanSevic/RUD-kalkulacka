@@ -1,0 +1,77 @@
+{
+ "ico": "00254061",
+ "datovaSchranka": "bprbqms",
+ "vydavatel": "Město Mariánské Lázně, Karlovarský kraj (ID DS: bprbqms, IČO: 00254061)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/bprbqms",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2023",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVOEEVBIMI7S32",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-21",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "2023-02-ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.6,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2013"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 3 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ],
+    "katastralniUzemi": {
+     "Úšovice bez oblastí Stavební Mlýn": 5
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 3 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJSPNVRF3UPOV4",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-26",
+   "platnost": "Platné",
+   "soubor": "2024-03-ozv-o-dani-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": 4.5,
+    "obec": 2,
+    "skupiny": {
+     "po_f": 1.2,
+     "st_a": 1.2,
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3,
+     "st_h": 1.2
+    },
+    "zrusuje": [
+     "2/2023"
+    ],
+    "varovani": [
+     "Koeficient 4,5 pro k. ú. Úšovice násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 4,5 pro k. ú. Úšovice násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+    ],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 4,5 pro k. ú. Úšovice násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 4,5 pro k. ú. Úšovice násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+   ]
+  }
+ ]
+}

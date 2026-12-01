@@ -1,0 +1,32 @@
+{
+ "ico": "00572691",
+ "datovaSchranka": "dzzami6",
+ "vydavatel": "Obec Okrouhlá, Karlovarský kraj (PSČ 35002, ID DS: dzzami6, IČO: 00572691)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/dzzami6",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Okrouhlá o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLWMUPB2PCVV3U",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-13",
+   "platnost": "Platné",
+   "soubor": "ozv-02-2024-dan-nem-od-2025-schv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_e": 5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

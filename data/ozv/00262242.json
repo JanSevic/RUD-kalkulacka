@@ -1,0 +1,26 @@
+{
+ "ico": "00262242",
+ "datovaSchranka": "4stbpnp",
+ "vydavatel": "Obec Vysoká Pec, Ústecký kraj (PSČ 43159, ID DS: 4stbpnp, IČO: 00262242)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4stbpnp",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2014",
+   "nazev": "Obecně závazná vyhláška obce Vysoká Pec č.1-2014 o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4XNBRH22O362A",
+   "ucinnostOd": "2015-01-01",
+   "zverejneno": "2023-01-11",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-vysoka-pec-c.1-2014-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

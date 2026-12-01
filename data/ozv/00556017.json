@@ -1,0 +1,65 @@
+{
+ "ico": "00556017",
+ "datovaSchranka": "smcbpg7",
+ "vydavatel": "Obec Růžová, Ústecký kraj (ID DS: smcbpg7, IČO: 00556017)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/smcbpg7",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "02/2020",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP52SWEU2MUSZDS",
+   "ucinnostOd": "2021-01-01",
+   "zverejneno": "2023-03-22",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-c.-2-2020.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPI2BODWUMX376M",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-04-22",
+   "platnost": "Platné",
+   "soubor": "ozv-2-2024-dane.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 1,
+     "po_d": 5,
+     "po_e": 5,
+     "po_f": 5,
+     "po_g": 1.5,
+     "po_h": 5,
+     "po_i": 5,
+     "po_j": 5,
+     "st_a": 4,
+     "st_b": 5,
+     "st_c": 5,
+     "st_d": 5,
+     "st_e": 5,
+     "st_f": 4,
+     "st_g": 4,
+     "st_h": 4
+    },
+    "zrusuje": [
+     "2/2020"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

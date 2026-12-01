@@ -1,0 +1,67 @@
+{
+ "ico": "00261459",
+ "datovaSchranka": "upqbde3",
+ "vydavatel": "Město Krásná Lípa, Ústecký kraj (ID DS: upqbde3, IČO: 00261459)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/upqbde3",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2014",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP22ZLQHSGX5P7E",
+   "ucinnostOd": "2015-01-01",
+   "zverejneno": "2023-07-27",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-2014-2.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 1.6
+    },
+    "zrusuje": [
+     "4/2009"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "o zvýšení koeficientu u skupiny stavebních pozemků a vybraných skupin staveb a jednotek a o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTCSCGKJKSQZTE",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-26",
+   "platnost": "Platné",
+   "soubor": "ozv-3-2024-o-zvyseni-koeficientu-u-skupiny-stavebnich-pozemku-a-vybranych-skupin-staveb-a-jednotek-a-o-stanoveni-mistnich-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "2/2014"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

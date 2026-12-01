@@ -1,0 +1,75 @@
+{
+ "ico": "00259527",
+ "datovaSchranka": "6n9bcdd",
+ "vydavatel": "Město Nové Sedlo, Karlovarský kraj (PSČ 35734, ID DS: 6n9bcdd, IČO: 00259527)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6n9bcdd",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2010",
+   "nazev": "Obecně závazná vyhláška města Nové Sedlo č.1/2010, o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPB7YDSJ3HPVX2E",
+   "ucinnostOd": "2011-01-01",
+   "zverejneno": "2022-11-16",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "ozv-c.1-2010.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "5/2023",
+   "nazev": "Obecně závazná vyhláška, o stanovení koeficientu pro výpočet daně z nemovitých věcí 2023",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOVHL36HAJNBCY",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-12",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-2023.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2010"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1.1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ],
+    "katastralniUzemi": {
+     "Nové Sedlo u Lokte": 2
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1.1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška města, o stanovení místního koeficientu pro město",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJZIUHEPNKAW2U",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-03",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-o-stanoveni-mistniho-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "5/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

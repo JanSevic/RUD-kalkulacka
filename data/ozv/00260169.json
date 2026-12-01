@@ -1,0 +1,84 @@
+{
+ "ico": "00260169",
+ "datovaSchranka": "wbka89d",
+ "vydavatel": "Městys Stráž, Plzeňský kraj (PSČ 34802, ID DS: wbka89d, IČO: 00260169)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/wbka89d",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPL6YCXPXLQNROY",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2022-01-20",
+   "platnost": "Bude zrušeno k 01.01.2027",
+   "soubor": "2008-1-koeficient-dane.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2026",
+   "nazev": "Obecně závazná vyhláška městyse Stráž o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPL2JBY3VD6MX5Q",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-09-22",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.4,
+    "skupiny": {
+     "po_a": 0.5,
+     "po_b": 0.5,
+     "po_c": 0.5,
+     "po_d": 0.5,
+     "po_e": 0.5,
+     "po_f": 0.5,
+     "po_g": 0.5,
+     "po_h": 0.5,
+     "po_i": 0.5,
+     "po_j": 0.5,
+     "st_a": 0.5,
+     "st_b": 0.5,
+     "st_c": 0.5,
+     "st_d": 0.5,
+     "st_e": 0.5,
+     "st_f": 0.5,
+     "st_g": 0.5,
+     "st_h": 0.5
+    },
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+    ],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

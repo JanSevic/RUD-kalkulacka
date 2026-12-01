@@ -1,0 +1,32 @@
+{
+ "ico": "00254878",
+ "datovaSchranka": "i2ebb4m",
+ "vydavatel": "Obec Pernink, Karlovarský kraj (ID DS: i2ebb4m, IČO: 00254878)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/i2ebb4m",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPL3FEVTCDDTDFO",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-06-17",
+   "platnost": "Platné",
+   "soubor": "vv-dan-2025-ii.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {
+     "st_b": 4
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

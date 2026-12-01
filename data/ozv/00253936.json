@@ -1,0 +1,66 @@
+{
+ "ico": "00253936",
+ "datovaSchranka": "4sqbzzr",
+ "vydavatel": "Město Františkovy Lázně, Karlovarský kraj (ID DS: 4sqbzzr, IČO: 00253936)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4sqbzzr",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2001",
+   "nazev": "o stanovení koeficientu daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNRPLPW6W7P4UG",
+   "ucinnostOd": "2001-07-01",
+   "zverejneno": "2022-06-14",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-2001-c.2.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "6/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPB4PTJNLQR3UWE",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-17",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistnich-koeficientu-dane-z-nemovitych-veci-i.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_g": 1.5,
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5,
+     "st_g": 1.5,
+     "st_h": 1.5
+    },
+    "zrusuje": [
+     "2/2001"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Dlouhé Mosty 0,5, Jedličná 0,5, Krapice 0,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Dlouhé Mosty": 0.5,
+     "Jedličná": 0.5,
+     "Krapice": 0.5
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Dlouhé Mosty 0,5, Jedličná 0,5, Krapice 0,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "ico": "00259276",
+ "datovaSchranka": "j6qb5bt",
+ "vydavatel": "Obec Bukovany, Karlovarský kraj (PSČ 35755, ID DS: j6qb5bt, IČO: 00259276)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/j6qb5bt",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2009",
+   "nazev": "OZV, kterou se zrušuje OZV č. 1/2008, kterou se stanoví koeficient pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPR7CLRRZH4MIOE",
+   "ucinnostOd": "2009-11-04",
+   "zverejneno": "2023-06-08",
+   "platnost": "Platné",
+   "soubor": "ozv-32009.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

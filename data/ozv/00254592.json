@@ -1,0 +1,34 @@
+{
+ "ico": "00254592",
+ "datovaSchranka": "s75bdzg",
+ "vydavatel": "Město Hroznětín, Karlovarský kraj (ID DS: s75bdzg, IČO: 00254592)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/s75bdzg",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "10/2025",
+   "nazev": "Obecně závazná vyhláška města Hroznětín o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí č. 10-2025",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDRH73YWEO5MMW",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-09-23",
+   "platnost": "Platné",
+   "soubor": "ozv-dnv-c.-10-2025.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

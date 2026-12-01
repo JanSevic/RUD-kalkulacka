@@ -1,0 +1,38 @@
+{
+ "ico": "47274212",
+ "datovaSchranka": "tixb7wc",
+ "vydavatel": "Obec Doubice, Ústecký kraj (ID DS: tixb7wc, IČO: 47274212)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/tixb7wc",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6P2SYM6RFSKOI",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-25",
+   "platnost": "Platné",
+   "soubor": "dan-znv-doubice-ozv-koeficienty-2024-obec-skupiny.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "1/2014"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

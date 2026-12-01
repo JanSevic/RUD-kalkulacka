@@ -1,0 +1,66 @@
+{
+ "ico": "00259250",
+ "datovaSchranka": "uigbv4q",
+ "vydavatel": "Město Březová, Karlovarský kraj (PSČ 35601, ID DS: uigbv4q, IČO: 00259250)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/uigbv4q",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2012",
+   "nazev": "Obecně závazná vyhláška č. 2/2012, kterou se stanoví koeficient pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPAYIECPDZSAJUI",
+   "ucinnostOd": "2013-01-01",
+   "zverejneno": "2022-07-25",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-2-2012.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "O stanovení místního koeficientu pro jednotlivé katastrální území",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGLTHN7JE7X5PM",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-12",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistniho-koeficientu-pro-jednotlive-katastralni-uzemi-novy-navrh.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2012"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Březová u Sokolova 2, Kamenice u Březové 2, Rudolec u Březové 2, Arnoltov 2, Lobzy u Březové 2, Tisová u Sokolova 5, Kostelní Bříza 2, Bystřina 2, Krásná Lípa u Březové 2, Ostrov u Březové 2, Paseka u Březové 2, Smrkovec u Březové 2, Studánka u Březové 2, Žitná u Březové 2) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Březová u Sokolova": 2,
+     "Kamenice u Březové": 2,
+     "Rudolec u Březové": 2,
+     "Arnoltov": 2,
+     "Lobzy u Březové": 2,
+     "Tisová u Sokolova": 5,
+     "Kostelní Bříza": 2,
+     "Bystřina": 2,
+     "Krásná Lípa u Březové": 2,
+     "Ostrov u Březové": 2,
+     "Paseka u Březové": 2,
+     "Smrkovec u Březové": 2,
+     "Studánka u Březové": 2,
+     "Žitná u Březové": 2
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Březová u Sokolova 2, Kamenice u Březové 2, Rudolec u Březové 2, Arnoltov 2, Lobzy u Březové 2, Tisová u Sokolova 5, Kostelní Bříza 2, Bystřina 2, Krásná Lípa u Březové 2, Ostrov u Březové 2, Paseka u Březové 2, Smrkovec u Březové 2, Studánka u Březové 2, Žitná u Březové 2) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

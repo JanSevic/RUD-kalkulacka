@@ -1,0 +1,37 @@
+{
+ "ico": "00261483",
+ "datovaSchranka": "fwubs7v",
+ "vydavatel": "Obec Kytlice, Ústecký kraj (ID DS: fwubs7v, IČO: 00261483)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/fwubs7v",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška č.1/2024 o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNVSVPRSXMDL3C",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-24",
+   "platnost": "Platné",
+   "soubor": "kytlice-ozv-1-2024.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2.1,
+    "skupiny": {
+     "st_b": 4,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "1/2019"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

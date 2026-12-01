@@ -1,0 +1,40 @@
+{
+ "ico": "00259608",
+ "datovaSchranka": "jcfbwfq",
+ "vydavatel": "Obec Staré Sedlo, Karlovarský kraj (PSČ 35601, ID DS: jcfbwfq, IČO: 00259608)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/jcfbwfq",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2000",
+   "nazev": "kterou se ruší OZV č. 2/2000 ze dne 19.05.2000 o koeficientu růstu nájemného z bytu v závislosti na velikosti obce",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNQNUSDUDE2KA4",
+   "ucinnostOd": "2000-06-26",
+   "zverejneno": "2022-05-25",
+   "platnost": "Platné",
+   "soubor": "ozv-3-2000.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "5/2011",
+   "nazev": "kterou se ruší OZV č. 4/2000 o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBR2TMMMENXCLW",
+   "ucinnostOd": "2011-06-18",
+   "zverejneno": "2022-05-25",
+   "platnost": "Platné",
+   "soubor": "ozv-5-2011.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

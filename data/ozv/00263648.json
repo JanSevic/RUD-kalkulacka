@@ -1,0 +1,44 @@
+{
+ "ico": "00263648",
+ "datovaSchranka": "4phbd4m",
+ "vydavatel": "Město Hoštka, Ústecký kraj (PSČ 41172, ID DS: 4phbd4m, IČO: 00263648)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4phbd4m",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFPF75RJSLC55A",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-05",
+   "platnost": "Platné",
+   "soubor": "2024-3-ozv-koeficienty-2024-ku-skupiny.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 0.7,
+     "st_a": 0.7,
+     "st_h": 0.7
+    },
+    "zrusuje": [
+     "3/2015"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Hoštka 1, Kochovice 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Hoštka": 1,
+     "Kochovice": 1
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Hoštka 1, Kochovice 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "ico": "00572721",
+ "datovaSchranka": "mrqb3xd",
+ "vydavatel": "Obec Vojtanov, Karlovarský kraj (ID DS: mrqb3xd, IČO: 00572721)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/mrqb3xd",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2009",
+   "nazev": "Obecně závazná vyhláška č. 1/2009, o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIOVSZDM7OMFG4",
+   "ucinnostOd": "2009-12-31",
+   "zverejneno": "2024-12-20",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2009-koef.dane-z-nemov.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

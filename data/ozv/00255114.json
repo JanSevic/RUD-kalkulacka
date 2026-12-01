@@ -1,0 +1,56 @@
+{
+ "ico": "00255114",
+ "datovaSchranka": "3vbauvg",
+ "vydavatel": "Obec Valeč, Karlovarský kraj (PSČ 36453, ID DS: 3vbauvg, IČO: 00255114)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/3vbauvg",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2008",
+   "nazev": "Obecně závazná vyhláška č. 3/2008, kterou se mění obecně závazná vyhláška č. 1/2008 o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBN6W7GTF3ICWS",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2022-02-09",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-3-2008-kterou-se-meni-obecne-zavazna-vyhlaska-c.-1-2008-o-mistnim-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2008",
+   "nazev": "O stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2ZWIIAVPVUJDE",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2022-02-09",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-1-2008-o-stanoveni-mistniho-koeficinetu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

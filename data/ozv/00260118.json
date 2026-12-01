@@ -1,0 +1,61 @@
+{
+ "ico": "00260118",
+ "datovaSchranka": "ww3bhph",
+ "vydavatel": "Město Přimda, Plzeňský kraj (ID DS: ww3bhph, IČO: 00260118)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ww3bhph",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2005",
+   "nazev": "O stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHYAQAVH73TXY6",
+   "ucinnostOd": "2007-01-01",
+   "zverejneno": "2023-10-25",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-c.-4-2005-dan-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu daně z nemovitých věcí pro jednotlivé katastrální území",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLV76KRSCUMGH6",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-12",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti-2025-mistni-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "4/2005"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Přimda 1,4, Kundratice u Přimdy 1, Malé Dvorce 1, Málkov u Přimdy 1, Mlýnec pod Přimdou 1, Rájov u Třískolup 1, Třískolupy pod Přimdou 1, Újezd pod Přimdou 1, Velké Dvorce 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Přimda": 1.4,
+     "Kundratice u Přimdy": 1,
+     "Malé Dvorce": 1,
+     "Málkov u Přimdy": 1,
+     "Mlýnec pod Přimdou": 1,
+     "Rájov u Třískolup": 1,
+     "Třískolupy pod Přimdou": 1,
+     "Újezd pod Přimdou": 1,
+     "Velké Dvorce": 1
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Přimda 1,4, Kundratice u Přimdy 1, Malé Dvorce 1, Málkov u Přimdy 1, Mlýnec pod Přimdou 1, Rájov u Třískolup 1, Třískolupy pod Přimdou 1, Újezd pod Přimdou 1, Velké Dvorce 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

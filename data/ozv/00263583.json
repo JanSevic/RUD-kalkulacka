@@ -1,0 +1,32 @@
+{
+ "ico": "00263583",
+ "datovaSchranka": "kmbbk3a",
+ "vydavatel": "Obec Dušníky, Ústecký kraj (ID DS: kmbbk3a, IČO: 00263583)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/kmbbk3a",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2019",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPAZNFFJAOBZGGG",
+   "ucinnostOd": "2020-01-01",
+   "zverejneno": "2022-01-26",
+   "platnost": "Platné",
+   "soubor": "dusniky-ozv-mistni-koeficient-dan-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2.1,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

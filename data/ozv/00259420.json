@@ -1,0 +1,26 @@
+{
+ "ico": "00259420",
+ "datovaSchranka": "ya3b6jb",
+ "vydavatel": "Obec Královské Poříčí, Karlovarský kraj (ID DS: ya3b6jb, IČO: 00259420)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ya3b6jb",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2012",
+   "nazev": "O stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLSJY6YQD2M526",
+   "ucinnostOd": "2012-07-11",
+   "zverejneno": "2024-10-04",
+   "platnost": "Platné",
+   "soubor": "20241004090746.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

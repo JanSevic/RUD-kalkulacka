@@ -1,0 +1,34 @@
+{
+ "ico": "00261858",
+ "datovaSchranka": "7jgaqzq",
+ "vydavatel": "Obec Droužkovice, Ústecký kraj (ID DS: 7jgaqzq, IČO: 00261858)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/7jgaqzq",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLBD3LTXYBDIY4",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-06-16",
+   "platnost": "Platné",
+   "soubor": "2022-1-drouzkovice-ozv-koeficient-2.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Koeficient 21 je mimo zákonný rozsah 0,5–5,0 – nepoužit, zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 21 je mimo zákonný rozsah 0,5–5,0 – nepoužit, zkontrolujte ručně."
+   ]
+  }
+ ]
+}

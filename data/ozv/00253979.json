@@ -1,0 +1,82 @@
+{
+ "ico": "00253979",
+ "datovaSchranka": "a8gbnyc",
+ "vydavatel": "Město Cheb, Karlovarský kraj (ID DS: a8gbnyc, IČO: 00253979)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/a8gbnyc",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2019",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPR76ROYTYVPOTG",
+   "ucinnostOd": "2020-01-01",
+   "zverejneno": "2022-02-09",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "1905.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "7/2023",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFUUWBYQCQ5BUU",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-25",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "2307.docx",
+   "koeficienty": {
+    "koefVelikosti": 2,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJEKCMZEJSEM72",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-27",
+   "platnost": "Platné",
+   "soubor": "2404.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 4,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

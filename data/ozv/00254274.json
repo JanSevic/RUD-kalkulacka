@@ -1,0 +1,36 @@
+{
+ "ico": "00254274",
+ "datovaSchranka": "p4gb7fr",
+ "vydavatel": "Obec Trstěnice, Karlovarský kraj (PSČ 35301, ID DS: p4gb7fr, IČO: 00254274)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/p4gb7fr",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška obce Trstěnice o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5EET4MFE7L4N6",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-26",
+   "platnost": "Platné",
+   "soubor": "obec-trstenice-danz-nemovitosti.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 0.8,
+     "po_b": 0.8,
+     "po_g": 0.8
+    },
+    "zrusuje": [
+     "1/1997"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

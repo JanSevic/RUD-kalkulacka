@@ -1,0 +1,26 @@
+{
+ "ico": "00254673",
+ "datovaSchranka": "xr5bx5e",
+ "vydavatel": "Obec Kolová, Karlovarský kraj (ID DS: xr5bx5e, IČO: 00254673)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/xr5bx5e",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "30/2008",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHARUBXWMGHCLM",
+   "ucinnostOd": "2008-12-31",
+   "zverejneno": "2024-09-25",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-c.-30-z-roku-2008-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

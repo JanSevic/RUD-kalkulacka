@@ -1,0 +1,37 @@
+{
+ "ico": "00673293",
+ "datovaSchranka": "ydva9ic",
+ "vydavatel": "Obec Všehrdy, Ústecký kraj (PSČ 43001, ID DS: ydva9ic, IČO: 00673293)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ydva9ic",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRQSLN26LVVON4",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-18",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-vsehrdy-dan-z-nemovitych-veci-002-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {
+     "st_b": 4.5,
+     "st_d": 4.5,
+     "st_e": 4.5,
+     "st_f": 4.5
+    },
+    "zrusuje": [
+     "1/2020"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

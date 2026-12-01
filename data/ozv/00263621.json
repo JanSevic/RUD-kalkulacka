@@ -1,0 +1,30 @@
+{
+ "ico": "00263621",
+ "datovaSchranka": "ur6brrf",
+ "vydavatel": "Obec Horní Beřkovice, Ústecký kraj (ID DS: ur6brrf, IČO: 00263621)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ur6brrf",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP32IGRPNHDE4Q6",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-09-08",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-horni-berkovice-o-stanoveni-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

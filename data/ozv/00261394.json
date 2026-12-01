@@ -1,0 +1,60 @@
+{
+ "ico": "00261394",
+ "datovaSchranka": "6ryarph",
+ "vydavatel": "Obec Jetřichovice, Ústecký kraj (ID DS: 6ryarph, IČO: 00261394)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6ryarph",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZKXH3NRFMXBSS",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-05-19",
+   "platnost": "Bude zrušeno k 01.01.2027",
+   "soubor": "jetrichovice-ozv-2022-koeficienty-dan-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2019"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2026",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFCN2YS6JKTE2A",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-03-10",
+   "platnost": "Platné",
+   "soubor": "jetrichovice-ozv-zvyseni-mistniho-koeficientu-1.0.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2022"
+    ],
+    "varovani": [
+     "Koeficient 21 je mimo zákonný rozsah 0,5–5,0 – nepoužit, zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 21 je mimo zákonný rozsah 0,5–5,0 – nepoužit, zkontrolujte ručně."
+   ]
+  }
+ ]
+}

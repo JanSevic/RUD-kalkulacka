@@ -1,0 +1,33 @@
+{
+ "ico": "00260177",
+ "datovaSchranka": "gkub5mb",
+ "vydavatel": "Město Stříbro, Plzeňský kraj (ID DS: gkub5mb, IČO: 00260177)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/gkub5mb",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška města Stříbro, o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPO3RCTP6GWJT4G",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-05-23",
+   "platnost": "Platné",
+   "soubor": "2024-22.04-ozv-koeficient-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "02/2008"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

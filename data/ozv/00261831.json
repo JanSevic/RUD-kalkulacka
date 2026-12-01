@@ -1,0 +1,34 @@
+{
+ "ico": "00261831",
+ "datovaSchranka": "gd5buua",
+ "vydavatel": "Obec Černovice, Ústecký kraj (PSČ 43001, ID DS: gd5buua, IČO: 00261831)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/gd5buua",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNPS7YM7IJBSDW",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-15",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-2024-skupiny.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_d": 2,
+     "st_e": 2,
+     "st_f": 2
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

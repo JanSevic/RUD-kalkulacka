@@ -1,0 +1,65 @@
+{
+ "ico": "00261769",
+ "datovaSchranka": "7svbjpk",
+ "vydavatel": "Obec Vilémov, Ústecký kraj (PSČ 40780, ID DS: 7svbjpk, IČO: 00261769)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/7svbjpk",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2023",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSOLPNL5QNP5NS",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-05-03",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-c.-2-2023-koeficient-k-dani-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 1.4
+    },
+    "zrusuje": [
+     "2/1995"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věci",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMOCMODH7QAS36",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-10",
+   "platnost": "Platné",
+   "soubor": "ozv-4-2024-koeficienty-pro-dane-z-nv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 1.4,
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "2/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

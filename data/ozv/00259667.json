@@ -1,0 +1,80 @@
+{
+ "ico": "00259667",
+ "datovaSchranka": "8eia7fm",
+ "vydavatel": "Obec Vřesová, Karlovarský kraj (ID DS: 8eia7fm, IČO: 00259667)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/8eia7fm",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPH4YNXOQ6MBJTO",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-08-19",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-1-2022-mistni-koef.-od-2023.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2020"
+    ],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Vřesová": 5
+    }
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "kterou se zvyšuje koeficient, jímž se násobí sazba daně u skupiny stavebních pozemků a u vybraných skupin staveb a jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHOL3MMO3W6HIE",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-29",
+   "platnost": "Platné",
+   "soubor": "ozv-zvyseni-koeficientu-obec-vresova-upr-vr.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2019"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBLPRINPLBHDEQ",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-29",
+   "platnost": "Platné",
+   "soubor": "ozv-vresova-kombinace-mistnich-koeficientu-a-jednotlive-skupiny-nemovitych-veci-vr.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 5,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_g": 1.5
+    },
+    "zrusuje": [
+     "1/2022"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

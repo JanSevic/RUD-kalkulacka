@@ -1,0 +1,26 @@
+{
+ "ico": "00254614",
+ "datovaSchranka": "g3fbmdr",
+ "vydavatel": "Město Chyše, Karlovarský kraj (ID DS: g3fbmdr, IČO: 00254614)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/g3fbmdr",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2012",
+   "nazev": "O stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWXMPPO4ZA34QS",
+   "ucinnostOd": "2013-01-01",
+   "zverejneno": "2024-09-26",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-1-2012.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

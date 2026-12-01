@@ -1,0 +1,26 @@
+{
+ "ico": "46772731",
+ "datovaSchranka": "36ja7ns",
+ "vydavatel": "Obec Dolánky nad Ohří, Ústecký kraj (ID DS: 36ja7ns, IČO: 46772731)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/36ja7ns",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2012",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPIEFXMZYRVEY2",
+   "ucinnostOd": "2013-01-01",
+   "zverejneno": "2022-02-01",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2012.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

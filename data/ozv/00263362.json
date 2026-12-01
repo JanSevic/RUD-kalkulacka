@@ -1,0 +1,34 @@
+{
+ "ico": "00263362",
+ "datovaSchranka": "ectbffy",
+ "vydavatel": "Město Bohušovice nad Ohří, Ústecký kraj (ID DS: ectbffy, IČO: 00263362)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ectbffy",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2023",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPT6VEWKREPNBK4",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-14",
+   "platnost": "Platné",
+   "soubor": "bohusovice-nad-ohri-ozv-2023-koeficienty-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

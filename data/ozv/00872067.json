@@ -1,0 +1,41 @@
+{
+ "ico": "00872067",
+ "datovaSchranka": "ajxb5zp",
+ "vydavatel": "Obec Krásný Les, Karlovarský kraj (PSČ 36301, ID DS: ajxb5zp, IČO: 00872067)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ajxb5zp",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška obce Krásný Les o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEWEBBMPTHA5TC",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-16",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitych-veci-finale.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2.1,
+     "st_c": 1.4,
+     "st_d": 2.1,
+     "st_e": 2.1,
+     "st_f": 2.1
+    },
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně."
+    ],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

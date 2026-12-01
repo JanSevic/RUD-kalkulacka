@@ -1,0 +1,71 @@
+{
+ "ico": "00253901",
+ "datovaSchranka": "5nubqy8",
+ "vydavatel": "Město Aš, Karlovarský kraj (ID DS: 5nubqy8, IČO: 00253901)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5nubqy8",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2016",
+   "nazev": "O použití některých koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPG7ZZKYGCYQ55M",
+   "ucinnostOd": "2016-12-01",
+   "zverejneno": "2022-02-02",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozvodaniznemovitychveci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2010"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "O stanovení místního koeficientu pro jednotlivé katastrální území",
+   "url": "https://sbirkapp.gov.cz/detail/SPPO3WGP7FPU2RC6",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-16",
+   "platnost": "Platné",
+   "soubor": "koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "4/2016"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Aš 1,9, Doubrava u Aše 1,3, Kopaniny 1,3, Vernéřov u Aše 1,3, Mokřiny 1,3, Nový Ždár 1,3, Nebesa 1,3, Dolní Paseky 1,3, Horní Paseky 1,3) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Aš": 1.9,
+     "Doubrava u Aše": 1.3,
+     "Kopaniny": 1.3,
+     "Vernéřov u Aše": 1.3,
+     "Mokřiny": 1.3,
+     "Nový Ždár": 1.3,
+     "Nebesa": 1.3,
+     "Dolní Paseky": 1.3,
+     "Horní Paseky": 1.3
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Aš 1,9, Doubrava u Aše 1,3, Kopaniny 1,3, Vernéřov u Aše 1,3, Mokřiny 1,3, Nový Ždár 1,3, Nebesa 1,3, Dolní Paseky 1,3, Horní Paseky 1,3) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

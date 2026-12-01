@@ -1,0 +1,26 @@
+{
+ "ico": "00260231",
+ "datovaSchranka": "2tubyxs",
+ "vydavatel": "Město Tachov, Plzeňský kraj (PSČ 34701, ID DS: 2tubyxs, IČO: 00260231)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/2tubyxs",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2021",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFTYAIBCJHWI3O",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2024-11-12",
+   "platnost": "Platné",
+   "soubor": "ozv-5-2021-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci-1-.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

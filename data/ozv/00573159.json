@@ -1,0 +1,30 @@
+{
+ "ico": "00573159",
+ "datovaSchranka": "6cxbq3i",
+ "vydavatel": "Obec Šabina, Karlovarský kraj (ID DS: 6cxbq3i, IČO: 00573159)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6cxbq3i",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "OZV 1/2022 o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLJ6ZHNELCUZWA",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-09-30",
+   "platnost": "Platné",
+   "soubor": "ozv-c.1-2022.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

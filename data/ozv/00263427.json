@@ -1,0 +1,38 @@
+{
+ "ico": "00263427",
+ "datovaSchranka": "9thbe7y",
+ "vydavatel": "Město Budyně nad Ohří, Ústecký kraj (ID DS: 9thbe7y, IČO: 00263427)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/9thbe7y",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška č. 3/2024 o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLP2O2IFWBKDZO",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-12",
+   "platnost": "Platné",
+   "soubor": "budyne-nad-ohri-ozv-koeficienty-2024-ku-skupiny-verze-2.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_a": 0.7,
+     "st_b": 1.5
+    },
+    "zrusuje": [
+     "7/1992"
+    ],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Budyně nad Ohří": 1
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

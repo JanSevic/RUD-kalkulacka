@@ -1,0 +1,32 @@
+{
+ "ico": "00869007",
+ "datovaSchranka": "ggnbwuh",
+ "vydavatel": "Obec Vranov, Plzeňský kraj (PSČ 34901, ID DS: ggnbwuh, IČO: 00869007)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ggnbwuh",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLIE74H72OIYJ6",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-16",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-vyhlaska-1-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 3
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

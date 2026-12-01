@@ -1,0 +1,41 @@
+{
+ "ico": "00261416",
+ "datovaSchranka": "dd6bngb",
+ "vydavatel": "Obec Jiřetín pod Jedlovou, Ústecký kraj (ID DS: dd6bngb, IČO: 00261416)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/dd6bngb",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška o zvýšení koeficientu u skupiny stavebních pozemků a o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCRJBXRTV3DFBE",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-10",
+   "platnost": "Platné",
+   "soubor": "ozv-o-zvyseni-koeficientu-u-skupiny-stavebnich-pozemku-a-o-stanoveni-mistnich-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_a": 2.5,
+     "st_b": 4.5,
+     "st_c": 3.5,
+     "st_d": 4.5,
+     "st_e": 4.5,
+     "st_f": 4.5,
+     "st_g": 3.5,
+     "st_h": 2.5
+    },
+    "zrusuje": [
+     "1/2020"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

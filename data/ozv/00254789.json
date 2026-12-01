@@ -1,0 +1,34 @@
+{
+ "ico": "00254789",
+ "datovaSchranka": "8yxb7c7",
+ "vydavatel": "Obec Merklín, Karlovarský kraj (PSČ 36234, ID DS: 8yxb7c7, IČO: 00254789)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/8yxb7c7",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2008",
+   "nazev": "O použití koeficientů pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNY3K2ANDJNTT2",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2024-10-07",
+   "platnost": "Platné",
+   "soubor": "ozv-o-pouziti-koeficientu-pro-vypocet-dane-z-nemovitosti-20241007-0001.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

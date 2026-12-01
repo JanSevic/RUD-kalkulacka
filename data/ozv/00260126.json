@@ -1,0 +1,51 @@
+{
+ "ico": "00260126",
+ "datovaSchranka": "xhrbiju",
+ "vydavatel": "Obec Rozvadov, Plzeňský kraj (ID DS: xhrbiju, IČO: 00260126)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/xhrbiju",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2023",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUAH3PDDGTIBWY",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-11-16",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPH6WOXX5S2SZ4C",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-24",
+   "platnost": "Platné",
+   "soubor": "vyhl-dan-z-nemovitsti.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.4,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "4/2023"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

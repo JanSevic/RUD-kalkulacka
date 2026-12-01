@@ -1,0 +1,26 @@
+{
+ "ico": "00261173",
+ "datovaSchranka": "hdra8pn",
+ "vydavatel": "Obec Arnoltice, Ústecký kraj (ID DS: hdra8pn, IČO: 00261173)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hdra8pn",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGWWF2VIB4KZOE",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2024-12-30",
+   "platnost": "Platné",
+   "soubor": "arnoltice-ozv-2021-mistni-koeficient.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

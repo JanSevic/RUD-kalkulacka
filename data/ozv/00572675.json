@@ -1,0 +1,30 @@
+{
+ "ico": "00572675",
+ "datovaSchranka": "nhjbwg5",
+ "vydavatel": "Obec Krásná, Karlovarský kraj (PSČ 35201, ID DS: nhjbwg5, IČO: 00572675)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/nhjbwg5",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2014",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHKC7IZXJ3KKL2",
+   "ucinnostOd": "2014-12-31",
+   "zverejneno": "2024-10-23",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2014.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

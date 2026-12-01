@@ -1,0 +1,26 @@
+{
+ "ico": "00260151",
+ "datovaSchranka": "3cybipj",
+ "vydavatel": "Obec Staré Sedlo, Plzeňský kraj (PSČ 34802, ID DS: 3cybipj, IČO: 00260151)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/3cybipj",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2003",
+   "nazev": "o použití koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPB75SY7LUAQYWG",
+   "ucinnostOd": "2004-01-01",
+   "zverejneno": "2023-05-24",
+   "platnost": "Platné",
+   "soubor": "stare-sedlo-1-2003-mistni-koeficient.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

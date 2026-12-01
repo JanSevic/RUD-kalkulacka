@@ -1,0 +1,50 @@
+{
+ "ico": "00261742",
+ "datovaSchranka": "av6b3nk",
+ "vydavatel": "Město Verneřice, Ústecký kraj (ID DS: av6b3nk, IČO: 00261742)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/av6b3nk",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2019",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4JSKR4RKX3USC",
+   "ucinnostOd": "2020-01-01",
+   "zverejneno": "2022-01-11",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "skm-c22722011109400.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení místních koeficientů pro výpočet daně nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWNHA57CCZ4AMQ",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-05-02",
+   "platnost": "Platné",
+   "soubor": "scan2024-05-02-133548.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 0.9,
+     "st_a": 0.9,
+     "st_h": 0.9
+    },
+    "zrusuje": [
+     "2/2019"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

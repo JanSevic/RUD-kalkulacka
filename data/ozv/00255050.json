@@ -1,0 +1,36 @@
+{
+ "ico": "00255050",
+ "datovaSchranka": "gpdb7mi",
+ "vydavatel": "Město Teplá, Karlovarský kraj (ID DS: gpdb7mi, IČO: 00255050)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/gpdb7mi",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2025",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHQ7BS3SWIBGM6",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-09-15",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci-2-0.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "po_a": 0.8,
+     "po_b": 1.5,
+     "po_g": 0.5,
+     "st_e": 1,
+     "st_f": 1
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "ico": "00573302",
+ "datovaSchranka": "ky4bzut",
+ "vydavatel": "Obec Vrbice, Karlovarský kraj (PSČ 36453, ID DS: ky4bzut, IČO: 00573302)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ky4bzut",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2011",
+   "nazev": "Obecně závazná vyhláška č.3/2011 O stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7C2T7VGJQQVCK",
+   "ucinnostOd": "2012-01-01",
+   "zverejneno": "2024-10-03",
+   "platnost": "Platné",
+   "soubor": "img-0001.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

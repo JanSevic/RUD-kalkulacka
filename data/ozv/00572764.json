@@ -1,0 +1,38 @@
+{
+ "ico": "00572764",
+ "datovaSchranka": "uw5b74y",
+ "vydavatel": "Obec Vlkovice, Karlovarský kraj (ID DS: uw5b74y, IČO: 00572764)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/uw5b74y",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "9/2024",
+   "nazev": "O stanovení místního koeficientu pro jednotlivé katastrální území",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCLCD3SCAYGQSY",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-17",
+   "platnost": "Platné",
+   "soubor": "koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Martinov u Mariánských Lázní 2, Vlkovice u Mariánských Lázní 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Martinov u Mariánských Lázní": 2,
+     "Vlkovice u Mariánských Lázní": 1
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Martinov u Mariánských Lázní 2, Vlkovice u Mariánských Lázní 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

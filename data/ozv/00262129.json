@@ -1,0 +1,32 @@
+{
+ "ico": "00262129",
+ "datovaSchranka": "93vburj",
+ "vydavatel": "Obec Rokle, Ústecký kraj (ID DS: 93vburj, IČO: 00262129)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/93vburj",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "01/2021",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZNIO2PASQO5JW",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2024-04-11",
+   "platnost": "Platné",
+   "soubor": "rokle-ozv-mistni-koeficient-od-2022.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [
+     "4/2016"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

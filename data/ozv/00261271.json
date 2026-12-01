@@ -1,0 +1,26 @@
+{
+ "ico": "00261271",
+ "datovaSchranka": "8t6a4bh",
+ "vydavatel": "Obec Dolní Podluží, Ústecký kraj (ID DS: 8t6a4bh, IČO: 00261271)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/8t6a4bh",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2009",
+   "nazev": "kterou se zrušuje obecně závazná vyhláška č. 4/2008 o stanovení místního koeficientu pro výpočet daně z nemovistostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIJJMIY2NLXUSY",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2022-02-23",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2009-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovistosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

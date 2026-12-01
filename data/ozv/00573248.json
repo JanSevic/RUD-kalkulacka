@@ -1,0 +1,34 @@
+{
+ "ico": "00573248",
+ "datovaSchranka": "gytbvqm",
+ "vydavatel": "Obec Jenišov, Karlovarský kraj (ID DS: gytbvqm, IČO: 00573248)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/gytbvqm",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Jenišov o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZV5AO7M3ZIK7A",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-25",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-veci-nemovitych.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_d": 5,
+     "st_e": 5,
+     "st_f": 5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

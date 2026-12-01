@@ -1,0 +1,26 @@
+{
+ "ico": "00254398",
+ "datovaSchranka": "7v4b7kr",
+ "vydavatel": "Město Abertamy, Karlovarský kraj (ID DS: 7v4b7kr, IČO: 00254398)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/7v4b7kr",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2020",
+   "nazev": "Obecně závazná vyhláška města Abertamy o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2G2XVYJBAWA6G",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2023-12-14",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-mesta-abertamy-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "ico": "00480002",
+ "datovaSchranka": "8duamir",
+ "vydavatel": "Město Horní Blatná, Karlovarský kraj (ID DS: 8duamir, IČO: 00480002)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/8duamir",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2022",
+   "nazev": "OZV 2/2022 o stanovení místního koeficentu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDYH3XMMJYW5HE",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-09-02",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška města Horní Blatná o stanovení místních koeficientů daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMP7MMTBWF445C",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-26",
+   "platnost": "Platné",
+   "soubor": "mesto-horni-blatna-upravena.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3
+    },
+    "zrusuje": [
+     "2/2022"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

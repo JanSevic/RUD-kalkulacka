@@ -1,0 +1,26 @@
+{
+ "ico": "00261289",
+ "datovaSchranka": "s2vbwp6",
+ "vydavatel": "Město Dolní Poustevna, Ústecký kraj (ID DS: s2vbwp6, IČO: 00261289)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/s2vbwp6",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2019",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFGLG5W4NA2PWS",
+   "ucinnostOd": "2020-01-01",
+   "zverejneno": "2024-12-31",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-c.1-2019-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

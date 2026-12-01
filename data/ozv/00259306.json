@@ -1,0 +1,30 @@
+{
+ "ico": "00259306",
+ "datovaSchranka": "d57aubx",
+ "vydavatel": "Obec Dolní Nivy, Karlovarský kraj (ID DS: d57aubx, IČO: 00259306)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/d57aubx",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "Obecně závazná vyhláška obce Dolní Nivy č. 1/2026 o stanovení koeficientu daně z nemovitých věcí a o osvobození zemědělských pozemků od daně z nemovitostí (daně z pozemků)",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPPPYHY4X5MVLO",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-09-30",
+   "platnost": "Platné",
+   "soubor": "ozv-dolni-nivy-1-2026.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

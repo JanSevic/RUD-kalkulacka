@@ -1,0 +1,48 @@
+{
+ "ico": "00254941",
+ "datovaSchranka": "spsb3ti",
+ "vydavatel": "Obec Pšov, Karlovarský kraj (ID DS: spsb3ti, IČO: 00254941)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/spsb3ti",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXBU6MN4UTCFYC",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-23",
+   "platnost": "Platné",
+   "soubor": "ozv-psov-mistni-koeficient-pro-jednotlive-skupiny-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 0.6,
+     "po_b": 0.6,
+     "po_c": 0.6,
+     "po_d": 0.6,
+     "po_e": 0.6,
+     "po_f": 0.6,
+     "po_h": 0.6,
+     "po_i": 0.6,
+     "po_j": 0.6,
+     "st_a": 0.6,
+     "st_b": 0.6,
+     "st_c": 0.6,
+     "st_d": 0.6,
+     "st_e": 0.6,
+     "st_f": 0.6,
+     "st_g": 0.6,
+     "st_h": 0.6
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

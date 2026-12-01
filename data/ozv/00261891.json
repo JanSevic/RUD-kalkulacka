@@ -1,0 +1,52 @@
+{
+ "ico": "00261891",
+ "datovaSchranka": "497beyz",
+ "vydavatel": "Statutární město Chomutov, Ústecký kraj (ID DS: 497beyz, IČO: 00261891)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/497beyz",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2019",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRYYQDQ32PP2V4",
+   "ucinnostOd": "2020-01-01",
+   "zverejneno": "2024-05-09",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCLUYGFOZ66EDU",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-05-10",
+   "platnost": "Platné",
+   "soubor": "ozv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "1/2019"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}
