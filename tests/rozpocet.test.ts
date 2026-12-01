@@ -34,7 +34,8 @@ describe('Monitor – Dřínov 2025 sedí na korunu', () => {
 });
 
 describe('rozpočtový výhled Dřínova', () => {
-  const v = vychoziVstupy(drinov);
+  // Výchozí hodnota nových domů je 0 (vyplňuje obec); test počítá s domy referenčního Excelu.
+  const v = { ...vychoziVstupy(drinov), domyDokoncene: { 2027: 2, 2028: 5, 2029: 6, 2030: 4 } };
   const r = vypocet(spolecna, drinov, v);
   const f = r.rozpocet.financovani;
 
@@ -138,5 +139,11 @@ describe('rozpočtový výhled Dřínova', () => {
     const s = vypocet(spolecna, drinov, { ...v, schvalenyRozpocet: { '1': 20_000_000 } });
     expect(s.srovnaniSchvaleny[0].velky).toBe(true);
     expect(s.upozorneni.some((u) => u.text.startsWith('Třída 1'))).toBe(true);
+  });
+});
+
+describe('výchozí vstupy', () => {
+  it('nové domy jsou ve výchozím stavu 0 u všech obcí (vyplňuje obec)', () => {
+    expect(vychoziVstupy(drinov).domyDokoncene).toEqual({});
   });
 });
