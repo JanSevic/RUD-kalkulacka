@@ -15,6 +15,7 @@ export function HledaniObce(props: { index: IndexObci; onVyber: (kod: string) =>
   const ref = useRef<HTMLInputElement>(null);
   useEffect(() => { if (props.autoFocus) ref.current?.focus(); }, []);
   const norm = useMemo(() => props.index.map((o) => bezDiakritiky(o[1])), [props.index]);
+  const dvojice = useMemo(() => dvojniky(props.index), [props.index]);
   const vysledky = useMemo(() => {
     const t = bezDiakritiky(q.trim());
     if (!t) return [];
@@ -63,7 +64,7 @@ export function HledaniObce(props: { index: IndexObci; onVyber: (kod: string) =>
               onMouseDown={(e) => { e.preventDefault(); vyber(o[0]); }}
               onMouseEnter={() => setAktivni(i)}
             >
-              <span>{o[1]}</span> <span class="muted small">okres {o[2]}</span>
+              <span>{o[1]}</span> <span class="muted small">okres {o[2]}{dvojice.has(o[0]) && ` · kód ${o[0]}`}</span>
             </li>
           ))}
         </ul>
@@ -71,4 +72,11 @@ export function HledaniObce(props: { index: IndexObci; onVyber: (kod: string) =>
       {q.trim() && !vysledky.length && <p class="small muted hledani-nic">Obec nenalezena.</p>}
     </div>
   );
+}
+
+/** Kódy obcí, které mají stejný název i okres jako jiná obec (rozliší se kódem). */
+export function dvojniky(index: IndexObci): Set<string> {
+  const pocet = new Map<string, number>();
+  for (const o of index) pocet.set(`${o[1]}|${o[2]}`, (pocet.get(`${o[1]}|${o[2]}`) ?? 0) + 1);
+  return new Set(index.filter((o) => (pocet.get(`${o[1]}|${o[2]}`) ?? 0) > 1).map((o) => o[0]));
 }

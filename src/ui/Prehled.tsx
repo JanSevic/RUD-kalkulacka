@@ -4,6 +4,7 @@ import type { ObecData, PolozkaSeznamu, RokMapa, SpolecnaData, Vstupy } from '..
 import type { BilanceRok, Vysledek } from '../core/vyhled';
 import { hodnotyVykazu, POZNAMKA_SKLADBA, RADKY_VYKAZU, type KlicRadku } from '../core/vykaz';
 import { range } from '../core/util';
+import { vychoziVstupy } from '../core/vstupy';
 import { Check, NumIn, Pole, useUzky } from './components';
 import { soucetRoku } from '../core/rozpocet';
 import { Vysvetlivka } from './Vysvetlivka';
@@ -24,7 +25,7 @@ interface Sloupec { rok: number; hist: boolean; b: BilanceRok }
 
 // ------------------------------------------------------------------ levý panel: co ví obec
 export function CoVite(props: { obec: ObecData; v: Vstupy; set: Nastav; r: Vysledek; otevriNastaveni?: () => void }) {
-  const { v, set, r } = props;
+  const { obec, v, set, r } = props;
   const B = r.rud.vychoziRok; // rok výchozí vyhlášky (děti, domy)
   const P = r.prvniRok; // první rok výhledu
   const uzky = useUzky();
@@ -34,6 +35,9 @@ export function CoVite(props: { obec: ObecData; v: Vstupy; set: Nastav; r: Vysle
         <h3>Školka a škola</h3>
         <Pole label={`Děti v MŠ k 30. 9. ${B - 1}`} id="ms"><NumIn id="ms" label="Děti v MŠ" value={v.detiMS} onChange={(x) => set('detiMS', x ?? 0)} /></Pole>
         <Pole label={`Žáci ZŠ k 30. 9. ${B - 1}`} id="zs"><NumIn id="zs" label="Žáci ZŠ" value={v.zaciZS} onChange={(x) => set('zaciZS', x ?? 0)} /></Pole>
+        {obec.vychoziVstupy?.detiMS == null && v.zaciZS === 0 && v.detiMS === vychoziVstupy(obec).detiMS && v.detiMS > 0 && (
+          <p class="pozn">Odhad z vyhlášky MF: všechny děti a žáci jsou započtení jako děti v MŠ. Zadejte skutečné počty v MŠ i v ZŠ.</p>
+        )}
         <details>
           <summary class="small muted" style="cursor:pointer">Výhled po letech (prázdné = jako předchozí rok)</summary>
           <RokyVstup label="Děti v MŠ k 30. 9." roky={range(B, v.horizont - 1)} mapa={v.detiMSRoky} onChange={(m) => set('detiMSRoky', m)} />
@@ -423,7 +427,9 @@ function DnvDetail(props: Props & { Det: any; Text: any }) {
               </tbody>
             </table>
           </div>
-          <p class="pozn">Koeficienty se načítají z vyhlášek obce ve Sbírce právních předpisů ÚSC. Podíly = odhad struktury daně {d.vychoziRok} ({obec.dnv!.zdroj[0]?.nazev}); celková výše se dorovná na skutečný výnos. Najetím myši na skupinu se zobrazí podklad odhadu.</p>
+          {obec.dnv!.odhadRuian
+            ? <p class="pozn">Koeficienty se načítají z vyhlášek obce ve Sbírce právních předpisů ÚSC. Podíly = odhad struktury daně {d.vychoziRok} ({obec.dnv!.zdroj[0]?.nazev}); celková výše se dorovná na skutečný výnos. Najetím myši na skupinu se zobrazí podklad odhadu.</p>
+            : <p class="pozn">Koeficienty se načítají z vyhlášek obce ve Sbírce právních předpisů ÚSC. Podíly = odhad struktury daně {d.vychoziRok}; celková výše se dorovná na skutečný výnos.</p>}
           {obec.dnv!.varovani?.map((x) => (
             <p key={x.vyhlaska} class="pozn">Vyhláška obce <a href={x.url} target="_blank" rel="noopener">{x.vyhlaska}</a>: {x.text}</p>
           ))}

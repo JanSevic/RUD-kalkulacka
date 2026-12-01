@@ -5,7 +5,7 @@ import { vypocet, type Vysledek } from '../core/vyhled';
 import { vRozsahu, vychoziVstupy } from '../core/vstupy';
 import type { Jednotka } from '../core/vykaz';
 import { Zdroje } from './components';
-import { HledaniObce, type IndexObci } from './HledaniObce';
+import { dvojniky, HledaniObce, type IndexObci } from './HledaniObce';
 import { datum } from './format';
 import { ExportDialog, Nastaveni, Pruvodce } from './Okna';
 import { Prehled, type Nastav } from './Prehled';
@@ -63,6 +63,7 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
   const [exportVolby, setExportVolby] = useState<{ jednotka?: Jednotka; odRoku?: number } | undefined>();
   const [zkopirovano, setZkopirovano] = useState(false);
   const [hledat, setHledat] = useState(false);
+  const dvojice = useMemo(() => dvojniky(props.index), [props.index]);
   const set: Nastav = (k, val) => {
     dotcene.current.add(k);
     if (k === 'horizont') chtenyHorizont.current = val as number;
@@ -78,7 +79,7 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
         <span class="brand">Kalkulačka RUD</span>
         <div class="obec-vyber">
           <button type="button" class="obec" aria-expanded={hledat} onClick={() => setHledat(!hledat)} title="Změnit obec">
-            {obec.nazev} <span class="muted small">okres {obec.okres}</span> <span aria-hidden="true" class="sipka-dolu">▾</span>
+            {obec.nazev} <span class="muted small">okres {obec.okres}{dvojice.has(obec.kod) && ` · kód ${obec.kod}`}</span> <span aria-hidden="true" class="sipka-dolu">▾</span>
           </button>
           {hledat && (
             <div class="obec-popover">
@@ -103,7 +104,7 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
           { nazev: 'predikce MF', url: sp.predikce.zdroj[0].url, datum: sp.predikce.zdroj[0].datum },
           { nazev: 'makro MF', url: sp.makro.zdroj[0].url, datum: sp.makro.zdroj[0].datum },
           { nazev: 'Monitor státní pokladny', url: obec.monitor.zdroj.url, datum: obec.monitor.zdroj.datum },
-          ...(obec.dnv ? [{ nazev: 'vyhlášky obce o dani z nemovitých věcí', url: obec.dnv.zdroj.find((z) => z.url?.includes('sbirkapp'))?.url, datum: '' }] : []),
+          ...(obec.dnv && !obec.dnv.bezVyhlasek ? [{ nazev: 'vyhlášky obce o dani z nemovitých věcí', url: obec.dnv.zdroj.find((z) => z.url?.includes('sbirkapp'))?.url, datum: '' }] : []),
         ]} />
         {stavy.length > 1 && (
           <label class="stav-dat">

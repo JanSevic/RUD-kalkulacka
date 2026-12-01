@@ -33,9 +33,13 @@ function migruj(z: Partial<Vstupy>): Partial<Vstupy> {
 
 export type Pohled = 'prehled' | 'zprava';
 
+/** Adresa, kterou naposledy zapsal web (jiná při hashchange = ruční úprava nebo zpět/vpřed). */
+export let posledniHash = '';
+
 export function zapisDoUrl(kod: string, v: Vstupy, base: Vstupy, pohled: Pohled = 'prehled', stav: string | null = null) {
   const d = diff(v, base);
   const hash = `#obec=${kod}` + (stav ? `&k=${stav}` : '') + (pohled !== 'prehled' ? `&p=${pohled}` : '') + (Object.keys(d).length ? `&v=${b64urlEncode(JSON.stringify(d))}` : '');
+  posledniHash = hash;
   if (location.hash !== hash) history.replaceState(null, '', hash);
 }
 

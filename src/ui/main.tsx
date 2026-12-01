@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
 import { App } from './App';
 import { HledaniObce, type IndexObci } from './HledaniObce';
-import { ctiZUrl, type Pohled } from './stav';
+import { ctiZUrl, posledniHash, type Pohled } from './stav';
 // Písma z vlastního webu (žádné požadavky na cizí servery); jen latinka a latinka s diakritikou.
 import '@fontsource/source-sans-3/latin-400.css';
 import '@fontsource/source-sans-3/latin-ext-400.css';
@@ -22,6 +22,7 @@ function Root(props: { sp: SpolecnaData; index: IndexObci }) {
   const [kod, setKod] = useState<string | null>(platny(prvni.kod));
   const [stav, setStav] = useState<{ obec: ObecData; zmeny: Partial<Vstupy>; pohled: Pohled; stavDat: string | null } | null>(null);
   const [chyba, setChyba] = useState<string | null>(null);
+  const [verze, setVerze] = useState(0);
   const [zmeny, setZmeny] = useState<{ zmeny: Partial<Vstupy>; pohled: Pohled; stavDat: string | null }>({ zmeny: prvni.zmeny, pohled: prvni.pohled, stavDat: prvni.stav });
 
   useEffect(() => {
@@ -41,8 +42,8 @@ function Root(props: { sp: SpolecnaData; index: IndexObci }) {
       const u = ctiZUrl();
       const k = platny(u.kod);
       if (k !== kod) { setZmeny({ zmeny: u.zmeny, pohled: u.pohled, stavDat: u.stav }); setKod(k); }
-      // Jiný měsíc paměti u téže obce (ruční úprava adresy): výpočet se načte znovu.
-      else if (stav && (u.stav ?? null) !== (stav.stavDat ?? null)) setStav({ ...stav, zmeny: u.zmeny, pohled: u.pohled, stavDat: u.stav });
+      // Téže obce, ale jiná adresa, než jakou web naposledy zapsal (ruční úprava k= nebo v=): načíst znovu.
+      else if (stav && location.hash !== posledniHash) { setStav({ ...stav, zmeny: u.zmeny, pohled: u.pohled, stavDat: u.stav }); setVerze((x) => x + 1); }
     };
     addEventListener('hashchange', h);
     return () => removeEventListener('hashchange', h);
@@ -58,7 +59,7 @@ function Root(props: { sp: SpolecnaData; index: IndexObci }) {
   if (!kod) return <Uvod index={props.index} onVyber={zmenitObec} />;
   if (chyba) return <p style="padding:16px">Data obce se nepodařilo načíst: {chyba}</p>;
   if (!stav || stav.obec.kod !== kod) return <p style="padding:16px">Načítám data obce…</p>;
-  return <App key={`${kod}|${stav.stavDat ?? ''}`} sp={props.sp} obec={stav.obec} zmeny={stav.zmeny} pohled={stav.pohled} stav={stav.stavDat} index={props.index} zmenitObec={zmenitObec} />;
+  return <App key={`${kod}|${verze}`} sp={props.sp} obec={stav.obec} zmeny={stav.zmeny} pohled={stav.pohled} stav={stav.stavDat} index={props.index} zmenitObec={zmenitObec} />;
 }
 
 function Uvod(props: { index: IndexObci; onVyber: (kod: string) => void }) {

@@ -185,11 +185,16 @@ export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string
         ? [{ nazev: 'Obec nemá vyhlášku o koeficientech DNV – místní koeficient 1,0 (§ 12 odst. 3), koeficient velikosti dle § 11 odst. 4', url: ozv.zdroj?.url, datum: ozv.zdroj?.datum }]
         : [{ nazev: 'Vyhlášky obce o koeficientech DNV zatím nebyly načteny – koeficienty se drží na úrovni výchozího roku; zkontrolujte ve Sbírce právních předpisů ÚSC', url: 'https://sbirkapp.gov.cz', datum: new Date().toISOString().slice(0, 10) }]),
   ];
-  // Jen platné nebo budoucí vyhlášky – u zrušených varování nevadí.
+  // Varování u vyhlášek, které platí v některém roce modelu (od 2024 – výchozí rok i paměť); vyhláška
+  // zrušená dřív nevadí. „Bude zrušeno…“ ještě platí.
+  const zrusenoDo = (p: any) => {
+    const m = /^zrušeno k (\d{2})\.(\d{2})\.(\d{4})/i.exec(p.platnost ?? '');
+    return m ? `${m[3]}-${m[2]}-${m[1]}` : null;
+  };
   const varovani = pred
-    .filter((p: any) => !/^zrušeno/i.test(p.platnost ?? '') && (p.varovani?.length ?? 0) > 0) // „Bude zrušeno…“ ještě platí
+    .filter((p: any) => { const z = zrusenoDo(p); return (z == null || z > '2024-01-01') && (p.varovani?.length ?? 0) > 0; })
     .map((p: any) => ({ vyhlaska: `č. ${p.cislo}`, url: p.url, text: p.varovani.join(' ') }));
-  return { ...cfg, zdroj, skupiny, dum: { ...cfg.dum, koefVelikosti }, ...(varovani.length ? { varovani } : {}) };
+  return { ...cfg, zdroj, skupiny, dum: { ...cfg.dum, koefVelikosti }, ...(varovani.length ? { varovani } : {}), ...(ozv ? {} : { bezVyhlasek: true }) };
 }
 
 /** Obce, pro které jsou data Monitoru (z API nebo z hromadného zpracování). */
@@ -243,6 +248,7 @@ export function dnvZOdhadu(kod: string, ico: string, obyv: number, monitor: Moni
   const cenaPudy = o.cenaPudy ?? medianCenyCache;
   const fmt = (x: number) => Math.round(x).toLocaleString('cs-CZ');
   const cfg = {
+    odhadRuian: true,
     vychoziRok: y0,
     zdroj: [{ nazev: `Podíly skupin: odhad z RÚIAN a cen půdy (vyhláška č. 298/2014 Sb.), zemědělské pozemky ukotveny ke skutečnému výnosu ${y0}`, url: odhadCache!.zdroj?.url, datum: odhadCache!.zdroj?.datum }],
     skupiny: SKUPINY_DNV.map((s) => ({ ...s, podil: 0, poznamka: o.mira[s.id] ? `RÚIAN: ${fmt(o.mira[s.id])} m²${s.druh === 'stavba' ? '' : ' výměry'}, odhad daně bez koeficientů ${fmt(o.dan[s.id] ?? 0)} Kč` : 'V RÚIAN nezjištěno.' })),

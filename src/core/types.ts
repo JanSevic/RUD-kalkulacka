@@ -144,6 +144,10 @@ export interface DnvObec {
   zdroj: Zdroj[];
   /** Vyhlášky obce, jejichž koeficienty se nepodařilo spolehlivě přečíst (k ruční kontrole). */
   varovani?: { vyhlaska: string; url?: string; text: string }[];
+  /** Vyhlášky obce o koeficientech zatím nebyly načtené (počítá se s koeficientem ze zákona). */
+  bezVyhlasek?: boolean;
+  /** Podíly skupin odhadem z RÚIAN (ne ručně ověřené). */
+  odhadRuian?: boolean;
   vychoziRok: number; // rok, jehož výnos 1511 je základem
   skupiny: DnvSkupina[];
   /** Nový rodinný dům – parametry odhadu daně. */

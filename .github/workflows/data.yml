@@ -93,7 +93,16 @@ jobs:
         if: contains(steps.ulohy.outputs.ulohy, 'ozv')
         continue-on-error: true
         run: timeout 150m npx tsx scripts/fetch-ozv.ts --all || [ $? -eq 124 ]
-      - name: Testy a sestavení
+      # Monitor všech obcí z extraktů (necommituje se): testy a sestavení tak ověří nová data u všech obcí.
+      - name: Mezipaměť extraktů Monitoru
+        uses: actions/cache/restore@v4
+        with:
+          path: .tmp/soubory
+          key: monitor-${{ github.run_id }}
+          restore-keys: monitor-
+      - name: Monitor pro všechny obce (extrakty FIN 2-12 M a rozvaha)
+        run: npm run data:monitor-hromadne -- --overit --jen-uzavrene
+      - name: Testy a sestavení (všechny obce)
         run: npm test && npm run build
       - name: Uložit změny a nasadit
         env:

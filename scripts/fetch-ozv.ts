@@ -4,7 +4,7 @@
 // Text: .docx/.odt přes JSZip, .pdf přes `pdftotext` (balík poppler-utils). Skenované PDF bez
 // textové vrstvy se označí k ruční kontrole.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import JSZip from 'jszip';
@@ -141,6 +141,8 @@ let icos = args.filter((a) => /^\d{8}$/.test(a));
 if (vse) icos = JSON.parse(readFileSync('data/obce/ico.json', 'utf8')).obce.map((o: { ico: string }) => o.ico);
 if (!icos.length) throw new Error('Zadejte IČO obce nebo --all');
 mkdirSync(OUT, { recursive: true });
+// Obce s ruční konfigurací (data/obce/<kód>.json, např. Dřínov): texty vyhlášek zůstávají ke kontrole a testům.
+const rucne = new Set(readdirSync('data/obce').filter((f) => /^\d+\.json$/.test(f)).map((f) => JSON.parse(readFileSync(`data/obce/${f}`, 'utf8')).ico));
 let n = 0;
 let chyb = 0;
 for (const ico of icos) {
@@ -159,7 +161,7 @@ for (const ico of icos) {
     console.log(`${n}/${icos.length} ${ico} CHYBA: ${(e as Error).message}`);
     continue;
   }
-  if (vse) for (const p of d.predpisy) p.text = null; // texty jen u ručně kontrolovaných obcí
+  if (vse && !rucne.has(ico)) for (const p of d.predpisy) p.text = null; // texty jen u ručně kontrolovaných obcí
   writeFileSync(file, JSON.stringify(d, null, 1) + '\n');
   if (!vse || n % 100 === 0) console.log(`${n}/${icos.length} ${ico} ${d.vydavatel} (chyb ${chyb})`);
   if (!vse) {

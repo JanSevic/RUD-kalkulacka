@@ -4,6 +4,7 @@ import { vypocetDnv, type DnvVysledek } from './dnv';
 import { CERPANI, SPLATKY_VSE, vypocetRozpoctu, type RozpocetVysledek } from './rozpocet';
 import { sdileneSkutecnost, vypocetRud, type RudVysledek } from './rud';
 import { posunDnv, prvniRokVyhledu, rozsahHorizontu } from './roky';
+import { vychoziVstupy } from './vstupy';
 import type { DnvObec, ObecData, SpolecnaData, Vstupy } from './types';
 import { input, range } from './util';
 
@@ -87,6 +88,12 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
     }
   }
 
+  if (obec.dnv?.bezVyhlasek) {
+    upozorneni.push({
+      uroven: 'info',
+      text: 'Daň z nemovitých věcí: vyhlášky obce o koeficientech zatím nejsou načtené – počítá se s místním koeficientem 1,0 a koeficientem velikosti podle zákona. Zkontrolujte ve Sbírce právních předpisů ÚSC (případně zadejte koeficienty v rozbalené dani z nemovitých věcí).',
+    });
+  }
   if (obec.dnv?.varovani?.length) {
     upozorneni.push({
       uroven: 'info',
@@ -192,7 +199,11 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
     }
   }
 
-  if (Math.abs(rud.odchylkaModelu) > 0.001) {
+  // Odchylka modelu od vyhlášky: jen když obec zadala děti a žáky (výchozí odhad z vyhlášky se celým
+  // číslem dětí nemusí trefit přesně a výpočet je relativní k vyhlášce).
+  const zv = vychoziVstupy(obec);
+  const zadaneDeti = v.detiMS !== zv.detiMS || v.zaciZS !== zv.zaciZS;
+  if (zadaneDeti && Math.abs(rud.odchylkaModelu) > 0.001) {
     upozorneni.push({
       uroven: 'varovani',
       text: `Model procenta obce se od vyhlášky liší o ${(rud.odchylkaModelu * 100).toLocaleString('cs-CZ', { maximumFractionDigits: 2 })} %. Zkontrolujte počet dětí a žáků (z vašich údajů vychází přepočtený počet ${rud.zaciVychoziVypocet.toLocaleString('cs-CZ')}, vyhláška uvádí ${rud.zaciVychoziVyhlaska.toLocaleString('cs-CZ')}).`,
