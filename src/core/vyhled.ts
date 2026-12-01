@@ -87,8 +87,8 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
   const prevodyRok = (y: number, p?: { zaklad: number; ocekavano: number | null }): number | null => {
     const pr = input(v.prevodyPrepis, y);
     if (pr != null) return pr;
-    if (!p || !ixPrevodu || y <= rokZakladuMc) return null; // rok výchozího bodu: očekávaná skutečnost
-    let ref = p.zaklad;
+    if (!ixPrevodu || y <= rokZakladuMc) return null; // rok výchozího bodu: očekávaná skutečnost
+    let ref = p?.zaklad ?? 0; // bez převodů v historii jen zadané částky (a jejich přenos)
     let t0 = rokZakladuMc;
     for (let t = y - 1; t >= rokZakladuMc; t--) {
       const q = input(v.prevodyPrepis, t);

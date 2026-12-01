@@ -446,7 +446,8 @@ function vysvetleno(predpisy: OzvPredpis[], fs: FsKoeficienty, nazevObce?: strin
  * vyhláška se doplní podle nové).
  */
 export function koeficientSkupiny(predpisy: OzvPredpis[], rok: number, id: string, nazevObce?: string, fs?: FsKoeficienty): number {
-  if (!fs) return zVyhlasek(predpisy, rokKoeficientu(predpisy, rok), id, nazevObce);
+  // Před prvním rokem registru (u obce popsané v registru část let jen výčtem parcel) platí vyhlášky.
+  if (!fs || rok < fs.od) return zVyhlasek(predpisy, rokKoeficientu(predpisy, rok), id, nazevObce);
   if (rok <= fs.do) return fsKoef(fs, rok, id, nazevObce);
   // Platí-li ještě nečitelná vyhláška z doby registru, její koeficient registr zná (stav posledního roku).
   const y = rokKoeficientu(predpisy, rok, false);

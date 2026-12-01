@@ -110,6 +110,16 @@ export function velikostVRoce(dnv: DnvObec, id: string, y: number): number | und
   return x;
 }
 
+/**
+ * Koeficient velikosti nového domu v roce y proti dum.koefVelikosti (= poslední známá hodnota řady obytných
+ * budov); zadá-li ho uživatel, platí jeho hodnota (poměr 1).
+ */
+export function kvDomuPomer(dnv: DnvObec, v: Pick<Vstupy, 'dnvDum'>, y: number): number {
+  const dum = { ...dnv.dum, ...v.dnvDum };
+  const k = velikostVRoce(dnv, dum.skupinaStavby, y);
+  return k == null || v.dnvDum?.koefVelikosti != null || !dum.koefVelikosti ? 1 : k / dum.koefVelikosti;
+}
+
 export function vypocetDnv(args: {
   dnv: DnvObec;
   monitor: MonitorObec;
@@ -138,12 +148,7 @@ export function vypocetDnv(args: {
   const inflace = inflacniKoeficienty(makro, zakon, dnv.vychoziRok, E);
   const inf0 = inflace[dnv.vychoziRok]?.koef ?? 1;
   const dum = { ...dnv.dum, ...v.dnvDum };
-  // Koeficient velikosti domu (dum.koefVelikosti = poslední známá hodnota) po letech podle řady obytných
-  // budov; zadá-li ho uživatel, platí jeho hodnota.
-  const kvDomu = (y: number) => {
-    const k = velikostVRoce(dnv, dum.skupinaStavby, y);
-    return k == null || v.dnvDum?.koefVelikosti != null || !dum.koefVelikosti ? 1 : k / dum.koefVelikosti;
-  };
+  const kvDomu = (y: number) => kvDomuPomer(dnv, v, y);
   const roky: DnvRok[] = [];
   for (const y of range(od, E)) {
     const infY = v.dnvInflacniKoef ? inflace[y].koef : inf0;

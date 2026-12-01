@@ -188,9 +188,14 @@ export function fsKoeficienty(kod: string): (FsKoeficienty & { zdroj: any; kv?: 
   const roky: FsKoeficienty['roky'] = {};
   for (let y = fsCache.od; y <= fsCache.do; y++) roky[y] = fsCache.roky[y]?.[kod];
   const hodnoty = (x: any) => x && (x.o || x.ku || x.sk);
-  if (Object.values(roky).some((x) => x?.parcely && !hodnoty(x))) return undefined;
+  // Rok popsaný jen výčtem parcel (váhu parcel neznáme) registr nepokryje: platí pro něj a starší roky
+  // vyhlášky obce, registr až od dalšího roku. Je-li tak popsaný poslední rok, registr se nepoužije.
+  const parcelove = Object.keys(roky).map(Number).filter((y) => roky[y]?.parcely && !hodnoty(roky[y]));
+  const od = parcelove.length ? Math.max(...parcelove) + 1 : fsCache.od;
+  if (od > fsCache.do) return undefined;
+  for (const y of Object.keys(roky).map(Number)) if (y < od) delete roky[y];
   const posl = fsCache.roky[fsCache.do]?.[kod];
-  return { od: fsCache.od, do: fsCache.do, roky, zdroj: fsCache.zdroj, kv: posl?.kv, kvKu: posl?.kvKu };
+  return { od, do: fsCache.do, roky, zdroj: fsCache.zdroj, kv: posl?.kv, kvKu: posl?.kvKu };
 }
 
 export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string, nazev?: string, kodMesta = kod): DnvObec {
@@ -238,8 +243,8 @@ export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string
   // Koeficient velikosti: z vyhlášky platné po posledním roce registru, jinak z registru (k. ú. se jménem
   // obce, jinak obec), jinak ze zákona.
   const kvVyhlaska = fs && !pred.some((p) => odRoku(p) > fs.do && (p.koeficienty?.koefVelikosti != null || p.koeficienty?.velikostOKategorii)) ? null : koeficientVelikosti(pred, posledni, zakonny);
-  const kvFs = fs ? kuHlavni(fs.kvKu, nazevObce) ?? fs.kv ?? null : null;
-  const koefVelikosti = kvVyhlaska ?? (kvFs != null && kvFs >= zakonny ? kvFs : null) ?? zakonny;
+  // Nový dům: stejná řada jako skupina obytných budov (poslední rok); bez registru vyhláška, jinak zákon.
+  const koefVelikosti = fs ? velikost('kv', posledni) : kvVyhlaska ?? zakonny;
   const zdroj = [
     ...cfg.zdroj,
     ...(fs ? [{ nazev: `Koeficienty ${fs.od}–${fs.do}: ${fs.zdroj.nazev}`, url: fs.zdroj.url, datum: fs.zdroj.datum }] : []),

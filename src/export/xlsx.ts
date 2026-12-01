@@ -3,7 +3,7 @@
 // přepočtu). Test tests/export-libreoffice.test.ts soubor přepočte v LibreOffice a ověří,
 // že vzorce dávají totéž co jádro.
 import { sdileneSkutecnost, vahyPro } from '../core/rud';
-import { velikostPomer } from '../core/dnv';
+import { kvDomuPomer, velikostPomer } from '../core/dnv';
 import ExcelJS from 'exceljs';
 import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
 import type { Vysledek } from '../core/vyhled';
@@ -652,7 +652,10 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
       b.put(wsD, `${c}${rInf}`, { f: `=IF(${V}!$C$24="ANO",${Z}!${zc}47,$C$${rInf})`, v: ry.inflacniKoef }, { fmt: '0.0' });
       b.put(wsD, `${c}${rFak}`, { f: `=SUM(${c}${pStart}:${c}${pStart + n - 1})`, v: ry.faktorSkupin }, { fmt: '0.0000' });
       b.put(wsD, `${c}${rZakl}`, { f: `=IF(AND(${V}!$C$26="ANO",N($D$4)>0),IF(N($C$4)<N($D$4),$C$3*N($C$4)/N($D$4),$C$3),$C$3)`, v: ry.zaklad }, { fmt: KC });
-      b.put(wsD, `${c}${rStavba}`, { f: `=$B$${pr}*(${Z}!$C$50+${Z}!$C$51*$C$${pr})*$D$${pr}*${c}${stRow}*(${c}${rInf}/$C$${rInf})`, v: ry.danDomuStavba }, { fmt: KC });
+      // × koeficient velikosti roku proti hodnotě v parametrech (řada z registru, jen když se mění)
+      const kd = kvDomuPomer(dn, v, y);
+      const kdf = Math.abs(kd - 1) > 1e-12 ? `*${kd}` : '';
+      b.put(wsD, `${c}${rStavba}`, { f: `=$B$${pr}*(${Z}!$C$50+${Z}!$C$51*$C$${pr})*$D$${pr}*${c}${stRow}*(${c}${rInf}/$C$${rInf})${kdf}`, v: ry.danDomuStavba }, { fmt: KC });
       b.put(wsD, `${c}${rZahrada}`, { f: `=$E$${pr}*$F$${pr}*${Z}!$C$52*${c}${zaRow}*IF($D$${zaRow}="ANO",1,${c}${rInf}/$C$${rInf})`, v: ry.danDomuZahrada }, { fmt: KC });
       b.put(wsD, `${c}${rDum}`, { f: `=${c}${rStavba}+${c}${rZahrada}`, v: ry.danDomu }, { fmt: KC });
       b.put(wsD, `${c}${rDomy}`, { f: `=${R}!${c}28`, v: ry.domyKumul }, { font: fLink, fmt: '#,##0' });

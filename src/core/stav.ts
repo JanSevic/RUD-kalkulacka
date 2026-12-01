@@ -148,13 +148,18 @@ export function keStavu(sp: SpolecnaData, obec: ObecData, s: StavDat): { sp: Spo
 
   // Vyhlášky obce o koeficientech DNV: účinnost od 1. 1. roku Y, vyhlášené nejpozději 1. 10. roku Y−1
   // (§ 12 zákona č. 338/1992 Sb.) – koeficient roku Y je znám od 1. 10. Y−1.
-  const dnv = obec.dnv && {
-    ...obec.dnv,
-    skupiny: obec.dnv.skupiny.map((x) => ({
+  const skupinyK = obec.dnv?.skupiny.map((x) => ({
       ...x,
       koef: Object.fromEntries(Object.entries(x.koef).filter(([y]) => `${Number(y) - 1}-10-01` <= D)),
       ...(x.velikost ? { velikost: Object.fromEntries(Object.entries(x.velikost).filter(([y]) => `${Number(y) - 1}-10-01` <= D)) } : {}),
-    })),
+  }));
+  // Koeficient velikosti nového domu = poslední hodnota řady obytných budov známá k datu.
+  const velDomu = obec.dnv && skupinyK!.find((x) => x.id === obec.dnv!.dum.skupinaStavby)?.velikost;
+  const rokyVel = Object.keys(velDomu ?? {}).map(Number).sort((a, b) => a - b);
+  const dnv = obec.dnv && {
+    ...obec.dnv,
+    skupiny: skupinyK!,
+    ...(rokyVel.length ? { dum: { ...obec.dnv.dum, koefVelikosti: velDomu![rokyVel[rokyVel.length - 1]] } } : {}),
   };
 
   // Městská část: sdílené daně města (model převodů) se stejným výběrem období.

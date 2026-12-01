@@ -167,6 +167,25 @@ describe.skipIf(!soffice)('export do Excelu – přepočet v LibreOffice = výpo
     }
   });
 
+  // Koeficient velikosti nového domu měněný registrem (řada po letech) – i v paměti k dřívějšímu datu.
+  it('nové domy s koeficientem velikosti z registru: vzorce dávají hodnoty jádra', async () => {
+    const pripady: [string, string, string | null, Record<number, number>][] = [
+      ['straz', '561207', null, { 2025: 20 }],
+      ['kamyk', '540439', null, { 2025: 20 }],
+      ['radoun_2025_09', '509108', '2025-09', { 2025: 10 }],
+    ];
+    for (const [nazev, kod, stav, domy] of pripady) {
+      if (!ciselnik().get(kod) || !monitorSoubor(ciselnik().get(kod)!.ico)) continue;
+      const d = stav ? keStavu(spolecnaPlna, loadObec(kod), stavZKlice(stav)!) : { sp: spolecnaPlna, obec: loadObec(kod) };
+      const v = { ...vychoziVstupy(d.obec), domyDokoncene: domy } as Vstupy;
+      const r = vypocet(d.sp, d.obec, v);
+      const { buffer, ocekavane } = await vytvorExcel(d.sp, d.obec, v, r, { cacheHodnoty: false });
+      const wb = await prepocti(`kv_${nazev}`, buffer);
+      const { chyby } = porovnej(wb, ocekavane);
+      expect(chyby.slice(0, 10)).toEqual([]);
+    }
+  });
+
   // Paměť: výhled k dřívějšímu měsíci. Květen 2025 = výhled začíná rokem po vyhlášce (250/2024, staré
   // váhy a prostý počet žáků); září 2025 = nová vyhláška 301/2025; leden–březen 2026 = model z 301/2025.
   for (const k of ['2025-02', '2025-05', '2025-09', '2026-01', '2026-02', '2026-03']) {
