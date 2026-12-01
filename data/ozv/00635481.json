@@ -1,0 +1,34 @@
+{
+ "ico": "00635481",
+ "datovaSchranka": "3febw2u",
+ "vydavatel": "Obec Třebom, Moravskoslezský kraj (ID DS: 3febw2u, IČO: 00635481)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/3febw2u",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "Obecně závazná vyhláška obce Třebom, kterou se stanovuje koeficient pro výpočet poplatku za výrobu elektřiny ve výrobně elektřiny využívající energii větru",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2QKGXJY3WFAGO",
+   "ucinnostOd": "2026-09-10",
+   "zverejneno": "2026-08-26",
+   "platnost": "Platné",
+   "soubor": "ozv-obce-trebom-snizeni-koeficientu-pro-vypocet-zakonneho-poplatku-za-vyrobu-elektriny.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

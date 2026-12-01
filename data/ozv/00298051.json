@@ -1,0 +1,76 @@
+{
+ "ico": "00298051",
+ "datovaSchranka": "ximbfsi",
+ "vydavatel": "Město Klimkovice, Moravskoslezský kraj (ID DS: ximbfsi, IČO: 00298051)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ximbfsi",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2000",
+   "nazev": "OZV o stanovení koeficientu daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3MAZBBE3N5FOE",
+   "ucinnostOd": "2000-08-01",
+   "zverejneno": "2024-12-30",
+   "platnost": "Zrušeno k 23.12.2025",
+   "soubor": "ozv-2-2000.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2008",
+   "nazev": "Obecně závazná vyhláška města Klimkovic č. 3/2008, kterou se mění Obecně závazná vyhláška města Klimkovice č. 2/2000, o stanovení koeficientu daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5FWH5VKXJCBVU",
+   "ucinnostOd": "2008-07-01",
+   "zverejneno": "2024-12-30",
+   "platnost": "Zrušeno k 23.12.2025",
+   "soubor": "ozv-3-2008.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2011",
+   "nazev": "Obecně závazná vyhláška č. 4/2011 o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6QSOTXSJOE6MW",
+   "ucinnostOd": "2012-01-01",
+   "zverejneno": "2024-12-30",
+   "platnost": "Platné",
+   "soubor": "ozv-4-2011.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2017",
+   "nazev": "Obecně závazná vyhláška města Klimkovic č. 4/2017, kterou se mění Obecně závazná vyhláška č. 4/2011 o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNCXGTLKCNCV2M",
+   "ucinnostOd": "2019-01-01",
+   "zverejneno": "2024-12-30",
+   "platnost": "Platné",
+   "soubor": "ozv-4-2017-snizeni-koeficientu-na-2.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

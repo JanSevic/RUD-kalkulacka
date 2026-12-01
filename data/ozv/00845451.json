@@ -1,0 +1,64 @@
+{
+ "ico": "00845451",
+ "datovaSchranka": "5zubv7w",
+ "vydavatel": "Statutární město Ostrava, Moravskoslezský kraj (ID DS: 5zubv7w, IČO: 00845451)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5zubv7w",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "8/2023",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3PTZW4JFZ7L3O",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-21",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dznnv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.7,
+    "skupiny": {},
+    "zrusuje": [
+     "7/2012"
+    ],
+    "varovani": [
+     "Koeficient 1,7 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 1,7 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
+   ]
+  },
+  {
+   "cislo": "8/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDSP5GGTBQL6YQ",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-25",
+   "platnost": "Platné",
+   "soubor": "ozv-k-dznv-pro-r.-2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_e": 3.2,
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 3.2,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "8/2023"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}
