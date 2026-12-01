@@ -366,23 +366,82 @@ export function platneKRoku(predpisy: OzvPredpis[], rok: number): OzvPredpis[] {
  * (drží se dosavadní koeficienty); je-li předchozí stav neznámý, rok vyhlášky, která ho nahradila.
  * Každý rok se navštíví nejvýš jednou (pojistka proti zacyklení).
  */
-function rokKoeficientu(predpisy: OzvPredpis[], rok: number): number {
+function rokKoeficientu(predpisy: OzvPredpis[], rok: number, doplnit = true): number {
   const navstiveno = new Set<number>();
   let y = rok;
   while (!navstiveno.has(y)) {
     navstiveno.add(y);
     const nec = posledniNecitelna(predpisy, y);
     if (nec) { y = odRoku(nec) - 1; continue; }
-    const nahr = nahrazujeNeznamou(predpisy, y);
+    const nahr = doplnit ? nahrazujeNeznamou(predpisy, y) : undefined;
     if (nahr) { y = odRoku(nahr); continue; }
     return y;
   }
   return y;
 }
 
-/** Místní koeficient skupiny v roce podle platných vyhlášek (výchozí 1,0). */
-export function koeficientSkupiny(predpisy: OzvPredpis[], rok: number, id: string, nazevObce?: string): number {
-  const platne = platneKRoku(predpisy, rokKoeficientu(predpisy, rok)).sort((a, b) => odRoku(a) - odRoku(b) || a.ucinnostOd.localeCompare(b.ucinnostOd));
+/**
+ * Místní koeficienty obce podle přehledu Finanční správy (roky od–do). Do roku 2024 šel místní koeficient
+ * stanovit jen pro celou obec, k. ú. nebo výčet parcel – přehled ty roky popisuje úplně, i s vyhláškami,
+ * které ve Sbírce právních předpisů ÚSC chybějí. Rok bez záznamu = bez místního koeficientu (1,0).
+ */
+export interface FsKoeficienty {
+  od: number;
+  do: number;
+  roky: Record<string, { o?: number; ku?: Record<string, number>; parcely?: boolean } | undefined>;
+}
+
+/** Koeficient skupiny podle přehledu Finanční správy (koeficient pro obec / k. ú. se jménem obce). */
+function fsKoef(fs: FsKoeficienty, rok: number, id: string, nazevObce?: string): number {
+  if (BEZ_KOEFICIENTU_OBCE.includes(id)) return 1;
+  const x = fs.roky[String(Math.max(fs.od, Math.min(fs.do, rok)))];
+  if (x?.o) return x.o;
+  if (x?.ku) return koeficientKu(x.ku, nazevObce) ?? 1;
+  return 1;
+}
+
+/**
+ * Místní koeficient skupiny v roce (výchozí 1,0). S přehledem Finanční správy: do jeho posledního roku
+ * (2024) podle něj; později podle vyhlášek ve Sbírce – a dokud první nová vyhláška nezačne platit, podle
+ * přehledu z posledního roku, nevysvětlí-li vyhlášky ve Sbírce stav toho roku (stará vyhláška mimo Sbírku).
+ * Bez přehledu jen podle vyhlášek (neznámá předchozí vyhláška se doplní podle nové).
+ */
+export function koeficientSkupiny(predpisy: OzvPredpis[], rok: number, id: string, nazevObce?: string, fs?: FsKoeficienty): number {
+  if (!fs) return zVyhlasek(predpisy, rokKoeficientu(predpisy, rok), id, nazevObce);
+  if (rok <= fs.do) return fsSkupiny(predpisy, fs, rok, id, nazevObce);
+  // Platí-li ještě nečitelná vyhláška z doby přehledu, její koeficient přehled zná (stav posledního roku).
+  const nec = posledniNecitelna(predpisy, rok);
+  if (nec && odRoku(nec) <= fs.do) return fsSkupiny(predpisy, fs, fs.do, id, nazevObce);
+  const y = rokKoeficientu(predpisy, rok, false);
+  if (y <= fs.do) return fsSkupiny(predpisy, fs, y, id, nazevObce);
+  const vysvetleno = Math.abs(zVyhlasek(predpisy, rokKoeficientu(predpisy, fs.do, false), 'st_a', nazevObce) - fsKoef(fs, fs.do, 'st_a', nazevObce)) < 1e-9;
+  if (!vysvetleno) {
+    const nove = predpisy.filter((p) => odRoku(p) > fs.do && !nikdyNeplatila(p)).map(odRoku);
+    if (!nove.length || y < Math.min(...nove)) return fsKoef(fs, fs.do, id, nazevObce);
+  }
+  return zVyhlasek(predpisy, y, id, nazevObce);
+}
+
+/** Stavby, na které se do roku 2024 vztahoval koeficient 1,5 podle § 11 odst. 3 písm. b) (§ 11 odst. 1 písm. b–d). */
+const STAVBY_B_D = ['st_b', 'st_c', 'st_d', 'st_e', 'st_f'];
+
+/**
+ * Koeficient skupiny do roku 2024: místní koeficient z přehledu Finanční správy (§ 12), u rekreačních
+ * staveb, garáží a staveb pro podnikání navíc dřívější koeficient 1,5 (§ 11 odst. 3 písm. b), který
+ * přehled neobsahuje. Ten se pozná podle první vyhlášky podle nového znění: stanoví-li pro skupinu
+ * 1,5násobek koeficientu z přehledu, šlo o převod dosavadního stavu (Monitor: výnos beze skoku).
+ */
+function fsSkupiny(predpisy: OzvPredpis[], fs: FsKoeficienty, rok: number, id: string, nazevObce?: string): number {
+  const k = fsKoef(fs, rok, id, nazevObce);
+  if (!STAVBY_B_D.includes(id)) return k;
+  const nova = predpisy.filter((p) => odRoku(p) > fs.do && p.koeficienty && !necitelna(p) && !nikdyNeplatila(p)).sort((a, b) => odRoku(a) - odRoku(b))[0];
+  const v = nova?.koeficienty!.skupiny[id];
+  return v != null && Math.abs(v - 1.5 * fsKoef(fs, fs.do, id, nazevObce)) < 1e-9 ? k * 1.5 : k;
+}
+
+/** Koeficient skupiny podle vyhlášek platných v roce `rok` (už po posunu přes nečitelné vyhlášky). */
+function zVyhlasek(predpisy: OzvPredpis[], rok: number, id: string, nazevObce?: string): number {
+  const platne = platneKRoku(predpisy, rok).sort((a, b) => odRoku(a) - odRoku(b) || a.ucinnostOd.localeCompare(b.ucinnostOd));
   let skupina: number | null = null;
   let obec: number | null = null;
   for (const p of platne) {

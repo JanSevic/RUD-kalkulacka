@@ -1,7 +1,7 @@
 // Místní koeficienty DNV vyčtené z vyhlášek obce (Sbírka právních předpisů ÚSC) proti referenčnímu Excelu.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { koeficientSkupiny, koeficientVelikosti, odRoku, parseOzv, platneKRoku, type OzvPredpis } from '../src/core/ozv';
+import { koeficientSkupiny, koeficientVelikosti, odRoku, parseOzv, platneKRoku, type FsKoeficienty, type OzvPredpis } from '../src/core/ozv';
 import { drinov } from './helpers';
 
 const ozv = JSON.parse(readFileSync('data/ozv/00236802.json', 'utf8'));
@@ -204,5 +204,36 @@ describe('kontrola etapy 2, 6. kolo: k. ú., výjimky, „pro město“, zrušen
     expect(parseOzv('Zrušuje se obecně závazná vyhláška obce Dolní Brusnice č. 1/2010. Místní koeficient pro obec ve výši 2.').zrusuje).toEqual(['1/2010']);
     const pred = [v('14/2019', '2020-01-01', undefined, { obec: 1.5, zrusuje: ['14/2019'] })];
     expect(koeficientSkupiny(pred, 2024, 'st_c')).toBe(1.5);
+  });
+});
+
+describe('místní koeficienty z přehledu Finanční správy (2019–2024)', () => {
+  const v = (cislo: string, ucinnostOd: string, zverejneno: string | undefined, koef: Partial<OzvPredpis['koeficienty'] & object> | null): OzvPredpis => ({
+    cislo, nazev: 'o stanovení místního koeficientu', url: '', ucinnostOd, zverejneno, platnost: 'Platné', soubor: null,
+    koeficienty: koef && { koefVelikosti: null, obec: null, skupiny: {}, zrusuje: [], varovani: [], ...koef },
+  });
+  const fs = (roky: FsKoeficienty['roky']): FsKoeficienty => ({ od: 2019, do: 2024, roky });
+  it('do 2024 podle přehledu, od 2025 podle vyhlášek (Dřínov)', () => {
+    const pred = [v('3/2021', '2022-01-01', '2022-08-23', { obec: 3 }), v('2/2024', '2025-01-01', '2024-09-12', { obec: 3, skupiny: { st_b: 4.5, st_e: 4.5 }, zrusuje: ['3/2021'] })];
+    const f = fs({ 2021: { o: 2 }, 2022: { o: 3 }, 2023: { o: 3 }, 2024: { o: 3 } });
+    expect([2021, 2022, 2024, 2025].map((y) => koeficientSkupiny(pred, y, 'st_a', 'Dřínov', f))).toEqual([2, 3, 3, 3]);
+    // Nová vyhláška stanoví 1,5násobek koeficientu z přehledu → dřívější koeficient 1,5 (§ 11 odst. 3 písm. b).
+    expect([2024, 2025].map((y) => koeficientSkupiny(pred, y, 'st_e', 'Dřínov', f))).toEqual([4.5, 4.5]);
+    expect(koeficientSkupiny(pred, 2024, 'po_a', 'Dřínov', f)).toBe(1);
+  });
+  it('stará vyhláška mimo Sbírku platí podle přehledu, dokud ji nenahradí nová', () => {
+    const f = fs({ 2024: { o: 2 } });
+    expect([2024, 2025, 2028].map((y) => koeficientSkupiny([], y, 'st_a', 'X', f))).toEqual([2, 2, 2]);
+    const pred = [v('1/2025', '2026-01-01', '2025-06-01', { obec: 3, zrusuje: ['1/2008'] })];
+    expect([2025, 2026].map((y) => koeficientSkupiny(pred, y, 'st_a', 'X', f))).toEqual([2, 3]);
+  });
+  it('nečitelná vyhláška z doby přehledu: její koeficient zná přehled', () => {
+    const pred = [v('1/2019', '2020-01-01', '2024-11-26', null)];
+    const f = fs({ 2020: { o: 2 }, 2024: { o: 2 } });
+    expect([2019, 2020, 2025, 2027].map((y) => koeficientSkupiny(pred, y, 'st_a', 'X', f))).toEqual([1, 2, 2, 2]);
+  });
+  it('koeficient pro k. ú. se jménem obce', () => {
+    const f = fs({ 2024: { ku: { Kuchař: 3, 'Vysoký Újezd u Berouna': 5 } } });
+    expect(koeficientSkupiny([], 2024, 'st_a', 'Vysoký Újezd', f)).toBe(5);
   });
 });

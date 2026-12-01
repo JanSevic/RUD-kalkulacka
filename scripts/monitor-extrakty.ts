@@ -14,7 +14,8 @@
 // převody mezi vlastními účty a fondy obce a mezi statutárním městem a jeho obvody (KONSOLIDACE).
 // Dluh a stav účtů z rozvahy (ověřeno proti /api/ukazatele na 22 obcích, shoda na haléř).
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { join } from 'node:path';
 import { downloadFile, fetchJson } from './http.ts';
@@ -30,6 +31,12 @@ export const UCTY_DLUH = ['281', '282', '283', '289', '322', '326', '451', '452'
 export const UCTY_STAV_BU = ['231', '236', '241', '244', '261', '262', '068'];
 
 const OUT = process.env.MONITOR_OUT ?? join('.tmp', 'monitor');
+/**
+ * Zpracovaná období (hodnoty všech obcí z jednoho extraktu). Každý extrakt se stáhne a zpracuje jednou,
+ * zip se hned smaže; znovu jen tehdy, když ho Monitor změní (jiné datum nebo velikost souboru – opravy
+ * uzavřených období), nebo se změní číselník obcí. V CI se ukládá do mezipaměti jen tato složka.
+ */
+const ZPRACOVANO = join('.tmp', 'monitor-obdobi');
 
 type Druh = 'FinM' | 'Rozvaha';
 export interface Sada { druh: Druh; rok: number; mesic: number; iri: string; /** přímá adresa zipu */ url?: string }
@@ -86,6 +93,45 @@ export async function sady(): Promise<Sada[]> {
   return out;
 }
 
+/** Adresa zipu sady (pevná, nebo z katalogu). */
+async function urlSady(s: Sada): Promise<string> {
+  if (s.url) return s.url;
+  const d = await fetchJson<{ distribuce: { 'soubor_ke_stažení'?: string }[] }>(s.iri, { cacheHours: 24 * 7 });
+  const url = d.distribuce.map((x) => x['soubor_ke_stažení']).find((u) => u?.endsWith('.zip'));
+  if (!url) throw new Error(`Sada ${s.iri} nemá soubor ke stažení`);
+  return url;
+}
+
+/** Verze souboru na serveru (Last-Modified a velikost); null, když se nepodaří zjistit. */
+async function verzeSouboru(url: string): Promise<string | null> {
+  const r = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(60_000) }).catch(() => null);
+  if (!r?.ok) return null;
+  return `${r.headers.get('last-modified') ?? ''}|${r.headers.get('content-length') ?? ''}`;
+}
+
+/**
+ * Výsledek zpracování extraktu z mezipaměti zpracovaných období, jinak stáhne zip, zpracuje ho, uloží
+ * výsledek a zip smaže.
+ */
+async function zpracovane<T>(s: Sada, ico: Map<string, string>, zpracuj: (zipFile: string) => Promise<Map<string, T>>, pouzite: Set<string>): Promise<Map<string, T>> {
+  const url = await urlSady(s);
+  const nazev = `${s.druh}-${s.rok}-${String(s.mesic).padStart(2, '0')}.json`;
+  pouzite.add(nazev);
+  const f = join(ZPRACOVANO, nazev);
+  const cis = createHash('sha1').update(JSON.stringify([...ico].sort())).digest('hex');
+  const verze = await verzeSouboru(url);
+  if (existsSync(f)) {
+    const c = JSON.parse(readFileSync(f, 'utf8'));
+    if (c.url === url && c.ciselnik === cis && (verze == null || c.verze === verze)) return new Map(Object.entries(c.data));
+  }
+  const z = await downloadFile(url, { cacheHours: 0 });
+  const data = await zpracuj(z);
+  mkdirSync(ZPRACOVANO, { recursive: true });
+  writeFileSync(f, JSON.stringify({ url, verze, ciselnik: cis, data: Object.fromEntries(data) }));
+  unlinkSync(z);
+  return data;
+}
+
 async function zip(s: Sada): Promise<string> {
   if (s.url) return downloadFile(s.url, { cacheHours: s.mesic === 12 && s.rok < new Date().getFullYear() ? 24 * 6 : 24 });
   const d = await fetchJson<{ distribuce: { 'soubor_ke_stažení'?: string }[] }>(s.iri, { cacheHours: 24 * 7 });
@@ -139,7 +185,10 @@ function vycisti(m: Record<string, MonitorHodnota>): Record<string, MonitorHodno
 }
 
 export async function finm(s: Sada, ico: Map<string, string>): Promise<Map<string, MonitorObdobi>> {
-  const z = await zip(s);
+  return finmZip(await zip(s), ico);
+}
+
+async function finmZip(z: string, ico: Map<string, string>): Promise<Map<string, MonitorObdobi>> {
   const res = new Map<string, MonitorObdobi>();
   const get = (i: string) => {
     if (!res.has(i)) res.set(i, { p: {}, v: {}, f: {}, u: {} });
@@ -177,8 +226,7 @@ export async function finm(s: Sada, ico: Map<string, string>): Promise<Map<strin
   return res;
 }
 
-async function rozvaha(s: Sada, ico: Map<string, string>): Promise<Map<string, Record<string, number>>> {
-  const z = await zip(s);
+async function rozvahaZip(z: string, ico: Map<string, string>): Promise<Map<string, Record<string, number>>> {
   const res = new Map<string, Record<string, number>>();
   const dl = new Set(UCTY_DLUH);
   const bu = new Set(UCTY_STAV_BU);
@@ -261,11 +309,12 @@ if (process.argv[1]?.endsWith('monitor-extrakty.ts')) {
       obdobi: {},
     });
   }
+  const pouzite = new Set<string>();
   for (const [f, r] of obdobi) {
     const klic = `${f.rok}-${String(f.mesic).padStart(2, '0')}`;
     const t = Date.now();
-    const fm = await finm(f, ico);
-    const rz = r ? await rozvaha(r, ico) : new Map();
+    const fm = await zpracovane(f, ico, (z) => finmZip(z, ico), pouzite);
+    const rz = r ? await zpracovane(r, ico, (z) => rozvahaZip(z, ico), pouzite) : new Map();
     for (const [i, o] of data) {
       const x = fm.get(i);
       if (!x) continue;
@@ -274,6 +323,8 @@ if (process.argv[1]?.endsWith('monitor-extrakty.ts')) {
     }
     console.log(`${klic}: ${fm.size} obcí (${((Date.now() - t) / 1000).toFixed(0)} s)`);
   }
+  // Zpracovaná období, která už nejsou potřeba (starší měsíce rozpracovaného roku), se smažou.
+  for (const f of readdirSync(ZPRACOVANO)) if (!pouzite.has(f)) unlinkSync(join(ZPRACOVANO, f));
   mkdirSync(OUT, { recursive: true });
   let bezDat = 0;
   for (const [i, o] of data) {
@@ -293,6 +344,9 @@ if (process.argv[1]?.endsWith('monitor-extrakty.ts')) {
       chyb += rozdily.length;
       console.log(`Ověření ${f} proti API: ${rozdily.length ? rozdily.slice(0, 20).join('\n  ') : 'shoda'}`);
     }
-    if (chyb) process.exit(1);
+    // --jen-varovat (nasazení): rozdíl jen ohlásit (GitHub upozornění) – opravené starší období v extraktu
+    // nesmí zastavit nasazení; týdenní aktualizace dat (bez přepínače) skončí chybou a pošle e-mail.
+    if (chyb && args.includes('--jen-varovat')) console.log(`::warning::Monitor: extrakty se od dat z API liší (${chyb} rozdílů) – viz výpis ověření.`);
+    else if (chyb) process.exit(1);
   }
 }

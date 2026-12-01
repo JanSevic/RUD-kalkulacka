@@ -4,9 +4,10 @@
 #  - nová vyhláška MF o podílu obcí na daních (e-Sbírka; hledá nová čísla předpisů a rovnou je zpracuje),
 #  - nové verze predikce MF (podklady pro Výbor pro rozpočtové prognózy, PDF),
 #  - index spotřebitelských cen za květen (ČSÚ).
-# První pondělí v měsíci navíc číselník obcí a vyhlášky obcí o koeficientech DNV (sbirkapp.gov.cz; obce
-# starší než 30 dní, nejvýš ~5 h na běh – další běh naváže); v lednu, dubnu, červenci a říjnu odhad podílů
-# skupin DNV z RÚIAN; v lednu ceny zemědělské půdy a názvy rozpočtových položek.
+# Každé pondělí také vyhlášky obcí o koeficientech DNV (sbirkapp.gov.cz; obce zkontrolované před víc než
+# 30 dny, nejvýš 150 min na běh – další týden naváže, takže se každá obec zkontroluje zhruba jednou za měsíc).
+# První pondělí v měsíci navíc číselník obcí; v lednu, dubnu, červenci a říjnu odhad podílů skupin DNV
+# z RÚIAN; v lednu ceny zemědělské půdy a názvy rozpočtových položek.
 # Když se data změní a testy projdou, změna se uloží do main a web se znovu nasadí. Výpadek jednoho zdroje
 # nezastaví ostatní: uloží se, co se podařilo, a běh pak skončí chybou (upozornění e-mailem z GitHubu).
 # Testy s konkrétními čísly počítají nad zmrazeným stavem dat (tests/data), takže je nová data nerozbijí.
@@ -47,13 +48,14 @@ jobs:
       - run: npm ci
       - name: Nástroje (pdftotext pro vyhlášky a predikce, LibreOffice pro test exportu)
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils libreoffice-calc
-      - name: Výběr měsíčních úloh
+      - name: Výběr úloh navíc
         id: ulohy
         run: |
           U="${{ github.event.inputs.ulohy }}"; D=$(date -u +%-d); M=$(date -u +%m)
-          # Jen plánovaný běh první pondělí v měsíci (ruční spuštění dělá jen vybrané úlohy).
+          # Vyhlášky obcí každý plánovaný běh; ostatní jen první pondělí v měsíci (ruční spuštění dělá jen vybrané úlohy).
+          if [ "${{ github.event_name }}" = "schedule" ]; then U="$U,ozv"; fi
           if [ "${{ github.event_name }}" = "schedule" ] && [ "$D" -le 7 ]; then
-            U="$U,ciselnik,ozv"
+            U="$U,ciselnik"
             case "$M" in 01|04|07|10) U="$U,ruian";; esac
             [ "$M" = "01" ] && U="$U,ceny"
           fi
@@ -99,9 +101,9 @@ jobs:
       - name: Mezipaměť extraktů Monitoru
         uses: actions/cache/restore@v4
         with:
-          path: .tmp/soubory
-          key: monitor-${{ github.run_id }}
-          restore-keys: monitor-
+          path: .tmp/monitor-obdobi
+          key: monitor-obdobi-${{ github.run_id }}
+          restore-keys: monitor-obdobi-
       - name: Monitor pro všechny obce (extrakty FIN 2-12 M a rozvaha)
         id: hromadne
         continue-on-error: true # výpadek extraktů nesmí zahodit ostatní data – testy pak ověří aspoň Dřínov

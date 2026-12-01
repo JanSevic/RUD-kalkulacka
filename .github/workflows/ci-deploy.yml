@@ -1,6 +1,6 @@
 # Testy při každém pushi a pull requestu; nasazení na GitHub Pages z větve main.
-# Na main se před buildem zpracují extrakty Monitoru pro všechny obce (asi minuta, ~250 MB stahování,
-# mezipaměť v actions/cache). Jednou týdně se web sestaví znovu s čerstvými daty Monitoru.
+# Na main se před buildem zpracují extrakty Monitoru pro všechny obce (každý extrakt se stáhne a zpracuje
+# jednou, v mezipaměti actions/cache jsou jen zpracované hodnoty). Jednou týdně se web sestaví znovu.
 name: Testy a nasazení
 
 on:
@@ -36,12 +36,12 @@ jobs:
         if: github.ref == 'refs/heads/main'
         uses: actions/cache@v4
         with:
-          path: .tmp/soubory
-          key: monitor-${{ github.run_id }}
-          restore-keys: monitor-
+          path: .tmp/monitor-obdobi
+          key: monitor-obdobi-${{ github.run_id }}
+          restore-keys: monitor-obdobi-
       - name: Monitor pro všechny obce (extrakty FIN 2-12 M a rozvaha)
         if: github.ref == 'refs/heads/main'
-        run: npm run data:monitor-hromadne -- --overit --jen-uzavrene
+        run: npm run data:monitor-hromadne -- --overit --jen-uzavrene --jen-varovat
       - run: npm test
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
