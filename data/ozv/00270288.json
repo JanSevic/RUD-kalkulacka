@@ -1,0 +1,30 @@
+{
+ "ico": "00270288",
+ "datovaSchranka": "mjsb2q7",
+ "vydavatel": "Obec Kočí, Pardubický kraj (ID DS: mjsb2q7, IČO: 00270288)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/mjsb2q7",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2023",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPM4XQKCG7DMCBG",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-10-02",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-nemovitost-schvalena-25-9-2023.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

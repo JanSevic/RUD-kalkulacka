@@ -1,0 +1,59 @@
+{
+ "ico": "00579149",
+ "datovaSchranka": "g59aqcu",
+ "vydavatel": "obec Říčky v Orlických horách, Královéhradecký kraj (ID DS: g59aqcu, IČO: 00579149)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/g59aqcu",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4HG7KCGZEUWA6",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-09-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "obec-ricky-ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.4,
+    "obec": 5,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Říčky v Orlických horách o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPY5ZWP7JH3TVF6",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-14",
+   "platnost": "Platné",
+   "soubor": "obec-ricky-ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-web.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 4,
+    "skupiny": {
+     "po_c": 5,
+     "po_d": 5,
+     "po_e": 5,
+     "st_d": 5,
+     "st_e": 5,
+     "st_f": 5
+    },
+    "zrusuje": [
+     "1/2022"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

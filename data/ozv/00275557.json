@@ -1,0 +1,46 @@
+{
+ "ico": "00275557",
+ "datovaSchranka": "f74b5y6",
+ "vydavatel": "OBEC ZDOBNICE, Královéhradecký kraj (ID DS: f74b5y6, IČO: 00275557)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/f74b5y6",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2009",
+   "nazev": "OZV č.2/2009 o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP57ITRUMZM4GZU",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2022-01-26",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-2-2009-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce ZDOBNICE o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRBW52BHONEOCK",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-17",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2009"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

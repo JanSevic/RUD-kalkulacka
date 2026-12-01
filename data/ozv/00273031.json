@@ -1,0 +1,30 @@
+{
+ "ico": "00273031",
+ "datovaSchranka": "44ca3eq",
+ "vydavatel": "OBEC SLAVĚTÍN NAD METUJÍ, Královéhradecký kraj (ID DS: 44ca3eq, IČO: 00273031)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/44ca3eq",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2017",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKUJN6TMULKXS6",
+   "ucinnostOd": "2018-01-01",
+   "zverejneno": "2023-12-06",
+   "platnost": "Platné",
+   "soubor": "ozv-2017-3-slavetin-nad-metuji.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

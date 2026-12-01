@@ -1,0 +1,39 @@
+{
+ "ico": "00580589",
+ "datovaSchranka": "hh2a45c",
+ "vydavatel": "Obec Němčice, Pardubický kraj (PSČ 53352, ID DS: hh2a45c, IČO: 00580589)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hh2a45c",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška obce Němčice o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPMKPDLRH7IMXI",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-24",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "1/2020"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

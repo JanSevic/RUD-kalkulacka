@@ -1,0 +1,30 @@
+{
+ "ico": "00274356",
+ "datovaSchranka": "cucbitk",
+ "vydavatel": "Obec Stojice, Pardubický kraj (ID DS: cucbitk, IČO: 00274356)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/cucbitk",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "O stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPB7JMH3QEA3PPS",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-09-13",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2022-43739-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

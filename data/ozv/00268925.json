@@ -1,0 +1,26 @@
+{
+ "ico": "00268925",
+ "datovaSchranka": "5mdaxhj",
+ "vydavatel": "Obec Klamoš, Královéhradecký kraj (ID DS: 5mdaxhj, IČO: 00268925)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5mdaxhj",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2017",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZOBSTHFOGIQT2",
+   "ucinnostOd": "2018-01-01",
+   "zverejneno": "2024-09-17",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-stanoveni-koeficientu.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

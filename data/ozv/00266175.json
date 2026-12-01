@@ -1,0 +1,62 @@
+{
+ "ico": "00266175",
+ "datovaSchranka": "tksbpzp",
+ "vydavatel": "Obec Volevčice, Ústecký kraj (PSČ 43401, ID DS: tksbpzp, IČO: 00266175)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/tksbpzp",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2021",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCMGNQDWZOSNL6",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2023-11-03",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-4-2021.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 5,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2014"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+     "Koeficient 5 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+    "Koeficient 5 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "kterou se zrušuje obecně závazná vyhláška č. 4/2021, o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCJYTBDZ27EIOG",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-10-08",
+   "platnost": "Platné",
+   "soubor": "volevcice-ozv-zruseni-4-2021.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "4/2021"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "ico": "00273066",
+ "datovaSchranka": "uyybp7b",
+ "vydavatel": "Město Stárkov, Královéhradecký kraj (ID DS: uyybp7b, IČO: 00273066)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/uyybp7b",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "Obecně závazná vyhláška města Stárkov o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEZZJ4FY3U7F3K",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-06-17",
+   "platnost": "Platné",
+   "soubor": "koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 3
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

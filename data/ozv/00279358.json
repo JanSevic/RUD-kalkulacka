@@ -1,0 +1,36 @@
+{
+ "ico": "00279358",
+ "datovaSchranka": "hqua3ja",
+ "vydavatel": "Obec Písečná, Pardubický kraj (PSČ 56170, ID DS: hqua3ja, IČO: 00279358)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hqua3ja",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWGGEOEQZERROC",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-14",
+   "platnost": "Platné",
+   "soubor": "pisecna-koeficient-dane-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.2,
+    "skupiny": {
+     "st_b": 2,
+     "st_c": 2,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 2
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

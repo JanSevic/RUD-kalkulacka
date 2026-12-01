@@ -1,0 +1,32 @@
+{
+ "ico": "00266710",
+ "datovaSchranka": "ztta36d",
+ "vydavatel": "Obec Dolní Zálezly, Ústecký kraj (ID DS: ztta36d, IČO: 00266710)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ztta36d",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXUZQXG7RYCWDE",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-09-19",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

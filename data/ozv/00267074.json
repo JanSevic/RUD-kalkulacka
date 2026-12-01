@@ -1,0 +1,87 @@
+{
+ "ico": "00267074",
+ "datovaSchranka": "2ihbyhm",
+ "vydavatel": "Obec Telnice, Ústecký kraj (PSČ 40338, ID DS: 2ihbyhm, IČO: 00267074)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/2ihbyhm",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/1992",
+   "nazev": "o stanovení koeficintu daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUNNTQI7TLFM5M",
+   "ucinnostOd": "1993-01-01",
+   "zverejneno": "2022-08-15",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2023",
+   "nazev": "kterou se zrušuje obecně závazná vyhláška č. 2/2023, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5SNUIFM4LN2LK",
+   "ucinnostOd": "2023-12-29",
+   "zverejneno": "2023-12-14",
+   "platnost": "Platné",
+   "soubor": "telnice-ozv-zrusovaci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2023"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2023",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWB6RNXLUIGO3M",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-10-06",
+   "platnost": "Zrušeno k 29.12.2023",
+   "soubor": "skm-c250i23100608020.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWLJRWBKSEN6OC",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-04-23",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-2025-v2.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {
+     "st_b": 4,
+     "st_d": 4,
+     "st_e": 4,
+     "st_f": 4
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

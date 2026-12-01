@@ -1,0 +1,36 @@
+{
+ "ico": "00272370",
+ "datovaSchranka": "wnpa35z",
+ "vydavatel": "Obec Volanice, Královéhradecký kraj (ID DS: wnpa35z, IČO: 00272370)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/wnpa35z",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška, kterou se ruší místní vyhláška obce Volanice ze dne 2. 2. 1994, o dani z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2TC3DYJO7CXNA",
+   "ucinnostOd": "2022-09-21",
+   "zverejneno": "2022-09-06",
+   "platnost": "Platné",
+   "soubor": "ozv12022.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "128/2000"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

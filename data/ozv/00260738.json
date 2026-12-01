@@ -1,0 +1,84 @@
+{
+ "ico": "00260738",
+ "datovaSchranka": "86ybv8b",
+ "vydavatel": "Obec Mařenice, Liberecký kraj (ID DS: 86ybv8b, IČO: 00260738)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/86ybv8b",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2023",
+   "nazev": "kterým se ruší Obecně závazná vyhláška o změně koeficientu základní sazby daně ze staveb – daň domovní",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIUPPC2IMDRZRY",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-06-29",
+   "platnost": "Platné",
+   "soubor": "a-zrusovaci-narizeni-koeficient-dane-domovni.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "128/2000"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2023",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPD5RO3QWITS74S",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-06-29",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "b-marenice-ozv-2022-koeficienty-kveten.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPG6WOG6MFPFBRI",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-06",
+   "platnost": "Platné",
+   "soubor": "marenice-ozv-koeficienty-2024-obec-skupiny.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "3/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

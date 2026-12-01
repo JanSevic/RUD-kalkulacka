@@ -1,0 +1,51 @@
+{
+ "ico": "00276791",
+ "datovaSchranka": "behbdug",
+ "vydavatel": "Město Jevíčko, Pardubický kraj (ID DS: behbdug, IČO: 00276791)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/behbdug",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZ2XFYI5ZVBJOG",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-19",
+   "platnost": "Platné",
+   "soubor": "ozv-mesto-jevicko-o-stanoveni-mistnich-koeficientu-dane-z-nemovitych-veci-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1.2,
+     "po_b": 1.2,
+     "po_c": 1.2,
+     "po_d": 1.2,
+     "po_e": 1.2,
+     "po_f": 1.2,
+     "po_g": 1.2,
+     "po_h": 1.2,
+     "po_i": 1.2,
+     "po_j": 1.2,
+     "st_a": 1.2,
+     "st_b": 1.6,
+     "st_c": 1.6,
+     "st_d": 1.6,
+     "st_e": 1.6,
+     "st_f": 1.6,
+     "st_g": 1.6,
+     "st_h": 1.2
+    },
+    "zrusuje": [
+     "3/2013"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

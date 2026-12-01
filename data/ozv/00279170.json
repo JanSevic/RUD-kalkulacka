@@ -1,0 +1,34 @@
+{
+ "ico": "00279170",
+ "datovaSchranka": "ejqa3iv",
+ "vydavatel": "Obec Líšnice, Pardubický kraj (PSČ 56184, ID DS: ejqa3iv, IČO: 00279170)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ejqa3iv",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRNYRLR2BAO3Q6",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-28",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2024-lisnice-o-stanoveni-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [
+     "1/2019"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

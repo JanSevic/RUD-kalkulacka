@@ -1,0 +1,68 @@
+{
+ "ico": "00272132",
+ "datovaSchranka": "ytha6e6",
+ "vydavatel": "Obec Stará Paka, Královéhradecký kraj (ID DS: ytha6e6, IČO: 00272132)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ytha6e6",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2012",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitosti u staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5Z2BJYSMPBL4U",
+   "ucinnostOd": "2013-01-01",
+   "zverejneno": "2024-12-21",
+   "platnost": "Platné",
+   "soubor": "ozv-2012-2-mistni-koeficient.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2022",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVGWVMUS4EJWOI",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-09-24",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.4,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Koeficient 1,4 pro k. ú. Stará Paka násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Brdo násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Karlov u Roškopova násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Krsmol násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Roškopov násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Ústí u Staré Paky násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Brdo násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Karlov u Roškopova násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Krsmol násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Roškopov násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Ústí u Staré Paky násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 1,4 pro k. ú. Stará Paka násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Brdo násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Karlov u Roškopova násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Krsmol násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Roškopov násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Ústí u Staré Paky násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Brdo násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Karlov u Roškopova násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Krsmol násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Roškopov násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Ústí u Staré Paky násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+   ]
+  }
+ ]
+}

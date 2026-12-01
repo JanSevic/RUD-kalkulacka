@@ -1,0 +1,53 @@
+{
+ "ico": "00262587",
+ "datovaSchranka": "92zbxiu",
+ "vydavatel": "Město Tanvald, Liberecký kraj (ID DS: 92zbxiu, IČO: 00262587)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/92zbxiu",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2023",
+   "nazev": "Obecně závazná vyhláška města Tanvald o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEEK3NJGBHZ5TG",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-06-14",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-koeficient-2023.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.6,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška města Tanvald, o stanovení koeficientů sazby daně z nemovitých věcí a o stanovení místního koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCPQHCZUFNBILY",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-19",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti-2025.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.6,
+    "obec": null,
+    "skupiny": {
+     "po_f": 1.6,
+     "st_b": 2
+    },
+    "zrusuje": [
+     "2/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

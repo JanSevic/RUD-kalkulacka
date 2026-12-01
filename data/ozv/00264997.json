@@ -1,0 +1,39 @@
+{
+ "ico": "00264997",
+ "datovaSchranka": "2b3aqpf",
+ "vydavatel": "Obec Chlumčany, Ústecký kraj (PSČ 43903, ID DS: 2b3aqpf, IČO: 00264997)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/2b3aqpf",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEC2R26G3W3WVE",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-02",
+   "platnost": "Platné",
+   "soubor": "chlumcany-ozv-koeficienty-2024-obec-skupiny.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "po_f": 2.8,
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "1/2020"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

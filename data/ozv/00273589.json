@@ -1,0 +1,33 @@
+{
+ "ico": "00273589",
+ "datovaSchranka": "5dkbd7x",
+ "vydavatel": "Město Horní Jelení, Pardubický kraj (ID DS: 5dkbd7x, IČO: 00273589)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5dkbd7x",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2025",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPR6KBRU7G6PBXM",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-09-25",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-od-1.1.-2026.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.8
+    },
+    "zrusuje": [],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

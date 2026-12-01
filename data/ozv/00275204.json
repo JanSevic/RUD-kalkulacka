@@ -1,0 +1,76 @@
+{
+ "ico": "00275204",
+ "datovaSchranka": "x5ea6bu",
+ "vydavatel": "OBEC ORLICKÉ ZÁHOŘÍ, Královéhradecký kraj (ID DS: x5ea6bu, IČO: 00275204)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/x5ea6bu",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2022",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJUUHVDUULLEUQ",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-08-24",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "obecne-zavazna-vyhlaska-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 4,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2022",
+   "nazev": "Obecně závazná vyhláška č. 1/2022 O stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVCZFWVXIMCCPM",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-07-01",
+   "platnost": "Zrušeno k 01.01.2023",
+   "soubor": "obecne-zavazna-vyhlaska-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitosti-1-2022-.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 4,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2013"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVSJVXMCH3QDLU",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-17",
+   "platnost": "Platné",
+   "soubor": "ozv-stanoveni-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 4,
+    "skupiny": {
+     "st_b": 5,
+     "st_c": 5,
+     "st_d": 5,
+     "st_e": 5,
+     "st_f": 5
+    },
+    "zrusuje": [
+     "3/2022"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

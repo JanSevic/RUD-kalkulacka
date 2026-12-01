@@ -1,0 +1,36 @@
+{
+ "ico": "00278009",
+ "datovaSchranka": "x5zb2jt",
+ "vydavatel": "OBEC KOCBEŘE, Královéhradecký kraj (ID DS: x5zb2jt, IČO: 00278009)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/x5zb2jt",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2022",
+   "nazev": "Nařízení, kterým se ruší vyhláška / vyhláška vydaná v přenesené působnosti o stanovení koeficientu pro účely daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDSVO6VXFGWDGI",
+   "ucinnostOd": "2022-11-24",
+   "zverejneno": "2022-11-09",
+   "platnost": "Platné",
+   "soubor": "2022-kocbere-zrusovaci-narizeni-2022-koeficient-dane.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "128/2000"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

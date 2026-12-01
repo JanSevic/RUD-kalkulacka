@@ -1,0 +1,56 @@
+{
+ "ico": "00262781",
+ "datovaSchranka": "t27bufd",
+ "vydavatel": "Město Frýdlant, Liberecký kraj (ID DS: t27bufd, IČO: 00262781)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/t27bufd",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/1992",
+   "nazev": "o použití nižšího koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRV674VPZSM54O",
+   "ucinnostOd": "1992-12-21",
+   "zverejneno": "2022-01-10",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "1992-4-7-koeficient-dan-z-nemovitosti-v.-r.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška města Frýdlant o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXO4GNPMZL332O",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-19",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistniho-koeficientu-dane-z-nv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 0.8,
+    "skupiny": {
+     "po_a": 0.8,
+     "po_b": 0.8,
+     "po_g": 0.8
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

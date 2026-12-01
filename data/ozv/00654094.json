@@ -1,0 +1,32 @@
+{
+ "ico": "00654094",
+ "datovaSchranka": "uukb54p",
+ "vydavatel": "OBEC LIBCHYNĚ, Královéhradecký kraj (ID DS: uukb54p, IČO: 00654094)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/uukb54p",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "O stanovení místního koenficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTVGGYUH4AHQ32",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-09-29",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-rekreacni-nemovitosti-libchyne.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 4
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "ico": "00274461",
+ "datovaSchranka": "x8ta5iu",
+ "vydavatel": "Obec Týnišťko, Pardubický kraj (ID DS: x8ta5iu, IČO: 00274461)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/x8ta5iu",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2020",
+   "nazev": "Obecně závazná vyhláška obce Týnišťko o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5GHXNWCHKETIY",
+   "ucinnostOd": "2021-01-01",
+   "zverejneno": "2024-04-28",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-1-2020.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

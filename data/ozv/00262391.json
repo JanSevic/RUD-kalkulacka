@@ -1,0 +1,32 @@
+{
+ "ico": "00262391",
+ "datovaSchranka": "yh6a5y2",
+ "vydavatel": "Obec Josefův Důl, Liberecký kraj (PSČ 46844, ID DS: yh6a5y2, IČO: 00262391)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/yh6a5y2",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška obce Josefův Důl o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4INXJDPUCAFBY",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-25",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti-2025.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2013"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

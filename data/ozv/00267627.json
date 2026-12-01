@@ -1,0 +1,60 @@
+{
+ "ico": "00267627",
+ "datovaSchranka": "2n2edui",
+ "vydavatel": "Obec Klokočov, Kraj Vysočina (ID DS: 2n2edui, IČO: 00267627)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/2n2edui",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPB7QQRPJY2VFOO",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2022-01-12",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-koeficienty.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2023",
+   "nazev": "Obecně závazná vyhláška obce Klokočov, o stanovení koeficientu pro výpočet daně z nemovitých věcí u zdanitelných staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5XKH5CMAQSLXS",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-08-25",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-koeficinet-15.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Klokočov o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPW5VJRNKLDPERO",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-09",
+   "platnost": "Platné",
+   "soubor": "obec-klokocov-vyhlaska-o-stanoveni-mistniho-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2021"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

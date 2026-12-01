@@ -1,0 +1,38 @@
+{
+ "ico": "00581011",
+ "datovaSchranka": "gjjapgg",
+ "vydavatel": "OBEC HŘIBOJEDY, Královéhradecký kraj (ID DS: gjjapgg, IČO: 00581011)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/gjjapgg",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "Obecně závazná vyhláška obce HŘIBOJEDY o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPACWW3KSGH4JEY",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-08-17",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci-3-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "st_d": 5,
+     "st_e": 5,
+     "st_f": 5,
+     "st_g": 1.5,
+     "st_h": 1.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

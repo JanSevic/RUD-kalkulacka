@@ -1,0 +1,30 @@
+{
+ "ico": "00264598",
+ "datovaSchranka": "tnfbus7",
+ "vydavatel": "Obec Vědomice, Ústecký kraj (ID DS: tnfbus7, IČO: 00264598)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/tnfbus7",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "8/2023",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7UUOVVHU2PIMO",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-14",
+   "platnost": "Platné",
+   "soubor": "vedomice-ozv-mistni-koeficient-dan-z-nv-plat.od-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

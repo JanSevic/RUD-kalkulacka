@@ -1,0 +1,71 @@
+{
+ "ico": "00265403",
+ "datovaSchranka": "2nsbuxb",
+ "vydavatel": "Město Postoloprty, Ústecký kraj (ID DS: 2nsbuxb, IČO: 00265403)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/2nsbuxb",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2011",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientů pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFILE3PIDCW3WW",
+   "ucinnostOd": "2012-01-01",
+   "zverejneno": "2024-05-30",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-c.-3.2011-o-dzn.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "6/2009"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPN5RHDNXJTQTHQ",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-05",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nv.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_c": 2,
+     "po_d": 2,
+     "po_e": 2,
+     "po_f": 1.4,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 2,
+     "st_a": 1.4,
+     "st_b": 3,
+     "st_c": 2,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3,
+     "st_g": 2,
+     "st_h": 1.4
+    },
+    "zrusuje": [
+     "3/2011"
+    ],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Postoloprty": 2
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

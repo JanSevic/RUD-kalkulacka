@@ -1,0 +1,50 @@
+{
+ "ico": "00270211",
+ "datovaSchranka": "3y8b2pi",
+ "vydavatel": "Město Chrudim, Pardubický kraj (ID DS: 3y8b2pi, IČO: 00270211)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/3y8b2pi",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2011",
+   "nazev": "Obecně závazná vyhláška města Chrudim č. 3/2011, o stanovení koeficientů pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDTOMRCZJGBOTM",
+   "ucinnostOd": "2012-01-01",
+   "zverejneno": "2023-12-21",
+   "platnost": "Zrušeno k 09.04.2026",
+   "soubor": "3-2011-1-.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2026",
+   "nazev": "Obecně závazná vyhláška města Chrudim, kterou se ruší Obecně závazná vyhláška města Chrudim č. 3/2011, o stanovení koeficientů pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2HTLK4XECWYLE",
+   "ucinnostOd": "2026-04-09",
+   "zverejneno": "2026-03-25",
+   "platnost": "Platné",
+   "soubor": "schvalena-ozv-23.03.2026-5-.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2011"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

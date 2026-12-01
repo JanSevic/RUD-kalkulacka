@@ -215,11 +215,20 @@ describe('místní koeficienty z přehledu Finanční správy (2019–2024)', ()
   const fs = (roky: FsKoeficienty['roky']): FsKoeficienty => ({ od: 2019, do: 2024, roky });
   it('do 2024 podle přehledu, od 2025 podle vyhlášek (Dřínov)', () => {
     const pred = [v('3/2021', '2022-01-01', '2022-08-23', { obec: 3 }), v('2/2024', '2025-01-01', '2024-09-12', { obec: 3, skupiny: { st_b: 4.5, st_e: 4.5 }, zrusuje: ['3/2021'] })];
-    const f = fs({ 2021: { o: 2 }, 2022: { o: 3 }, 2023: { o: 3 }, 2024: { o: 3 } });
+    const k15 = ['st_b', 'st_c', 'st_d', 'st_e', 'st_f'];
+    const f = fs({ 2021: { o: 2, k15 }, 2022: { o: 3, k15 }, 2023: { o: 3, k15 }, 2024: { o: 3, k15 } });
     expect([2021, 2022, 2024, 2025].map((y) => koeficientSkupiny(pred, y, 'st_a', 'Dřínov', f))).toEqual([2, 3, 3, 3]);
-    // Nová vyhláška stanoví 1,5násobek koeficientu z přehledu → dřívější koeficient 1,5 (§ 11 odst. 3 písm. b).
+    // Do 2024 koeficient 1,5 (§ 11 odst. 3 písm. b) × místní 3 = 4,5, od 2025 skupina 4,5 z vyhlášky.
     expect([2024, 2025].map((y) => koeficientSkupiny(pred, y, 'st_e', 'Dřínov', f))).toEqual([4.5, 4.5]);
     expect(koeficientSkupiny(pred, 2024, 'po_a', 'Dřínov', f)).toBe(1);
+  });
+  it('skupiny z registru a nová vyhláška jen pro některé skupiny bez rušení', () => {
+    const f = fs({ 2024: { o: 3 } });
+    const pred = [v('1/2024', '2025-01-01', '2024-06-01', { skupiny: { st_b: 5 } })];
+    expect([2025, 2026].map((y) => koeficientSkupiny(pred, y, 'st_a', 'X', f))).toEqual([3, 3]);
+    expect(koeficientSkupiny(pred, 2025, 'st_b', 'X', f)).toBe(5);
+    const g = fs({ 2025: { o: 2, sk: { st_b: 4 } } });
+    expect([koeficientSkupiny([], 2025, 'st_b', 'X', { ...g, do: 2025 }), koeficientSkupiny([], 2025, 'po_g', 'X', { ...g, do: 2025 }), koeficientSkupiny([], 2025, 'po_c', 'X', { ...g, do: 2025 })]).toEqual([4, 1, 2]);
   });
   it('stará vyhláška mimo Sbírku platí podle přehledu, dokud ji nenahradí nová', () => {
     const f = fs({ 2024: { o: 2 } });

@@ -1,0 +1,34 @@
+{
+ "ico": "00525677",
+ "datovaSchranka": "fhbbjyw",
+ "vydavatel": "Obec Sloup v Čechách, Liberecký kraj (ID DS: fhbbjyw, IČO: 00525677)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/fhbbjyw",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "OZV o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPM7YJPE3YEPGLM",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-07-12",
+   "platnost": "Platné",
+   "soubor": "sloup-v-cechach-ozv-2022-mistni-koeficient-002-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

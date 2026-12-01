@@ -1,0 +1,30 @@
+{
+ "ico": "00267082",
+ "datovaSchranka": "q6tayk8",
+ "vydavatel": "Obec Tisá, Ústecký kraj (ID DS: q6tayk8, IČO: 00267082)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/q6tayk8",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "O stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFME2ZIL56RMJY",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2022-07-28",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-1-2021.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

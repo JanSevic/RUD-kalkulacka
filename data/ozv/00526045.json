@@ -1,0 +1,32 @@
+{
+ "ico": "00526045",
+ "datovaSchranka": "sfebm9y",
+ "vydavatel": "Obec Malé Žernoseky, Ústecký kraj (ID DS: sfebm9y, IČO: 00526045)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/sfebm9y",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP57RID32AENL5Y",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-09-30",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistniho-koeficientu...pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_c": 3
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

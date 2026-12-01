@@ -91,7 +91,9 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
   if (obec.dnv?.bezVyhlasek) {
     upozorneni.push({
       uroven: 'info',
-      text: 'Daň z nemovitých věcí: vyhlášky obce ze Sbírky právních předpisů ÚSC zatím nejsou načtené – místní koeficient do roku 2024 podle přehledu Finanční správy a dál beze změny, koeficient velikosti podle zákona. Nové vyhlášky zkontrolujte ve Sbírce (případně zadejte koeficienty v rozbalené dani z nemovitých věcí).',
+      text: obec.dnv.koefFs
+        ? `Daň z nemovitých věcí: vyhlášky obce ze Sbírky právních předpisů ÚSC zatím nejsou načtené – koeficienty do roku ${obec.dnv.koefFs.do} podle registru Finanční správy a dál beze změny. Případné novější vyhlášky zkontrolujte ve Sbírce (nebo zadejte koeficienty v rozbalené dani z nemovitých věcí).`
+        : 'Daň z nemovitých věcí: vyhlášky obce o koeficientech zatím nejsou načtené – počítá se s místním koeficientem 1,0 a koeficientem velikosti podle zákona. Zkontrolujte ve Sbírce právních předpisů ÚSC (případně zadejte koeficienty v rozbalené dani z nemovitých věcí).',
     });
   }
   // Kontrola koeficientů podle letošní skutečnosti: daň se platí v květnu a listopadu, leden–M proti loňsku

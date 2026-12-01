@@ -1,0 +1,32 @@
+{
+ "ico": "00266345",
+ "datovaSchranka": "xntbnjc",
+ "vydavatel": "Obec Hrobčice, Ústecký kraj (ID DS: xntbnjc, IČO: 00266345)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/xntbnjc",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIDNAMDPYKXGJI",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-05",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-12024-hrobcice-ozv-koeficienty-2024-skupiny.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 3
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

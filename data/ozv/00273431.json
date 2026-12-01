@@ -1,0 +1,26 @@
+{
+ "ico": "00273431",
+ "datovaSchranka": "twzbmnk",
+ "vydavatel": "Obec Býšť, Pardubický kraj (ID DS: twzbmnk, IČO: 00273431)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/twzbmnk",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2015",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFHPOBBULMJGRI",
+   "ucinnostOd": "2016-01-01",
+   "zverejneno": "2023-01-17",
+   "platnost": "Platné",
+   "soubor": "ozv-2-2015-koeficienty-dan-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

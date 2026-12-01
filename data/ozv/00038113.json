@@ -1,0 +1,53 @@
+{
+ "ico": "00038113",
+ "datovaSchranka": "54gbmu2",
+ "vydavatel": "Obec Libchavy, Pardubický kraj (ID DS: 54gbmu2, IČO: 00038113)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/54gbmu2",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2014",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientu pro výpočet daně z nemovitých věcí u zdanitelných staveb a jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYVH2I7N4AGRZ2",
+   "ucinnostOd": "2015-01-01",
+   "zverejneno": "2024-09-04",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "1-2014-dane.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška, kterou se zvyšuje koeficient, jímž se násobí sazba daně u vybraných skupin pozemků, staveb a jednotek a stanovuje místní koeficient pro jednotlivé skupny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4DTRR5YPV33QW",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-04",
+   "platnost": "Platné",
+   "soubor": "dan-z-nemovitosti-schvalena.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "1/2014"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

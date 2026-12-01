@@ -1,0 +1,54 @@
+{
+ "ico": "00266621",
+ "datovaSchranka": "nmrb49w",
+ "vydavatel": "Statutární město Teplice, Ústecký kraj (ID DS: nmrb49w, IČO: 00266621)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/nmrb49w",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2011",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPB4MLCTBLOSMKQ",
+   "ucinnostOd": "2012-01-01",
+   "zverejneno": "2022-10-10",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhlaska-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "15/1996"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFBBAYXRYGSXGQ",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-05-10",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [
+     "3/2011"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

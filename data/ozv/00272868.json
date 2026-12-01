@@ -1,0 +1,77 @@
+{
+ "ico": "00272868",
+ "datovaSchranka": "gmtbqhx",
+ "vydavatel": "MĚSTO NÁCHOD, Královéhradecký kraj (ID DS: gmtbqhx, IČO: 00272868)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/gmtbqhx",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2015",
+   "nazev": "o výši koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3UKOINE2UXMNK",
+   "ucinnostOd": "2016-01-01",
+   "zverejneno": "2022-02-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-4-2015-koeficient-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "o stanovení koeficientů pro daň z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBU3WLMTKQCXLA",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-17",
+   "platnost": "Platné",
+   "soubor": "ozv-4-2024-o-stanoveni-koeficientu-pro-dan-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_a": 0.7,
+     "st_b": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5,
+     "st_h": 0.7
+    },
+    "zrusuje": [
+     "4/2015"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true,
+    "katastralniUzemi": {
+     "Náchod": 1
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

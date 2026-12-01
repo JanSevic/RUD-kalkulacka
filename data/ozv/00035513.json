@@ -1,0 +1,30 @@
+{
+ "ico": "00035513",
+ "datovaSchranka": "69rbzxu",
+ "vydavatel": "Obec Staré Smrkovice, Královéhradecký kraj (ID DS: 69rbzxu, IČO: 00035513)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/69rbzxu",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Staré Smrkovice o stanovení místního koeficientu obce",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBD2DB3TYCHZLM",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-01",
+   "platnost": "Platné",
+   "soubor": "obec-stare-smrkovice-koeficient11-1-1-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

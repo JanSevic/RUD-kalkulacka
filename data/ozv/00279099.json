@@ -1,0 +1,34 @@
+{
+ "ico": "00279099",
+ "datovaSchranka": "5sfa3h2",
+ "vydavatel": "Městys Kunvald, Pardubický kraj (ID DS: 5sfa3h2, IČO: 00279099)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5sfa3h2",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGW5HIWBFJ5TSG",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-19",
+   "platnost": "Platné",
+   "soubor": "ozv-stanoveni-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2,
+     "st_c": 1.5
+    },
+    "zrusuje": [],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

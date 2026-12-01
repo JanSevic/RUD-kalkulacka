@@ -1,0 +1,39 @@
+{
+ "ico": "00556254",
+ "datovaSchranka": "mvharsz",
+ "vydavatel": "Obec Blšany u Loun, Ústecký kraj (ID DS: mvharsz, IČO: 00556254)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/mvharsz",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFLP4HNOISPECS",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-20",
+   "platnost": "Platné",
+   "soubor": "blsany-u-loun-ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-od-1.1.2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "1/2017"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "ico": "00671991",
+ "datovaSchranka": "8u2azi8",
+ "vydavatel": "Obec Kryštofovo Údolí, Liberecký kraj (ID DS: 8u2azi8, IČO: 00671991)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/8u2azi8",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2023",
+   "nazev": "Obecně závazná vyhláška č.4/2023 obce Kryštofovo Údolí o stanovení koeficientu pro výpočet daně z nemovitých věcí u pozemků",
+   "url": "https://sbirkapp.gov.cz/detail/SPPU6AKDCN6D5HQW",
+   "ucinnostOd": "2023-09-27",
+   "zverejneno": "2023-09-27",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-4-2023-koeficient-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "10/1994"
+    ],
+    "varovani": [
+     "Koeficient 2 pro k. ú. Kryštofovo Údolí násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 2 pro k. ú. Novina násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 2 pro k. ú. Kryštofovo Údolí násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 2 pro k. ú. Novina násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+   ]
+  },
+  {
+   "cislo": "5/2023",
+   "nazev": "Obecně závazná vyhláška, kterou se mění obecně závazná vyhláška č. 4/2023, o stanovení koeficientu pro výpočet daně z nemovitých věcí u pozemků",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6XQNR6NLAOKWU",
+   "ucinnostOd": "2023-11-29",
+   "zverejneno": "2023-11-14",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "krystofovo-udoli-ozv-4-2023-napravna-novela-final.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "ico": "00269867",
+ "datovaSchranka": "s4mbq5j",
+ "vydavatel": "Městys Bojanov, Pardubický kraj (ID DS: s4mbq5j, IČO: 00269867)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/s4mbq5j",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2015",
+   "nazev": "Obecně závazná vyhláška městyse Bojanov č. 1/2015, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJL7TFPQEKCS5O",
+   "ucinnostOd": "2016-01-01",
+   "zverejneno": "2024-09-27",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "obecne-zavazna-vyhlaska-mestyse-bojanov-o-koeficientech.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/1994"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška městyse Bojanov, o stanovení místního koeficientu pro jednotlivou skupinu nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIVDMCRKDJ3XTS",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-27",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-mestyse-bojanov-o-koeficientech-2024-platna.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2
+    },
+    "zrusuje": [
+     "1/2015"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

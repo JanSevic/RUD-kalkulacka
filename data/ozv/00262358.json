@@ -1,0 +1,36 @@
+{
+ "ico": "00262358",
+ "datovaSchranka": "q46attp",
+ "vydavatel": "Obec Janov nad Nisou, Liberecký kraj (ID DS: q46attp, IČO: 00262358)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/q46attp",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPII35TQTFNHHFC",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-02",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistniho-koeficientu-pro-jednotlive-skupiny-nemovitych-veci-2025-obec-janov-nad-nisou.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/1994"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

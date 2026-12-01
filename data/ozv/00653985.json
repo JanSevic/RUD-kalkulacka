@@ -1,0 +1,44 @@
+{
+ "ico": "00653985",
+ "datovaSchranka": "gbsa56w",
+ "vydavatel": "OBEC VESTEC, Královéhradecký kraj (PSČ 55205, ID DS: gbsa56w, IČO: 00653985)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/gbsa56w",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2022",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientu pro výpočet daně z nemovitých věcí u zdanitelných staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPPU5ZMHBRZOT4IA",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-06-22",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vestec-nozv-koeficient-dane-2022.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Vestec o stanovení místního koeficientu pro jednotlivou skupinu nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPB2DJVFUF2O4G4",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-09",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-vestec-o-stanoveni-mistniho-koeficientu-nemovitych-veci..pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

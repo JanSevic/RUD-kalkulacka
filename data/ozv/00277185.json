@@ -1,0 +1,38 @@
+{
+ "ico": "00277185",
+ "datovaSchranka": "yuda3mv",
+ "vydavatel": "Obec Pomezí, Pardubický kraj (ID DS: yuda3mv, IČO: 00277185)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/yuda3mv",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Pomezí o stanovení koeficientu daně z nemovitých věcí č. 1/2024",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLJQRPEJOLQ5F2",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-12",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-1-r.-2024-obce-pomezi-o-stanoveni-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "1/2019"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

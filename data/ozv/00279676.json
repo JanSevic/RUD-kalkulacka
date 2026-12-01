@@ -1,0 +1,133 @@
+{
+ "ico": "00279676",
+ "datovaSchranka": "bxcbwmg",
+ "vydavatel": "Město Ústí nad Orlicí, Pardubický kraj (ID DS: bxcbwmg, IČO: 00279676)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/bxcbwmg",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2019",
+   "nazev": "OZV č. 2/2019 o stanovení koeficientu pro výpočet daně z nemovitostí u stavebních pozemků, u zdanitelných staveb a zdanitelných jednotek v jednotlivých částech města Ústí nad Orlicí a o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZAXKLIG67KX7A",
+   "ucinnostOd": "2020-01-01",
+   "zverejneno": "2023-03-14",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "ozv201902.docx",
+   "koeficienty": {
+    "koefVelikosti": 2.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2014"
+    ],
+    "varovani": [
+     "Koeficient 2,5 pro k. ú. Ústí nad Orlicí násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 2,0 pro k. ú. Hylváty násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,6 pro k. ú. Kerhartice nad Orlicí násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,4 pro k. ú. Horní Houžovec násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 2,0 pro k. ú. Hylváty násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,6 pro k. ú. Kerhartice nad Orlicí násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,4 pro k. ú. Horní Houžovec násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 2,5 pro k. ú. Ústí nad Orlicí násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 2,0 pro k. ú. Hylváty násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,6 pro k. ú. Kerhartice nad Orlicí násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,4 pro k. ú. Horní Houžovec násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 2,0 pro k. ú. Hylváty násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,6 pro k. ú. Kerhartice nad Orlicí násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,4 pro k. ú. Horní Houžovec násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "5/2023",
+   "nazev": "OZV o stanovení koeficientu pro výpočet daně z nemovitostí u stavebních pozemků, u zdanitelných staveb a zdanitelných jednotek v jednotlivých částech města Ústí nad Orlicí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRQEHXJPN36ADW",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-15",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv032023.docx",
+   "koeficienty": {
+    "koefVelikosti": 2.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2019"
+    ],
+    "varovani": [
+     "Koeficient 2,5 pro k. ú. Ústí nad Orlicí násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 2,0 pro k. ú. Hylváty násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,6 pro k. ú. Kerhartice nad Orlicí násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,4 pro k. ú. Horní Houžovec násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 2,0 pro k. ú. Hylváty násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,6 pro k. ú. Kerhartice nad Orlicí násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,4 pro k. ú. Horní Houžovec násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 2,5 pro k. ú. Ústí nad Orlicí násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 2,0 pro k. ú. Hylváty násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,6 pro k. ú. Kerhartice nad Orlicí násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,4 pro k. ú. Horní Houžovec násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 2,0 pro k. ú. Hylváty násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,6 pro k. ú. Kerhartice nad Orlicí násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,4 pro k. ú. Horní Houžovec násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "OZV o stanovení koeficientu pro výpočet daně z nemovitostí u stavebních pozemků, u zdanitelných staveb a zdanitelných jednotek v jednotlivých částech města Ústí nad Orlicí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJX5S55RPC7MNM",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-11",
+   "platnost": "Platné",
+   "soubor": "ozv012024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_c": 1,
+     "po_d": 1,
+     "po_e": 1,
+     "po_h": 1,
+     "po_i": 1,
+     "po_j": 1,
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5,
+     "st_g": 1
+    },
+    "zrusuje": [
+     "5/2023"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Kerhartice nad Orlicí 0,8, Gerhartice 0,8, Horní Houžovec 0,7, Dolní Houžovec 0,7, Knapovec 0,7, Černovír u Ústí nad Orlicí 0,7, Oldřichovice u Ústí nad Orlicí 0,7) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "velikostOKategorii": true,
+    "katastralniUzemi": {
+     "Kerhartice nad Orlicí": 0.8,
+     "Gerhartice": 0.8,
+     "Horní Houžovec": 0.7,
+     "Dolní Houžovec": 0.7,
+     "Knapovec": 0.7,
+     "Černovír u Ústí nad Orlicí": 0.7,
+     "Oldřichovice u Ústí nad Orlicí": 0.7
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Kerhartice nad Orlicí 0,8, Gerhartice 0,8, Horní Houžovec 0,7, Dolní Houžovec 0,7, Knapovec 0,7, Černovír u Ústí nad Orlicí 0,7, Oldřichovice u Ústí nad Orlicí 0,7) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

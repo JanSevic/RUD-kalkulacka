@@ -1,0 +1,64 @@
+{
+ "ico": "00672068",
+ "datovaSchranka": "swkbz9f",
+ "vydavatel": "Obec Heřmanice, Liberecký kraj (PSČ 46401, ID DS: swkbz9f, IČO: 00672068)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/swkbz9f",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "Stanovení koeficientů pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPAWZK37A5IZO74",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2022-02-17",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2009",
+   "nazev": "mění OZV 1/2008, o stanovení koeficientů pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLC5LEU6BUTIFQ",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2022-02-17",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-meni-ozv-1-2008-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7Q7DEBWIUBYIO",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-11",
+   "platnost": "Platné",
+   "soubor": "ozv-2024-2-mistni-koeficient-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

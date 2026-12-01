@@ -1,0 +1,26 @@
+{
+ "ico": "00278696",
+ "datovaSchranka": "ivxb4c6",
+ "vydavatel": "Obec Damníkov, Pardubický kraj (ID DS: ivxb4c6, IČO: 00278696)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ivxb4c6",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2015",
+   "nazev": "Kterou se ruší obecně závazná vyhláška č. 2/2002, o koeficientu růstu nájemného z bytů.",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2UDJUQZ5VZX2I",
+   "ucinnostOd": "2015-10-07",
+   "zverejneno": "2022-09-13",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-4.2015.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "ico": "00265993",
+ "datovaSchranka": "rwdbr65",
+ "vydavatel": "Obec Korozluky, Ústecký kraj (ID DS: rwdbr65, IČO: 00265993)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/rwdbr65",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP37UE6JJWG3ALM",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-24",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1,
+     "po_c": 1.5,
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3.5,
+     "st_e": 3.5,
+     "st_f": 3.5
+    },
+    "zrusuje": [
+     "02/2015"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

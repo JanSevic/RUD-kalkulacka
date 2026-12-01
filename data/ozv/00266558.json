@@ -1,0 +1,47 @@
+{
+ "ico": "00266558",
+ "datovaSchranka": "gw3b3a7",
+ "vydavatel": "Město Osek, Ústecký kraj (PSČ 41705, ID DS: gw3b3a7, IČO: 00266558)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/gw3b3a7",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2014",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDHURTWRHFFFFS",
+   "ucinnostOd": "2015-01-01",
+   "zverejneno": "2022-10-27",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "3.2014.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o zvýšení koeficientu u vybraných skupin staveb a jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPP763GKVLRABAN6",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-04",
+   "platnost": "Platné",
+   "soubor": "osek-ozv-koeficienty-2024-polohovy.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2014"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

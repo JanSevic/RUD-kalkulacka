@@ -1,0 +1,41 @@
+{
+ "ico": "00265497",
+ "datovaSchranka": "ci4a72g",
+ "vydavatel": "Městys Slavětín, Ústecký kraj (PSČ 43909, ID DS: ci4a72g, IČO: 00265497)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ci4a72g",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPYXK4JQQKHAQK",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-19",
+   "platnost": "Platné",
+   "soubor": "slavetin-ozv-koeficienty-2024-obec-skupiny-1-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "po_f": 2.8,
+     "st_a": 2.8,
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3,
+     "st_h": 2.8
+    },
+    "zrusuje": [
+     "1/2014"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

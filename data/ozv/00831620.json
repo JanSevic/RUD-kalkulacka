@@ -1,0 +1,26 @@
+{
+ "ico": "00831620",
+ "datovaSchranka": "d2sau4x",
+ "vydavatel": "Obec Slunečná, Liberecký kraj (ID DS: d2sau4x, IČO: 00831620)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/d2sau4x",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Slunečná o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGHKKFHCYZZY5A",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-25",
+   "platnost": "Platné",
+   "soubor": "ozv-o-mistnim-koeficientu-2024.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "ico": "00268810",
+ "datovaSchranka": "bebb2in",
+ "vydavatel": "Statutární město Hradec Králové, Královéhradecký kraj (ID DS: bebb2in, IČO: 00268810)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/bebb2in",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "04/2008",
+   "nazev": "Obecně závazná vyhláška města Hradec Králové č. 4/2008, o stanovení koeficientu daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPS4HUQBXE22EH2",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2022-10-25",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-04-2008.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_c": 3,
+     "po_f": 3
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "06/2009",
+   "nazev": "Obecně závazná vyhláška města Hradec Králové č. 6/2009, kterou se mění obecně závazná vyhláška č. 4/2008,o stanovení koeficientu daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPB4UWFLLV2NNJI",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2022-10-25",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-06-2009.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "6/2024",
+   "nazev": "OZV o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTCLWEDO6WRTGA",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-26",
+   "platnost": "Platné",
+   "soubor": "ozv-o-dani-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {
+     "st_a": 1.3,
+     "st_h": 1.3,
+     "st_b": 4.5
+    },
+    "zrusuje": [
+     "4/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

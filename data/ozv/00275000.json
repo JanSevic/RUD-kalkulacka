@@ -1,0 +1,92 @@
+{
+ "ico": "00275000",
+ "datovaSchranka": "6esa86x",
+ "vydavatel": "OBEC KRÁLOVA LHOTA, Královéhradecký kraj (PSČ 51771, ID DS: 6esa86x, IČO: 00275000)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6esa86x",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "Nařízení, kterým se zrušuje obecně závazná vyhláška o stanovení koeficientu dan z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSWJZG4XDETG5M",
+   "ucinnostOd": "2022-10-01",
+   "zverejneno": "2022-09-09",
+   "platnost": "Platné",
+   "soubor": "narizeni-zruseni-koeficient-dan-z-nem.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "128/2000"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2022",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYTY47BDJTVKKI",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-09-09",
+   "platnost": "Zrušeno k 12.11.2024",
+   "soubor": "ozv-koeficient-dan-z-nemovitosti-chaty-2022.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "5/2024",
+   "nazev": "Nařízení obce Králova Lhota, kterým se zrušuje Nařízení obce Králova Lhota, kterým se zrušuje obecně závazná vyhláška o stanovení koeficientu daně z nemovitosti č.2/2024",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCWKPK5C2MD7PQ",
+   "ucinnostOd": "2024-11-12",
+   "zverejneno": "2024-10-28",
+   "platnost": "Platné",
+   "soubor": "narizeni-zruseni.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Nařízení zrušení koeficientu daň z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEU4GA3Y2PMJBK",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-30",
+   "platnost": "Zrušeno k 12.11.2024",
+   "soubor": "narizeni-zruseni-koeficient-dan-z-nem-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "128/2000"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

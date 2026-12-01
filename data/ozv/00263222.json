@@ -1,0 +1,26 @@
+{
+ "ico": "00263222",
+ "datovaSchranka": "5s8ba3t",
+ "vydavatel": "Obec Sychrov, Liberecký kraj (ID DS: 5s8ba3t, IČO: 00263222)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5s8ba3t",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2021",
+   "nazev": "Obecně závazná vyhláška č.3/2021 O stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4BVFZKDFWH7G4",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2022-12-20",
+   "platnost": "Platné",
+   "soubor": "ozv-c.3.2021-dan-z-nemovitosti.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

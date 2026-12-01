@@ -1,0 +1,30 @@
+{
+ "ico": "00274429",
+ "datovaSchranka": "vkqazka",
+ "vydavatel": "Obec Trusnov, Pardubický kraj (ID DS: vkqazka, IČO: 00274429)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/vkqazka",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2016",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZNLQHUI3SVLVU",
+   "ucinnostOd": "2017-01-01",
+   "zverejneno": "2023-06-12",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-12016-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "ico": "00266418",
+ "datovaSchranka": "mmibu6k",
+ "vydavatel": "Město Krupka, Ústecký kraj (ID DS: mmibu6k, IČO: 00266418)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/mmibu6k",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2024",
+   "nazev": "Obecně závazná vyhláška o zvýšení koeficientů, jimiž se násobí sazba daně z skupin nemovitých věcí, a o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPX5DV66UUTXHMS",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-12",
+   "platnost": "Platné",
+   "soubor": "ozv-o-zvyseni-koeficientu-a-stanoveni-mistnich-koeficientu-od-1.1.2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_e": 4.5,
+     "st_f": 4.5
+    },
+    "zrusuje": [
+     "1/2014"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

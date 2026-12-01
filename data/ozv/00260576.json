@@ -1,0 +1,36 @@
+{
+ "ico": "00260576",
+ "datovaSchranka": "5gtbz44",
+ "vydavatel": "Město Jablonné v Podještědí, Liberecký kraj (ID DS: 5gtbz44, IČO: 00260576)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5gtbz44",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "02/2013",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHIDCWODTLZDC2",
+   "ucinnostOd": "2014-01-01",
+   "zverejneno": "2022-02-14",
+   "platnost": "Platné",
+   "soubor": "3-2-2013-ozv-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "04/2008"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2.1 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2.1 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

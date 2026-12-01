@@ -1,0 +1,34 @@
+{
+ "ico": "00654736",
+ "datovaSchranka": "m7mazsz",
+ "vydavatel": "Obec Hodonín, Pardubický kraj (PSČ 53825, ID DS: m7mazsz, IČO: 00654736)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/m7mazsz",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3JV2PUXDWOBAK",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-27",
+   "platnost": "Platné",
+   "soubor": "ozv-hodonin-koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [
+     "7/2015"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

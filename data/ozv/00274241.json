@@ -1,0 +1,82 @@
+{
+ "ico": "00274241",
+ "datovaSchranka": "aktb28e",
+ "vydavatel": "Město Sezemice, Pardubický kraj (PSČ 53304, ID DS: aktb28e, IČO: 00274241)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/aktb28e",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2014",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXL2YVLPACHY4M",
+   "ucinnostOd": "2015-01-01",
+   "zverejneno": "2022-12-19",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "2014-01-koeficient.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2003"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7A7RVALSK6JZU",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-16",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_e": 1.5
+    },
+    "zrusuje": [
+     "1/2014"
+    ],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Sezemice nad Loučnou": 1.2
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

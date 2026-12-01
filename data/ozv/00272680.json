@@ -1,0 +1,59 @@
+{
+ "ico": "00272680",
+ "datovaSchranka": "cspbd24",
+ "vydavatel": "MĚSTO HRONOV, Královéhradecký kraj (ID DS: cspbd24, IČO: 00272680)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/cspbd24",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2022",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5PRSPKW4CUJ5Q",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-09-27",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "hronov-ozv-koeficienty-dane-2022.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 1.6,
+     "st_h": 1.6
+    },
+    "zrusuje": [
+     "4/2019"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "kterou se zrušuje obecně závazná vyhláška č. 4/2022, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2RDOY7VPY4VGS",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-12-17",
+   "platnost": "Platné",
+   "soubor": "zrusovaci-vyhlaska-k-ozv-o-stanoveni-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "4/2022"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

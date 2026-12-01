@@ -1,0 +1,36 @@
+{
+ "ico": "00579866",
+ "datovaSchranka": "w7qax8t",
+ "vydavatel": "Obec Jitkov, Kraj Vysočina (ID DS: w7qax8t, IČO: 00579866)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/w7qax8t",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJ4SYPHSDXK6GO",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-04",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2,
+     "st_c": 1.5,
+     "st_e": 1.5
+    },
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

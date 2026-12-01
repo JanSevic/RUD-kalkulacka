@@ -1,0 +1,33 @@
+{
+ "ico": "00272299",
+ "datovaSchranka": "szhasvd",
+ "vydavatel": "Obec Újezd pod Troskami, Královéhradecký kraj (ID DS: szhasvd, IČO: 00272299)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/szhasvd",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKB7Y4FQ5MO7ZY",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-03-09",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci-ujezd-pod-troskami-final.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3,
+     "st_f": 3
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

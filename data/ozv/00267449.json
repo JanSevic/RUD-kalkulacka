@@ -1,0 +1,125 @@
+{
+ "ico": "00267449",
+ "datovaSchranka": "5uvbfub",
+ "vydavatel": "Město Havlíčkův Brod, Kraj Vysočina (ID DS: 5uvbfub, IČO: 00267449)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5uvbfub",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2020",
+   "nazev": "Obecně závazná vyhláška města Havlíčkův Brod o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPD4NE6B3DPHH7Q",
+   "ucinnostOd": "2021-01-01",
+   "zverejneno": "2022-07-14",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhlaska-c.-3.2020-koeficient-z-nem.veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2011"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "5/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí a osvobození nevyužitelných ostatních ploch",
+   "url": "https://sbirkapp.gov.cz/detail/SPPN52HMVHS4NDNM",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-12",
+   "platnost": "Platné",
+   "soubor": "ozv-hb-o-stanoveni-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 3,
+     "st_c": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "3/2020"
+    ],
+    "varovani": [
+     "Koeficient 1,5 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,8 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,8 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,8 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2,3 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2,3 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 1,5 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,8 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,8 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,8 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2,3 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2,3 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "ico": "00854662",
+ "datovaSchranka": "n4cbkzc",
+ "vydavatel": "Obec Levínská Olešnice, Liberecký kraj (ID DS: n4cbkzc, IČO: 00854662)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/n4cbkzc",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOX4CM5CG2SRAG",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-16",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistnich-koeficientu-....docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2.5
+    },
+    "zrusuje": [
+     "1/1994"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

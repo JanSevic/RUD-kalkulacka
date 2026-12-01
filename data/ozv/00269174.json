@@ -1,0 +1,52 @@
+{
+ "ico": "00269174",
+ "datovaSchranka": "pkpaw7d",
+ "vydavatel": "OBEC MŽANY, Královéhradecký kraj (ID DS: pkpaw7d, IČO: 00269174)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/pkpaw7d",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí u zdanitelných staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3VTXVJFYHLDD6",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-06-24",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "mzany-ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-u-zdanitelnych-staveb-mv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/1995"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYCTZKU22ZGUGO",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-27",
+   "platnost": "Platné",
+   "soubor": "mzany-koeficient-dane-z-nemovitych-veci-1-1-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2022"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

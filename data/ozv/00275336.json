@@ -1,0 +1,92 @@
+{
+ "ico": "00275336",
+ "datovaSchranka": "qc8bbmz",
+ "vydavatel": "Město Rychnov nad Kněžnou, Královéhradecký kraj (ID DS: qc8bbmz, IČO: 00275336)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/qc8bbmz",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2021",
+   "nazev": "Obecně závazná vyhláška č. 2/2021, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZ7PYA6FBOGRLW",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2022-04-11",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-c.-2-2021-z-23.6.2021-koeficient-dnv.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "11/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "3/2021",
+   "nazev": "Obecně závazná vyhláška č. 3/2021, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRZU32VXVZPIAU",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2022-04-11",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-c.-3-2021-z-23.6.2021-mistni-koeficient-dnv.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2011"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDARCZGGPYEKRY",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-25",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistniho-koeficientu-pro-jednotlive-skupiny-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 1.5,
+     "po_d": 1.5,
+     "po_e": 2.2,
+     "po_f": 1,
+     "po_g": 1,
+     "po_h": 1,
+     "po_i": 1,
+     "po_j": 1,
+     "st_a": 0.7,
+     "st_b": 2.5,
+     "st_c": 2.2,
+     "st_d": 2,
+     "st_e": 2.3,
+     "st_f": 2.3,
+     "st_g": 2.2,
+     "st_h": 0.7
+    },
+    "zrusuje": [
+     "2/2021",
+     "3/2021"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

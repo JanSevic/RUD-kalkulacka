@@ -1,0 +1,38 @@
+{
+ "ico": "00265080",
+ "datovaSchranka": "tzmbdbq",
+ "vydavatel": "Město Kryry, Ústecký kraj (ID DS: tzmbdbq, IČO: 00265080)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/tzmbdbq",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2012",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIZLTHF7QW4CVW",
+   "ucinnostOd": "2013-01-01",
+   "zverejneno": "2022-05-17",
+   "platnost": "Platné",
+   "soubor": "ozv-c.2-2012-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 1
+    },
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

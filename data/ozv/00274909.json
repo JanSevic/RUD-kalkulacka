@@ -1,0 +1,37 @@
+{
+ "ico": "00274909",
+ "datovaSchranka": "j4dbemd",
+ "vydavatel": "Městys Doudleby nad Orlicí, Královéhradecký kraj (ID DS: j4dbemd, IČO: 00274909)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/j4dbemd",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP26O55JY77J2L4",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-05",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti-doudleby-n-o.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "1/2011"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

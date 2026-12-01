@@ -1,0 +1,57 @@
+{
+ "ico": "00277339",
+ "datovaSchranka": "ge7a5dw",
+ "vydavatel": "Obec Sebranice, Pardubický kraj (PSČ 56962, ID DS: ge7a5dw, IČO: 00277339)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ge7a5dw",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2008",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPRIY4QD3KT2EG",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2022-02-17",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-c.-2-2008-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.4,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Sebranice, kterou se zvyšuje koeficient, jímž se násobí sazba daně u vybraných skupin pozemků, staveb a jednotek a stanovuje místní koeficient pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEM52KVZLYRD5A",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-02",
+   "platnost": "Platné",
+   "soubor": "ozv-zvyseny-velikostni-a-mk-skupiny-sebranice.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

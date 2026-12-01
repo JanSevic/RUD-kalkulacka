@@ -1,0 +1,26 @@
+{
+ "ico": "00270369",
+ "datovaSchranka": "zqea4xe",
+ "vydavatel": "Obec Leština, Pardubický kraj (PSČ 53944, ID DS: zqea4xe, IČO: 00270369)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/zqea4xe",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Leština o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPL2TBJSE5MJOHS",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-10",
+   "platnost": "Platné",
+   "soubor": "lestina-ozv-koeficienty-dane-z-nemovitych-veci-2-.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

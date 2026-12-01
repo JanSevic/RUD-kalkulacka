@@ -1,0 +1,36 @@
+{
+ "ico": "00278564",
+ "datovaSchranka": "w9abfcc",
+ "vydavatel": "Město Brandýs nad Orlicí, Pardubický kraj (ID DS: w9abfcc, IČO: 00278564)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/w9abfcc",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2010",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPN76PNM4U2SVQM",
+   "ucinnostOd": "2011-01-01",
+   "zverejneno": "2022-04-26",
+   "platnost": "Platné",
+   "soubor": "ozv-2-2010-koeficient-pro-vypocet-dane.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2009"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

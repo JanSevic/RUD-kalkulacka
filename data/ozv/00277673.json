@@ -1,0 +1,94 @@
+{
+ "ico": "00277673",
+ "datovaSchranka": "ef5bqz2",
+ "vydavatel": "Obec Bílá Třemešná, Královéhradecký kraj (ID DS: ef5bqz2, IČO: 00277673)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ef5bqz2",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "13/1994",
+   "nazev": "Vyhláška č.13/1994 o použití vyššího koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPESZFJCRXHRQOG",
+   "ucinnostOd": "1994-04-24",
+   "zverejneno": "2022-09-15",
+   "platnost": "Platné",
+   "soubor": "ozv-13-1994.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "3/2022",
+   "nazev": "Nařízení, kterým se ruší vyhláška vydaná v přenesené působnosti č.13 obce Bílá Třemešná o použití vyššího koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPQUL6FFBSQXSQ",
+   "ucinnostOd": "2022-09-30",
+   "zverejneno": "2022-09-15",
+   "platnost": "Platné",
+   "soubor": "bila-tremesna-zrusovaci-narizeni-2022-koeficient-dane.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2022",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXZ3SUAGU5IDL6",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-09-15",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "bila-tremesna-nozv-koeficient-dane-2022.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRRNPZWSLIPZAW",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-15",
+   "platnost": "Platné",
+   "soubor": "ozv-stanoveni-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2022"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

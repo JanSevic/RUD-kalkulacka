@@ -15,7 +15,7 @@
 // Dluh a stav účtů z rozvahy (ověřeno proti /api/ukazatele na 22 obcích, shoda na haléř).
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { join } from 'node:path';
 import { downloadFile, fetchJson } from './http.ts';
@@ -106,7 +106,9 @@ async function urlSady(s: Sada): Promise<string> {
 async function verzeSouboru(url: string): Promise<string | null> {
   const r = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(60_000) }).catch(() => null);
   if (!r?.ok) return null;
-  return `${r.headers.get('last-modified') ?? ''}|${r.headers.get('content-length') ?? ''}`;
+  // Last-Modified Monitor posílá jako čas dotazu – verzi určuje ETag (čas změny a velikost souboru).
+  const etag = r.headers.get('etag');
+  return etag ? `${etag}|${r.headers.get('content-length') ?? ''}` : null;
 }
 
 /**
@@ -121,14 +123,19 @@ async function zpracovane<T>(s: Sada, ico: Map<string, string>, zpracuj: (zipFil
   const cis = createHash('sha1').update(JSON.stringify([...ico].sort())).digest('hex');
   const verze = await verzeSouboru(url);
   if (existsSync(f)) {
-    const c = JSON.parse(readFileSync(f, 'utf8'));
-    if (c.url === url && c.ciselnik === cis && (verze == null || c.verze === verze)) return new Map(Object.entries(c.data));
+    try {
+      const c = JSON.parse(readFileSync(f, 'utf8'));
+      if (c.url === url && c.ciselnik === cis && (verze == null || c.verze === verze)) return new Map(Object.entries(c.data));
+    } catch {
+      // poškozený soubor (přerušený zápis) – zpracuje se znovu
+    }
   }
   const z = await downloadFile(url, { cacheHours: 0 });
   const data = await zpracuj(z);
   mkdirSync(ZPRACOVANO, { recursive: true });
-  writeFileSync(f, JSON.stringify({ url, verze, ciselnik: cis, data: Object.fromEntries(data) }));
-  unlinkSync(z);
+  writeFileSync(f + '.part', JSON.stringify({ url, verze, ciselnik: cis, data: Object.fromEntries(data) }));
+  renameSync(f + '.part', f);
+  try { unlinkSync(z); } catch { /* zip mezitím smazal jiný běh */ }
   return data;
 }
 

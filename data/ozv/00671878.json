@@ -1,0 +1,30 @@
+{
+ "ico": "00671878",
+ "datovaSchranka": "de2bjp2",
+ "vydavatel": "Obec Vlastibořice, Liberecký kraj (ID DS: de2bjp2, IČO: 00671878)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/de2bjp2",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "O stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5BD65NST63N4E",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2023-02-06",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficient-dan-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

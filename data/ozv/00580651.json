@@ -1,0 +1,35 @@
+{
+ "ico": "00580651",
+ "datovaSchranka": "rzya4p2",
+ "vydavatel": "Obec Holotín, Pardubický kraj (ID DS: rzya4p2, IČO: 00580651)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/rzya4p2",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška obce Holotín o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPK6XVREO7EISTS",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-30",
+   "platnost": "Platné",
+   "soubor": "obec-holotin.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2,
+     "st_d": 2,
+     "st_e": 2,
+     "st_f": 2
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

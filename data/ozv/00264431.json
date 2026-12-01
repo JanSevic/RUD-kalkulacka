@@ -1,0 +1,26 @@
+{
+ "ico": "00264431",
+ "datovaSchranka": "fi6a33d",
+ "vydavatel": "Obec Straškov-Vodochody, Ústecký kraj (ID DS: fi6a33d, IČO: 00264431)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/fi6a33d",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPT6X3UDMX3GOIS",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2023-02-07",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2021.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

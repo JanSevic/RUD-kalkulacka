@@ -1,0 +1,58 @@
+{
+ "ico": "00277444",
+ "datovaSchranka": "6jrbphg",
+ "vydavatel": "Město Svitavy, Pardubický kraj (ID DS: 6jrbphg, IČO: 00277444)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6jrbphg",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "03/2009",
+   "nazev": "OZV o stanovení koeficientů pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPS7ITWUQ56WTH2",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2022-04-14",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "2009-03.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDROOWMP6WUICS",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-11",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "3/2009"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

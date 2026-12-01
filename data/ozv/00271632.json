@@ -1,0 +1,36 @@
+{
+ "ico": "00271632",
+ "datovaSchranka": "ztmbqug",
+ "vydavatel": "Město Jičín, Královéhradecký kraj (ID DS: ztmbqug, IČO: 00271632)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ztmbqug",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška města, kterou se zrušuje obecně závazná vyhláška č. 6/2021, o stanovení koeficientu pro výpočet daně z nemovitých věcí ze dne 15.9.2021",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLRES52WLBJIQG",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-05-10",
+   "platnost": "Platné",
+   "soubor": "ozv-zruseni-ozv-koeficient-pro-vypocet-dane-z-nemovitosti-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "6/2021"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

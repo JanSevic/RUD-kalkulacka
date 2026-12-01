@@ -1,0 +1,36 @@
+{
+ "ico": "00278033",
+ "datovaSchranka": "eaybxcm",
+ "vydavatel": "Obec Kunčice nad Labem, Královéhradecký kraj (ID DS: eaybxcm, IČO: 00278033)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/eaybxcm",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "Nařízení obce č. 1/2022, kterým se zrušuje nařízení obce č. 1/2001, o stanovení koeficientu u daní z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMUCNFI3BTRSLU",
+   "ucinnostOd": "2022-08-01",
+   "zverejneno": "2022-06-29",
+   "platnost": "Platné",
+   "soubor": "narizeni-obce-c.-01.2022.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2001"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

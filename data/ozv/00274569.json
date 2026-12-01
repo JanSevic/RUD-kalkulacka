@@ -1,0 +1,33 @@
+{
+ "ico": "00274569",
+ "datovaSchranka": "q83bzmp",
+ "vydavatel": "Obec Veselí, Pardubický kraj (ID DS: q83bzmp, IČO: 00274569)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/q83bzmp",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2003",
+   "nazev": "Obecně závazná vyhláška obce Veselí č.1/2003 o určení koeficientu k dani nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQYZD2YHIHKAJE",
+   "ucinnostOd": "2004-01-01",
+   "zverejneno": "2023-12-30",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "1-2003.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Veselí": 0.6
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

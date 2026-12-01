@@ -1,0 +1,76 @@
+{
+ "ico": "00275328",
+ "datovaSchranka": "2isazgf",
+ "vydavatel": "Obec Rybná nad Zdobnicí, Královéhradecký kraj (ID DS: 2isazgf, IČO: 00275328)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/2isazgf",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "kterým se ruší vyhláška / vyhláška vydaná v přenesené působnosti/ č. 2/1995 o úpravě daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMMKO53GICACRC",
+   "ucinnostOd": "2022-09-06",
+   "zverejneno": "2022-08-22",
+   "platnost": "Platné",
+   "soubor": "rybna-nad-zdobnici-zrusovaci-narizeni-2022-koeficient-dane.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/1995"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2022",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOZRS4NUXTWF2M",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-08-22",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "rybna-nad-zdobnici-nozv-koeficient-dane-2022.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPI52C4CIADIL5O",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-16",
+   "platnost": "Platné",
+   "soubor": "navrh-ozv-r.-2025-rybna-nad-zdobnici.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [
+     "2/2022"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

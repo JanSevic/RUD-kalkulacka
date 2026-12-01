@@ -1,0 +1,52 @@
+{
+ "ico": "00270504",
+ "datovaSchranka": "a7sa43i",
+ "vydavatel": "Obec Miřetice, Pardubický kraj (PSČ 53955, ID DS: a7sa43i, IČO: 00270504)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/a7sa43i",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2016",
+   "nazev": "Obecně závazná vyhláška č. 3/2016, o stanovení koeficientu pro výpočet daně z nemovitých věcí u zdanitelných staveb a jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXD6ZUA2VJTEVK",
+   "ucinnostOd": "2017-01-01",
+   "zverejneno": "2022-11-07",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "2016-ozv-c.-3-2016-o-stanoveni-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": 1,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2009"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "4/2016",
+   "nazev": "Obecně závazná vyhláška č. 4/2016, o stanovení koeficientu pro výpočet daně z nemovitých věcí u pozemků",
+   "url": "https://sbirkapp.gov.cz/detail/SPPW3E65BWKM3MOU",
+   "ucinnostOd": "2017-01-01",
+   "zverejneno": "2022-11-07",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "2016-ozv-c.-4-2016-koeficient-z-pozemku.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2009"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

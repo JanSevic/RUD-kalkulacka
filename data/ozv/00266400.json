@@ -1,0 +1,26 @@
+{
+ "ico": "00266400",
+ "datovaSchranka": "yixbdis",
+ "vydavatel": "Město Košťany, Ústecký kraj (ID DS: yixbdis, IČO: 00266400)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/yixbdis",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2020",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRAIY3NCT7MWES",
+   "ucinnostOd": "2021-01-01",
+   "zverejneno": "2024-12-20",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2020-mistni-koeficient-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

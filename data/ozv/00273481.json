@@ -1,0 +1,26 @@
+{
+ "ico": "00273481",
+ "datovaSchranka": "95mbn7y",
+ "vydavatel": "Město Dašice, Pardubický kraj (ID DS: 95mbn7y, IČO: 00273481)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/95mbn7y",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2012",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWLDUKNKQUDFUO",
+   "ucinnostOd": "2013-01-01",
+   "zverejneno": "2023-03-17",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-1-2012.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,98 +1,137 @@
-// Místní koeficienty daně z nemovitých věcí podle § 12 (znění do roku 2024) pro všechny obce v letech
-// 2019–2024 z přehledu Finanční správy (informace podle zákona č. 106/1999 Sb., GFŘ 2024, č. 71).
-// Do roku 2024 šel místní koeficient stanovit jen pro celou obec, katastrální území nebo výčet parcel,
-// takže přehled popisuje tyto roky úplně – i vyhlášky, které obce do Sbírky právních předpisů ÚSC
-// (od roku 2022) nevložily. Výstup: data/dnv/fs-koeficienty.json
-//   { roky: { "2024": { "<kód obce>": { o?: 3, ku?: { "Název k. ú.": 2 }, parcely?: true } } } }
-// Obec, která v roce chybí, místní koeficient neměla (1,0).
+// Koeficienty daně z nemovitých věcí všech obcí z registrů Finanční správy (portál MOJE daně,
+// veřejné číselníky; Finanční správa na ně odkazuje jako na zveřejněný přehled koeficientů):
+//  - č. 41 koef_mistni – místní koeficienty (§ 12): pro obec, k. ú., městskou část, skupinu nemovitých věcí,
+//  - č. 17 koef_k15 – koeficient 1,5 (§ 11 odst. 3 písm. b, do 2024) podle kódu stavby / jednotky,
+//  - č. 39 koef_sta – koeficient podle velikosti obce pro stavby (§ 11 odst. 4, zvýšený vyhláškou),
+//  - č. 38 koef_poz – koeficient podle velikosti obce pro stavební pozemky (§ 6 odst. 3),
+//  - č. 34 katuz – katastrální území (názvy, příslušnost k obci / statutárnímu městu),
+//  - č. 36 drnem – kódy nemovitých věcí (převod na skupiny § 5a / § 10a).
+// Registr obsahuje i vyhlášky, které obce do Sbírky právních předpisů ÚSC nevložily, a je to stav, podle
+// kterého správce daně daň vyměřuje. Výstup data/dnv/fs-koeficienty.json – po letech od..do:
+//   roky["2026"]["<kód obce>"] = { o?, ku?: {název k. ú.: k}, sk?: {st_b: k, …}, k15?: [st_b, …], kv?, kvKu?, pz?, pzKu?, parcely? }
+// Rok bez záznamu obce = bez místního koeficientu (1,0).
 //   npm run data:fs-koeficienty
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import JSZip from 'jszip';
-import { decodeEntities, downloadFile } from './http.ts';
+import { gunzipSync } from 'node:zlib';
+import { readFileSync } from 'node:fs';
+import { downloadFile } from './http.ts';
 
-const URL = 'https://financnisprava.gov.cz/assets/cs/prilohy/fs-generalni-financni-reditelstvi/Informace_106_2024_071.zip';
-const ROKY = [2019, 2020, 2021, 2022, 2023, 2024];
+const API = 'https://adisspr.mfcr.cz/mepo/pub/api/ciselniky/soubor/';
+const OD = 2019;
+/** Kód nemovité věci (číselník drnem, od 2024/2025) → skupina § 10a / § 5a. */
+export const KOD_SKUPINY: Record<string, string> = {
+  H: 'st_a', I: 'st_a', J: 'st_b', K: 'st_b', L: 'st_c', V: 'st_c', M: 'st_d', S: 'st_d', N: 'st_e', T: 'st_e',
+  O: 'st_f', U: 'st_f', P: 'st_g', R: 'st_h', Z: 'st_h',
+  A: 'po_a', B: 'po_b', C: 'po_c', X: 'po_d', Y: 'po_e', F: 'po_f', W: 'po_g', Q: 'po_h', G: 'po_i', E: 'po_j',
+};
 
-type Radek = string[];
-
-/** Buňky prvního listu XLSX (sdílené řetězce i čísla) po řádcích. */
-async function listXlsx(buf: Buffer): Promise<Radek[]> {
-  const zip = await JSZip.loadAsync(buf);
-  const ss = (await zip.file('xl/sharedStrings.xml')?.async('string')) ?? '';
-  const sdilene = [...ss.matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => decodeEntities([...m[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map((t) => t[1]).join('')));
-  const list = Object.keys(zip.files).filter((f) => /^xl\/worksheets\/sheet\d+\.xml$/.test(f)).sort()[0];
-  const xml = await zip.file(list)!.async('string');
-  const sloupec = (ref: string) => [...ref.replace(/\d+/g, '')].reduce((a, c) => a * 26 + c.charCodeAt(0) - 64, 0) - 1;
-  const out: Radek[] = [];
-  for (const r of xml.matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)) {
-    const radek: Radek = [];
-    for (const c of r[1].matchAll(/<c r="([A-Z]+)\d+"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
-      const v = c[3]?.match(/<v>([\s\S]*?)<\/v>/)?.[1] ?? c[3]?.match(/<t[^>]*>([\s\S]*?)<\/t>/)?.[1] ?? '';
-      radek[sloupec(c[1])] = /t="s"/.test(c[2]) ? sdilene[Number(v)] ?? '' : decodeEntities(v);
-    }
-    out.push(Array.from(radek, (x) => (x ?? '').trim()));
-  }
-  return out;
+async function ciselnik(zkratka: string): Promise<Record<string, string>[]> {
+  const f = await downloadFile(API + zkratka, { cacheHours: 12 });
+  const buf = readFileSync(f);
+  const text = (buf[0] === 0x1f && buf[1] === 0x8b ? gunzipSync(buf) : buf).toString('utf8');
+  const [hlavicka, ...radky] = text.split(/\r?\n/).filter(Boolean);
+  const h = hlavicka.split('|');
+  return radky.map((r) => Object.fromEntries(r.split('|').map((v, i) => [h[i], v.trim()])));
 }
 
-type Obec = { o?: number; ku?: Record<string, number>; parcely?: boolean };
-const cislo = (s: string | undefined) => { const x = Number((s ?? '').replace(',', '.')); return Number.isFinite(x) && x > 0 ? x : undefined; };
-const nazevKu = (s: string) => s.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()).replace(/\b(U|Nad|Pod|V|Na|Ve|Pri|Při)\b/g, (x) => x.toLowerCase());
+/** Platí záznam k 1. 1. roku (stav, podle kterého se daň na rok vyměřuje)? */
+const platiVRoce = (r: Record<string, string>, y: number) => r.d_pocpl <= `${y}-01-01` && (!r.d_ukopl || r.d_ukopl >= `${y}-01-01`);
+const k = (s: string) => { const x = Number(s.replace(',', '.')); return Number.isFinite(x) && x > 0 ? x : undefined; };
+const titulek = (s: string) =>
+  s.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (_, a: string, b: string) => a + b.toUpperCase()).replace(/(?<=\s)(U|Nad|Pod|V|Na|Ve|Při)(?=\s)/gu, (x) => x.toLowerCase());
 
-/** Řádky jednoho roku → obce. Tři tvary: 2019–2021 (obec, koeficient), 2022 (dlouhý výpis O/K/V), 2023–2024. */
-function zpracuj(radky: Radek[]): Record<string, Obec> {
+type Obec = { o?: number; ku?: Record<string, number>; mc?: number[]; sk?: Record<string, number>; k15?: string[]; kv?: number; kvKu?: Record<string, number>; pz?: number; pzKu?: Record<string, number>; parcely?: boolean };
+
+const [mistni, k15, sta, poz, katuz] = await Promise.all([ciselnik('koef_mistni'), ciselnik('koef_k15'), ciselnik('koef_sta'), ciselnik('koef_poz'), ciselnik('katuz')]);
+// Poslední úplný rok registru: rok, od kterého začíná víc než 5 000 záznamů (obce každý rok potvrzují).
+const pocty = new Map<number, number>();
+for (const r of mistni) { const y = Number(r.d_pocpl.slice(0, 4)); pocty.set(y, (pocty.get(y) ?? 0) + 1); }
+const DO = Math.max(...[...pocty].filter(([, n]) => n > 5000).map(([y]) => y));
+const nazevKu = new Map(katuz.filter((r) => !r.d_ukopl).map((r) => [r.c_katuz, titulek(r.n_katuz)]));
+const kuObce = new Map<string, string[]>();
+for (const r of katuz) if (!r.d_ukopl && r.c_obce) (kuObce.get(r.c_obce) ?? kuObce.set(r.c_obce, []).get(r.c_obce)!).push(titulek(r.n_katuz));
+// Městské části / obvody (vlastní kód obce) → statutární město.
+const mestoCasti = new Map<string, string>();
+for (const r of katuz) if (r.c_mesta && r.c_obce && r.c_mesta !== r.c_obce) mestoCasti.set(r.c_obce, r.c_mesta);
+
+const roky: Record<string, Record<string, Obec>> = {};
+for (let y = OD; y <= DO; y++) {
   const out: Record<string, Obec> = {};
   const obec = (kod: string) => (out[kod] ??= {});
-  const hlavicka = radky.findIndex((r) => r.some((x) => /^(Č\. OBCE|c_obce|Číslo obce)$/i.test(x)));
-  const h = radky[hlavicka].map((x) => x.toLowerCase());
-  for (const r of radky.slice(hlavicka + 1)) {
-    if (h.includes('c_obce')) {
-      const kod = r[h.indexOf('c_obce')];
-      const typ = r[h.indexOf('typ_cobce')];
-      const k = cislo(r[h.indexOf('k_k113')]);
-      if (!/^\d{6}$/.test(kod) || !k) continue;
-      if (typ === 'O') obec(kod).o = k;
-      else if (typ === 'K') (obec(kod).ku ??= {})[nazevKu(r[h.indexOf('nazev_ku')])] = k;
-      else if (typ === 'V') obec(kod).parcely = true;
-    } else if (h.includes('č. obce')) {
-      const kod = r[h.indexOf('č. obce')];
-      const k = cislo(r[h.indexOf('koef.')]);
-      if (/^\d{6}$/.test(kod) && k) obec(kod).o = k;
-    } else {
-      const kod = r[h.findIndex((x) => x === 'číslo obce')];
-      if (!/^\d{6}$/.test(kod)) continue;
-      const ko = cislo(r[2]);
-      const kk = cislo(r[5]);
-      const kp = cislo(r[7]);
-      if (ko) obec(kod).o = ko;
-      if (kk && r[3]) (obec(kod).ku ??= {})[nazevKu(r[3])] = kk;
-      if (kp) obec(kod).parcely = true;
+  for (const r of mistni) {
+    if (!platiVRoce(r, y)) continue;
+    const v = k(r.k_k113);
+    if (!v) continue;
+    const o = obec(r.c_obce);
+    if (r.typ_cobce === 'O') o.o = v;
+    else if (r.typ_cobce === 'K') (o.ku ??= {})[nazevKu.get(r.c_katuz) ?? r.c_katuz] = v;
+    else if (r.typ_cobce === 'S') {
+      const id = KOD_SKUPINY[r.typ_koef];
+      // Stavba i jednotka téže skupiny mají v praxi stejný koeficient; přednost má první (stavba).
+      if (id) (o.sk ??= {})[id] ??= v;
+    } else if (r.typ_cobce === 'V') o.parcely = true;
+    else if (r.typ_cobce === 'M') (o.mc ??= []).push(v);
+  }
+  if (y <= 2024) {
+    for (const r of k15) {
+      const id = KOD_SKUPINY[r.k_stavby];
+      if (id && platiVRoce(r, y) && !(out[r.c_obce]?.k15 ?? []).includes(id)) (obec(r.c_obce).k15 ??= []).push(id);
     }
   }
-  return out;
+  // Koeficient velikosti obce (§ 11 odst. 4): pro obec, nebo pro k. ú. se jménem obce (doplní build).
+  for (const r of sta) {
+    if (r.typ_koef !== '1' || (r.typ_cobce !== 'O' && r.typ_cobce !== 'K') || !platiVRoce(r, y)) continue;
+    const v = k(r.k_k113);
+    if (!v) continue;
+    const o = obec(r.c_obce);
+    if (r.typ_cobce === 'O') o.kv ??= v;
+    else (o.kvKu ??= {})[nazevKu.get(r.c_katuz) ?? r.c_katuz] = v;
+  }
+  // Koeficient velikosti obce pro stavební pozemky (§ 6 odst. 3).
+  for (const r of poz) {
+    if (r.typ_koef !== '1' || (r.typ_cobce !== 'O' && r.typ_cobce !== 'K') || !platiVRoce(r, y)) continue;
+    const v = k(r.k_k64);
+    if (!v) continue;
+    const o = obec(r.c_obce);
+    if (r.typ_cobce === 'O') o.pz ??= v;
+    else (o.pzKu ??= {})[nazevKu.get(r.c_katuz) ?? r.c_katuz] = v;
+  }
+  // Městské části statutárních měst: hodnota pro město, když ji mají všechny jeho části stejnou.
+  const casti = new Map<string, Obec[]>();
+  for (const [kod, o] of Object.entries(out)) { const m = mestoCasti.get(kod); if (m) (casti.get(m) ?? casti.set(m, []).get(m)!).push(o); }
+  for (const [mesto, cs] of casti) {
+    const vsech = [...mestoCasti.values()].filter((m) => m === mesto).length;
+    const hodnoty = new Set(cs.map((c) => c.o));
+    if (cs.length === vsech && hodnoty.size === 1 && [...hodnoty][0] && !out[mesto]?.o) obec(mesto).o = [...hodnoty][0];
+    for (const c of cs) delete out[Object.keys(out).find((kk) => out[kk] === c)!];
+  }
+  // Koeficient pro všechna k. ú. obce stejný → koeficient pro celou obec (Loučná nad Desnou nemá k. ú.
+  // se jménem obce).
+  for (const [kod, o] of Object.entries(out)) {
+    if (o.o || !o.ku) continue;
+    const vsechna = kuObce.get(kod) ?? [];
+    const h = new Set(Object.values(o.ku));
+    if (vsechna.length && h.size === 1 && vsechna.every((n) => n in o.ku!)) o.o = [...h][0];
+  }
+  // Koeficient pro městské obvody / části (od 2025): pro celé město, když je ve všech stejný.
+  for (const o of Object.values(out)) {
+    if (o.mc && new Set(o.mc).size === 1 && !o.o) o.o = o.mc[0];
+    delete o.mc;
+  }
+  // Jen obce, které mají nějaký koeficient (velikost bez místního koeficientu stačí).
+  for (const [kod, o] of Object.entries(out)) if (!Object.keys(o).length) delete out[kod];
+  roky[y] = out;
+  console.log(`${y}: ${Object.values(out).filter((o) => o.o || o.ku || o.sk).length} obcí s místním koeficientem`);
 }
 
-const zipFile = await downloadFile(URL, { cacheHours: 24 * 30 });
-const vnejsi = await JSZip.loadAsync(readFileSync(zipFile));
-const vnitrni = Object.values(vnejsi.files).find((f) => /\.zip$/i.test(f.name));
-if (!vnitrni) throw new Error('V archivu Finanční správy chybí vnořený ZIP s tabulkami.');
-const data = await JSZip.loadAsync(await vnitrni.async('nodebuffer'));
-const roky: Record<string, Record<string, Obec>> = {};
-for (const f of Object.values(data.files)) {
-  const rok = ROKY.find((y) => f.name.includes(String(y)));
-  if (!rok || !/\.xlsx$/i.test(f.name)) continue;
-  roky[rok] = zpracuj(await listXlsx(await f.async('nodebuffer')));
-  console.log(`${rok}: ${Object.keys(roky[rok]).length} obcí s místním koeficientem`);
-}
-const chybi = ROKY.filter((y) => !roky[y]);
-if (chybi.length) throw new Error(`Chybí roky ${chybi.join(', ')}`);
 writeFileSync(
   join('data', 'dnv', 'fs-koeficienty.json'),
   JSON.stringify({
-    zdroj: { nazev: 'Finanční správa: Místní koeficienty 2019–2024 (informace podle zákona č. 106/1999 Sb., GFŘ 2024/71)', url: URL, datum: new Date().toISOString().slice(0, 10) },
-    od: ROKY[0],
-    do: ROKY[ROKY.length - 1],
+    zdroj: { nazev: 'Finanční správa, portál MOJE daně: registr koeficientů daně z nemovitých věcí (číselníky č. 17, 39 a 41)', url: 'https://adisspr.mfcr.cz/pmd/dokumentace/ciselniky', datum: new Date().toISOString().slice(0, 10) },
+    od: OD,
+    do: DO,
     roky,
   }) + '\n',
 );
+console.log(`Registr do roku ${DO}.`);

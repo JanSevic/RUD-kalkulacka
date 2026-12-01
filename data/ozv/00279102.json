@@ -1,0 +1,36 @@
+{
+ "ico": "00279102",
+ "datovaSchranka": "27tbq25",
+ "vydavatel": "Město Lanškroun, Pardubický kraj (ID DS: 27tbq25, IČO: 00279102)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/27tbq25",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "kterou se ruší obecně závazná vyhláška města Lanškroun č. 2/2008, o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJR4CEOPD4QCYW",
+   "ucinnostOd": "2024-10-17",
+   "zverejneno": "2024-10-02",
+   "platnost": "Platné",
+   "soubor": "ozv-o-zruseni-ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

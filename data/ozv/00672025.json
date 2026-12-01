@@ -1,0 +1,56 @@
+{
+ "ico": "00672025",
+ "datovaSchranka": "xf4bdsb",
+ "vydavatel": "Obec Jindřichovice pod Smrkem, Liberecký kraj (ID DS: xf4bdsb, IČO: 00672025)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/xf4bdsb",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2024",
+   "nazev": "Nařízení obce Jindřichovice pod Smrkem kterým se ruší vyhláška č. 8/99 o výši koeficientů základní sazby daně z vybraných druhů nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTQE6WDBSG4QBU",
+   "ucinnostOd": "2024-12-31",
+   "zverejneno": "2024-07-02",
+   "platnost": "Platné",
+   "soubor": "narizeni-obce-jindrichovice-pod-smrkem-odt.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "8/1999"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "5/2024",
+   "nazev": "Obecně závazná vyhláška obce Jindřichovice pod Smrkem o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSLB2USSW4E7O6",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-02",
+   "platnost": "Platné",
+   "soubor": "jindrichovice-pod-smrkem-ozv-2024-navrh-mistni-koeficient-odt.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

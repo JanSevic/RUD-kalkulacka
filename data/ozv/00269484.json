@@ -1,0 +1,37 @@
+{
+ "ico": "00269484",
+ "datovaSchranka": "h2ybbj7",
+ "vydavatel": "OBEC SENDRAŽICE, Královéhradecký kraj (ID DS: h2ybbj7, IČO: 00269484)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/h2ybbj7",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6KON5EKNS5VAC",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-30",
+   "platnost": "Platné",
+   "soubor": "sendrazice-ozv-r.-2025-1-.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "1/2010"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

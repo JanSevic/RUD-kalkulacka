@@ -1,0 +1,30 @@
+{
+ "ico": "00671932",
+ "datovaSchranka": "zw2bp3g",
+ "vydavatel": "Obec Radimovice, Liberecký kraj (ID DS: zw2bp3g, IČO: 00671932)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/zw2bp3g",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška 3/2024 obce Radimovice o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGAKG7NCKDEI4Y",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-27",
+   "platnost": "Platné",
+   "soubor": "ozv-o-dani-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

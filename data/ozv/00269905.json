@@ -1,0 +1,26 @@
+{
+ "ico": "00269905",
+ "datovaSchranka": "qmsa4he",
+ "vydavatel": "Obec Bylany, Pardubický kraj (ID DS: qmsa4he, IČO: 00269905)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/qmsa4he",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2020",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPT2GTFVZ3PCE5Y",
+   "ucinnostOd": "2021-01-01",
+   "zverejneno": "2022-04-27",
+   "platnost": "Platné",
+   "soubor": "ozv-c-12020-obce-bylany.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

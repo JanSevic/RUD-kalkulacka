@@ -1,0 +1,40 @@
+{
+ "ico": "00270831",
+ "datovaSchranka": "f22bzyn",
+ "vydavatel": "Obec Rosice, Pardubický kraj (PSČ 53834, ID DS: f22bzyn, IČO: 00270831)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/f22bzyn",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2008",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí u staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBGPSY6AVU435A",
+   "ucinnostOd": "2008-07-15",
+   "zverejneno": "2022-01-13",
+   "platnost": "Platné",
+   "soubor": "ozv-2-2008-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti-u-staveb.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.4,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

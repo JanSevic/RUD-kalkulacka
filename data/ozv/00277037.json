@@ -1,0 +1,100 @@
+{
+ "ico": "00277037",
+ "datovaSchranka": "fqtb4bs",
+ "vydavatel": "Město Moravská Třebová, Pardubický kraj (ID DS: fqtb4bs, IČO: 00277037)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/fqtb4bs",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2008",
+   "nazev": "Obecně závazná vyhláška města Moravská Třebová č. 2/2008, o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3YBFI2NNEYDRS",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2022-04-14",
+   "platnost": "Zrušeno k 01.01.2023",
+   "soubor": "ozv-2-08-koeficient-dan-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2022",
+   "nazev": "Obecně závazná vyhláška města Moravská Třebová č. 2/2022, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHHZTZYHRIC6ZU",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-09-14",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "ozv-2-2022-koeficient-pro-vypocet-dnv-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.2,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "6/2023",
+   "nazev": "Obecně závazná vyhláška města Moravská Třebová č. 6/2023, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPSWOKPWWSFRFM",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-18",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-6-2023-koeficient-pro-vypocet-dnv.docx",
+   "koeficienty": {
+    "koefVelikosti": 2,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2022"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "5/2024",
+   "nazev": "Obecně závazná vyhláška města Moravská Třebová č. 5/2024, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYC35OCCS4EPEK",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-11",
+   "platnost": "Platné",
+   "soubor": "ozv-5-2024-koeficient-pro-vypocet-dnv-nova.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {
+     "st_b": 2.2,
+     "st_c": 2.2,
+     "st_d": 2.2,
+     "st_e": 2.2,
+     "st_f": 2.2
+    },
+    "zrusuje": [
+     "6/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "ico": "00278734",
+ "datovaSchranka": "pxkber4",
+ "vydavatel": "Městys Dolní Čermná, Pardubický kraj (ID DS: pxkber4, IČO: 00278734)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/pxkber4",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2015",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí u pozemků, zdanitelných staveb a zdanitelných jednotek a o stanovení místního koeficientu",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNMFBPXY5T67JA",
+   "ucinnostOd": "2016-01-01",
+   "zverejneno": "2023-01-24",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-2.2015-o-stanoveni-koeficietnu-pro-dan-z-nemovitosti-2-.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPCOPCFMXFYSHC",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-18",
+   "platnost": "Platné",
+   "soubor": "schvalena-ozv-dc-2024-o-stanoveni-mistnich-koeficientu-dane-z-nv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_c": 2,
+     "po_d": 2,
+     "po_e": 2,
+     "po_f": 2,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 2,
+     "st_b": 2,
+     "st_c": 2,
+     "st_d": 2,
+     "st_e": 2,
+     "st_f": 2,
+     "st_g": 2
+    },
+    "zrusuje": [
+     "2/2015"
+    ],
+    "varovani": [
+     "Koeficient 2,0 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 2,0 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

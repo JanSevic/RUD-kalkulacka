@@ -1,0 +1,38 @@
+{
+ "ico": "47786655",
+ "datovaSchranka": "t7na37w",
+ "vydavatel": "Obec Želkovice, Ústecký kraj (ID DS: t7na37w, IČO: 47786655)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/t7na37w",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP37D3MYTG62RL2",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-03",
+   "platnost": "Platné",
+   "soubor": "zelkovice-ozv-koeficienty-2024-schvalena.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

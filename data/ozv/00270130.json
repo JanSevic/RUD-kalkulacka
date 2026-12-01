@@ -1,0 +1,32 @@
+{
+ "ico": "00270130",
+ "datovaSchranka": "ienb2ps",
+ "vydavatel": "Obec Horní Bradlo, Pardubický kraj (ID DS: ienb2ps, IČO: 00270130)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ienb2ps",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPENH4R3BYSK4GO",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-05-21",
+   "platnost": "Platné",
+   "soubor": "horni-bradlo-ozv-koeficienty-dane-z-nemovitych-veci-od-1.-1.-2026.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

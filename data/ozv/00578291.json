@@ -1,0 +1,54 @@
+{
+ "ico": "00578291",
+ "datovaSchranka": "pmga6r7",
+ "vydavatel": "Obec Červená Třemešná, Královéhradecký kraj (ID DS: pmga6r7, IČO: 00578291)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/pmga6r7",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2022",
+   "nazev": "Nařízení, kterým se zrušuje obecně závazná vyhláška/vyhláška vydaná v přnesené působnosti o úpravě daně z nemovitosti, ze dne 27.6.1995",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5ZJ4IHGPEG3J2",
+   "ucinnostOd": "2022-08-25",
+   "zverejneno": "2022-08-10",
+   "platnost": "Platné",
+   "soubor": "narizeni-o-zruseni-ozv-o-stanoveni-koeficientu-k-dani-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "128/2000"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška stanovení koeficientu k dani z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP43GPHC3BDWZFS",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-06-02",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-k-dani-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

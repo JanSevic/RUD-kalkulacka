@@ -1,0 +1,82 @@
+{
+ "ico": "00265365",
+ "datovaSchranka": "fh4btis",
+ "vydavatel": "Město Podbořany, Ústecký kraj (ID DS: fh4btis, IČO: 00265365)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/fh4btis",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2002",
+   "nazev": "Nařízení Města Podbořany č.2/2002 o koeficientu růstu nájemného z bytu pro Období od 1.7.2002 - 31.12.2002",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5SA3UHJ7C6IAY",
+   "ucinnostOd": "2002-07-01",
+   "zverejneno": "2022-01-31",
+   "platnost": "Vyřazeno",
+   "soubor": "narizeni-mesta-podborany-c.2-2002-o-koeficientu-rustu-najemneho-z-bytu-pro-obdobi-od-1.7.2002-31.12.2002.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "5/2001"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2008",
+   "nazev": "Nařízení Města Podbořany č. 2/2008 ze dne 14. května 2008, kterým se zrušuje obecně závazná vyhláška Města Podbořany o stanovení koeficientu pro vyměření daně z nemovitostí ze dne 12. 7. 1995 a obecně závazná vyhláška, která mění OZV Ze dne 12.7.1995, vydaná 23.8.1995, obě vydané v přenesené působnosti radou Města Podbořany",
+   "url": "https://sbirkapp.gov.cz/detail/SPPS4IMD5GZI5XRW",
+   "ucinnostOd": "2008-05-30",
+   "zverejneno": "2022-01-31",
+   "platnost": "Platné",
+   "soubor": "narizeni-mesta-podborany-c.-2-2008-ze-dne-14.-kvetna-2008-.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2023",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTRIFULULALZG2",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-11",
+   "platnost": "Platné",
+   "soubor": "podborany-ozv-koeficienty-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

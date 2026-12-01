@@ -1,0 +1,50 @@
+{
+ "ico": "00276596",
+ "datovaSchranka": "j4abqyf",
+ "vydavatel": "Obec Dolní Újezd, Pardubický kraj (PSČ 56961, ID DS: j4abqyf, IČO: 00276596)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/j4abqyf",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2014",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKWXZSCTKCWAPO",
+   "ucinnostOd": "2015-01-01",
+   "zverejneno": "2022-10-20",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "o-stanoveni-koeficientu-pr-ovypocet-dane-z-nem.-veci.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRPNOZEO2SK4CY",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-17",
+   "platnost": "Platné",
+   "soubor": "ozv-dznv.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5
+    },
+    "zrusuje": [
+     "1/2014"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

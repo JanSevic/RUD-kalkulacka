@@ -1,0 +1,61 @@
+{
+ "ico": "00276758",
+ "datovaSchranka": "3hca4s6",
+ "vydavatel": "Obec Jaroměřice, Pardubický kraj (ID DS: 3hca4s6, IČO: 00276758)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/3hca4s6",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2015",
+   "nazev": "Obecně závazná vyhláška obce Jaroměřice č. 2/2015 o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKIU7OUTR5KMRO",
+   "ucinnostOd": "2016-01-01",
+   "zverejneno": "2022-06-03",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-2-2015-koeficient-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška obce Jaroměřice o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPAPRL6WGBZGTPG",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-30",
+   "platnost": "Platné",
+   "soubor": "ozv-4-2024-o-stanovenie-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "st_b": 2,
+     "st_c": 2,
+     "st_d": 2,
+     "st_e": 2,
+     "st_f": 2,
+     "st_g": 2
+    },
+    "zrusuje": [
+     "2/2015"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

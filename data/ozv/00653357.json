@@ -1,0 +1,50 @@
+{
+ "ico": "00653357",
+ "datovaSchranka": "cbkappm",
+ "vydavatel": "OBEC NEDĚLIŠTĚ, Královéhradecký kraj (ID DS: cbkappm, IČO: 00653357)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/cbkappm",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2010",
+   "nazev": "O stanovení koeficientu daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3KXRNIG32GHUG",
+   "ucinnostOd": "2011-01-01",
+   "zverejneno": "2023-11-21",
+   "platnost": "Zrušeno k 12.02.2025",
+   "soubor": "dan-z-nemovitosti-k-rekreaci-1.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2022",
+   "nazev": "Nařízení č.1/2022, kterým se zrušujeobecně závazná vyhláška č.7, o použití koeficientu pro výpočet daně z nemovitostí, ze dne 30.12.1992",
+   "url": "https://sbirkapp.gov.cz/detail/SPP76HCWGFAFN6AM",
+   "ucinnostOd": "2022-06-22",
+   "zverejneno": "2022-06-07",
+   "platnost": "Platné",
+   "soubor": "zruseni-koeficientu-pro-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "128/2000"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

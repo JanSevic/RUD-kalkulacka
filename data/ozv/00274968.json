@@ -1,0 +1,52 @@
+{
+ "ico": "00274968",
+ "datovaSchranka": "aj5bhbi",
+ "vydavatel": "Město Kostelec nad Orlicí, Královéhradecký kraj (ID DS: aj5bhbi, IČO: 00274968)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/aj5bhbi",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "05/2010",
+   "nazev": "O stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTMNBYYXC54EJS",
+   "ucinnostOd": "2011-01-01",
+   "zverejneno": "2022-05-12",
+   "platnost": "Bude zrušeno k 01.01.2027",
+   "soubor": "2010-05-ozv-dan-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2026",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQYOMHYUNFA3Z4",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-06-24",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "05/2010"
+    ],
+    "varovani": [
+     "Koeficient 2 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 2 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

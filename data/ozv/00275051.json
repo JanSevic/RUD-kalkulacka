@@ -1,0 +1,33 @@
+{
+ "ico": "00275051",
+ "datovaSchranka": "89kbmvf",
+ "vydavatel": "OBEC LIBERK, Královéhradecký kraj (ID DS: 89kbmvf, IČO: 00275051)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/89kbmvf",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "Obecně závazná vyhláška obce Liberk o stanovení místních koeficientů pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSNGMJDEDJQSWG",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-05-22",
+   "platnost": "Platné",
+   "soubor": "1obec-liberk-mistni-koeficient-od-1.1.2027-sbirka.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1,
+    "skupiny": {
+     "st_b": 2,
+     "st_f": 2
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

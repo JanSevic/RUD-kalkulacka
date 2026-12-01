@@ -1,0 +1,30 @@
+{
+ "ico": "00556891",
+ "datovaSchranka": "eagaqrk",
+ "vydavatel": "Obec Malé Březno, Ústecký kraj (PSČ 40002, ID DS: eagaqrk, IČO: 00556891)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/eagaqrk",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "Obecně závazná vyhláška č.1/2025 o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5KVM3CNYFNKGG",
+   "ucinnostOd": "2025-07-01",
+   "zverejneno": "2025-06-16",
+   "platnost": "Platné",
+   "soubor": "ozv-01-2025-dan-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

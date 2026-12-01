@@ -1,0 +1,48 @@
+{
+ "ico": "00275468",
+ "datovaSchranka": "y9wbaus",
+ "vydavatel": "Město Týniště nad Orlicí, Královéhradecký kraj (ID DS: y9wbaus, IČO: 00275468)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/y9wbaus",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRDFTG5EUNBEMG",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-18",
+   "platnost": "Platné",
+   "soubor": "o-stanoveni-koeficientu-dane-z-nemovitych-veci-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 0.7,
+     "st_a": 0.7,
+     "st_b": 1.5,
+     "st_d": 1.5,
+     "st_e": 2,
+     "st_f": 1.5,
+     "st_h": 0.7
+    },
+    "zrusuje": [
+     "4/2008"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Město Týniště nad Orlicí touto vyhláškou stanovuje 1, Týniště nad Orlicí 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Město Týniště nad Orlicí touto vyhláškou stanovuje": 1,
+     "Týniště nad Orlicí": 1
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Město Týniště nad Orlicí touto vyhláškou stanovuje 1, Týniště nad Orlicí 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

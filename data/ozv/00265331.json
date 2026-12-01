@@ -1,0 +1,43 @@
+{
+ "ico": "00265331",
+ "datovaSchranka": "zfubb3z",
+ "vydavatel": "Městys Peruc, Ústecký kraj (ID DS: zfubb3z, IČO: 00265331)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/zfubb3z",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJTOZSHDXR4LOY",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-18",
+   "platnost": "Platné",
+   "soubor": "peruc-ozv-koeficienty-2024-ku-skupiny-verze-30.8.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 0.7,
+     "st_a": 0.7,
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "1/2014"
+    ],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Peruc": 1
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

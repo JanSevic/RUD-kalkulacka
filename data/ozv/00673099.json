@@ -1,0 +1,26 @@
+{
+ "ico": "00673099",
+ "datovaSchranka": "vfab6y2",
+ "vydavatel": "Obec Blatce, Liberecký kraj (ID DS: vfab6y2, IČO: 00673099)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/vfab6y2",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2013",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitostí, pozemků a staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPPX5Z65DIRKZJ66",
+   "ucinnostOd": "2014-01-01",
+   "zverejneno": "2024-12-14",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2013..pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

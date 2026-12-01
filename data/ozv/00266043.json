@@ -1,0 +1,46 @@
+{
+ "ico": "00266043",
+ "datovaSchranka": "ndnaqn6",
+ "vydavatel": "Obec Louka u Litvínova, Ústecký kraj (ID DS: ndnaqn6, IČO: 00266043)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ndnaqn6",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2014",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP33MHK4ER3LZEU",
+   "ucinnostOd": "2015-01-01",
+   "zverejneno": "2022-01-11",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "2124-220111205311-001.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWCB5EHZDBBZ7E",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-26",
+   "platnost": "Platné",
+   "soubor": "louka-u-litvinova-ozv-koeficienty-2024-cela-obec-vsechny.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2014"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

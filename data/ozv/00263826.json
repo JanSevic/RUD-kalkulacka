@@ -1,0 +1,60 @@
+{
+ "ico": "00263826",
+ "datovaSchranka": "cembyav",
+ "vydavatel": "Obec Kostomlaty pod Řípem, Ústecký kraj (ID DS: cembyav, IČO: 00263826)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/cembyav",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "01/2019",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRWQCV37OMZK4W",
+   "ucinnostOd": "2020-01-01",
+   "zverejneno": "2022-04-27",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-012019-o-dani-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Koeficient 115 je mimo zákonný rozsah 0,5–5,0 – nepoužit, zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 115 je mimo zákonný rozsah 0,5–5,0 – nepoužit, zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSIWJUA4NF7QYS",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-23",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficientdzn.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "1/2019"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

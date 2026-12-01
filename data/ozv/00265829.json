@@ -1,0 +1,39 @@
+{
+ "ico": "00265829",
+ "datovaSchranka": "nqja78x",
+ "vydavatel": "Obec Bělušice, Ústecký kraj (PSČ 43401, ID DS: nqja78x, IČO: 00265829)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/nqja78x",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška o zvýšení koeficientu u skupiny stavebních pozemků a vybraných skupin staveb a jednotek a o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPX2K3VZSHZTRW",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-10-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "1/2016"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

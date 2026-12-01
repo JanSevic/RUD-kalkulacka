@@ -1,0 +1,34 @@
+{
+ "ico": "00580201",
+ "datovaSchranka": "rfybmqi",
+ "vydavatel": "Obec Borovnička, Královéhradecký kraj (ID DS: rfybmqi, IČO: 00580201)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/rfybmqi",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "Nařízení č.1/2022, kterým se zrušuje obecně závazná vyhláška / vyhláška vydaná v přenesené působnosti, o stanovení koeficientů pro přepočet sazeb daně z nemovitosti, ze dne 26.1.1994",
+   "url": "https://sbirkapp.gov.cz/detail/SPPERMWBJAHP4J4M",
+   "ucinnostOd": "2022-09-08",
+   "zverejneno": "2022-08-24",
+   "platnost": "Platné",
+   "soubor": "zrusujici-narizeni.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

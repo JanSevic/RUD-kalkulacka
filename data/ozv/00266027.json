@@ -1,0 +1,137 @@
+{
+ "ico": "00266027",
+ "datovaSchranka": "8tybqzk",
+ "vydavatel": "Město Litvínov, Ústecký kraj (ID DS: 8tybqzk, IČO: 00266027)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/8tybqzk",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "6/2015",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5GTWBFMRRGENY",
+   "ucinnostOd": "2016-01-01",
+   "zverejneno": "2022-02-10",
+   "platnost": "Zrušeno k 01.01.2023",
+   "soubor": "6-2015red.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2011"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2,2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2,2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2022",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVBG7ILKDVO4OW",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-05-30",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "koeficienty-dan-z-nemovitych-veci-od-2023.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 2.5
+    },
+    "zrusuje": [
+     "6/2015"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2023",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4ERLNI5BVKGGS",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-27",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "litvinov-navrh-ozv-koeficienty-dan-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 2.5
+    },
+    "zrusuje": [
+     "4/2022"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEQY6KVG224PQQ",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-27",
+   "platnost": "Platné",
+   "soubor": "litvinov-ozv-koeficienty-2024-obec-i-katastr-a-skupiny.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "po_f": 2.5,
+     "st_a": 2.5,
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3,
+     "st_h": 2.5
+    },
+    "zrusuje": [
+     "4/2023"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Záluží u Litvínova 5, Růžodol 5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Záluží u Litvínova": 5,
+     "Růžodol": 5
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Záluží u Litvínova 5, Růžodol 5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "ico": "00278378",
+ "datovaSchranka": "raza7dz",
+ "vydavatel": "OBEC TŘEBIHOŠŤ, Královéhradecký kraj (ID DS: raza7dz, IČO: 00278378)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/raza7dz",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2022",
+   "nazev": "Nařízení, kterým se ruší vyhláška/vyhláška vydaná v přenesené působnosti č. 1/1995, o použití vyššího koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYLPRXZN6VV3CK",
+   "ucinnostOd": "2022-09-28",
+   "zverejneno": "2022-09-13",
+   "platnost": "Platné",
+   "soubor": "trebihost-zrusovaci-narizeni-2022-koeficient-dane-003-.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/1995"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2022",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJG577EUVKQ544",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-09-13",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "trebihost-navrh-ozv-koeficient-dan-z-nemovitosti-2022-final-1-.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Třebihošť o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKBHK4PI3YZSKG",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-09",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-dan-z-nem.-od-1.1.2025-ke-zverejneni.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

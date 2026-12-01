@@ -1,0 +1,26 @@
+{
+ "ico": "00525511",
+ "datovaSchranka": "97abtyg",
+ "vydavatel": "Obec Bedřichov, Liberecký kraj (PSČ 46812, ID DS: 97abtyg, IČO: 00525511)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/97abtyg",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2009",
+   "nazev": "O stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPL4IQTIAM7XUJI",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2022-05-23",
+   "platnost": "Platné",
+   "soubor": "ozv-3-2009-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

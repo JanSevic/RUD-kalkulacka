@@ -1,0 +1,38 @@
+{
+ "ico": "00485365",
+ "datovaSchranka": "buqb6yb",
+ "vydavatel": "Obec Třibřichy, Pardubický kraj (ID DS: buqb6yb, IČO: 00485365)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/buqb6yb",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTZQIMFE5QT7IC",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-26",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-koeficient-dani.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "3/2021"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

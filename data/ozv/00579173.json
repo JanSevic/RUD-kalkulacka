@@ -1,0 +1,30 @@
+{
+ "ico": "00579173",
+ "datovaSchranka": "wmta6wa",
+ "vydavatel": "OBEC PRORUBY, Královéhradecký kraj (ID DS: wmta6wa, IČO: 00579173)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/wmta6wa",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP254RJBMFARNYY",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-08-26",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-dane-2022-003-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

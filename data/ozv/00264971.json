@@ -1,0 +1,35 @@
+{
+ "ico": "00264971",
+ "datovaSchranka": "wc9bd2v",
+ "vydavatel": "Obec Hřivice, Ústecký kraj (ID DS: wc9bd2v, IČO: 00264971)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/wc9bd2v",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBJKLFGFOYTELA",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-24",
+   "platnost": "Platné",
+   "soubor": "hrivice-ozv-koeficienty-2024-skupiny.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

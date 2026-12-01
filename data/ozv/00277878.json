@@ -1,0 +1,34 @@
+{
+ "ico": "00277878",
+ "datovaSchranka": "js2bd78",
+ "vydavatel": "OBEC HORNÍ MARŠOV, Královéhradecký kraj (ID DS: js2bd78, IČO: 00277878)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/js2bd78",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2012",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUHZ2VKKI2GXAM",
+   "ucinnostOd": "2013-01-01",
+   "zverejneno": "2023-12-06",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2012-dan-z-nemovitosti-1.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "ico": "00275492",
+ "datovaSchranka": "f83bqus",
+ "vydavatel": "Město Vamberk, Královéhradecký kraj (ID DS: f83bqus, IČO: 00275492)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/f83bqus",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDGRTA6KQBOSUK",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-23",
+   "platnost": "Platné",
+   "soubor": "ozv-vamberk-o-stanoveni-mistniho-koeficientu-pro-obec.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2021"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

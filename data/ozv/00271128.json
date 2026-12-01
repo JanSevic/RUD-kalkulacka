@@ -1,0 +1,37 @@
+{
+ "ico": "00271128",
+ "datovaSchranka": "kyha5kv",
+ "vydavatel": "Městys Včelákov, Pardubický kraj (ID DS: kyha5kv, IČO: 00271128)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/kyha5kv",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCRG7SGVRBF2YO",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-18",
+   "platnost": "Platné",
+   "soubor": "ozv-vcelakov-stanoveni-koeficientu-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

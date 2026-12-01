@@ -1,0 +1,26 @@
+{
+ "ico": "00831689",
+ "datovaSchranka": "99za9an",
+ "vydavatel": "Obec Svojkov, Liberecký kraj (ID DS: 99za9an, IČO: 00831689)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/99za9an",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2016",
+   "nazev": "O místním koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7VGRME37TYZC6",
+   "ucinnostOd": "2017-01-01",
+   "zverejneno": "2024-03-06",
+   "platnost": "Platné",
+   "soubor": "1-2016-mistni-koeficient-pro-dan-z-nemovitosti-podepsana.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

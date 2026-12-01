@@ -1,0 +1,37 @@
+{
+ "ico": "00272281",
+ "datovaSchranka": "7bhbuda",
+ "vydavatel": "OBEC ÚHLEJOV, Královéhradecký kraj (ID DS: 7bhbuda, IČO: 00272281)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/7bhbuda",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZPLLPTJG7WQ3Q",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-05-30",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2,
+     "st_d": 2,
+     "st_e": 2,
+     "st_f": 2
+    },
+    "zrusuje": [
+     "1/2019"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

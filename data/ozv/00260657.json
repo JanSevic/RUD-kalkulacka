@@ -1,0 +1,30 @@
+{
+ "ico": "00260657",
+ "datovaSchranka": "darbn9b",
+ "vydavatel": "Obec Kravaře, Liberecký kraj (PSČ 47103, ID DS: darbn9b, IČO: 00260657)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/darbn9b",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2019",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXJIFKZ2WNVKP6",
+   "ucinnostOd": "2020-01-01",
+   "zverejneno": "2023-11-02",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-c.-1-2019-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

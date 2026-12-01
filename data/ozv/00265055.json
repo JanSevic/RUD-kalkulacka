@@ -1,0 +1,60 @@
+{
+ "ico": "00265055",
+ "datovaSchranka": "9vcaxad",
+ "vydavatel": "Obec Koštice, Ústecký kraj (PSČ 43921, ID DS: 9vcaxad, IČO: 00265055)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/9vcaxad",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2019",
+   "nazev": "Obecně závazná vyhláška č. 2/2019, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPERNBMWUVJXGRU",
+   "ucinnostOd": "2020-01-01",
+   "zverejneno": "2024-06-26",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-c.2-2019.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2003"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOW33UGMK2GKHY",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-26",
+   "platnost": "Platné",
+   "soubor": "kostice-ozv-koeficienty-2024-skupiny-002-.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2019"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

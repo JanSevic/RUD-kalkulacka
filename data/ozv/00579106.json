@@ -1,0 +1,56 @@
+{
+ "ico": "00579106",
+ "datovaSchranka": "p9mby46",
+ "vydavatel": "OBEC ALBRECHTICE N.O., Královéhradecký kraj (ID DS: p9mby46, IČO: 00579106)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/p9mby46",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2015",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZO7ENHRIIIG6K",
+   "ucinnostOd": "2016-01-01",
+   "zverejneno": "2022-05-09",
+   "platnost": "Zrušeno k 01.01.2023",
+   "soubor": "2-2015-koefic-dan-nemovitosti-sbirka.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2022",
+   "nazev": "Obecně závazná vyhláška obce o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3U35OQ3SIPBYW",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-08-04",
+   "platnost": "Platné",
+   "soubor": "ozv-3-2022-koeficient-dane-z-nemovitosti-ke-zverejneni.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.9,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2015"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

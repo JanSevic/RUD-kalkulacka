@@ -1,0 +1,67 @@
+{
+ "ico": "00266299",
+ "datovaSchranka": "jeabei3",
+ "vydavatel": "Město Duchcov, Ústecký kraj (ID DS: jeabei3, IČO: 00266299)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/jeabei3",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "7/2015",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPM2MDLLPI5RC2",
+   "ucinnostOd": "2016-01-01",
+   "zverejneno": "2022-06-22",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-c.-7-2015.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 2
+    },
+    "zrusuje": [
+     "3/2014"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "O stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPC43R6GGHYPGZI",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-24",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistniho-koeficientu-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "7/2015"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

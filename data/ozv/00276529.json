@@ -1,0 +1,34 @@
+{
+ "ico": "00276529",
+ "datovaSchranka": "22nbxdq",
+ "vydavatel": "Město Bystré, Pardubický kraj (PSČ 56992, ID DS: 22nbxdq, IČO: 00276529)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/22nbxdq",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2004",
+   "nazev": "o použití koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2OPP3H2PU5JAS",
+   "ucinnostOd": "2005-01-01",
+   "zverejneno": "2022-01-31",
+   "platnost": "Platné",
+   "soubor": "3-2004.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

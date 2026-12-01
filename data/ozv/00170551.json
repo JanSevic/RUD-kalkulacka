@@ -1,0 +1,30 @@
+{
+ "ico": "00170551",
+ "datovaSchranka": "27za4c2",
+ "vydavatel": "OBEC ÚDRNICE, Královéhradecký kraj (ID DS: 27za4c2, IČO: 00170551)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/27za4c2",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4V7QX4CH2HCAW",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-06-30",
+   "platnost": "Platné",
+   "soubor": "udrnice-ozv-mistni-koeficient-dane-2022.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

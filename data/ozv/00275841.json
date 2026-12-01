@@ -1,0 +1,48 @@
+{
+ "ico": "00275841",
+ "datovaSchranka": "vb3bi3x",
+ "vydavatel": "Obec Košťálov, Liberecký kraj (ID DS: vb3bi3x, IČO: 00275841)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/vb3bi3x",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2011",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPST36DC5QMF6AS",
+   "ucinnostOd": "2012-01-01",
+   "zverejneno": "2023-11-13",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-c.3.2011-koeficient-dane-z-nemovitosti.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJFTHBYVCM6LQC",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-27",
+   "platnost": "Platné",
+   "soubor": "ozv-o-mistnim-koeficientu-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_c": 2.1
+    },
+    "zrusuje": [
+     "3/2011"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

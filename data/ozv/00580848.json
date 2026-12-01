@@ -1,0 +1,30 @@
+{
+ "ico": "00580848",
+ "datovaSchranka": "fqbavqr",
+ "vydavatel": "Obec Žernov, Liberecký kraj (PSČ 51263, ID DS: fqbavqr, IČO: 00580848)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/fqbavqr",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí u zdanitelných staveb a zdanitelných jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQQZPTWKRCXCG2",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-30",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-1-2023-zernov-final-publ.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

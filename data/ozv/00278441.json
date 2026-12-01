@@ -1,0 +1,68 @@
+{
+ "ico": "00278441",
+ "datovaSchranka": "we3ed3p",
+ "vydavatel": "OBEC VLČICE, Královéhradecký kraj (PSČ 54101, ID DS: we3ed3p, IČO: 00278441)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/we3ed3p",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/1995",
+   "nazev": "O použití koeficientu pro výpočet daně z nemovitosti staveb pro individuální rekreaci, rodinných domů pro individuální rekreaci a pro podnikatelskou činnost",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRKQ6DPZ5RSFDK",
+   "ucinnostOd": "1996-01-01",
+   "zverejneno": "2022-09-05",
+   "platnost": "Zrušeno k 20.09.2022",
+   "soubor": "vlcice-ozv-koef-1995.rtf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2022",
+   "nazev": "kterým se ruší vyhláška vydaná v přenesené působnosti č. 3/1995, o použití koeficientu pro výpočet daně z nemovitosti staveb pro individuální rekreaci, rodinných domů pro individuální rekreaci a pro podnikatelskou činnost",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5GIC7VGL6OKZK",
+   "ucinnostOd": "2022-09-20",
+   "zverejneno": "2022-09-05",
+   "platnost": "Platné",
+   "soubor": "vlcice-zrusovaci-narizeni-2022-koeficient-dane.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/1995"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2022",
+   "nazev": "stanovení koeficientu pro výpočet daně z nemovitých věcí u zdanitelných staveb a zdanitelných jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4BYJKUA7QNRXM",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-09-05",
+   "platnost": "Platné",
+   "soubor": "vlcice-ozv-koeficient-dane.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

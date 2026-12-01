@@ -1,0 +1,79 @@
+{
+ "ico": "00265781",
+ "datovaSchranka": "q7ebuu4",
+ "vydavatel": "Město Žatec, Ústecký kraj (PSČ 43801, ID DS: q7ebuu4, IČO: 00265781)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/q7ebuu4",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2014",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXYFV5C5P6QOMM",
+   "ucinnostOd": "2015-01-01",
+   "zverejneno": "2022-01-13",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-c.-5-z-roku-2014-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "6/2012"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2.6 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2.6 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDPQGRET35V47E",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-27",
+   "platnost": "Platné",
+   "soubor": "zatec-ozv-koeficienty-2024-obec-skupiny.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_c": 2,
+     "po_d": 2,
+     "po_e": 2,
+     "po_f": 1,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 2,
+     "st_a": 1,
+     "st_b": 2,
+     "st_c": 2,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3,
+     "st_g": 2,
+     "st_h": 1
+    },
+    "zrusuje": [
+     "5/2014"
+    ],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Žatec": 2
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

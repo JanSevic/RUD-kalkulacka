@@ -1,0 +1,26 @@
+{
+ "ico": "00262722",
+ "datovaSchranka": "4c4b45x",
+ "vydavatel": "Město Český Dub, Liberecký kraj (ID DS: 4c4b45x, IČO: 00262722)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4c4b45x",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2011",
+   "nazev": "O stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPVQJBPO72FXXI",
+   "ucinnostOd": "2012-01-01",
+   "zverejneno": "2024-05-14",
+   "platnost": "Platné",
+   "soubor": "2011-c.-1-ozv-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "ico": "00555215",
+ "datovaSchranka": "iu6busc",
+ "vydavatel": "Obec Přestavlky, Ústecký kraj (PSČ 41301, ID DS: iu6busc, IČO: 00555215)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/iu6busc",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "o zrušení obecně závazné vyhlášky č. 2/2008, o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEM2ZDVWREUCZE",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-28",
+   "platnost": "Platné",
+   "soubor": "prestavlky-ozv-zruseni-ozv-2008-02.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

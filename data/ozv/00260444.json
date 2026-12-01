@@ -1,0 +1,85 @@
+{
+ "ico": "00260444",
+ "datovaSchranka": "cpabet5",
+ "vydavatel": "Město Doksy, Liberecký kraj (PSČ 47201, ID DS: cpabet5, IČO: 00260444)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/cpabet5",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitostí u pozemků, staveb a místního koeficientu",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2AH573NLHFL7O",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2022-08-16",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2023",
+   "nazev": "O stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3X3AYZPIUHZKU",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-18",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "doksy-ozv-2023-koeficienty-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {
+     "po_f": 1.6
+    },
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+     "Koeficient 3 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec.",
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+    "Koeficient 3 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec.",
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "5/2024",
+   "nazev": "O stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYWPL2YSMEDIIQ",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-05-17",
+   "platnost": "Platné",
+   "soubor": "doksy-ozv-koeficienty-2024-polohovy-obec-skupiny.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 4.5,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "2/2023"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

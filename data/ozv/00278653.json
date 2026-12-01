@@ -1,0 +1,69 @@
+{
+ "ico": "00278653",
+ "datovaSchranka": "bhqbzrn",
+ "vydavatel": "Město Česká Třebová, Pardubický kraj (ID DS: bhqbzrn, IČO: 00278653)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/bhqbzrn",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2014",
+   "nazev": "O stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQCBH6QO3CYNQ6",
+   "ucinnostOd": "2015-01-01",
+   "zverejneno": "2022-03-17",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "0zv-2-2014-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "5/2024",
+   "nazev": "OZV - o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3XRABETLOZH3Y",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-25",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-5-2024-o-stanoveni-mistnich-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "2/2014"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Skuhrov u České Třebové 0,5, Svinná u České Třebové 0,5, Kozlov u České Třebové 0,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Skuhrov u České Třebové": 0.5,
+     "Svinná u České Třebové": 0.5,
+     "Kozlov u České Třebové": 0.5
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Skuhrov u České Třebové 0,5, Svinná u České Třebové 0,5, Kozlov u České Třebové 0,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "ico": "00267473",
+ "datovaSchranka": "j9mavxr",
+ "vydavatel": "Obec Hněvkovice, Kraj Vysočina (ID DS: j9mavxr, IČO: 00267473)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/j9mavxr",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Hněvkovice o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTUZZ7SG6SDAL4",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-27",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti-.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 1,
+     "po_d": 1,
+     "po_e": 1,
+     "po_f": 1,
+     "po_g": 1,
+     "po_h": 1,
+     "po_i": 1,
+     "po_j": 1,
+     "st_a": 1,
+     "st_b": 1.5,
+     "st_c": 1,
+     "st_d": 1,
+     "st_e": 1,
+     "st_f": 1,
+     "st_g": 1,
+     "st_h": 1
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

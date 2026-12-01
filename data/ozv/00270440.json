@@ -1,0 +1,63 @@
+{
+ "ico": "00270440",
+ "datovaSchranka": "zh7b2rg",
+ "vydavatel": "Město Luže, Pardubický kraj (ID DS: zh7b2rg, IČO: 00270440)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/zh7b2rg",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2020",
+   "nazev": "Obecně závazná vyhláška města Luže č. 3/2020 o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWHIIGE7LDV32I",
+   "ucinnostOd": "2021-01-01",
+   "zverejneno": "2022-05-16",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-2020-3-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška města Luže o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJOY7B2KJ5OKR2",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-19",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "3/2020"
+    ],
+    "varovani": [
+     "Koeficient 0,9 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 0,7 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 0,9 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 0,9 – zkontrolujte ručně."
+    ],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 0,9 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 0,7 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 0,9 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 0,9 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

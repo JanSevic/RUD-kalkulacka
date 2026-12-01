@@ -1,0 +1,52 @@
+{
+ "ico": "00276006",
+ "datovaSchranka": "6dwbbx6",
+ "vydavatel": "Obec Poniklá, Liberecký kraj (ID DS: 6dwbbx6, IČO: 00276006)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6dwbbx6",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4KRRGRDZ6KSP4",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-20",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-dan-z-nemovitych-veci-ponikla.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIPLDAXUGGWBRK",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-08",
+   "platnost": "Platné",
+   "soubor": "ozv-o-dani-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2
+    },
+    "zrusuje": [
+     "1/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

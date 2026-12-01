@@ -1,0 +1,96 @@
+{
+ "ico": "00274691",
+ "datovaSchranka": "t3yb3z6",
+ "vydavatel": "OBEC BARTOŠOVICE V ORLICKÝCH HORÁCH, Královéhradecký kraj (ID DS: t3yb3z6, IČO: 00274691)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/t3yb3z6",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "Nařízení, kterým se ruší vyhláška (vyhláška vydaná v přenesené působnosti) o úpravě koeficientu pro výpočet daně z nemovitosti č.j. 80/1997",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHWOE4SM35274E",
+   "ucinnostOd": "2022-09-28",
+   "zverejneno": "2022-09-13",
+   "platnost": "Platné",
+   "soubor": "bartosovice-v-orl.-h.-zrusujici-narizeni-dan-z-nemovitosti-2022.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2022",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEGWZZS533C5EC",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-09-13",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "bartosovice-v-orl.-h.-ozv-koeficient-dane-2022.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2011"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2023",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHEEHQGM2RI6YI",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-26",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-koeficient-dane-ucinnost-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Bartošovice v Orlických horách o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4NC3TN4BF24NQ",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-17",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-o-koeficientu-od-2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {
+     "st_b": 4.5,
+     "st_c": 4.5,
+     "st_d": 4.5,
+     "st_e": 4.5,
+     "st_f": 4.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

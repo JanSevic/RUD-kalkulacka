@@ -1,0 +1,65 @@
+{
+ "ico": "00278637",
+ "datovaSchranka": "kdqbe3j",
+ "vydavatel": "Obec Červená Voda, Pardubický kraj (ID DS: kdqbe3j, IČO: 00278637)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/kdqbe3j",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2023",
+   "nazev": "Obecně závazná vyhláška obce Červená Voda o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPB5I7BAYSO663U",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-26",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-stanoveni-koef.-pro-vyp.-dane-z-nem.-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.6,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2015"
+    ],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Mlýnický Dvůr dané parcelními čísly uvedenými v příloze této obecně závazné vyhlášky": 5
+    }
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška obce Červená Voda o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5T7L6AWD3SKMG",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-12",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-cervena-voda-o-stanoveni-koeficientu-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_g": 1.5,
+     "st_b": 5,
+     "st_c": 2.3,
+     "st_d": 2.3,
+     "st_e": 2.3,
+     "st_f": 2.3,
+     "st_g": 2.3
+    },
+    "zrusuje": [
+     "4/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

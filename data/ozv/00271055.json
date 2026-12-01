@@ -1,0 +1,32 @@
+{
+ "ico": "00271055",
+ "datovaSchranka": "zxzbax4",
+ "vydavatel": "Městys Trhová Kamenice, Pardubický kraj (ID DS: zxzbax4, IČO: 00271055)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/zxzbax4",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "Obecně závazná vyhláška městyse Trhová Kamenice o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBCSMPW6EZD6SU",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-03-05",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-dan-z-nem.-25-.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

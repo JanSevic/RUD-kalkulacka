@@ -1,0 +1,36 @@
+{
+ "ico": "00266311",
+ "datovaSchranka": "tv8bd4s",
+ "vydavatel": "Městys Hostomice, Ústecký kraj (PSČ 41752, ID DS: tv8bd4s, IČO: 00266311)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/tv8bd4s",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2020",
+   "nazev": "Obecně závazná vyhláška č. 3/2020 o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPTAPCR6OYUC7S",
+   "ucinnostOd": "2021-01-01",
+   "zverejneno": "2024-12-13",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-3-2020-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2009"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2.1 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2.1 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

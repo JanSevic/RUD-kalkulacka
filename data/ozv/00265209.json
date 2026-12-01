@@ -1,0 +1,53 @@
+{
+ "ico": "00265209",
+ "datovaSchranka": "gc9bxmk",
+ "vydavatel": "Město Louny, Ústecký kraj (ID DS: gc9bxmk, IČO: 00265209)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/gc9bxmk",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2014",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTRUWPIKVUIAZK",
+   "ucinnostOd": "2015-01-01",
+   "zverejneno": "2023-06-20",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-5-2014.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "6/2024",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZYKIOEGD2QG4U",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-17",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "st_a": 1.5,
+     "st_h": 1.5,
+     "st_d": 2.5,
+     "st_e": 3
+    },
+    "zrusuje": [
+     "5/2014"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

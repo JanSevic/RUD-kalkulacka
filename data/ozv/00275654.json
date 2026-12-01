@@ -1,0 +1,52 @@
+{
+ "ico": "00275654",
+ "datovaSchranka": "2pajds2",
+ "vydavatel": "Obec Bystrá nad Jizerou, Liberecký kraj (ID DS: 2pajds2, IČO: 00275654)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/2pajds2",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška obce Bystrá nad Jizerou o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLI4EF76ELOD2U",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-11-24",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "bystra-nad-jizerou-navrh-ozv-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška obce Bystrá nad Jizerou o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHRBERZZZPXYDS",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-30",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-bystra-nad-jizerou.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

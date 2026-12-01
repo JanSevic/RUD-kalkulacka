@@ -1,0 +1,82 @@
+{
+ "ico": "00273139",
+ "datovaSchranka": "bfdba37",
+ "vydavatel": "MĚSTO TEPLICE NAD METUJÍ, Královéhradecký kraj (ID DS: bfdba37, IČO: 00273139)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/bfdba37",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2022",
+   "nazev": "Nařízení, kterým se zrušuje obecně závazná vyhláška /vyhláška vydaná v přenesené působnosti/ č. 5/1993, o použití nižšího koeficientu pro výpočet daně z nemovitostí, ze dne 25. 2.1993",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2OU6MXXADTAN4",
+   "ucinnostOd": "2022-08-11",
+   "zverejneno": "2022-07-27",
+   "platnost": "Platné",
+   "soubor": "zrusijici-narizeni.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "5/1993"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška města Teplice nad Metují o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6L4BCR2MSTRI4",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-07-27",
+   "platnost": "Zrušeno k 13.07.2024",
+   "soubor": "obecne-zavazna-vyhlaska-mesta-teplice-nad-metuji.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.4,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška města Teplice nad Metují kterou se ruší obecně závazná vyhláška č. 1/2022, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP75QJN74ZQQK3E",
+   "ucinnostOd": "2024-07-13",
+   "zverejneno": "2024-06-28",
+   "platnost": "Platné",
+   "soubor": "teplice-nmetuji-ozv-zrusovaci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2022"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

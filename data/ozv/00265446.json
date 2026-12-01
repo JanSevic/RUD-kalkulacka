@@ -1,0 +1,26 @@
+{
+ "ico": "00265446",
+ "datovaSchranka": "674bu6c",
+ "vydavatel": "Městys Ročov, Ústecký kraj (ID DS: 674bu6c, IČO: 00265446)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/674bu6c",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2014",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPA5TYHPS6GGNRS",
+   "ucinnostOd": "2015-01-01",
+   "zverejneno": "2022-03-23",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-c.-1-2014-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

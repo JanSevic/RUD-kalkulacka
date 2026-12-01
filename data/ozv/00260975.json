@@ -1,0 +1,30 @@
+{
+ "ico": "00260975",
+ "datovaSchranka": "hizapzy",
+ "vydavatel": "Obec Stružnice, Liberecký kraj (ID DS: hizapzy, IČO: 00260975)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hizapzy",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2012",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGBZONRJ234YTU",
+   "ucinnostOd": "2013-01-01",
+   "zverejneno": "2024-11-29",
+   "platnost": "Platné",
+   "soubor": "dan-z-nemovitosti-2012.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

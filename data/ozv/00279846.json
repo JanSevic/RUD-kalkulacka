@@ -1,0 +1,75 @@
+{
+ "ico": "00279846",
+ "datovaSchranka": "ia9b3gu",
+ "vydavatel": "Město Žamberk, Pardubický kraj (ID DS: ia9b3gu, IČO: 00279846)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ia9b3gu",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2017",
+   "nazev": "Obecně závazná vyhláška města Žamberka č. 5/2017 o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7MFXHDAVUNPHQ",
+   "ucinnostOd": "2018-01-01",
+   "zverejneno": "2022-01-12",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "2017-5-mistni-koeficient.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "4/2015"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2023",
+   "nazev": "Obecně závazná vyhláška města Žamberka o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDGNKLASEAF3NA",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-06-21",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.6,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška města Žamberk, kterou se zvyšuje koeficient, jímž se násobí sazba daně u skupiny stavebních pozemků a u vybraných skupin staveb a jednotek a o stanovení místního koeficientu pro město",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNZLP5JINN35PY",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-12",
+   "platnost": "Platné",
+   "soubor": "zamberk-ozv-koeficient-nem.-veci-2024-upraveno-mv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "5/2017"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

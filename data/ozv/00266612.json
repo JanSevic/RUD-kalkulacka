@@ -1,0 +1,62 @@
+{
+ "ico": "00266612",
+ "datovaSchranka": "hrmba5z",
+ "vydavatel": "Obec Světec, Ústecký kraj (ID DS: hrmba5z, IČO: 00266612)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hrmba5z",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška Obce Světec o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGZ5KHZZKATQSE",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-06",
+   "platnost": "Zrušeno k 01.01.2026",
+   "soubor": "ozv-o-stanovenem-koeficientu-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "3/2025",
+   "nazev": "Obecně závazná vyhláška Obce Světec o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBCXXMCQUG6BJO",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-06-11",
+   "platnost": "Platné",
+   "soubor": "ozv-2026.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_d": 3,
+     "st_e": 5,
+     "st_f": 5
+    },
+    "zrusuje": [
+     "2/2024"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

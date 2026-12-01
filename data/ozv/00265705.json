@@ -1,0 +1,36 @@
+{
+ "ico": "00265705",
+ "datovaSchranka": "iyjbtza",
+ "vydavatel": "Město Vroutek, Ústecký kraj (ID DS: iyjbtza, IČO: 00265705)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/iyjbtza",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "kterou se zrušuje obecně závazná vyhláška č. 2/1994, o stanovení koeficientů sazby daně z pozemků a daně ze staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRBTUI6A6BS3LU",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-04-19",
+   "platnost": "Platné",
+   "soubor": "ozv-zruseni-ozv-c.2-1994-koeficientu-sazby-dane-z-pozemku-a-staveb.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/1994"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

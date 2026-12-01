@@ -1,0 +1,65 @@
+{
+ "ico": "00266141",
+ "datovaSchranka": "c35a35a",
+ "vydavatel": "Obec Skršín, Ústecký kraj (ID DS: c35a35a, IČO: 00266141)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/c35a35a",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7K7PCH7YLHE6I",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2022-07-20",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-1-21-dan-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVCNXPVEZB4YMK",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-25",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficient-pro-vypocet-dzn.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_c": 3,
+     "po_d": 3,
+     "po_e": 3,
+     "po_f": 3,
+     "po_g": 1.5,
+     "po_h": 3,
+     "po_i": 3,
+     "po_j": 3,
+     "st_a": 1.5,
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 5,
+     "st_g": 5,
+     "st_h": 1.5
+    },
+    "zrusuje": [
+     "1/2021"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

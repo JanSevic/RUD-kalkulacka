@@ -1,0 +1,135 @@
+{
+ "ico": "00276944",
+ "datovaSchranka": "x4cbvs8",
+ "vydavatel": "Město Litomyšl, Pardubický kraj (ID DS: x4cbvs8, IČO: 00276944)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/x4cbvs8",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2022",
+   "nazev": "O stanovení výše koeficientů pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPS2OZI5N57SBPM",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-09-16",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "obecne-zavazna-vyhlaska.docx",
+   "koeficienty": {
+    "koefVelikosti": 2,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "8/2019"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+     "Různé koeficienty pro katastrální území (Nedošín 1,4, Kornice 1, Nová Ves u Litomyšle 1, Pazucha 1, Pohodlí 1, Záhraď 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Nedošín": 1.4,
+     "Kornice": 1,
+     "Nová Ves u Litomyšle": 1,
+     "Pazucha": 1,
+     "Pohodlí": 1,
+     "Záhraď": 1
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+    "Různé koeficienty pro katastrální území (Nedošín 1,4, Kornice 1, Nová Ves u Litomyšle 1, Pazucha 1, Pohodlí 1, Záhraď 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška města Litomyšl, o stanovení výše koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQQWLP2XA363LG",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-21",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-o-stanoveni-koefocientu-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_a": 2,
+     "st_h": 2,
+     "po_f": 2,
+     "po_c": 3,
+     "po_d": 3,
+     "po_e": 3,
+     "po_h": 3,
+     "po_i": 3,
+     "po_j": 3,
+     "st_b": 4.5,
+     "st_c": 4.5,
+     "st_d": 4.5,
+     "st_e": 4.5,
+     "st_f": 4.5,
+     "st_g": 3
+    },
+    "zrusuje": [
+     "2/2022"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Litomyšl 3, Lány u Litomyšle 3, Záhraď 3, Nedošín 2,4, Kornice 1,5, Nová Ves u Litomyšle 1,5, Pazucha 1,5, Pohodlí 1,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Litomyšl": 3,
+     "Lány u Litomyšle": 3,
+     "Záhraď": 3,
+     "Nedošín": 2.4,
+     "Kornice": 1.5,
+     "Nová Ves u Litomyšle": 1.5,
+     "Pazucha": 1.5,
+     "Pohodlí": 1.5
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Litomyšl 3, Lány u Litomyšle 3, Záhraď 3, Nedošín 2,4, Kornice 1,5, Nová Ves u Litomyšle 1,5, Pazucha 1,5, Pohodlí 1,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška města Litomyšl, o stanovení výše koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPR55O2LJQI53DA",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-04-26",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "obecne-zavazna-vyhlaska-schvalena.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 4.5,
+     "st_c": 4.5,
+     "st_d": 4.5,
+     "st_e": 4.5
+    },
+    "zrusuje": [
+     "2/2022"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Litomyšl 3, Lány u Litomyšle 3, Záhraď 3, Nedošín 2,4, Kornice 1,5, Nová Ves u Litomyšle 1,5, Pazucha 1,5, Pohodlí 1,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Litomyšl": 3,
+     "Lány u Litomyšle": 3,
+     "Záhraď": 3,
+     "Nedošín": 2.4,
+     "Kornice": 1.5,
+     "Nová Ves u Litomyšle": 1.5,
+     "Pazucha": 1.5,
+     "Pohodlí": 1.5
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Litomyšl 3, Lány u Litomyšle 3, Záhraď 3, Nedošín 2,4, Kornice 1,5, Nová Ves u Litomyšle 1,5, Pazucha 1,5, Pohodlí 1,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

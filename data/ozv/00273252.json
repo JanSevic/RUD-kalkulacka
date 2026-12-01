@@ -1,0 +1,33 @@
+{
+ "ico": "00273252",
+ "datovaSchranka": "c9hjdnm",
+ "vydavatel": "OBEC ZALOŇOV, Královéhradecký kraj (ID DS: c9hjdnm, IČO: 00273252)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/c9hjdnm",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Zaloňov o stanovení koeficientu daň z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOWLPUPEXAJS6K",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-04",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci-3-.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 0.5,
+     "po_b": 0.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

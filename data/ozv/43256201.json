@@ -1,0 +1,30 @@
+{
+ "ico": "43256201",
+ "datovaSchranka": "ichapb8",
+ "vydavatel": "Obec Dalešice, Liberecký kraj (PSČ 46802, ID DS: ichapb8, IČO: 43256201)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ichapb8",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2021",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFC4S63KVLXSTY",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2023-10-19",
+   "platnost": "Platné",
+   "soubor": "ozv-2-2021-mistni-koeficient-dan-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "ico": "00278343",
+ "datovaSchranka": "fb3b4nn",
+ "vydavatel": "Město Špindlerův Mlýn, Královéhradecký kraj (ID DS: fb3b4nn, IČO: 00278343)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/fb3b4nn",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "OZV o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBXSCT726NMMCE",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-09-07",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "spindleruv-mlyn-ozv-2022-koeficient-dane-final-sbirka.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.4,
+    "obec": 3.5,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2017"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNPQG5XDF4H5VY",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-05-24",
+   "platnost": "Platné",
+   "soubor": "20240515-ozv-nova-od-1.1.2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "7/1947"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 5,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 5,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

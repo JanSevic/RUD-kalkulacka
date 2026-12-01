@@ -1,0 +1,26 @@
+{
+ "ico": "00271900",
+ "datovaSchranka": "aw8bb75",
+ "vydavatel": "Obec Ostroměř, Královéhradecký kraj (ID DS: aw8bb75, IČO: 00271900)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/aw8bb75",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2020",
+   "nazev": "O stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHZSVT3VLZ3VU2",
+   "ucinnostOd": "2021-01-01",
+   "zverejneno": "2024-08-23",
+   "platnost": "Platné",
+   "soubor": "ozv-vypocet-dane-z-nem..pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

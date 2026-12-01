@@ -1,0 +1,26 @@
+{
+ "ico": "00262307",
+ "datovaSchranka": "8pva7vt",
+ "vydavatel": "Město Desná, Liberecký kraj (PSČ 46861, ID DS: 8pva7vt, IČO: 00262307)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/8pva7vt",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitostí pro všechny nemovitosti na území celého města",
+   "url": "https://sbirkapp.gov.cz/detail/SPPU2MLINVBWGPK2",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2022-02-23",
+   "platnost": "Platné",
+   "soubor": "ozv12008-stanoveni-mistniho-koeficientu.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

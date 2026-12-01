@@ -1,0 +1,26 @@
+{
+ "ico": "67441513",
+ "datovaSchranka": "rbpbrat",
+ "vydavatel": "Obec Semanín, Pardubický kraj (ID DS: rbpbrat, IČO: 67441513)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/rbpbrat",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2002",
+   "nazev": "o zvýšení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRGMUKQQSYPZGE",
+   "ucinnostOd": "2003-01-01",
+   "zverejneno": "2024-12-09",
+   "platnost": "Platné",
+   "soubor": "doc04447420241209120732.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

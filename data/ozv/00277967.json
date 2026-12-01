@@ -1,0 +1,56 @@
+{
+ "ico": "00277967",
+ "datovaSchranka": "4bfbycd",
+ "vydavatel": "Město Janské Lázně, Královéhradecký kraj (ID DS: 4bfbycd, IČO: 00277967)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4bfbycd",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška města Janské Lázně, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQACLDRJULEXZA",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-06-26",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "2023-ozv-dan-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška města Janské Lázně, o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSRUHYCATY6IYI",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-25",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitych-veci-k-vydani.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2023"
+    ],
+    "varovani": [
+     "Koeficient 4,5 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 4,5 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně."
+   ]
+  }
+ ]
+}

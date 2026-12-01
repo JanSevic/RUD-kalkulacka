@@ -1,0 +1,128 @@
+{
+ "ico": "00260746",
+ "datovaSchranka": "ys8b5fe",
+ "vydavatel": "Město Mimoň, Liberecký kraj (ID DS: ys8b5fe, IČO: 00260746)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ys8b5fe",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2021",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPAMKY2OIXK4Z42",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2022-01-05",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "vyhaska-mimon-ozv-koeficienty-dane-z-nv-od-2022.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 2,
+     "st_h": 1.6
+    },
+    "zrusuje": [
+     "1/2009"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "10/2023",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVTDR73HICTIJQ",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-26",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-koeficienty-dane-z-nv-od-2024-final-zm.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 2
+    },
+    "zrusuje": [
+     "2/2021"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDLFDYNQNYCLM6",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-20",
+   "platnost": "Bude zrušeno k 01.01.2027",
+   "soubor": "ozv-koeficienty-dane-z-nv-od-2025-rev-st-a-mv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 5,
+     "st_e": 5,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "10/2023"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2026",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLWFBLMMSIJ27Q",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-06-23",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-mesta-mimon-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3,
+     "st_g": 3
+    },
+    "zrusuje": [
+     "4/2024"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

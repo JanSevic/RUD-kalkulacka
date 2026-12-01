@@ -1,0 +1,26 @@
+{
+ "ico": "00526134",
+ "datovaSchranka": "4yxa37s",
+ "vydavatel": "Obec Lukavec, Ústecký kraj (ID DS: 4yxa37s, IČO: 00526134)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4yxa37s",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYFONPXOD45NM6",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2024-04-29",
+   "platnost": "Platné",
+   "soubor": "lukavec-ozv-mistni-koeficient-od-2022.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

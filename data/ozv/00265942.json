@@ -1,0 +1,49 @@
+{
+ "ico": "00265942",
+ "datovaSchranka": "fp2burz",
+ "vydavatel": "Město Horní Jiřetín, Ústecký kraj (ID DS: fp2burz, IČO: 00265942)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/fp2burz",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška o zvýšení koeficientu u skupiny stavebních pozemků, obytných budov a ostatních zdanitelných jednotek a o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPR7HBIO6FR5I2C",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-05",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-horni-jiretin-ozv-koeficienty-2024-ku-skupiny-polohovy-finalni.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_h": 5,
+     "st_b": 3.2,
+     "st_c": 3.2,
+     "st_d": 5,
+     "st_e": 5,
+     "st_f": 3.2,
+     "st_g": 3.2
+    },
+    "zrusuje": [
+     "2/2020"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Černice u Horního Jiřetína 2, Albrechtice u Mostu 5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "velikostOKategorii": true,
+    "katastralniUzemi": {
+     "Černice u Horního Jiřetína": 2,
+     "Albrechtice u Mostu": 5
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Černice u Horního Jiřetína 2, Albrechtice u Mostu 5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "ico": "00261131",
+ "datovaSchranka": "p7abaeq",
+ "vydavatel": "MĚSTO ŽANDOV, Liberecký kraj (ID DS: p7abaeq, IČO: 00261131)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/p7abaeq",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2009",
+   "nazev": "kterou se mění Obecně závazná vyhláška č. 1/2009 o stanovení koeficientů pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2Y6HRETC7YOFM",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2022-08-09",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-3-2009-koeficient-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_b": 2
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2009",
+   "nazev": "O stanovení koeficientů pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPILTZBLQWB23YI",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2022-08-08",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-1-2009-koeficient-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVGKNYS2DK5DE4",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-20",
+   "platnost": "Platné",
+   "soubor": "zandov-ozv-koeficienty-2024-obec-skupiny.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2.1,
+    "skupiny": {
+     "st_b": 3,
+     "st_c": 3
+    },
+    "zrusuje": [
+     "1/2009"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

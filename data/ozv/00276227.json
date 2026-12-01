@@ -1,0 +1,40 @@
+{
+ "ico": "00276227",
+ "datovaSchranka": "vehbxe9",
+ "vydavatel": "MĚSTO TURNOV, Liberecký kraj (ID DS: vehbxe9, IČO: 00276227)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/vehbxe9",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2LEYLSF26X3UW",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-01",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-dane-z-nemovitych-veci-schvalena.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 5,
+     "st_c": 5,
+     "st_d": 4.3,
+     "st_e": 4.3,
+     "st_f": 4.3,
+     "st_a": 1.6,
+     "st_g": 1.6
+    },
+    "zrusuje": [
+     "5/2012"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

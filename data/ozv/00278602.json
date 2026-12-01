@@ -1,0 +1,36 @@
+{
+ "ico": "00278602",
+ "datovaSchranka": "ze3a4ha",
+ "vydavatel": "Obec Cotkytle, Pardubický kraj (ID DS: ze3a4ha, IČO: 00278602)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ze3a4ha",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2015",
+   "nazev": "Obecně závazná vyhláška obce COTKYTLE č. 5/2015 kterou se zrušuje obecně závazná vyhláška č. 2/1999 o koeficientu daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4QA5QLP3JJSJS",
+   "ucinnostOd": "2016-01-01",
+   "zverejneno": "2022-09-16",
+   "platnost": "Platné",
+   "soubor": "1595-zrusovaci-vyhlaska-dane.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/1999"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

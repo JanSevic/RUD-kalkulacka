@@ -1,0 +1,73 @@
+{
+ "ico": "00274704",
+ "datovaSchranka": "k6iaugz",
+ "vydavatel": "Obec Bílý Újezd, Královéhradecký kraj (ID DS: k6iaugz, IČO: 00274704)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/k6iaugz",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "OZV o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPILUGMY5CPILAC",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2022-12-22",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "ozv-bily-ujezd-2021-mistni-koeficient.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2023",
+   "nazev": "OZV obce Bílý Újezd č. 1/2023 o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQHYHFFIPNPYPQ",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-08-29",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-bily-ujezd-2023-mistni-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2021"
+    ],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Masty": 5
+    }
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška obce Bílý Újezd o zrušení obecně závazné vyhlášky č.1/2023, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMOOTWNYA2MJTA",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-10-31",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2023"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

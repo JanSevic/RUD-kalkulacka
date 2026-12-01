@@ -1,0 +1,26 @@
+{
+ "ico": "00266884",
+ "datovaSchranka": "nf7asnf",
+ "vydavatel": "Obec Malečov, Ústecký kraj (ID DS: nf7asnf, IČO: 00266884)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/nf7asnf",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLNFQAA7BSQBT6",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2024-12-02",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-c.1-2021-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "ico": "00267538",
+ "datovaSchranka": "94ubfm7",
+ "vydavatel": "Město Chotěboř, Kraj Vysočina (ID DS: 94ubfm7, IČO: 00267538)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/94ubfm7",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2010",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUYZALRNAGI52O",
+   "ucinnostOd": "2011-01-01",
+   "zverejneno": "2022-04-13",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška města Chotěboř, kterou se zrušuje obecně závazná vyhláška č. 1/2010, o stanovení koeficientu pro výpočet daně z nemovitostí, ze dne 23. června 2010",
+   "url": "https://sbirkapp.gov.cz/detail/SPPX7T7P6TFI3EVC",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-24",
+   "platnost": "Platné",
+   "soubor": "ozv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2010"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

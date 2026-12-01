@@ -1,0 +1,60 @@
+{
+ "ico": "00274011",
+ "datovaSchranka": "kvsbqar",
+ "vydavatel": "Obec Opatovice nad Labem, Pardubický kraj (ID DS: kvsbqar, IČO: 00274011)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/kvsbqar",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška obce Opatovice nad Labem č.1/2022, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4TCAL2MEYRROI",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-09-26",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "ozv-opatovice-nad-labem-o-stanoveni-mistniho-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Opatovice nad Labem": 5
+    }
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "5/2023",
+   "nazev": "OZV č.5 o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJ376VNWV7B446",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-18",
+   "platnost": "Zrušeno k 22.12.2025",
+   "soubor": "ozv-opatovice-nad-labem-o-stanoveni-mistniho-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2022"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+    ],
+    "katastralniUzemi": {
+     "Opatovice nad Labem": 5
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

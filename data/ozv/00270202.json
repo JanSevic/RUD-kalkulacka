@@ -1,0 +1,32 @@
+{
+ "ico": "00270202",
+ "datovaSchranka": "zykb673",
+ "vydavatel": "Městys Chroustovice, Pardubický kraj (ID DS: zykb673, IČO: 00270202)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/zykb673",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro městys",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIKHDAU3TDFZCI",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-18",
+   "platnost": "Platné",
+   "soubor": "koeficient-dane.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.4,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2013"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

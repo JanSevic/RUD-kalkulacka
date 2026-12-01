@@ -1,0 +1,32 @@
+{
+ "ico": "00272876",
+ "datovaSchranka": "qgfbxi4",
+ "vydavatel": "Město Nové Město nad Metují, Královéhradecký kraj (ID DS: qgfbxi4, IČO: 00272876)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/qgfbxi4",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška, kterou se zvyšuje koeficient, jímž se násobí sazba daně u skupiny stavebních pozemků a u vybraných skupin staveb a jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPPROBF2MQCY4LLS",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-19",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-koeficient-dane-z-nemovitosti-schvalena.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2011"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

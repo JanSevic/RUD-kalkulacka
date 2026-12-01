@@ -146,6 +146,8 @@ export interface DnvObec {
   varovani?: { vyhlaska: string; url?: string; text: string }[];
   /** Vyhlášky obce o koeficientech zatím nebyly načtené (počítá se s koeficientem ze zákona). */
   bezVyhlasek?: boolean;
+  /** Koeficienty podle registru Finanční správy (roky do registr.do). */
+  koefFs?: { do: number };
   /** Podíly skupin odhadem z RÚIAN (ne ručně ověřené). */
   odhadRuian?: boolean;
   vychoziRok: number; // rok, jehož výnos 1511 je základem

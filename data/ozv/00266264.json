@@ -1,0 +1,26 @@
+{
+ "ico": "00266264",
+ "datovaSchranka": "tztaqmm",
+ "vydavatel": "Obec Bžany, Ústecký kraj (ID DS: tztaqmm, IČO: 00266264)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/tztaqmm",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7SOIQ4RY7X22Y",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2022-01-31",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

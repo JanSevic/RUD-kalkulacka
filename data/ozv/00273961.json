@@ -1,0 +1,38 @@
+{
+ "ico": "00273961",
+ "datovaSchranka": "2eha42q",
+ "vydavatel": "Obec Mikulovice, Pardubický kraj (PSČ 53002, ID DS: 2eha42q, IČO: 00273961)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/2eha42q",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2009",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXDJW23PEA322Q",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2024-02-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-c.1.2009.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

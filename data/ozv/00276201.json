@@ -1,0 +1,26 @@
+{
+ "ico": "00276201",
+ "datovaSchranka": "gyban5j",
+ "vydavatel": "Obec Troskovice, Liberecký kraj (ID DS: gyban5j, IČO: 00276201)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/gyban5j",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "Obecně závazná vyhláška obce Troskovice o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKPZP7U43COIQW",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2025-12-01",
+   "platnost": "Platné",
+   "soubor": "ozv-2025-koeficienty-dane-z-nemovitych-veci.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

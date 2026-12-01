@@ -1,0 +1,68 @@
+{
+ "ico": "00272949",
+ "datovaSchranka": "3shbrwf",
+ "vydavatel": "Město Police nad Metují, Královéhradecký kraj (ID DS: 3shbrwf, IČO: 00272949)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/3shbrwf",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2010",
+   "nazev": "o stanovení koeficientu daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXSROCSW6B3K5O",
+   "ucinnostOd": "2011-01-01",
+   "zverejneno": "2022-03-09",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhl-2010-01.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2009"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Police nad Metují 2, Hlavňov 2) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Police nad Metují": 2,
+     "Hlavňov": 2
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Police nad Metují 2, Hlavňov 2) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTFUM6ZZRKLGBM",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-05",
+   "platnost": "Platné",
+   "soubor": "vyhl2024-o-stanoveni-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2010"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Police nad Metují 2, Hlavňov 1,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Police nad Metují": 2,
+     "Hlavňov": 1.5
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Police nad Metují 2, Hlavňov 1,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

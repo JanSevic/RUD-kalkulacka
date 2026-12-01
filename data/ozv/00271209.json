@@ -1,0 +1,63 @@
+{
+ "ico": "00271209",
+ "datovaSchranka": "rpgb53b",
+ "vydavatel": "Obec Všeradov, Pardubický kraj (ID DS: rpgb53b, IČO: 00271209)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/rpgb53b",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2017",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUPSMPORO4FDEO",
+   "ucinnostOd": "2018-01-01",
+   "zverejneno": "2023-01-12",
+   "platnost": "Platné",
+   "soubor": "ozv-c-1-2017-koeficienty-dane.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.4,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2015"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXFQUVMKMPGICQ",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-03",
+   "platnost": "Platné",
+   "soubor": "vseradov-koeficient-dane-2024-1-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.2,
+    "skupiny": {
+     "po_f": 1.7,
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "1/2017"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

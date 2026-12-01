@@ -1,0 +1,49 @@
+{
+ "ico": "00274879",
+ "datovaSchranka": "mgjbetz",
+ "vydavatel": "Město Dobruška, Královéhradecký kraj (ID DS: mgjbetz, IČO: 00274879)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/mgjbetz",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFB46RMTHH5KII",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-19",
+   "platnost": "Platné",
+   "soubor": "ozv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_a": 1,
+     "st_b": 1.4,
+     "st_c": 1.4,
+     "st_d": 1.4,
+     "st_e": 1.4,
+     "st_f": 1.4,
+     "st_g": 1.4,
+     "st_h": 1
+    },
+    "zrusuje": [
+     "2/2021"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Město Dobruška touto vyhláškou stanovuje 1,4, Dobruška 1,4) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Město Dobruška touto vyhláškou stanovuje": 1.4,
+     "Dobruška": 1.4
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Město Dobruška touto vyhláškou stanovuje 1,4, Dobruška 1,4) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

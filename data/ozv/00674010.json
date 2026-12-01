@@ -1,0 +1,87 @@
+{
+ "ico": "00674010",
+ "datovaSchranka": "gdfbaxc",
+ "vydavatel": "Město Trmice, Ústecký kraj (ID DS: gdfbaxc, IČO: 00674010)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/gdfbaxc",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2020",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4IAV2NIGVPZV6",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2023-09-01",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "ozv-4-2020.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2009",
+     "26/2001"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2.1 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2.1 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2023",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHR7XYYZ4SHATC",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "trmice-ozv-koeficienty-od-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "4/2020"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+     "Koeficient 5.2 je mimo zákonný rozsah 0,5–5,0 – nepoužit, zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+    "Koeficient 5.2 je mimo zákonný rozsah 0,5–5,0 – nepoužit, zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHOMKNZ3OK45XM",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-04",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_e": 5
+    },
+    "zrusuje": [
+     "1/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

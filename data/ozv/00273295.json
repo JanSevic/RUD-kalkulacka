@@ -1,0 +1,30 @@
+{
+ "ico": "00273295",
+ "datovaSchranka": "wzpa9cp",
+ "vydavatel": "Městys Žernov, Královéhradecký kraj (PSČ 55203, ID DS: wzpa9cp, IČO: 00273295)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/wzpa9cp",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2015",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVABHJ6E5XXDVM",
+   "ucinnostOd": "2016-01-01",
+   "zverejneno": "2024-10-17",
+   "platnost": "Platné",
+   "soubor": "ozv-koef-dane-z-nem-22015.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "ico": "00270334",
+ "datovaSchranka": "y9tbk7v",
+ "vydavatel": "Obec Krouna, Pardubický kraj (ID DS: y9tbk7v, IČO: 00270334)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/y9tbk7v",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2015",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věci u zdanitelných staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMGJGU4TGKLCXW",
+   "ucinnostOd": "2016-01-01",
+   "zverejneno": "2022-10-20",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "obecne-zavazna-vyhlaska-c.-2-2015-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-u-zdanitelnych-staveb.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNS2BZZ5KOQ3L4",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-12",
+   "platnost": "Platné",
+   "soubor": "ozv-v.r..docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2
+    },
+    "zrusuje": [
+     "2/2015"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Krouna 1,6, Oldřiš u Hlinska 1,4) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Krouna": 1.6,
+     "Oldřiš u Hlinska": 1.4
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Krouna 1,6, Oldřiš u Hlinska 1,4) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

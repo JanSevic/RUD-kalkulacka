@@ -1,0 +1,76 @@
+{
+ "ico": "00580759",
+ "datovaSchranka": "ef8beny",
+ "vydavatel": "Obec Doubravice, Královéhradecký kraj (PSČ 54451, ID DS: ef8beny, IČO: 00580759)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ef8beny",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "Nařízení, kterým se ruší obecně závazná vyhláška /vyhláška vydaná v přenesené působnosti/ č. 2/1997, o použití koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2TQHXQX2ONFD2",
+   "ucinnostOd": "2022-06-21",
+   "zverejneno": "2022-06-06",
+   "platnost": "Platné",
+   "soubor": "doubravice-zrusovaci-narizeni-2022-koeficient-dane.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/1997"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2022",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientu pro výpočet daně z nemovitých věcí u zdanitelných staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPPF4BCFYNTI66MI",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-06-06",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "doubravice-nozv-koeficient-dane-2022.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivou skupinu nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPAA2FWZXLL7XAW",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-25",
+   "platnost": "Platné",
+   "soubor": "obec-doubravice-ozv-dan-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [
+     "2/2022"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "ico": "00274259",
+ "datovaSchranka": "hz7a3zf",
+ "vydavatel": "Obec Slepotice, Pardubický kraj (ID DS: hz7a3zf, IČO: 00274259)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hz7a3zf",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce o stanovení místního koeficientu pro jednotlivé katastrální území",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLUWIIJA7T3MD4",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-05-02",
+   "platnost": "Platné",
+   "soubor": "obec-slepotice-vyhlaska-koeficientu-dane-z-nemovitosti.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/1994"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Slepotice 1, Bělešovice 1, Lipec u Slepotic 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Slepotice": 1,
+     "Bělešovice": 1,
+     "Lipec u Slepotic": 1
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Slepotice 1, Bělešovice 1, Lipec u Slepotic 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

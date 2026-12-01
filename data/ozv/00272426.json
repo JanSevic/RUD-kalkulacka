@@ -1,0 +1,26 @@
+{
+ "ico": "00272426",
+ "datovaSchranka": "pz8a6ec",
+ "vydavatel": "Město Železnice, Královéhradecký kraj (ID DS: pz8a6ec, IČO: 00272426)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/pz8a6ec",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2012",
+   "nazev": "0ZV o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPAXWQCA7Q74PII",
+   "ucinnostOd": "2013-01-01",
+   "zverejneno": "2024-04-11",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti-2-.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

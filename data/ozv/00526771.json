@@ -1,0 +1,33 @@
+{
+ "ico": "00526771",
+ "datovaSchranka": "ac8bu8p",
+ "vydavatel": "Obec Žabovřesky nad Ohří, Ústecký kraj (ID DS: ac8bu8p, IČO: 00526771)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ac8bu8p",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2UCX77MQTIS36",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-12",
+   "platnost": "Platné",
+   "soubor": "zabovresky-nad-ohri-ozv-koeficienty-2024-obec-skupiny.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.1,
+    "skupiny": {
+     "po_f": 1.6,
+     "st_b": 1.6
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

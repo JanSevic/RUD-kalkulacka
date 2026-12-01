@@ -1,0 +1,37 @@
+{
+ "ico": "00273988",
+ "datovaSchranka": "hitbcp4",
+ "vydavatel": "Obec Moravany, Pardubický kraj (PSČ 53372, ID DS: hitbcp4, IČO: 00273988)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hitbcp4",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Moravany o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGD5R7IACXSNLK",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-18",
+   "platnost": "Platné",
+   "soubor": "moravany-ozv-koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_d": 1.6,
+     "st_e": 1.6,
+     "st_f": 1.6
+    },
+    "zrusuje": [
+     "1/2015"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

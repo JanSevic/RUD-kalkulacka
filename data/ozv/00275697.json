@@ -1,0 +1,26 @@
+{
+ "ico": "00275697",
+ "datovaSchranka": "y5mbee4",
+ "vydavatel": "Město Harrachov, Liberecký kraj (ID DS: y5mbee4, IČO: 00275697)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/y5mbee4",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2020",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOLW6IW5WGHZAU",
+   "ucinnostOd": "2021-01-01",
+   "zverejneno": "2022-01-19",
+   "platnost": "Platné",
+   "soubor": "ozv3-2020.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "ico": "00264474",
+ "datovaSchranka": "mucbtkh",
+ "vydavatel": "Město Terezín, Ústecký kraj (PSČ 41155, ID DS: mucbtkh, IČO: 00264474)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/mucbtkh",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2017",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4XZGOJDIJE6QC",
+   "ucinnostOd": "2018-01-01",
+   "zverejneno": "2022-05-11",
+   "platnost": "Platné",
+   "soubor": "1-2017-koeficient-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "ico": "00267716",
+ "datovaSchranka": "4swbdbk",
+ "vydavatel": "Městys Krucemburk, Kraj Vysočina (ID DS: 4swbdbk, IČO: 00267716)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4swbdbk",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2009",
+   "nazev": "OZV č.4/2009 o zrušení místního koleficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTQVX5HCZS7KVO",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2022-09-20",
+   "platnost": "Platné",
+   "soubor": "doc02152520220920070347.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "128/2000",
+     "3/2008"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

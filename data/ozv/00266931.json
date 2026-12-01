@@ -1,0 +1,32 @@
+{
+ "ico": "00266931",
+ "datovaSchranka": "vkmbbxa",
+ "vydavatel": "Obec Povrly, Ústecký kraj (ID DS: vkmbbxa, IČO: 00266931)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/vkmbbxa",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2014",
+   "nazev": "O stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZLL5UVGDTFA6C",
+   "ucinnostOd": "2015-01-01",
+   "zverejneno": "2024-08-14",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-1-2014.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2.1,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

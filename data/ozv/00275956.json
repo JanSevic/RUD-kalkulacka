@@ -1,0 +1,30 @@
+{
+ "ico": "00275956",
+ "datovaSchranka": "h6abk57",
+ "vydavatel": "Obec Ohrazenice, Liberecký kraj (PSČ 51101, ID DS: h6abk57, IČO: 00275956)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/h6abk57",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2020",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPD5C43YXUKE5MS",
+   "ucinnostOd": "2021-01-01",
+   "zverejneno": "2022-05-17",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistniho-koeficientu-3-2020.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

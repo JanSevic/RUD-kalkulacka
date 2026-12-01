@@ -1,0 +1,36 @@
+{
+ "ico": "48156931",
+ "datovaSchranka": "pyjazms",
+ "vydavatel": "Obec Trnávka, Pardubický kraj (PSČ 53501, ID DS: pyjazms, IČO: 48156931)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/pyjazms",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "Obecně závazná vyhláška obce Trnávka o stanovení místního koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCYGEXOMG2U4Q4",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-08-21",
+   "platnost": "Platné",
+   "soubor": "ozv-trnavka-koeficient-dane-z-nemovitych-veci-2027-002.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_d": 5,
+     "st_e": 5,
+     "st_f": 5,
+     "st_g": 1.5,
+     "st_h": 1.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

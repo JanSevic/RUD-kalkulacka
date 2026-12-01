@@ -1,0 +1,50 @@
+{
+ "ico": "00277606",
+ "datovaSchranka": "mnka5p8",
+ "vydavatel": "Obec Vysoká, Pardubický kraj (PSČ 56943, ID DS: mnka5p8, IČO: 00277606)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/mnka5p8",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "o dani z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCJ7VKI7BWGZSU",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2023-09-06",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhlaska-obce-vysoka-o-dani-z-nem..doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "O stanovení místního koeficientu pro jednotlivou skupinu nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPD3D24DZ63RHYI",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-27",
+   "platnost": "Platné",
+   "soubor": "vysoka-obecne-zavazna-vyhlaska.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

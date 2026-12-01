@@ -1,0 +1,74 @@
+{
+ "ico": "00275191",
+ "datovaSchranka": "kekbcaa",
+ "vydavatel": "Město Opočno, Královéhradecký kraj (PSČ 51773, ID DS: kekbcaa, IČO: 00275191)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/kekbcaa",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2021",
+   "nazev": "OZV o stanovení výše koeficientů pro výpočet sazby daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPAZ3A4D73YQZYY",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2022-06-16",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-2-2021-koef-pro-dne-od-2022.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "4/2011"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Opočno pod Orlickými horami - 2,3, Čánka - 2) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Opočno pod Orlickými horami -": 2.3,
+     "Čánka -": 2
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Opočno pod Orlickými horami - 2,3, Čánka - 2) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEBSRHEH7S244M",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-06",
+   "platnost": "Platné",
+   "soubor": "ozv-koef-dne-opocno.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 3.4,
+     "st_c": 3.4,
+     "st_d": 3.2,
+     "st_e": 3.4,
+     "st_f": 3.4
+    },
+    "zrusuje": [
+     "2/2021"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Opočno 2,3, Čánka 2) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Opočno": 2.3,
+     "Čánka": 2
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Opočno 2,3, Čánka 2) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "ico": "00556246",
+ "datovaSchranka": "8uubm8b",
+ "vydavatel": "Obec Blažim, Ústecký kraj (PSČ 44001, ID DS: 8uubm8b, IČO: 00556246)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/8uubm8b",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "O stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3KBJIYJW4NMRU",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-18",
+   "platnost": "Platné",
+   "soubor": "blazim-ozv-koeficienty-2024-obec-skupiny.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3.1,
+    "skupiny": {
+     "st_b": 4.5,
+     "st_c": 4.5,
+     "st_d": 4.5,
+     "st_e": 4.5,
+     "st_f": 4.5
+    },
+    "zrusuje": [
+     "02/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

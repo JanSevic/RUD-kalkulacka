@@ -1,0 +1,26 @@
+{
+ "ico": "00274267",
+ "datovaSchranka": "cp9azpw",
+ "vydavatel": "Obec Sopřeč, Pardubický kraj (ID DS: cp9azpw, IČO: 00274267)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/cp9azpw",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2016",
+   "nazev": "Obecně závazná vyhláška obce Sopřeč o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEWGIISFA5K3JQ",
+   "ucinnostOd": "2017-01-01",
+   "zverejneno": "2022-04-04",
+   "platnost": "Platné",
+   "soubor": "ozv-c.1-2016-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "ico": "00271551",
+ "datovaSchranka": "53kbqmc",
+ "vydavatel": "Obec Holovousy, Královéhradecký kraj (PSČ 50801, ID DS: 53kbqmc, IČO: 00271551)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/53kbqmc",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí u zdanitelných staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKZCRNCBCK5TIE",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-06-06",
+   "platnost": "Platné",
+   "soubor": "holovousy-nozv-koeficient-dane.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "7/1994"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

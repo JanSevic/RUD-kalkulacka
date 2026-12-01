@@ -1,0 +1,32 @@
+{
+ "ico": "00579319",
+ "datovaSchranka": "2vsa6p5",
+ "vydavatel": "OBEC PODBŘEZÍ, Královéhradecký kraj (ID DS: 2vsa6p5, IČO: 00579319)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/2vsa6p5",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2021",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTW5QKMWBRGPOS",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2024-09-10",
+   "platnost": "Platné",
+   "soubor": "podbrezi-ozv-c.-2-2021-mistni-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2009"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

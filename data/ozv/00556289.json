@@ -1,0 +1,26 @@
+{
+ "ico": "00556289",
+ "datovaSchranka": "k8sbvhg",
+ "vydavatel": "Obec Deštnice, Ústecký kraj (ID DS: k8sbvhg, IČO: 00556289)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/k8sbvhg",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2014",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRPNDHT5IXD4QU",
+   "ucinnostOd": "2015-01-01",
+   "zverejneno": "2024-12-17",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2014-koeficient-dan-z-nemovitych-veci-2014.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

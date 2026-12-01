@@ -1,0 +1,26 @@
+{
+ "ico": "00831514",
+ "datovaSchranka": "xztbtsz",
+ "vydavatel": "Město Ralsko, Liberecký kraj (ID DS: xztbtsz, IČO: 00831514)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/xztbtsz",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2017",
+   "nazev": "Obecně závazná vyhláška č. 2/2017, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2EVTB77AEI6IW",
+   "ucinnostOd": "2018-01-01",
+   "zverejneno": "2023-01-11",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-c.-2-2017.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

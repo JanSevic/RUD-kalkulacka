@@ -1,0 +1,40 @@
+{
+ "ico": "00274810",
+ "datovaSchranka": "2s6be2w",
+ "vydavatel": "OBEC ČESKÉ MEZIŘÍČÍ, Královéhradecký kraj (ID DS: 2s6be2w, IČO: 00274810)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/2s6be2w",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2009",
+   "nazev": "Obecně závazná vyhláška obce České Meziříčí č. 1/2009 o stanovení výše koeficientů pro výpočet sazby daně z nemovitostí na území obce České Meziříčí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6JQJIQR2NLZLO",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2022-06-27",
+   "platnost": "Zrušeno k 12.07.2022",
+   "soubor": "ozv-1-2009-.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

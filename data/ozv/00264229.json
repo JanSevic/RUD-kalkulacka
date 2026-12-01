@@ -1,0 +1,32 @@
+{
+ "ico": "00264229",
+ "datovaSchranka": "ihabscw",
+ "vydavatel": "Obec Prackovice nad Labem, Ústecký kraj (ID DS: ihabscw, IČO: 00264229)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ihabscw",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2014",
+   "nazev": "Obecně závazná vyhláška č.1/2014 o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPABUUMQ7UWI4U",
+   "ucinnostOd": "2015-01-01",
+   "zverejneno": "2024-02-22",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2014-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2009"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

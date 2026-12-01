@@ -1,0 +1,46 @@
+{
+ "ico": "00525405",
+ "datovaSchranka": "v2ub435",
+ "vydavatel": "Obec Polevsko, Liberecký kraj (ID DS: v2ub435, IČO: 00525405)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/v2ub435",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "6/2011",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5ILDN6F54OLNS",
+   "ucinnostOd": "2012-01-01",
+   "zverejneno": "2023-03-22",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "2011-ozv-o-stanoveni-mistniho-koeficientu.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRKEUIWZUWIPTA",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-20",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-1-2024-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [
+     "6/2011"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

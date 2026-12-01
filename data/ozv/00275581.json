@@ -1,0 +1,52 @@
+{
+ "ico": "00275581",
+ "datovaSchranka": "s5sapb4",
+ "vydavatel": "Obec Benecko, Liberecký kraj (ID DS: s5sapb4, IČO: 00275581)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/s5sapb4",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2023",
+   "nazev": "Obecně závazná vyhláška č. 3/2023 o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPP7EJTMCCFMENI",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-13",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-3-2023.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 5,
+    "skupiny": {},
+    "zrusuje": [
+     "2/1997"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška Obce Benecko o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYYZNNP4GDP4QQ",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-30",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-benecko.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "ico": "00268755",
+ "datovaSchranka": "ujmaua9",
+ "vydavatel": "OBEC HABŘINA, Královéhradecký kraj (ID DS: ujmaua9, IČO: 00268755)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ujmaua9",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "02/2008",
+   "nazev": "Obecně závazná vyhláška č. 02/2008 obce Habřina O stanovení koeficientu daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPI5O5KGNVXFT66",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2023-12-15",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "obecne-zavazna-vyhlaska-c-2-2008.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "3/2023",
+   "nazev": "Obecně závazná vyhláška Obce Habřina, kterou se ruší obecně závazná vyhláška Obce Habřina č. 2/2008 Obce Habřina o stanovení koeficientu daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZ6TD3DLGSWPU2",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-12-15",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-habrina-zruseni.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

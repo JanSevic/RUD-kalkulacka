@@ -1,0 +1,26 @@
+{
+ "ico": "00279161",
+ "datovaSchranka": "djea5sm",
+ "vydavatel": "Obec Lichkov, Pardubický kraj (ID DS: djea5sm, IČO: 00279161)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/djea5sm",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2015",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGX2B5RAA4NJA4",
+   "ucinnostOd": "2016-01-01",
+   "zverejneno": "2022-01-05",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-3-2015-o-stanoveni-koeficientu-pro-vypocet-dane-1-.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

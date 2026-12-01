@@ -1,0 +1,58 @@
+{
+ "ico": "00275930",
+ "datovaSchranka": "9exasur",
+ "vydavatel": "OBEC MŘÍČNÁ, Liberecký kraj (ID DS: 9exasur, IČO: 00275930)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/9exasur",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2024",
+   "nazev": "Nařízení obce Mříčná kterým se ruší Obecně závazná vyhláška Obce Mříčná 2/96- Koeficient pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQAJZS2U2FGCS2",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-30",
+   "platnost": "Platné",
+   "soubor": "2024-mricna-zrusovaci-narizeni-koeficient-dane-komentar-korekce.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "128/2000",
+     "2/1996"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška obce Mříčná o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP67IEORHK3FLS6",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-18",
+   "platnost": "Platné",
+   "soubor": "2024-08-ozv-koeficient-pro-skupiny-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_a": 1.5,
+     "st_b": 2.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

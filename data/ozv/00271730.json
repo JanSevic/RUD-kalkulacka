@@ -1,0 +1,64 @@
+{
+ "ico": "00271730",
+ "datovaSchranka": "ih9bc8k",
+ "vydavatel": "Město Lázně Bělohrad, Královéhradecký kraj (ID DS: ih9bc8k, IČO: 00271730)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ih9bc8k",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP65NMAYUTNMPQE",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-06-23",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.4,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2002"
+    ],
+    "varovani": [
+     "Koeficient 1,4 pro k. ú. Lázně Bělohrad násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1 pro k. ú. Lány u Lázní Bělohradu násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1 pro k. ú. Lány u Lázní Bělohradu násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 1,4 pro k. ú. Lázně Bělohrad násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1 pro k. ú. Lány u Lázní Bělohradu násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1 pro k. ú. Lány u Lázní Bělohradu násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "kterou se zrušuje obecně závazná vyhláška č. 1/2022, o stanovení koeficientů pro výpočet daně z nemovitých věcí ze dne 22. června 2022",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHZTLUQS4AG3ZK",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-19",
+   "platnost": "Platné",
+   "soubor": "ozv-zrusovaci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2022"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

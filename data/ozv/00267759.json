@@ -1,0 +1,50 @@
+{
+ "ico": "00267759",
+ "datovaSchranka": "7jybxks",
+ "vydavatel": "Město Ledeč nad Sázavou, Kraj Vysočina (ID DS: 7jybxks, IČO: 00267759)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/7jybxks",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2016",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientů pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCA5AJKPY5JM2E",
+   "ucinnostOd": "2017-01-01",
+   "zverejneno": "2022-11-28",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-3.2016-koeficienty-pro-vypocet-dane-z-nem.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHGNWLJL5437IW",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-24",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.4,
+     "st_c": 1.4
+    },
+    "zrusuje": [
+     "3/2016"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

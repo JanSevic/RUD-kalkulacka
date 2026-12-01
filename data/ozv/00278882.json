@@ -1,0 +1,30 @@
+{
+ "ico": "00278882",
+ "datovaSchranka": "y6ebmyv",
+ "vydavatel": "Obec Horní Čermná, Pardubický kraj (ID DS: y6ebmyv, IČO: 00278882)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/y6ebmyv",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKI2AUGYGVVXCM",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-09-27",
+   "platnost": "Platné",
+   "soubor": "horni-cermna-koeficient-dane-2022.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.4,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

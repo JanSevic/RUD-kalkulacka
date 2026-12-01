@@ -1,0 +1,34 @@
+{
+ "ico": "00266035",
+ "datovaSchranka": "47nbcyq",
+ "vydavatel": "Město Lom, Ústecký kraj (PSČ 43511, ID DS: 47nbcyq, IČO: 00266035)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/47nbcyq",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2019",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEEKTUH5SENOPQ",
+   "ucinnostOd": "2020-01-01",
+   "zverejneno": "2023-03-07",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-1-2019.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

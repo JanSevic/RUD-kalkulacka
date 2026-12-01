@@ -1,0 +1,26 @@
+{
+ "ico": "00266396",
+ "datovaSchranka": "hfebdg4",
+ "vydavatel": "Obec Kostomlaty pod Milešovkou, Ústecký kraj (ID DS: hfebdg4, IČO: 00266396)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hfebdg4",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2021",
+   "nazev": "O stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPN2RDKXHEFZNFK",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2024-04-11",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-3-21.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

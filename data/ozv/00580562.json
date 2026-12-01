@@ -1,0 +1,38 @@
+{
+ "ico": "00580562",
+ "datovaSchranka": "s5pazn7",
+ "vydavatel": "Obec Litošice, Pardubický kraj (ID DS: s5pazn7, IČO: 00580562)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/s5pazn7",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Litošice o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYLD64VLT4D7OQ",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-16",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-do-vestniku.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_c": 2,
+     "po_d": 2,
+     "po_e": 2,
+     "st_b": 2,
+     "st_d": 1.5,
+     "st_e": 2,
+     "st_f": 2
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

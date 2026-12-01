@@ -1,0 +1,78 @@
+{
+ "ico": "00278611",
+ "datovaSchranka": "izma4iw",
+ "vydavatel": "Obec Čenkovice, Pardubický kraj (ID DS: izma4iw, IČO: 00278611)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/izma4iw",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2015",
+   "nazev": "Obecně závazná vyhláška č. 1/2015 o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4VFG4TFRGP5JW",
+   "ucinnostOd": "2016-01-01",
+   "zverejneno": "2023-03-13",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "vyhlaska-c.-1-2015-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2000"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "3/2023",
+   "nazev": "Obecně závazná vyhláška obce Čenkovice o stanovení koeficientu a místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGZ2Z4RDB3SWBM",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-14",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "obecne-zavazna-vyhlaska-obce-cenkovice-o-stanoveni-koeficientu-a-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2015"
+    ],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Čenkovice stanoví": 3
+    }
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPABJ5F3IKJDLSA",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-16",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-cenkovice-o-stanoveni-mistniho-koeficientu-pro-jednotlive-skupiny-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "3/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "ico": "00265837",
+ "datovaSchranka": "qpiawxt",
+ "vydavatel": "Obec Brandov, Ústecký kraj (ID DS: qpiawxt, IČO: 00265837)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/qpiawxt",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "O stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMPFN2QXAK6VEU",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-02",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-2024-obec.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "5/2011"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

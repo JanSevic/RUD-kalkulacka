@@ -10,7 +10,7 @@
     "data:vyhlasky-nove": "NODE_USE_ENV_PROXY=1 tsx scripts/hledej-vyhlasky.ts",
     "data:predikce": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-predikce.ts",
     "data:monitor": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-monitor.ts",
-    "data:fs-koeficienty": "tsx scripts/fetch-fs-koeficienty.ts",
+    "data:fs-koeficienty": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-fs-koeficienty.ts",
     "data:ozv": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-ozv.ts",
     "data:cpi": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-cpi.ts",
     "build": "npm run data:build && tsc --noEmit && vite build",

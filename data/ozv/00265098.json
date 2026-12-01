@@ -1,0 +1,26 @@
+{
+ "ico": "00265098",
+ "datovaSchranka": "p6ebc7z",
+ "vydavatel": "Obec Lenešice, Ústecký kraj (ID DS: p6ebc7z, IČO: 00265098)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/p6ebc7z",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2014",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPLQMJI6QR57BG",
+   "ucinnostOd": "2015-01-01",
+   "zverejneno": "2022-02-02",
+   "platnost": "Platné",
+   "soubor": "ozv-2.2014.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

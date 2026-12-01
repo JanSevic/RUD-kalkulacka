@@ -1,0 +1,39 @@
+{
+ "ico": "00578631",
+ "datovaSchranka": "3ibapnt",
+ "vydavatel": "Obec Úlibice, Královéhradecký kraj (ID DS: 3ibapnt, IČO: 00578631)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/3ibapnt",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "Obecně závazná vyhláška obce Úlibice o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCLAPW2HTBT2SG",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-06-24",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci-final-ulibice.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_d": 3,
+     "po_e": 3,
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3,
+     "st_g": 3
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

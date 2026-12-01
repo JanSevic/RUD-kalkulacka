@@ -1,0 +1,39 @@
+{
+ "ico": "00556475",
+ "datovaSchranka": "jhkbp45",
+ "vydavatel": "Obec Veltěže, Ústecký kraj (ID DS: jhkbp45, IČO: 00556475)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/jhkbp45",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "OZV o stanovení koeficientů pro výpočet daně z nemovité věci",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNM35LA224HZ2Q",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-05-28",
+   "platnost": "Platné",
+   "soubor": "velteze-ozv-koeficienty-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "1/2013"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

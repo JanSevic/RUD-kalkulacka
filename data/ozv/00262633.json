@@ -1,0 +1,70 @@
+{
+ "ico": "00262633",
+ "datovaSchranka": "zbgbryd",
+ "vydavatel": "Město Železný Brod, Liberecký kraj (ID DS: zbgbryd, IČO: 00262633)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/zbgbryd",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/1992",
+   "nazev": "Obecně závazná vyhláška města Železný Brod o stanovení koeficientu pro daň z nemovitostí pro Železný Brod",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4PWK6GBR2HONW",
+   "ucinnostOd": "1993-01-01",
+   "zverejneno": "2022-12-08",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "1992-1-koef-dan-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2023",
+   "nazev": "Obecně závazná vyhláška města Železný Brod o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKXE4U54OBBFDC",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-12",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "2023-1-ozv-koef-dan-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/1992"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "kterou se zrušuje obecně závazná vyhláška č. 2/2023, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRTVPRLQILF4RE",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-24",
+   "platnost": "Zrušeno k 01.01.2026",
+   "soubor": "2024-1-zelezny-brod-ozv-koeficienty-zrusovaci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2023"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

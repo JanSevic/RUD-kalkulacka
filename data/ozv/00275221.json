@@ -1,0 +1,50 @@
+{
+ "ico": "00275221",
+ "datovaSchranka": "m7cbyt7",
+ "vydavatel": "OBEC PĚČÍN, Královéhradecký kraj (ID DS: m7cbyt7, IČO: 00275221)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/m7cbyt7",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "6/2021",
+   "nazev": "OZV č. 6/2021 o stanovení koeficientu pro výpočet daně z nemovitých věcí u zdanitelných staveb a jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPPW2ZVXH5Q7MW7G",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2023-01-20",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-6-2021-koef.dane.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "OZV o stanovení místního koeficientu pro jednotlivou skupinu nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGYGS7YGKOESM2",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-10",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "6/2021"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "ico": "00279536",
+ "datovaSchranka": "ygzb7sh",
+ "vydavatel": "Obec Sopotnice, Pardubický kraj (ID DS: ygzb7sh, IČO: 00279536)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ygzb7sh",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2015",
+   "nazev": "Obecně závazná vyhláška o místním koeficientu",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCMKXDDV2NJ5HY",
+   "ucinnostOd": "2016-01-01",
+   "zverejneno": "2024-11-29",
+   "platnost": "Platné",
+   "soubor": "ozv-2-2015-o-mistnim-koeficientu.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "4/1999"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

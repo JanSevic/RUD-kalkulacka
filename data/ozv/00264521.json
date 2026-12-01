@@ -1,0 +1,68 @@
+{
+ "ico": "00264521",
+ "datovaSchranka": "445bayh",
+ "vydavatel": "Město Třebenice, Ústecký kraj (PSČ 41113, ID DS: 445bayh, IČO: 00264521)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/445bayh",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "6/2012",
+   "nazev": "kterou se mění obecně závazná vyhláška č. 4/2012, o stanovení koeficientů pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEH6HYEM5RUYY4",
+   "ucinnostOd": "2012-11-13",
+   "zverejneno": "2022-12-19",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "trebenice-ozv-6-2012-mistni-koeficient.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2012",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEVUHR7L4ZOTZ6",
+   "ucinnostOd": "2013-01-01",
+   "zverejneno": "2022-12-19",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-4-2012-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKNWYMPEW3X6DU",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-11",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "4/2012"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

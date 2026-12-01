@@ -1,0 +1,106 @@
+{
+ "ico": "00278360",
+ "datovaSchranka": "3acbs2c",
+ "vydavatel": "MĚSTO TRUTNOV, Královéhradecký kraj (ID DS: 3acbs2c, IČO: 00278360)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/3acbs2c",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2003",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPW5V32CLMADPTA",
+   "ucinnostOd": "2004-01-01",
+   "zverejneno": "2022-02-15",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "5-2003-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/1994"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška města o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMAEBFYMTACG66",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-24",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dznv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 1,
+     "po_d": 1,
+     "po_e": 1,
+     "po_f": 1,
+     "po_g": 1,
+     "po_h": 1,
+     "po_i": 1,
+     "po_j": 1,
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1,
+     "st_e": 1,
+     "st_f": 1,
+     "st_g": 1
+    },
+    "zrusuje": [
+     "5/2003"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Město Trutnov touto vyhláškou stanovuje 0,6, Babí 0,6, Bezděkov u Trutnova 0,6, Bohuslavice nad Úpou 0,6, Bojiště u Trutnova 0,6, Debrné 0,6, Lhota u Trutnova 0,6, Libeč 0,6, Oblanov 0,6, Poříčí u Trutnova 0,8, Starý Rokytník 0,6, Studenec u Trutnova 0,6, Střítež u Trutnova 0,6, Volanov 0,8, Voletiny 0,6) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Město Trutnov touto vyhláškou stanovuje": 0.6,
+     "Babí": 0.6,
+     "Bezděkov u Trutnova": 0.6,
+     "Bohuslavice nad Úpou": 0.6,
+     "Bojiště u Trutnova": 0.6,
+     "Debrné": 0.6,
+     "Lhota u Trutnova": 0.6,
+     "Libeč": 0.6,
+     "Oblanov": 0.6,
+     "Poříčí u Trutnova": 0.8,
+     "Starý Rokytník": 0.6,
+     "Studenec u Trutnova": 0.6,
+     "Střítež u Trutnova": 0.6,
+     "Volanov": 0.8,
+     "Voletiny": 0.6
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Město Trutnov touto vyhláškou stanovuje 0,6, Babí 0,6, Bezděkov u Trutnova 0,6, Bohuslavice nad Úpou 0,6, Bojiště u Trutnova 0,6, Debrné 0,6, Lhota u Trutnova 0,6, Libeč 0,6, Oblanov 0,6, Poříčí u Trutnova 0,8, Starý Rokytník 0,6, Studenec u Trutnova 0,6, Střítež u Trutnova 0,6, Volanov 0,8, Voletiny 0,6) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

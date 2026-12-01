@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import type { DnvObec, KonstantyVyhlasky, MonitorObec, ObecData, SpolecnaData, Vyhlaska, Zakon } from '../src/core/types.ts';
 import { nasobekPP } from '../src/core/rud.ts';
 import { makroKDatu } from '../src/core/stav.ts';
-import { koeficientSkupiny, koeficientVelikosti, odRoku, type FsKoeficienty, type OzvPredpis } from '../src/core/ozv.ts';
+import { koeficientKu, koeficientSkupiny, koeficientVelikosti, odRoku, type FsKoeficienty, type OzvPredpis } from '../src/core/ozv.ts';
 import { zakonnyKoefVelikosti } from '../src/core/dnv.ts';
 import { vypocet } from '../src/core/vyhled.ts';
 import { vychoziVstupy } from '../src/core/vstupy.ts';
@@ -160,20 +160,28 @@ export function loadObec(kod: string): ObecData {
  * (data/ozv/<IČO>.json ze Sbírky právních předpisů ÚSC). Bez vyhlášky platí zákon: místní koeficient 1,0
  * a koeficient velikosti podle počtu obyvatel (§ 11 odst. 4).
  */
-/** Statutární města s městskými částmi / obvody: přehled Finanční správy je po částech, ne za město. */
+/** Statutární města s městskými částmi / obvody: registr je po částech; bez hodnoty za celé město se nepoužije. */
 const MESTA_S_CASTMI = new Set(['554782', '582786', '554821', '554791', '554804', '555134', '563889', '505927']);
 let fsCache: { od: number; do: number; zdroj: any; roky: Record<string, Record<string, any>> } | null | undefined;
 
-/** Místní koeficienty obce 2019–2024 z přehledu Finanční správy (data/dnv/fs-koeficienty.json). */
-export function fsKoeficienty(kod: string): (FsKoeficienty & { zdroj: any }) | undefined {
+/**
+ * Koeficienty obce z registru Finanční správy (data/dnv/fs-koeficienty.json, scripts/fetch-fs-koeficienty.ts).
+ * Nepoužije se, když registr obec popisuje jen výčtem parcel (váhu parcel neznáme) nebo jde o město
+ * s částmi bez společné hodnoty.
+ */
+export function fsKoeficienty(kod: string): (FsKoeficienty & { zdroj: any; kv?: number; kvKu?: Record<string, number> }) | undefined {
   if (fsCache === undefined) {
     const f = join(DATA, 'dnv', 'fs-koeficienty.json');
     fsCache = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null;
   }
-  if (!fsCache || MESTA_S_CASTMI.has(kod)) return undefined;
+  if (!fsCache) return undefined;
   const roky: FsKoeficienty['roky'] = {};
   for (let y = fsCache.od; y <= fsCache.do; y++) roky[y] = fsCache.roky[y]?.[kod];
-  return { od: fsCache.od, do: fsCache.do, roky, zdroj: fsCache.zdroj };
+  const hodnoty = (x: any) => x && (x.o || x.ku || x.sk);
+  if (Object.values(roky).some((x) => x?.parcely && !hodnoty(x))) return undefined;
+  if (MESTA_S_CASTMI.has(kod) && !Object.values(roky).some(hodnoty)) return undefined;
+  const posl = fsCache.roky[fsCache.do]?.[kod];
+  return { od: fsCache.od, do: fsCache.do, roky, zdroj: fsCache.zdroj, kv: posl?.kv, kvKu: posl?.kvKu };
 }
 
 export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string, nazev?: string): DnvObec {
@@ -186,25 +194,49 @@ export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string
   const fs = fsKoeficienty(kod);
   // Poslední rok, od kterého se mění koeficienty (vyhláška účinná v roce R platí až od R+1, příp. R+2).
   const posledni = Math.max(y0 + 1, ...pred.map((p) => odRoku(p)).filter(Number.isFinite));
+  // Koeficient velikosti obce po letech z registru (obytné budovy a byty § 11 odst. 4, stavební pozemky
+  // § 6 odst. 3): obce ho v roce 2025 často zvýšily a místní koeficient snížily (Mladá Boleslav 2 × 3 →
+  // 3,5 × 1,7). Do koeficientu skupiny se promítne poměrem k poslednímu roku, takže v posledním roce je
+  // koeficient skupiny čistě místní.
+  const zakonnyKv = zakonnyKoefVelikosti(zakon, kod, obyv);
+  const velikost = (druh: 'kv' | 'pz', y: number): number => {
+    if (!fs) return 1;
+    const yy = Math.max(fs.od, Math.min(fs.do, y));
+    const x: any = fs.roky[yy];
+    const v = (x?.[druh + 'Ku'] ? koeficientKu(x[druh + 'Ku'], nazevObce) : null) ?? x?.[druh] ?? zakonnyKv;
+    // Po posledním roce registru: koeficient velikosti z vyhlášky, která začne platit později (jen stavby).
+    if (druh === 'kv' && y > fs.do && pred.some((p) => odRoku(p) > fs.do && odRoku(p) <= y && (p.koeficienty?.koefVelikosti != null || p.koeficienty?.velikostOKategorii))) {
+      return koeficientVelikosti(pred, y, zakonnyKv) ?? v;
+    }
+    return v;
+  };
+  const velikostPomer = (id: string, y: number): number => {
+    const druh = id === 'st_a' || id === 'st_h' ? 'kv' : id === 'po_f' ? 'pz' : null;
+    return druh ? velikost(druh, y) / velikost(druh, posledni) : 1;
+  };
   const skupiny = cfg.skupiny.map((s: any) => {
     const koef: Record<string, number> = {};
     // Pojistka: koeficient mimo zákonný rozsah 0,5–5,0 (chyba čtení vyhlášky) se nahradí 1,0.
-    const k = (y: number) => { const x = koeficientSkupiny(pred, y, s.id, nazevObce, fs); return x >= 0.5 && x <= 5 ? x : 1; };
+    const k = (y: number) => { const x = koeficientSkupiny(pred, y, s.id, nazevObce, fs); return (x >= 0.5 && x <= 5 ? x : 1) * velikostPomer(s.id, y); };
     // Všechny roky od 2021 včetně výchozího: výhled k dřívějšímu datu posouvá výchozí rok zpět a filtruje
     // koeficienty podle toho, kdy byly vyhlášené.
     for (let y = Math.min(2021, y0); y <= posledni; y++) koef[y] = k(y);
     return { ...s, koefVychozi: k(y0), koef };
   });
   const zakonny = zakonnyKoefVelikosti(zakon, kod, obyv);
-  const koefVelikosti = koeficientVelikosti(pred, posledni, zakonny) ?? zakonny;
+  // Koeficient velikosti: z vyhlášky platné po posledním roce registru, jinak z registru (k. ú. se jménem
+  // obce, jinak obec), jinak ze zákona.
+  const kvVyhlaska = fs && !pred.some((p) => odRoku(p) > fs.do && (p.koeficienty?.koefVelikosti != null || p.koeficienty?.velikostOKategorii)) ? null : koeficientVelikosti(pred, posledni, zakonny);
+  const kvFs = fs ? (fs.kvKu ? koeficientKu(fs.kvKu, nazevObce) : null) ?? fs.kv ?? null : null;
+  const koefVelikosti = kvVyhlaska ?? (kvFs != null && kvFs >= zakonny ? kvFs : null) ?? zakonny;
   const zdroj = [
     ...cfg.zdroj,
-    ...(fs ? [{ nazev: `Místní koeficienty ${fs.od}–${fs.do} (koeficient pro obec / k. ú.): ${fs.zdroj.nazev}`, url: fs.zdroj.url, datum: fs.zdroj.datum }] : []),
+    ...(fs ? [{ nazev: `Koeficienty ${fs.od}–${fs.do}: ${fs.zdroj.nazev}`, url: fs.zdroj.url, datum: fs.zdroj.datum }] : []),
     ...(pred.length
       ? pred.map((p) => ({ nazev: `Vyhláška obce č. ${p.cislo} ${p.nazev} (účinnost od ${p.ucinnostOd})`, url: p.url, datum: ozv.zdroj.datum }))
       : ozv
         ? [{ nazev: 'Obec nemá vyhlášku o koeficientech DNV – místní koeficient 1,0 (§ 12 odst. 3), koeficient velikosti dle § 11 odst. 4', url: ozv.zdroj?.url, datum: ozv.zdroj?.datum }]
-        : [{ nazev: 'Vyhlášky obce o koeficientech DNV ze Sbírky zatím nebyly načteny – místní koeficient do roku 2024 podle přehledu Finanční správy, dál beze změny; zkontrolujte ve Sbírce právních předpisů ÚSC', url: 'https://sbirkapp.gov.cz', datum: new Date().toISOString().slice(0, 10) }]),
+        : [{ nazev: fs ? `Vyhlášky obce o koeficientech DNV ze Sbírky zatím nebyly načteny – koeficienty do roku ${fs.do} podle registru Finanční správy, dál beze změny; zkontrolujte ve Sbírce právních předpisů ÚSC` : 'Vyhlášky obce o koeficientech DNV zatím nebyly načteny – koeficienty se drží na úrovni výchozího roku; zkontrolujte ve Sbírce právních předpisů ÚSC', url: 'https://sbirkapp.gov.cz', datum: new Date().toISOString().slice(0, 10) }]),
   ];
   // Varování u vyhlášek, které platí v některém roce modelu (od 2024 – výchozí rok i paměť); vyhláška
   // zrušená dřív nevadí. „Bude zrušeno…“ ještě platí.
@@ -215,7 +247,7 @@ export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string
   const varovani = pred
     .filter((p: any) => { const z = zrusenoDo(p); return (z == null || z > '2024-01-01') && (p.varovani?.length ?? 0) > 0; })
     .map((p: any) => ({ vyhlaska: `č. ${p.cislo}`, url: p.url, text: p.varovani.join(' ') }));
-  return { ...cfg, zdroj, skupiny, dum: { ...cfg.dum, koefVelikosti }, ...(varovani.length ? { varovani } : {}), ...(ozv ? {} : { bezVyhlasek: true }) };
+  return { ...cfg, zdroj, skupiny, dum: { ...cfg.dum, koefVelikosti }, ...(varovani.length ? { varovani } : {}), ...(ozv ? {} : { bezVyhlasek: true }), ...(fs ? { koefFs: { do: fs.do } } : {}) };
 }
 
 /** Obce, pro které jsou data Monitoru (z API nebo z hromadného zpracování). */

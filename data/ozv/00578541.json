@@ -1,0 +1,30 @@
+{
+ "ico": "00578541",
+ "datovaSchranka": "c6na55h",
+ "vydavatel": "Obec Sedliště, Královéhradecký kraj (PSČ 50723, ID DS: c6na55h, IČO: 00578541)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/c6na55h",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP66Y6GXODCHNSG",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-07-13",
+   "platnost": "Platné",
+   "soubor": "sedliste-nozv-koeficient-dane.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "ico": "00581003",
+ "datovaSchranka": "79ga3f5",
+ "vydavatel": "Obec Albrechtice, Pardubický kraj (PSČ 56301, ID DS: 79ga3f5, IČO: 00581003)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/79ga3f5",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2015",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPS5FKAFXSZJ3O2",
+   "ucinnostOd": "2016-01-01",
+   "zverejneno": "2024-01-22",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

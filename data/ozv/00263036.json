@@ -1,0 +1,82 @@
+{
+ "ico": "00263036",
+ "datovaSchranka": "63tbyqn",
+ "vydavatel": "Město Nové Město pod Smrkem, Liberecký kraj (ID DS: 63tbyqn, IČO: 00263036)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/63tbyqn",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2009",
+   "nazev": "Obecně závazná vyhláška č. 3/2009 o stanovení koeficientů u daně z nemovitých věcí v územním obvodu města Nové Město pod Smrkem",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDH7TPRLV47L3Q",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2023-09-26",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "ozv-03-2009-o-stanoveni-koeficientu-dle-ss11.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "7/2023",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7LYR7RLW5GI5S",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-26",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-2023-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2009"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro jednotlivá katastrální území",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRTOAU4XSV3U5E",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-05-16",
+   "platnost": "Platné",
+   "soubor": "ozv-2024-koeficient-dzn.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "7/2023"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "ico": "00276162",
+ "datovaSchranka": "7kubutg",
+ "vydavatel": "Obec Studenec, Liberecký kraj (PSČ 51233, ID DS: 7kubutg, IČO: 00276162)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/7kubutg",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2023",
+   "nazev": "Obecně závazní vyhláška obce Studenec o stanovení koeficientu pro výpočet daně z nemovitých věcí u zdanitelných staveb a zdanitelných jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDWKVWH7HHDYGO",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-12",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-obce-studenec-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-u-zdanitelnych-staveb-a-zdanitelnych-jednotek.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2023"
+    ],
+    "varovani": [
+     "Koeficient 1,4 pro k. ú. Studenec u Horek násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,4 pro k. ú. Rovnáčov násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 1,4 pro k. ú. Studenec u Horek násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,4 pro k. ú. Rovnáčov násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+   ]
+  },
+  {
+   "cislo": "2/2023",
+   "nazev": "Obecně závazná vyhláška Obce Studenec o stanovení koeficientu pro výpočet daně z nemovitých věcí u zdanitelných staveb a zdanitelných jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEDMYFKABLR2YY",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-08-02",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "obecne-zavazna-vyhlaska-obce-studenec-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-u-zdanitelnych-staveb-a-zdanitelnych-jednotek.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Koeficient 1,4 pro k. ú. Studenec u Horek násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,4 pro k. ú. Rovnáčov násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 1,4 pro k. ú. Studenec u Horek násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,4 pro k. ú. Rovnáčov násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+   ]
+  },
+  {
+   "cislo": "1/2023",
+   "nazev": "Nařízení, kterým se zrušuje Obecně závažná vyhláška č. 5/94 o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSV5NQUHD2WXCW",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-08-02",
+   "platnost": "Platné",
+   "soubor": "zruseni-narizeniv-5-94.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "5/1994"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška obce Studenec o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWXSQLX4AO64G6",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-13",
+   "platnost": "Platné",
+   "soubor": "ozv-obce-studenec-o-stanoveni-mistnich-koeficientu-pro-vypocet-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_a": 0.7,
+     "st_b": 1.5,
+     "st_h": 0.7
+    },
+    "zrusuje": [
+     "5/2023"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Studenec u Horek 1, Rovnáčov 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Studenec u Horek": 1,
+     "Rovnáčov": 1
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Studenec u Horek 1, Rovnáčov 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

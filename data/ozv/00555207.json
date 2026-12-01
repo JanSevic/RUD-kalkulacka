@@ -1,0 +1,26 @@
+{
+ "ico": "00555207",
+ "datovaSchranka": "wfyatcz",
+ "vydavatel": "Obec Podsedice, Ústecký kraj (ID DS: wfyatcz, IČO: 00555207)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/wfyatcz",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2XRBGLPLCBHRU",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2024-12-17",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2021.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

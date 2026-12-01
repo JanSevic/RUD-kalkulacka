@@ -1,0 +1,30 @@
+{
+ "ico": "00579602",
+ "datovaSchranka": "dq6btp2",
+ "vydavatel": "Obec Opatovec, Pardubický kraj (ID DS: dq6btp2, IČO: 00579602)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/dq6btp2",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "9/2024",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPS2FQUY7BZJZSC",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-11-19",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-opatovec-o-stanoveni-koeficientu-dane-z-nemovitych-veci-2025.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

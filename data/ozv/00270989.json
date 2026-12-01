@@ -1,0 +1,32 @@
+{
+ "ico": "00270989",
+ "datovaSchranka": "9t7by4w",
+ "vydavatel": "Obec Studnice, Pardubický kraj (PSČ 53901, ID DS: 9t7by4w, IČO: 00270989)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/9t7by4w",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Studnice o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPK5QJOUFPSHBFY",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-29",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.8
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

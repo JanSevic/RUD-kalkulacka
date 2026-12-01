@@ -1,0 +1,30 @@
+{
+ "ico": "00556319",
+ "datovaSchranka": "44faq3m",
+ "vydavatel": "Obec Chraberce, Ústecký kraj (ID DS: 44faq3m, IČO: 00556319)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/44faq3m",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "O stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3SQYZYK4YGDVQ",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-07-24",
+   "platnost": "Platné",
+   "soubor": "chraberce-ozv-koeficient-2026.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

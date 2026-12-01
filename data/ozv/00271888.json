@@ -1,0 +1,36 @@
+{
+ "ico": "00271888",
+ "datovaSchranka": "y73bsrg",
+ "vydavatel": "Město Nová Paka, Královéhradecký kraj (ID DS: y73bsrg, IČO: 00271888)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/y73bsrg",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "o zrušení obecně závazné vyhlášky č. 5/1993, kterou se stanoví výše koeficientů pro výpočet daně z pozemků a daně ze staveb dle zákona č. 338/1992 Sb.",
+   "url": "https://sbirkapp.gov.cz/detail/SPPD5RQN6MJ6LHR6",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-05-03",
+   "platnost": "Platné",
+   "soubor": "o-zruseni-ozv-5-1993-kterou-se-stanovi-koeficienty-dane-z-pozemku-a-staveb.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "5/1993"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "ico": "00275417",
+ "datovaSchranka": "z9cbbd9",
+ "vydavatel": "MĚSTO SOLNICE, Královéhradecký kraj (ID DS: z9cbbd9, IČO: 00275417)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/z9cbbd9",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "01/2009",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPW7BHYU7ZB3NQS",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2023-06-22",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "anonym-ozv-c.-01-2009-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUF7J44ANPLCFA",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-18",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistnich-koeficientu-dane-z-nemovitych-veci-sbirka.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_e": 2,
+     "st_e": 2
+    },
+    "zrusuje": [
+     "01/2009"
+    ],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Ještětice": 0.8
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

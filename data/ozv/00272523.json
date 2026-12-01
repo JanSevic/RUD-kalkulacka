@@ -1,0 +1,86 @@
+{
+ "ico": "00272523",
+ "datovaSchranka": "mdubzhy",
+ "vydavatel": "MĚSTO BROUMOV, Královéhradecký kraj (PSČ 55001, ID DS: mdubzhy, IČO: 00272523)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/mdubzhy",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2015",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPARTSX4CFEII7Q",
+   "ucinnostOd": "2016-01-01",
+   "zverejneno": "2022-03-09",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-04-2015-dan-z-nemovitosti-verze-pro-web.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2008"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVIRQANLX6MPHC",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-20",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 2,
+     "po_d": 2,
+     "po_e": 2,
+     "po_f": 1,
+     "po_g": 1,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 2,
+     "st_a": 1,
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3,
+     "st_g": 3,
+     "st_h": 1
+    },
+    "zrusuje": [
+     "4/2015"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (BROUMOV 1,9, VELKÁ VES U BROUMOVA 1,8, BENEŠOV 1,2, ROŽMITÁL 1,2) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "velikostOKategorii": true,
+    "katastralniUzemi": {
+     "BROUMOV": 1.9,
+     "VELKÁ VES U BROUMOVA": 1.8,
+     "BENEŠOV": 1.2,
+     "ROŽMITÁL": 1.2
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (BROUMOV 1,9, VELKÁ VES U BROUMOVA 1,8, BENEŠOV 1,2, ROŽMITÁL 1,2) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

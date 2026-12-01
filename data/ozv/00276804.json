@@ -1,0 +1,54 @@
+{
+ "ico": "00276804",
+ "datovaSchranka": "5qpa83m",
+ "vydavatel": "Obec Kamenec u Poličky, Pardubický kraj (ID DS: 5qpa83m, IČO: 00276804)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5qpa83m",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2019",
+   "nazev": "Obecně závazná vyhláška č. 1/2019, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHZODPYVKEIDUU",
+   "ucinnostOd": "2020-01-01",
+   "zverejneno": "2023-12-15",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhlaska-1-2019.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška obce Kamenec u Poličky o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKWXGPSGVQ6APQ",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-09",
+   "platnost": "Platné",
+   "soubor": "obec-kamenec-u-policky-ozv-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "1/2019"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

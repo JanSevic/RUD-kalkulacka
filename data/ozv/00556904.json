@@ -1,0 +1,30 @@
+{
+ "ico": "00556904",
+ "datovaSchranka": "yv2a8ef",
+ "vydavatel": "Obec Tašov, Ústecký kraj (PSČ 40002, ID DS: yv2a8ef, IČO: 00556904)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/yv2a8ef",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPO46P63Z6JDT4Y",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-27",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-1-2023.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

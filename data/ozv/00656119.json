@@ -1,0 +1,137 @@
+{
+ "ico": "00656119",
+ "datovaSchranka": "q95a96a",
+ "vydavatel": "OBEC MALÁ ÚPA, Královéhradecký kraj (ID DS: q95a96a, IČO: 00656119)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/q95a96a",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2022",
+   "nazev": "kterým se zrušuje vyhláška vydaná v přenesené působnosti č. 9/95 o stanovení koeficientu daně z nemovitostí ze dne 22.6.1995",
+   "url": "https://sbirkapp.gov.cz/detail/SPPAHUGWCPHZ43NY",
+   "ucinnostOd": "2022-10-13",
+   "zverejneno": "2022-09-28",
+   "platnost": "Platné",
+   "soubor": "narizeni-zruseni-ozv-9-95.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "9/1995"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2022",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPG5KRKYLJ7LNIG",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-09-28",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-dzn-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.4,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZUDND7VOCDQGG",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-25",
+   "platnost": "Zrušeno k 01.01.2026",
+   "soubor": "ozv-dan-z-nemovitych-veci-mala-upa.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_c": 5,
+     "po_d": 5,
+     "po_e": 5,
+     "po_f": 5,
+     "po_g": 1.5,
+     "po_h": 5,
+     "po_i": 5,
+     "po_j": 5,
+     "st_a": 3,
+     "st_b": 5,
+     "st_c": 3,
+     "st_d": 5,
+     "st_e": 5,
+     "st_f": 3,
+     "st_g": 5,
+     "st_h": 5
+    },
+    "zrusuje": [
+     "3/2009",
+     "1/2022"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "4/2025",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPY5WIRXIJXHNIQ",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-09-04",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitych-veci-mala-upa-2026-final.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_c": 5,
+     "po_d": 5,
+     "po_e": 5,
+     "po_f": 5,
+     "po_g": 1.5,
+     "po_h": 5,
+     "po_i": 5,
+     "po_j": 5,
+     "st_a": 3,
+     "st_b": 4,
+     "st_c": 3,
+     "st_d": 5,
+     "st_e": 5,
+     "st_f": 3,
+     "st_g": 5,
+     "st_h": 5
+    },
+    "zrusuje": [],
+    "varovani": [
+     "Vyhláška zmiňuje koeficient pro vymezené nemovité věci (OOP) – ten parser nezpracovává."
+    ],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": [
+    "Vyhláška zmiňuje koeficient pro vymezené nemovité věci (OOP) – ten parser nezpracovává."
+   ]
+  }
+ ]
+}

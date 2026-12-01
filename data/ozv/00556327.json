@@ -1,0 +1,34 @@
+{
+ "ico": "00556327",
+ "datovaSchranka": "zjxbu7v",
+ "vydavatel": "Obec Jimlín, Ústecký kraj (ID DS: zjxbu7v, IČO: 00556327)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/zjxbu7v",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "O stanovení místních koeficientů pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7Q2HWVPRR3NII",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-05-03",
+   "platnost": "Platné",
+   "soubor": "bod-3-jimlin-ozv-koeficienty-2024-pro-obec-a-skupinu.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3
+    },
+    "zrusuje": [
+     "1/2016"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

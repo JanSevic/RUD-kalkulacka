@@ -1,0 +1,26 @@
+{
+ "ico": "00260967",
+ "datovaSchranka": "ifqba8b",
+ "vydavatel": "Město Stráž pod Ralskem, Liberecký kraj (ID DS: ifqba8b, IČO: 00260967)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ifqba8b",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2008",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPE6TZ2LQJ6RLGS",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2022-02-02",
+   "platnost": "Platné",
+   "soubor": "7-ozv-4-2008-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

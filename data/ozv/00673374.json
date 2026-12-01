@@ -1,0 +1,47 @@
+{
+ "ico": "00673374",
+ "datovaSchranka": "txvbiva",
+ "vydavatel": "Obec Sosnová, Liberecký kraj (PSČ 47001, ID DS: txvbiva, IČO: 00673374)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/txvbiva",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2017",
+   "nazev": "Obecně závazná vyhláška č.1/2017 o stanovení místního koeficientu pro výpočet daně z nemovitých věcí a o zrušení OZV č.3/2016, o místním poplatku za provoz systému shromažďování, sběru, přepravy, třídění, využívání a odstraňování komunálních odpadů",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQLXMUYL4VWBCK",
+   "ucinnostOd": "2018-01-01",
+   "zverejneno": "2022-01-17",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "skmbt-c22022011714020.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška obce Sosnová o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDW6O5DYONZK62",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-30",
+   "platnost": "Platné",
+   "soubor": "ro-11-09-2024-ozv-koeficienty-dane-z-nemovitych-veci-navrh-1.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2017",
+     "3/2016"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

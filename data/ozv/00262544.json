@@ -1,0 +1,26 @@
+{
+ "ico": "00262544",
+ "datovaSchranka": "sfpan8s",
+ "vydavatel": "Obec Rádlo, Liberecký kraj (ID DS: sfpan8s, IČO: 00262544)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/sfpan8s",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2016",
+   "nazev": "O stanovení místního koeficientu pro výpočet dané z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKMEFP3O3Y3Q3Q",
+   "ucinnostOd": "2017-01-01",
+   "zverejneno": "2023-07-25",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2016-mistni-koeficient-dane-z-nem.veci.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

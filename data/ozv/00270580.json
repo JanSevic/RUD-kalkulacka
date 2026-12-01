@@ -1,0 +1,38 @@
+{
+ "ico": "00270580",
+ "datovaSchranka": "qwub3yr",
+ "vydavatel": "Město Nasavrky, Pardubický kraj (PSČ 53825, ID DS: qwub3yr, IČO: 00270580)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/qwub3yr",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7IMTKUCIWW34S",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-20",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dan-z-nemovitych-veci-od-1.1.2025-navrh.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2.5,
+     "st_c": 1.5,
+     "st_d": 1.8,
+     "st_e": 1.8,
+     "st_f": 1.8
+    },
+    "zrusuje": [
+     "1/2003"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

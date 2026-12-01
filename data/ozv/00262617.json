@@ -1,0 +1,36 @@
+{
+ "ico": "00262617",
+ "datovaSchranka": "vsdbzum",
+ "vydavatel": "Městys ZÁSADA, Liberecký kraj (ID DS: vsdbzum, IČO: 00262617)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/vsdbzum",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "1 MĚSTYS ZÁSADA 468 25 Zásada 188 Obecně závazná vyhláška městyse Zásada č. 1/2008 o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHWPFPW3O4KFN4",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2024-11-04",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-12008-dan-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2001"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

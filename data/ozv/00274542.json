@@ -1,0 +1,32 @@
+{
+ "ico": "00274542",
+ "datovaSchranka": "dr2bqwq",
+ "vydavatel": "Obec Veliny, Pardubický kraj (ID DS: dr2bqwq, IČO: 00274542)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/dr2bqwq",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2017",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2XWF4VWRFL2JI",
+   "ucinnostOd": "2018-01-01",
+   "zverejneno": "2024-12-30",
+   "platnost": "Zrušeno k 07.06.2025",
+   "soubor": "vyhlaska-c.1-2017-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2009"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

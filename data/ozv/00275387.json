@@ -1,0 +1,56 @@
+{
+ "ico": "00275387",
+ "datovaSchranka": "mxxa55d",
+ "vydavatel": "Obec Skuhrov nad Bělou, Královéhradecký kraj (ID DS: mxxa55d, IČO: 00275387)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/mxxa55d",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2022",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUVML3NVRNB37W",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-06-22",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-koeficient-dane.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "01/2009"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška, kterou se zrušuje obecně závazná vyhláška č. 2/2022, o stanovení koeficientu pro výpočet daně z nemovitých věcí, ze dne 20.6.2022",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQPOHHCBTF7XZO",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-24",
+   "platnost": "Platné",
+   "soubor": "ozvo-dan.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2022"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

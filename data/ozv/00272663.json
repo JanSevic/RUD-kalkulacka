@@ -1,0 +1,26 @@
+{
+ "ico": "00272663",
+ "datovaSchranka": "4k3azre",
+ "vydavatel": "OBEC HORNÍ RADECHOVÁ, Královéhradecký kraj (ID DS: 4k3azre, IČO: 00272663)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4k3azre",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "01/2001",
+   "nazev": "Nařízení obce o použití nižšího koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPK2AJVY37WP4SE",
+   "ucinnostOd": "2002-01-01",
+   "zverejneno": "2023-04-17",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-horni-radechova-c.-1-2001-o-pouziti-nizsiho-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}
