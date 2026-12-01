@@ -149,7 +149,7 @@ export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string
   ];
   // Jen platné nebo budoucí vyhlášky – u zrušených varování nevadí.
   const varovani = pred
-    .filter((p: any) => !/zrušeno/i.test(p.platnost ?? '') && (p.varovani?.length ?? 0) > 0)
+    .filter((p: any) => !/^zrušeno/i.test(p.platnost ?? '') && (p.varovani?.length ?? 0) > 0) // „Bude zrušeno…“ ještě platí
     .map((p: any) => ({ vyhlaska: `č. ${p.cislo}`, url: p.url, text: p.varovani.join(' ') }));
   return { ...cfg, zdroj, skupiny, dum: { ...cfg.dum, koefVelikosti }, ...(varovani.length ? { varovani } : {}) };
 }

@@ -16,7 +16,15 @@ export const drinovPlne = loadObec('534773');
  */
 export const STAV_TESTU: StavDat = { rok: 2026, mesic: 11 };
 const monitorTestu: MonitorObec = JSON.parse(readFileSync(join(import.meta.dirname, 'data', 'monitor-00236802-2026-11.json'), 'utf8'));
-export const { sp: spolecna, obec: drinov } = keStavu(spolecnaPlna, { ...drinovPlne, monitor: monitorTestu }, STAV_TESTU);
+// Jen verze predikcí MF známé při vytvoření testů (později zveřejněná verze s dřívějším datem by čísla změnila).
+const PREDIKCE_TESTU = ['2024-08-29', '2025-04-17', '2025-08-28', '2026-01-16', '2026-04-09', '2026-08-21'];
+const MAKRO_TESTU = ['2024-08-29', '2025-04-10', '2025-08-21', '2026-01-16', '2026-04-09', '2026-08-20', '2026-11-06'];
+const spolecnaZmrazena = {
+  ...spolecnaPlna,
+  predikceVerze: spolecnaPlna.predikceVerze?.filter((x) => PREDIKCE_TESTU.includes(x.datum)),
+  makroVerze: spolecnaPlna.makroVerze?.filter((x) => MAKRO_TESTU.includes(x.datum)),
+};
+export const { sp: spolecna, obec: drinov } = keStavu(spolecnaZmrazena, { ...drinovPlne, monitor: monitorTestu }, STAV_TESTU);
 
 /** Vstupy odpovídající referenčnímu Excelu (Vstupy!C16:C22, G29:K29). */
 export function excelVstupy(over: Partial<Vstupy> = {}): Vstupy {

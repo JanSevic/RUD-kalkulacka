@@ -145,10 +145,13 @@ async function obec(ico: string, stare?: MonitorObec): Promise<MonitorObec> {
     const q = Math.floor(mm / 3) * 3;
     const uq = mm === 12 ? o : q ? kodObdobi(r, q) : kodObdobi(r - 1, 12); // leden, únor: loňský prosinec
     let u = await ukazatele(ico, uq);
+    // Rozvaha bez aktiv = ještě nezpracovaná (API pak vrací nuly) – jako by chyběla.
+    const maRozvahu = (x: Record<string, number> | undefined) => !!x && (x.aktiva ?? 0) > 0;
+    if (!maRozvahu(u)) u = {};
     // Výpadek ukazatelů (dluh, stav účtů) nesmí přepsat uložené hodnoty prázdnými.
-    if (!Object.keys(u).length && stare?.obdobi[klic]?.u && Object.keys(stare.obdobi[klic].u).length) {
+    if (!Object.keys(u).length && maRozvahu(stare?.obdobi[klic]?.u)) {
       console.warn(`${ico} ${klic}: ukazatele z rozvahy nedostupné – ponechány uložené`);
-      u = stare.obdobi[klic].u;
+      u = stare!.obdobi[klic].u;
     } else if (!Object.keys(u).length && mm === 12 && (r === lr || (r === lr - 1 && lm <= 4))) {
       // Roční rozvaha posledního roku ještě není: prosinec ani pozdější měsíce se zatím neuloží (příště).
       console.warn(`${ico} ${klic}: ukazatele z rozvahy za prosinec zatím nejsou – období od ${klic} se uloží později`);
@@ -183,7 +186,10 @@ function kanon(x: unknown): string {
 const args = process.argv.slice(2);
 const force = args.includes('--force');
 let icos = args.filter((a) => /^\d{8}$/.test(a));
-if (args.includes('--all')) icos = JSON.parse(readFileSync('data/obce/ico.json', 'utf8')).map((x: any) => x.ico);
+if (args.includes('--all')) {
+  const c = JSON.parse(readFileSync('data/obce/ico.json', 'utf8'));
+  icos = (Array.isArray(c) ? c : c.obce).map((x: any) => x.ico);
+}
 if (!icos.length) throw new Error('Zadejte IČO obce nebo --all');
 let n = 0;
 for (const ico of icos) {

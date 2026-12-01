@@ -27,7 +27,8 @@ export function zarazeni(cislo: string, meta: Meta): Polozka | null {
   return { cislo, eli, rokPrijmu: null, poznamka: `Platí od ${od.split('-').reverse().map(Number).join('. ')} do zářijové vyhlášky ${rok}, která ji nahradí zpětně od 1. 1. Jen pro informaci.` };
 }
 
-export const jeVyhlaskaOPodilu = (m: Meta) => /^Vyhláška/i.test(m.zkracenaCitace ?? '') && NAZEV.test(m.nazev ?? '');
+// Novela vyhlášky („kterou se mění…“) není nová vyhláška o podílu.
+export const jeVyhlaskaOPodilu = (m: Meta) => /^Vyhláška/i.test(m.zkracenaCitace ?? '') && NAZEV.test(m.nazev ?? '') && !/kterou se mění/i.test(m.nazev ?? '');
 
 async function main() {
   const data = JSON.parse(readFileSync(SEZNAM, 'utf8')) as { popis: string; prohledano?: Record<string, number>; vyhlasky: Polozka[] };
