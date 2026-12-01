@@ -16,7 +16,7 @@
    "platnost": "Zrušeno k 01.01.2025",
    "soubor": "ozv-2022-obce-zar-o-stanoveni-koeficientu-dani-z-nemovitych-veci.docx",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": null,
     "obec": null,
     "skupiny": {
      "po_f": 1.4

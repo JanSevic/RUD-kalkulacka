@@ -16,7 +16,7 @@
    "platnost": "Zrušeno k 31.12.2024",
    "soubor": "ozv-koeficient.dane.docx",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
     "zrusuje": [],

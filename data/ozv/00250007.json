@@ -16,7 +16,7 @@
    "platnost": "Zrušeno k 15.05.2025",
    "soubor": "vyhlaska-dan-z-nemovitosti.docx",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
     "zrusuje": [],

@@ -16,7 +16,7 @@
    "platnost": "Platné",
    "soubor": "o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": 1,
     "obec": 2,
     "skupiny": {},
     "zrusuje": [

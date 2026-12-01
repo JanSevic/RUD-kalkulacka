@@ -16,7 +16,7 @@
    "platnost": "Zrušeno k 01.01.2025",
    "soubor": "obecne-zavazna-vyhlaska-c.-1-2009-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
    "koeficienty": {
-    "koefVelikosti": 1,
+    "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
     "zrusuje": [

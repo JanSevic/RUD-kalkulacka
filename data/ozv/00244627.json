@@ -16,18 +16,14 @@
    "platnost": "Zrušeno k 11.12.2025",
    "soubor": "zmena-ozv-1-2022-o-stanoveni-koeficientu-o-pro-vypocet-dane-z-nemovitych-veci.pdf",
    "koeficienty": {
-    "koefVelikosti": 1.4,
+    "koefVelikosti": null,
     "obec": 1.1,
     "skupiny": {},
     "zrusuje": [],
-    "varovani": [
-     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
-   ]
+   "varovani": []
   },
   {
    "cislo": "1/2022",

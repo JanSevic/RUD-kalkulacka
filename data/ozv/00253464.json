@@ -71,7 +71,7 @@
    "platnost": "Zrušeno k 01.01.2025",
    "soubor": "ovz-dan-z-nemovit.docx",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": 1,
     "obec": null,
     "skupiny": {},
     "zrusuje": [],

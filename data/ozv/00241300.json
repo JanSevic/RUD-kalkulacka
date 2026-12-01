@@ -37,7 +37,7 @@
    "platnost": "Zrušeno k 01.01.2025",
    "soubor": "ozv-kterou-se-stanovi-koeficienty-pro-vypocet-dane-z-nemovitych-veci.docx",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
     "zrusuje": [],

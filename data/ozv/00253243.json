@@ -29,9 +29,15 @@
    "platnost": "Platné",
    "soubor": "ozv-stanoveni-koeficientu-blizejov-verze-na-vklad.docx",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": null,
     "obec": null,
-    "skupiny": {},
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
     "zrusuje": [
      "1/2009"
     ],

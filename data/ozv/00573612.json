@@ -16,7 +16,7 @@
    "platnost": "Platné",
    "soubor": "ozv-1-2023-koeficient-daneoselin.docx",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
     "zrusuje": [

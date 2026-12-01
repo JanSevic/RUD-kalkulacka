@@ -16,7 +16,7 @@
    "platnost": "Zrušeno k 01.01.2025",
    "soubor": "vyhlaska-nemovitost-2009.odt",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
     "zrusuje": [],

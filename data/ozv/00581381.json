@@ -39,7 +39,7 @@
    "platnost": "Zrušeno k 29.12.2023",
    "soubor": "ozv-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti-1-2023.docx",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": null,
     "obec": 1.7,
     "skupiny": {},
     "zrusuje": [

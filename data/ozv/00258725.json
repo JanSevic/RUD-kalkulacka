@@ -16,7 +16,7 @@
    "platnost": "Zrušeno k 01.01.2025",
    "soubor": "ozv-o-uprave-koeficientu-dane-z-nemovitosti.docx",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
     "zrusuje": [],

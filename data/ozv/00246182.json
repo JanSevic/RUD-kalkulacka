@@ -16,7 +16,7 @@
    "platnost": "Zrušeno k 01.01.2025",
    "soubor": "4-ozv-2-2008-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
     "zrusuje": [],

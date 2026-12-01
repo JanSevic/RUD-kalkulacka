@@ -33,7 +33,7 @@
    "platnost": "Bude zrušeno k 01.01.2027",
    "soubor": "ozv-2022-1-dan-z-nemovitosti.docx",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": null,
     "obec": null,
     "skupiny": {
      "po_f": 1.4

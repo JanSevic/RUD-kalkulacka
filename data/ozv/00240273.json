@@ -16,7 +16,7 @@
    "platnost": "Zrušeno k 01.01.2025",
    "soubor": "obecne-zavazna-vyhlaska-1-2016-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-a-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": null,
     "obec": 4,
     "skupiny": {},
     "zrusuje": [

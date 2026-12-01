@@ -16,14 +16,14 @@
    "platnost": "Zrušeno k 01.01.2025",
    "soubor": "2022-1-ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.docx",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": 1.6,
     "obec": 1.3,
     "skupiny": {},
     "zrusuje": [
      "1/2008"
     ],
     "varovani": [
-     "Různé koeficienty pro katastrální území (Břasy 1,6, Stupno 1,6, Kříše 1,4, Vranovice u Břas 1,4) – použit koeficient hlavního k. ú.; zkontrolujte."
+     "Různé koeficienty pro katastrální území (Břasy 1,6, Stupno 1,6, Kříše 1,4, Vranovice u Břas 1,4) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
     ],
     "katastralniUzemi": {
      "Břasy": 1.6,
@@ -34,7 +34,7 @@
    },
    "text": null,
    "varovani": [
-    "Různé koeficienty pro katastrální území (Břasy 1,6, Stupno 1,6, Kříše 1,4, Vranovice u Břas 1,4) – použit koeficient hlavního k. ú.; zkontrolujte."
+    "Různé koeficienty pro katastrální území (Břasy 1,6, Stupno 1,6, Kříše 1,4, Vranovice u Břas 1,4) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
    ]
   },
   {

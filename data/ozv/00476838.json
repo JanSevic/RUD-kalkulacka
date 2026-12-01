@@ -16,7 +16,7 @@
    "platnost": "Platné",
    "soubor": "1357388195-ozv-1-2012-o-stanoveni-koeficientu.pdf",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
     "zrusuje": [],

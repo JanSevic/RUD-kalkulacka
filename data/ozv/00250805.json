@@ -16,7 +16,7 @@
    "platnost": "Zrušeno k 01.01.2025",
    "soubor": "ozv-2-2009-koeficient-pro-vypocet-dane-z-nemovitosti.pdf",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": 2,
     "obec": null,
     "skupiny": {},
     "zrusuje": [

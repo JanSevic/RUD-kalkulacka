@@ -29,7 +29,7 @@
    "platnost": "Zrušeno k 31.12.2024",
    "soubor": "ozv-stanoveni-koeficientu-dnesice.docx",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
     "zrusuje": [],

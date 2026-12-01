@@ -56,3 +56,26 @@ describe('vyhlášky obce Dřínov o koeficientech DNV', () => {
     expect(koeficientSkupiny([], 2027, 'st_a')).toBe(1);
   });
 });
+
+describe('vzory vyhlášek: koeficient velikosti, výčty skupin za hodnotou', () => {
+  it('Prachatice 3/2024: § 6 se nepoužije, § 11 odst. 4 = velikost 2,5, místní 1,5 pro b)–f)', () => {
+    const t = 'Čl. 2 Stanovení koeficientu u skupiny stavebních pozemků U pozemků zařazených do skupiny stavebních pozemků se pro všechna katastrální území stanovuje koeficient, kterým se násobí základní sazba daně, ve výši 2,5 podle členění koeficientů dle § 6 odst. 3 zákona o dani z nemovitých věcí. Čl. 3 Stanovení koeficientu u vybraných skupin staveb a jednotek U zdanitelných staveb zařazených ve skupině obytných budov a u zdanitelných jednotek zařazených ve skupině ostatních zdanitelných jednotek se pro všechna katastrální území stanovuje koeficient, kterým se násobí základní sazba daně, ve výši 2,5 podle členění koeficientů dle § 11 odst. 4 zákona o dani z nemovitých věcí. Čl. 4 Místní koeficient pro jednotlivé skupiny nemovitých věcí (1) Město Prachatice stanovuje místní koeficient pro jednotlivé skupiny staveb a jednotek dle § 10a odst. 1 zákona o dani z nemovitých věcí, a to ve výši 1,5 pro: b) rekreační budovy c) garáže d) zdanitelné stavby a zdanitelné jednotky pro podnikání v zemědělské prvovýrobě, lesním nebo vodním hospodářství e) zdanitelné stavby a zdanitelné jednotky pro podnikání v průmyslu, stavebnictví, dopravě, energetice nebo ostatní zemědělské výrobě f) zdanitelné stavby a zdanitelné jednotky pro ostatní druhy podnikání. (2) Místní koeficient se vztahuje na celé území města.';
+    const k = parseOzv(t);
+    expect(k.koefVelikosti).toBe(2.5);
+    expect(k.skupiny).toEqual({ st_b: 1.5, st_c: 1.5, st_d: 1.5, st_e: 1.5, st_f: 1.5 });
+  });
+
+  it('Blížejov 6/2024: skupiny vyjmenované názvy za hodnotou', () => {
+    const t = 'Čl. 2 Místní koeficient pro jednotlivé skupiny nemovitých věcí Obec Blížejov stanovuje místní koeficient pro jednotlivé skupiny staveb a jednotek dle § 10a odst. 1 zákona o dani z nemovitých věcí, a to ve výši 1,5: rekreační budovy garáže zdanitelné stavby a zdanitelné jednotky pro podnikání v zemědělské prvovýrobě, lesním nebo vodním hospodářství zdanitelné stavby a zdanitelné jednotky pro podnikání v průmyslu, stavebnictví, dopravě, energetice nebo ostatní zemědělské výrobě zdanitelné stavby a zdanitelné jednotky pro ostatní druhy podnikání Místní koeficient pro jednotlivou skupinu nemovitých věcí se vztahuje na všechny nemovité věci dané skupiny. Čl. 3 Zvýšení koeficientu u skupiny obytných budov se zvyšuje o jednu kategorii podle členění koeficientů dle § 11 odst. 4 zákona.';
+    const k = parseOzv(t);
+    expect(k.skupiny).toEqual({ st_b: 1.5, st_c: 1.5, st_d: 1.5, st_e: 1.5, st_f: 1.5 });
+    expect(k.koefVelikosti).toBeNull();
+  });
+
+  it('znění před 2024: koeficient pro stavby § 11 odst. 1 písm. b)–d) se nepoužije, písm. a) je velikost', () => {
+    const t = '(1) U zdanitelných staveb uvedených v § 11 odst. 1 písm. a) zákona se stanovuje koeficient, kterým se násobí základní sazba daně, ve výši 1,4. (2) U zdanitelných staveb uvedených v § 11 odst. 1 písm. b) až d) zákona se stanovuje koeficient, kterým se násobí základní sazba daně, ve výši 1,5. Čl. 2 Místní koeficient Na území obce se stanovuje místní koeficient, kterým se násobí daň poplatníka, ve výši 3.';
+    const k = parseOzv(t);
+    expect(k.koefVelikosti).toBe(1.4);
+    expect(k.skupiny).toEqual({});
+  });
+});

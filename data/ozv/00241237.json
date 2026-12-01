@@ -16,7 +16,7 @@
    "platnost": "Zrušeno k 01.01.2023",
    "soubor": "2021-05-vyhlaska-o-dani-z-nemovitosti.pdf",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
     "zrusuje": [
@@ -39,7 +39,7 @@
    "platnost": "Zrušeno k 01.01.2024",
    "soubor": "2022-02-vyhlaska-k-dani-z-nemovitosti.docx",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
     "zrusuje": [
@@ -58,7 +58,7 @@
    "platnost": "Zrušeno k 01.01.2025",
    "soubor": "nova-vyhlaska-o-koeficientu-dane-z-nemovitych-veci-final.docx",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
     "zrusuje": [

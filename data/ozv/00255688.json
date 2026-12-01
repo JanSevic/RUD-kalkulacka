@@ -16,11 +16,9 @@
    "platnost": "Zrušeno k 01.01.2025",
    "soubor": "ozv-1-2008-koeficient-dane-z-nemovitosti.pdf",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": 1,
     "obec": null,
-    "skupiny": {
-     "po_f": 1.4
-    },
+    "skupiny": {},
     "zrusuje": [
      "338/1992"
     ],

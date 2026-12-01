@@ -16,7 +16,7 @@
    "platnost": "Platné",
    "soubor": "ozv-3-2008-o-stanoveni-koeficientu-dane-z-nemovitosti.pdf",
    "koeficienty": {
-    "koefVelikosti": 1.4,
+    "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
     "zrusuje": [

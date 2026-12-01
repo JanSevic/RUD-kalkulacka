@@ -16,7 +16,7 @@
    "platnost": "Zrušeno k 01.01.2025",
    "soubor": "ozv-koef.-dane-konojedy-29062022.docx",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": null,
     "obec": 2,
     "skupiny": {},
     "zrusuje": [

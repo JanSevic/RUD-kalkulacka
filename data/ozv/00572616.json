@@ -16,7 +16,7 @@
    "platnost": "Zrušeno k 06.10.2026",
    "soubor": "obecne-zavazna-vyhlaska-c.-1-2023.docx",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
     "zrusuje": [],

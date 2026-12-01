@@ -36,7 +36,7 @@
    "platnost": "Zrušeno k 01.01.2024",
    "soubor": "ozv-1-2022-koeficient-dane-z-nemovitosti.docx",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
     "zrusuje": [],
@@ -53,7 +53,7 @@
    "platnost": "Platné",
    "soubor": "ozv-koeficient-dane-z-nemovitosti.docx",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
     "zrusuje": [

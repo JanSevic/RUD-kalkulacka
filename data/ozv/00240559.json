@@ -18,9 +18,7 @@
    "koeficienty": {
     "koefVelikosti": 1.6,
     "obec": null,
-    "skupiny": {
-     "st_c": 1.5
-    },
+    "skupiny": {},
     "zrusuje": [
      "2/2008"
     ],

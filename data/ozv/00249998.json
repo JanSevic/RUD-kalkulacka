@@ -16,7 +16,7 @@
    "platnost": "Platné",
    "soubor": "ozv-o-stanoveni-koeficientu-dane-z-nemovitych-veci-2023.docx",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
     "zrusuje": [

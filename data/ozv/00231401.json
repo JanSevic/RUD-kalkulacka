@@ -16,14 +16,18 @@
    "platnost": "Platné",
    "soubor": "ozv-stanoveni-mistniho-koeficientu-pro-mesto-benesov.docx",
    "koeficienty": {
-    "koefVelikosti": 2,
-    "obec": null,
+    "koefVelikosti": null,
+    "obec": 2,
     "skupiny": {},
     "zrusuje": [],
-    "varovani": []
+    "varovani": [
+     "Koeficient 2,0 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
+    ]
    },
    "text": null,
-   "varovani": []
+   "varovani": [
+    "Koeficient 2,0 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
+   ]
   }
  ]
 }

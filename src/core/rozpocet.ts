@@ -12,6 +12,10 @@ import { SDILENE } from './rud';
 export const SPLATKY_DLOUHODOBE = ['8122', '8124', '8222', '8224'];
 export const SPLATKY_VSE = ['8112', '8114', '8122', '8124', '8212', '8214', '8222', '8224'];
 export const CERPANI = ['8111', '8113', '8121', '8123', '8211', '8213', '8221', '8223'];
+/** Dlouhodobé úvěry a dluhopisy – čerpání. */
+const DLOUHODOBE_CERPANI = ['8121', '8123', '8221', '8223'];
+/** Krátkodobé úvěry a dluhopisy – čerpání (+) i splátky (−), saldo = dosud nesplacené. */
+const KRATKODOBE = ['8111', '8112', '8113', '8114', '8211', '8212', '8213', '8214'];
 
 export interface Polozka {
   kod: string;
@@ -245,7 +249,10 @@ export function vypocetRozpoctu(args: {
   const dluhPocatek = uk.dluh ?? 0;
   const letosSplaceno = cur ? -sum(SPLATKY_DLOUHODOBE.map((c) => val(cur, 'f', c))) : null;
   // Letos už načerpané úvěry a dluhopisy (leden–M) – bez nich by výdaje letoška kryté úvěrem vypadaly jako schodek.
-  const letosNacerpano = cur ? Math.max(0, sum(CERPANI.map((c) => val(cur, 'f', c)))) : null;
+  // Krátkodobé (překlenovací) jen v rozsahu, v jakém ještě nejsou splacené.
+  const letosNacerpano = cur
+    ? Math.max(0, sum(DLOUHODOBE_CERPANI.map((c) => val(cur, 'f', c))) + Math.max(0, sum(KRATKODOBE.map((c) => val(cur, 'f', c)))))
+    : null;
   const splatky: RadekRoky = {};
   const splatkyPravidlo: RadekRoky = {};
   const noveUvery: RadekRoky = {};

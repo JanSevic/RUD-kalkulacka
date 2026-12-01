@@ -33,7 +33,7 @@
    "platnost": "Zrušeno k 01.01.2025",
    "soubor": "ozv-koeficienty-dane-z-nemovistosti-2023-fin.docx",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": 1.6,
     "obec": null,
     "skupiny": {},
     "zrusuje": [
@@ -66,13 +66,18 @@
     "zrusuje": [
      "2/2023"
     ],
-    "varovani": [],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Vysoký Újezd se stanovuje místní koeficient 3,5, Kozolupy a Kuchař se stanovuje místní koeficient 2,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
     "katastralniUzemi": {
+     "Vysoký Újezd se stanovuje místní koeficient": 3.5,
      "Kozolupy a Kuchař se stanovuje místní koeficient": 2.5
     }
    },
    "text": null,
-   "varovani": []
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Vysoký Újezd se stanovuje místní koeficient 3,5, Kozolupy a Kuchař se stanovuje místní koeficient 2,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
   }
  ]
 }

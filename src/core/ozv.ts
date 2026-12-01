@@ -83,7 +83,7 @@ export function parseOzv(text: string): OzvKoeficienty {
   const matches = [...t.matchAll(/(?:ve\s+výši|koeficient(?:em)?)\s+(\d+(?:[,.]\d+)?)(?![\d,.]*\s*(?:%|Kč|obyvatel))/g)];
   if (!matches.length && !res.velikostOKategorii) res.varovani.push('V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně.');
   let from = 0;
-  for (const m of matches) {
+  for (const [mi, m] of matches.entries()) {
     const okno = t.slice(from, m.index);
     from = m.index! + m[0].length;
     const k = num(m[1]);
@@ -92,10 +92,34 @@ export function parseOzv(text: string): OzvKoeficienty {
       res.varovani.push(`Koeficient ${m[1]} je mimo zákonný rozsah 0,5–5,0 – nepoužit, zkontrolujte ručně.`);
       continue;
     }
-    // Koeficient velikosti obce v nejbližším úseku (věta se skupinou obytných budov, ale o § 11 odst. 4/5).
-    if ((/§\s*11\s+odst\.\s*[45]\b|o\s+jednu\s+kategorii/i.test(bl) || (/násobí\s+základní\s+sazba/i.test(bl) && /§\s*11\s+odst\.\s*1\s+písm\.\s*a\)/i.test(bl))) && !/místní koeficient/i.test(bl)) {
-      res.koefVelikosti = k;
-      continue;
+    // Koeficient velikosti obce: věta (i za hodnotou, „ve výši 2,5 podle … § 11 odst. 4“) o § 11 odst. 4/5,
+    // ve znění před 2024 „násobí základní sazba“ u § 11 odst. 1 písm. a). Jiná věta „násobí základní sazba“
+    // (§ 6 stavební pozemky, § 11 odst. 1 písm. b–d) se nepoužije a nikdy nepřiřadí skupině podle názvu.
+    // Zbytek věty za hodnotou – nejvýš po další koeficient (výčty „a) … koeficient 4,2 b) … koeficient 4,2“).
+    const za = (() => {
+      const r = t.slice(from, Math.min(matches[mi + 1]?.index ?? Infinity, from + 600));
+      const e = r.search(/;|\.\s+(?=[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ(])/); // konec věty i před „(2)“
+      return e >= 0 ? r.slice(0, e) : r;
+    })();
+    const veta = `${bl} ${za}`;
+    const zakladni = /násobí\s+základní\s+sazb/i.test(bl);
+    if (!/místní koeficient/i.test(bl)) {
+      if (/§\s*11\s+odst\.\s*[45]\b|o\s+jednu\s+kategorii/i.test(veta) || (zakladni && /§\s*11\s+odst\.\s*1\s+písm\.\s*a\)/i.test(veta))) {
+        res.koefVelikosti = k;
+        continue;
+      }
+      if (zakladni) continue; // § 6 / § 11 odst. 1 písm. b)–d) ve znění před 2024 – pro výhled bez významu
+    }
+    // Výčet skupin až za hodnotou: „místní koeficient … dle § 10a odst. 1 … ve výši 1,5 pro: b) … c) …“.
+    if (/místní koeficient/i.test(bl) && /^\s*(?:pro\s*)?:/i.test(za) && /§\s*(10a|5a)/.test(bl)) {
+      const pref = /§\s*10a/.test(bl) ? 'st_' : 'po_';
+      const pismena = [...za.matchAll(/(?:^|[\s:,])([a-j])\)\s/g)].map((x) => pref + x[1]);
+      // Bez písmen: skupiny vyjmenované názvy („ve výši 1,5: rekreační budovy garáže …“).
+      const nazvy = pismena.length ? pismena : NAZVY.filter(([re]) => re.test(za)).map(([, id]) => id).filter((id) => id.startsWith(pref));
+      if (nazvy.length) {
+        for (const id of nazvy) res.skupiny[id] = k;
+        continue;
+      }
     }
     // Skupina odkazem (§ 10a / § 5a odst. 1 písm.) v nejbližším úseku, jinak v celém okně.
     let st = odkazy(bl, '10a').map((l) => 'st_' + l);
@@ -120,7 +144,7 @@ export function parseOzv(text: string): OzvKoeficienty {
     const velikost =
       /§\s*11\s+odst\.\s*5|o\s+jednu\s+kategorii|§\s*11\s+odst\.\s*4/i.test(okno) ||
       (/násobí\s+základní\s+sazba/i.test(okno) && /§\s*11\s+odst\.\s*1\s+písm\.\s*a\)/i.test(okno)); // znění před 2024 (§ 11 odst. 3)
-    if (velikost && !/místní koeficient pro obec/i.test(okno)) {
+    if (velikost && !/místní koeficient pro obec/i.test(okno) && !/místní koeficient/i.test(bl)) {
       res.koefVelikosti = k;
       continue;
     }

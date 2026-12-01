@@ -93,7 +93,7 @@
    "platnost": "Zrušeno k 01.01.2024",
    "soubor": "ozv-koef.-dane-krecovice.docx",
    "koeficienty": {
-    "koefVelikosti": 1.5,
+    "koefVelikosti": null,
     "obec": 5,
     "skupiny": {},
     "zrusuje": [
