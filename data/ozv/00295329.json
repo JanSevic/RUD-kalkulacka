@@ -1,0 +1,50 @@
+{
+ "ico": "00295329",
+ "datovaSchranka": "4bmbbn8",
+ "vydavatel": "Obec Rožná, Kraj Vysočina (ID DS: 4bmbbn8, IČO: 00295329)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4bmbbn8",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "Obecně závazná vyhláška obce Rožná o stanovení koeficientu pro výpočet daně z nemovitostí u staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZAACKCGU4IAGO",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2024-04-15",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-stanoveni-koeficientu-pro-vypocet-dne-z-nemovitosti-u-staveb.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Rožná o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4DVWDIMXX2QI4",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-05-15",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}
