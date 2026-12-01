@@ -41,10 +41,12 @@ function Root(props: { sp: SpolecnaData; index: IndexObci }) {
       const u = ctiZUrl();
       const k = platny(u.kod);
       if (k !== kod) { setZmeny({ zmeny: u.zmeny, pohled: u.pohled, stavDat: u.stav }); setKod(k); }
+      // Jiný měsíc paměti u téže obce (ruční úprava adresy): výpočet se načte znovu.
+      else if (stav && (u.stav ?? null) !== (stav.stavDat ?? null)) setStav({ ...stav, zmeny: u.zmeny, pohled: u.pohled, stavDat: u.stav });
     };
     addEventListener('hashchange', h);
     return () => removeEventListener('hashchange', h);
-  }, [kod]);
+  }, [kod, stav]);
 
   const zmenitObec = (k: string) => {
     // Vstupy patří k obci – u jiné obce se začíná od výchozích hodnot.
@@ -56,7 +58,7 @@ function Root(props: { sp: SpolecnaData; index: IndexObci }) {
   if (!kod) return <Uvod index={props.index} onVyber={zmenitObec} />;
   if (chyba) return <p style="padding:16px">Data obce se nepodařilo načíst: {chyba}</p>;
   if (!stav || stav.obec.kod !== kod) return <p style="padding:16px">Načítám data obce…</p>;
-  return <App key={kod} sp={props.sp} obec={stav.obec} zmeny={stav.zmeny} pohled={stav.pohled} stav={stav.stavDat} index={props.index} zmenitObec={zmenitObec} />;
+  return <App key={`${kod}|${stav.stavDat ?? ''}`} sp={props.sp} obec={stav.obec} zmeny={stav.zmeny} pohled={stav.pohled} stav={stav.stavDat} index={props.index} zmenitObec={zmenitObec} />;
 }
 
 function Uvod(props: { index: IndexObci; onVyber: (kod: string) => void }) {
