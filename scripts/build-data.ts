@@ -83,7 +83,13 @@ export function loadObec(kod: string): ObecData {
     const o = v.obce.find((x) => x.kod === kod);
     if (o) vyhlasky[v.rokPrijmu!] = { cislo: v.cislo, url: v.url, ucinnostOd: v.ucinnostOd, obec: o };
   }
-  const base = vyhl[vyhl.length - 1];
+  const monitorFile0 = join(DATA, 'monitor', `${cfg.ico}.json`);
+  // Výchozí vyhláška nejvýš pro rok navazující na Monitor (když se Monitor opozdí za novou vyhláškou).
+  const posledniCely = existsSync(monitorFile0)
+    ? Math.max(...Object.keys(JSON.parse(readFileSync(monitorFile0, 'utf8')).obdobi).filter((k) => k.endsWith('-12')).map((k) => Number(k.slice(0, 4))))
+    : Infinity;
+  const base = [...vyhl].reverse().find((v) => v.rokPrijmu! <= posledniCely + 1) ?? vyhl[vyhl.length - 1];
+  for (const y of Object.keys(vyhlasky)) if (Number(y) > base.rokPrijmu!) delete vyhlasky[y];
   const row = vyhlasky[base.rokPrijmu!]?.obec;
   if (!row) throw new Error(`Obec ${kod} chybí ve vyhlášce ${base.cislo}`);
   if (base.cpo == null || base.sumPPostatni == null) throw new Error(`Vyhláška ${base.cislo} nemá CPO nebo ΣPP`);

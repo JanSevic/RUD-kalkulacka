@@ -23,17 +23,17 @@ function zkontroluj(r: Vysledek, popis: string) {
   }
 }
 
-describe('paměť: výhled podle dat ke konci měsíce', () => {
+describe('paměť: výhled podle dat známých ve zvoleném měsíci (od února 2025)', () => {
   const stavy = dostupneStavy(spolecna, drinov);
 
-  it('nabízí každý měsíc od ledna 2025 do posledních dat Monitoru', () => {
+  it('nabízí každý měsíc od února 2025 do posledních dat Monitoru', () => {
     const n = nejnovejsiStav(drinov);
     expect(klicStavu(stavy[0])).toBe(klicStavu(n));
     expect(klicStavu(stavy.at(-1)!)).toBe('2025-02');
     expect(stavy.length).toBe((n.rok - 2025) * 12 + n.mesic - 1);
     // Nejnovější stav = měsíc po posledním měsíci Monitoru.
     const posledni = Object.keys(drinov.monitor.obdobi).sort().pop()!;
-    expect(klicStavu(mesicMonitoru(n))).toBe(n.mesic === 1 ? `${n.rok - 1}-11` : posledni);
+    expect(n.mesic === 2 ? `${n.rok - 1}-12` : klicStavu(mesicMonitoru(n))).toBe(posledni);
   });
 
   it('každý měsíc: výhled bez chyb, první rok podle dat, rozdíl 0', () => {
@@ -62,8 +62,11 @@ describe('paměť: výhled podle dat ke konci měsíce', () => {
     expect(Object.keys(d.sp.makro.cpiKveten).map(Number).every((y) => y < 2025)).toBe(true);
   });
 
-  it('leden–srpen 2026: lednová vyhláška 511/2025 (nový zákon) jako výchozí, září 2026 už 145/2026', () => {
-    expect(keStavu(spolecna, drinov, { rok: 2026, mesic: 3 }).obec.vychoziVyhlaska.cislo).toBe('511/2025');
+  it('leden–srpen 2026: výchozí 301/2025 (lednová 511/2025 se v září přepočítá), od září 145/2026; novela až od 12/2025', () => {
+    expect(keStavu(spolecna, drinov, { rok: 2026, mesic: 3 }).obec.vychoziVyhlaska.cislo).toBe('301/2025');
+    expect(keStavu(spolecna, drinov, { rok: 2025, mesic: 11 }).sp.zakon.zaci.odVyhlasky).toBe(9999);
+    expect(keStavu(spolecna, drinov, { rok: 2025, mesic: 11 }).sp.zakon.zaci.posledniVyhlaskaSeZvysenim).toBe(9999);
+    expect(keStavu(spolecna, drinov, { rok: 2025, mesic: 12 }).sp.zakon.zaci.odVyhlasky).toBe(2026);
     expect(keStavu(spolecna, drinov, { rok: 2026, mesic: 9 }).obec.vychoziVyhlaska.cislo).toBe('145/2026');
     expect(keStavu(spolecna, drinov, { rok: 2025, mesic: 12 }).obec.vychoziVyhlaska.cislo).toBe('301/2025');
   });

@@ -1,3 +1,7 @@
+// Monitor státní pokladny z otevřených extraktů (FIN 2-12 M a rozvaha). V etapě 1 slouží jako záloha
+// pro fetch-monitor.ts (období, která API nevrátí celá: sadaFinM + finm); hromadné zpracování všech obcí
+// (spuštění tohoto souboru) patří k etapě 2 a čte katalog sad, který od 30. 11. 2026 sady nevypisuje.
+//
 // Monitor státní pokladny hromadně pro všechny obce z otevřených extraktů (FIN 2-12 M a rozvaha).
 // Výsledek má stejný tvar jako data/monitor/<IČO>.json stažené z API (fetch-monitor.ts), takže ho
 // výpočet používá stejně. Data se necommitují: zapisují se do .tmp/monitor/<IČO>.json (MONITOR_OUT)

@@ -301,7 +301,7 @@ export function Prehled(props: Props) {
         </p>
         {kontrola && <Kontrola r={r} v={v} set={set} />}
         <details style="margin-top:10px">
-          <summary class="small" style="cursor:pointer">Porovnat se schváleným rozpočtem {P + 1}</summary>
+          <summary class="small" style="cursor:pointer">Porovnat se schváleným rozpočtem {v.schvalenyRozpocetRok ?? P + 1}</summary>
           <table class="mini" style="margin-top:6px">
             <thead><tr><th>Třída</th><th>Schválený rozpočet</th><th>Výhled</th><th>Rozdíl</th></tr></thead>
             <tbody>
@@ -310,7 +310,13 @@ export function Prehled(props: Props) {
                 return (
                   <tr key={t}>
                     <td>Třída {t}</td>
-                    <td><NumIn label={`Schválený rozpočet třída ${t}`} value={v.schvalenyRozpocet[t] ?? null} onChange={(x) => { set('schvalenyRozpocet', { ...v.schvalenyRozpocet, [t]: x }); if (v.schvalenyRozpocetRok == null) set('schvalenyRozpocetRok', P + 1); }} /></td>
+                    <td><NumIn label={`Schválený rozpočet třída ${t}`} value={v.schvalenyRozpocet[t] ?? null} onChange={(x) => {
+                      const nove = { ...v.schvalenyRozpocet, [t]: x };
+                      set('schvalenyRozpocet', nove);
+                      // Rok se zafixuje s prvním zadaným číslem a uvolní, když jsou pole zase prázdná.
+                      if (Object.values(nove).every((y) => y == null)) set('schvalenyRozpocetRok', undefined);
+                      else if (v.schvalenyRozpocetRok == null) set('schvalenyRozpocetRok', P + 1);
+                    }} /></td>
                     <td class="n">{c ? kc(c.vyhled) : ''}</td>
                     <td class={`n ${c?.velky ? 'neg' : ''}`}>{c ? kc(c.rozdil) : ''}</td>
                   </tr>

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { dostupneStavy, keStavu, klicStavu, nejnovejsiStav, stavZKlice, type StavDat } from '../core/stav';
 import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
 import { vypocet, type Vysledek } from '../core/vyhled';
@@ -28,12 +28,18 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
   const { sp, obec } = useMemo(() => (stav ? keStavu(props.sp, props.obec, stav) : { sp: props.sp, obec: props.obec }), [stav, props.sp, props.obec]);
   const base = useMemo(() => vychoziVstupy(obec), [obec]);
   const [v, setV] = useState<Vstupy>(() => vRozsahu(obec, { ...base, ...props.zmeny }));
+  // Konec výhledu zvolený uživatelem (po přepnutí měsíce se k němu vrátí, je-li v rozsahu).
+  const chtenyHorizont = useRef<number | null>(props.zmeny.horizont ?? null);
   const zmenStav = (k: string) => {
     const s = k ? stavZKlice(k) : null;
     const novy = s && klicStavu(s) !== klicStavu(nejnovejsi) ? s : null;
     const d = novy ? keStavu(props.sp, props.obec, novy) : { sp: props.sp, obec: props.obec };
     // Vlastní zadání obce zůstanou, výchozí hodnoty se vezmou podle dat ke zvolenému měsíci.
-    setV((cur) => vRozsahu(d.obec, { ...vychoziVstupy(d.obec), ...diff(cur, base) }));
+    setV((cur) => {
+      const { horizont: _h, ...zmeny } = diff(cur, base);
+      const nv = { ...vychoziVstupy(d.obec), ...zmeny };
+      return vRozsahu(d.obec, chtenyHorizont.current != null ? { ...nv, horizont: chtenyHorizont.current } : nv);
+    });
     setStavDat(novy);
   };
   // Pro porovnání: dnes známá skutečnost let, která v době zvoleného stavu byla budoucností.
@@ -42,7 +48,10 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
   const [okno, setOkno] = useState<null | 'pruvodce' | 'nastaveni' | 'export'>(null);
   const [exportVolby, setExportVolby] = useState<{ jednotka?: Jednotka; odRoku?: number } | undefined>();
   const [zkopirovano, setZkopirovano] = useState(false);
-  const set: Nastav = (k, val) => setV((s) => ({ ...s, [k]: val }));
+  const set: Nastav = (k, val) => {
+    if (k === 'horizont') chtenyHorizont.current = val as number;
+    setV((s) => ({ ...s, [k]: val }));
+  };
   useEffect(() => zapisDoUrl(obec.kod, v, base, pohled, stav ? klicStavu(stav) : null), [v, pohled, stav]);
   const r = useMemo(() => vypocet(sp, obec, v), [sp, obec, v]);
   const vv = obec.vyhlasky[r.rud.vychoziRok];

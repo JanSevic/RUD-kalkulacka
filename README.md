@@ -83,9 +83,9 @@ Monitor ani e-Sbírka nepovolují čtení z cizí domény (CORS). Prohlížeč p
 - **Únor–srpen:** Monitor už má celý loňský rok, ale zářijová vyhláška MF pro letošek ještě nevyšla. Výhled pak začíná letoškem a procento obce na sdílených daních se pro něj odhaduje modelem z poslední vyhlášky (web na to upozorní). Daň z nemovitostí vychází z výnosu posledního celého roku.
 - **Paměť (Stav dat v pruhu se zdroji):** výhled tak, jak by vyšel ve zvoleném měsíci od února 2025 (`src/core/stav.ts`): jen z údajů, které tehdy byly známé. Pod pruhem je porovnání se skutečností let, které už jsou uzavřené. Stav je i v odkazu (`k=2025-09`).
   - Monitor za předchozí měsíc; prosinec až od února, leden a červenec se nezveřejňují (použije se poslední dostupný měsíc). Monitor Dřínova je po měsících od 2021 (API, chybějící měsíce z otevřených extraktů).
-  - Vyhlášky MF účinné do konce měsíce, včetně lednové přechodné 511/2025 (platila leden–srpen 2026); vyhláška nejvýš pro rok, který navazuje na Monitor.
+  - Zářijové vyhlášky MF účinné do konce měsíce, nejvýš pro rok navazující na Monitor. Lednová přechodná 511/2025 (zálohy leden–srpen 2026) má údaje předchozí zářijové a v září se přepočítá, proto výchozí není: procento pro rok 2026 se do září odhaduje modelem.
   - Verze daňové a makroekonomické predikce MF zveřejněné do konce měsíce (`data/mf-predikce-verze.json`, `data/mf-makro-verze.json`, od srpna 2024). Růst mezd ve verzích z podkladů pro výbor = růst objemu mezd a platů / růst zaměstnanosti. Index cen za květen až od poloviny června.
-  - Zákon podle toho, co bylo vyhlášené: novela RUD od 2026 (váhy 2,8/9,32/15,15/72,73 %, přepočtený počet dětí a žáků, podíl obcí 25,93 %) až od vyhlášení NV č. 427/2025 Sb. (24. 10. 2025); dřív váhy 3/10/9/78 % a prostý počet (ověřeno regresí na vyhláškách 2022–2025).
+  - Zákon podle toho, co bylo vyhlášené: novela RUD od 2026 (váhy 2,8/9,32/15,15/72,73 %, přepočtený počet dětí a žáků se zvýšením +10, podíl obcí 25,93 %) až od vyhlášky MF č. 511/2025 Sb. (9. 12. 2025), první podle nového zákona, z níž je i celostátní poměr přepočteného počtu žáků; dřív váhy 3/10/9/78 % a prostý počet (ověřeno regresí na vyhláškách 2022–2025). Koeficient velikosti obce pro nový dům se bere z poslední vyhlášky obce.
   - Vyhlášky obce o koeficientech DNV: koeficient roku Y je známý od 1. 10. Y−1 (§ 12 zákona č. 338/1992 Sb.).
   - Od února 2025, protože výchozí rok daně z nemovitostí musí být po změně zákona od 2024 (v modelu není) a nejstarší dostupná predikce MF je ze srpna 2024. Daň z neočekávaných zisků a revize Monitoru se neverzují.
 
@@ -95,7 +95,7 @@ Monitor ani e-Sbírka nepovolují čtení z cizí domény (CORS). Prohlížeč p
 
 | Co | Skript |
 |---|---|
-| Monitor (skutečnost obce, nové měsíce; období starší než 15 měsíců se znovu nestahují) | `npm run data:monitor -- <IČO>` |
+| Monitor (skutečnost obce, nové měsíce; znovu se stahují jen poslední 4 měsíce a do dubna loňský prosinec; co API nevrátí, doplní otevřený extrakt) | `npm run data:monitor -- <IČO>` |
 | nová vyhláška MF o podílu obcí (e-Sbírka: projde nová čísla předpisů, pozná vyhlášku podle názvu, zářijovou od lednové podle účinnosti, a rovnou ji zpracuje; kontroluje součty sloupců 9 a 11 i obyvatel) | `npm run data:vyhlasky-nove` |
 | predikce MF – daňová (Tabulka II Příjmy) i makroekonomická (Tabulka I Makro) z podkladů pro Výbor pro rozpočtové prognózy (PDF, `pdftotext`); nová daňová verze se propíše do `mf-predikce.json` | `npm run data:predikce` |
 | index cen za květen (inflační koeficient DNV) | `npm run data:cpi` |

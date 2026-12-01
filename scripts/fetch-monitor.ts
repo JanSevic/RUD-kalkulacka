@@ -144,8 +144,15 @@ async function obec(ico: string, stare?: MonitorObec): Promise<MonitorObec> {
     // Rozvaha je čtvrtletní: pro rozpracovaný rok vezmi poslední skončené čtvrtletí.
     const q = Math.floor(mm / 3) * 3;
     const uq = mm === 12 ? o : q ? kodObdobi(r, q) : kodObdobi(r - 1, 12); // leden, únor: loňský prosinec
-    const u = await ukazatele(ico, uq);
-    if (mm !== 12) u._obdobiUkazatelu = Number(uq);
+    let u = await ukazatele(ico, uq);
+    // Výpadek ukazatelů (dluh, stav účtů) nesmí přepsat uložené hodnoty prázdnými.
+    if (!Object.keys(u).length && stare?.obdobi[klic]?.u && Object.keys(stare.obdobi[klic].u).length) {
+      console.warn(`${ico} ${klic}: ukazatele z rozvahy nedostupné – ponechány uložené`);
+      u = stare.obdobi[klic].u;
+    } else if (!Object.keys(u).length && mm === 12) {
+      throw new Error(`${ico} ${klic}: chybí ukazatele z rozvahy (dluh, stav účtů) za prosinec`);
+    }
+    if (mm !== 12 && Object.keys(u).length) u._obdobiUkazatelu = Number(uq);
     obdobi[klic] = { ...pvf, u };
   }
   return {
@@ -160,6 +167,14 @@ async function obec(ico: string, stare?: MonitorObec): Promise<MonitorObec> {
   };
 }
 
+/** Kanonický zápis pro porovnání: seřazené klíče, částky na haléře (API a extrakt se liší jen formou). */
+function kanon(x: unknown): string {
+  if (Array.isArray(x)) return `[${x.map(kanon).join(',')}]`;
+  if (typeof x === 'number') return String(Math.round(x * 100) / 100);
+  if (x && typeof x === 'object') return `{${Object.keys(x).sort().map((k) => `${JSON.stringify(k)}:${kanon((x as any)[k])}`).join(',')}}`;
+  return JSON.stringify(x);
+}
+
 const args = process.argv.slice(2);
 const force = args.includes('--force');
 let icos = args.filter((a) => /^\d{8}$/.test(a));
@@ -172,7 +187,7 @@ for (const ico of icos) {
   if (!force && old && Date.now() - Date.parse(old.zdroj.datum) < 20 * 864e5) continue; // stažené v posledních 20 dnech
   const d = await obec(ico, old);
   // Beze změny dat se soubor nepřepisuje (jen datum stažení by vytvořilo zbytečnou změnu).
-  if (old && JSON.stringify(old.obdobi) === JSON.stringify(d.obdobi)) {
+  if (old && kanon(old.obdobi) === kanon(d.obdobi)) {
     console.log(`${++n}/${icos.length} ${ico} ${d.nazev}: beze změny`);
     continue;
   }

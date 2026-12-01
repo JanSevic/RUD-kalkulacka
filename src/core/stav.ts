@@ -25,9 +25,10 @@ const predchozi = (s: StavDat): StavDat => (s.mesic === 1 ? { rok: s.rok - 1, me
 /** Nejnovější měsíc dat Monitoru, který mohl být ve stavu `s` zveřejněný (prosinec až v únoru). */
 export const mesicMonitoru = (s: StavDat): StavDat => (s.mesic === 1 ? { rok: s.rok - 1, mesic: 11 } : predchozi(s));
 
-/** Stav nejnovějších dat: měsíc po posledním měsíci, za který má Monitor data obce. */
+/** Stav nejnovějších dat: měsíc, ve kterém je poslední měsíc Monitoru k dispozici (prosinec v únoru). */
 export function nejnovejsiStav(obec: Pick<ObecData, 'monitor'>): StavDat {
-  return dalsi(stavZKlice(Object.keys(obec.monitor.obdobi).sort().pop()!)!);
+  const m = stavZKlice(Object.keys(obec.monitor.obdobi).sort().pop()!)!;
+  return m.mesic === 12 ? { rok: m.rok + 1, mesic: 2 } : dalsi(m);
 }
 
 /** Měsíce, ke kterým lze výhled spočítat (od nejnovějšího), podle dat obce. */
@@ -97,7 +98,7 @@ export function zakonKDatu(z: Zakon, D: string): Zakon {
       podilObci,
       vahy: drive && out.vahy.od === zm.odRoku ? { od: out.vahy.od, vymera: drive.vymera, obyvatele: drive.obyvatele, zaci: drive.zaci, prechody: drive.prechody } : out.vahy,
       vahyDrive: drive && out.vahy.od === zm.odRoku ? [] : out.vahyDrive,
-      zaci: (out.zaci.odVyhlasky ?? 0) >= zm.odRoku ? { ...out.zaci, odVyhlasky: 9999 } : out.zaci,
+      zaci: (out.zaci.odVyhlasky ?? 0) >= zm.odRoku ? { ...out.zaci, odVyhlasky: 9999, posledniVyhlaskaSeZvysenim: 9999 } : out.zaci,
     };
   }
   return out;
@@ -124,11 +125,11 @@ export function keStavu(sp: SpolecnaData, obec: ObecData, s: StavDat): { sp: Spo
   const monitor = { ...obec.monitor, obdobi, zdroj: { ...obec.monitor.zdroj, nazev: `${obec.monitor.zdroj.nazev} – data za ${M.mesic}/${M.rok}`, datum: D } };
   const posledni = posledniCelyRok(monitor);
 
-  // Vyhlášky MF účinné do konce měsíce; lednová platí, dokud nevyjde zářijová téhož roku. Nejvýš pro rok,
-  // který navazuje na Monitor (v lednu ještě bez loňského prosince se lednová vyhláška nového roku nepoužije).
+  // Zářijové vyhlášky MF účinné do konce měsíce, nejvýš pro rok navazující na Monitor. Lednová přechodná
+  // (511/2025) má údaje předchozí zářijové a zálohy podle ní se v září přepočtou – výchozí není; procento
+  // pro rok se do září odhaduje modelem jako v ostatních letech (z ní je jen celostátní poměr přepočtu žáků).
   const vyhlasky: ObecData['vyhlasky'] = {};
   for (const [y, x] of Object.entries(obec.vyhlasky)) if (x.ucinnostOd <= D && Number(y) <= posledni + 1) vyhlasky[y] = x;
-  for (const [y, x] of Object.entries(obec.vyhlaskyPrechodne ?? {})) if (x.ucinnostOd <= D && Number(y) <= posledni + 1 && !vyhlasky[y]) vyhlasky[y] = x;
   const roky = Object.keys(vyhlasky).map(Number);
   if (!roky.length) throw new Error(`K ${D} není účinná žádná vyhláška MF v datech`);
   const B = Math.max(...roky);
