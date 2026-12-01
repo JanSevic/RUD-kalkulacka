@@ -52,5 +52,11 @@ export function vychoziVstupy(obec: ObecData): Vstupy {
     komentar: '',
     schvalenyRozpocet: {},
   };
-  return { ...v, ...(obec.vychoziVstupy ?? {}) };
+  const zadane = { ...(obec.vychoziVstupy ?? {}) };
+  // Děti a žáci zadaní k jiné vyhlášce (starší nebo novější) neplatí – odhadnou se z výchozí vyhlášky.
+  if (obec.vychoziVstupyVyhlaska && obec.vychoziVstupyVyhlaska !== obec.vychoziVyhlaska.cislo) {
+    delete zadane.detiMS;
+    delete zadane.zaciZS;
+  }
+  return { ...v, ...zadane };
 }

@@ -51,6 +51,8 @@ export interface Vysledek {
   rokRozpoctu: number;
   /** Vstup daně z nemovitostí s výchozím rokem = poslední celý rok v Monitoru (pro export). */
   dnvVstup: DnvObec | null;
+  /** Datum použité predikce celostátních daní MF (zdroj). */
+  predikceDatum: string | null;
 }
 
 export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek {
@@ -163,9 +165,10 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
     }
   }
 
-  // Srovnání se schváleným rozpočtem rozpočtového roku (první rok výhledu + 1).
+  // Srovnání se schváleným rozpočtem roku, pro který byl zadán (jinak rozpočtový rok výhledu).
   const srovnaniSchvaleny: Vysledek['srovnaniSchvaleny'] = [];
-  const by = bilance.find((b) => b.rok === P + 1);
+  const rokSchvaleny = v.schvalenyRozpocetRok ?? P + 1;
+  const by = bilance.find((b) => b.rok === rokSchvaleny);
   if (by) {
     const tridy: Record<string, number> = {
       '1': by.trida1, '2': by.trida2, '3': by.trida3, '4': by.trida4, '5': by.bezne, '6': by.kapitalove, '8': by.financovani,
@@ -176,7 +179,7 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
       const rozdil = s - vyhled;
       const velky = Math.abs(rozdil) > Math.max(100000, 0.1 * Math.abs(vyhled));
       srovnaniSchvaleny.push({ trida: t, schvaleno: s, vyhled, rozdil, velky });
-      if (velky) upozorneni.push({ uroven: 'varovani', text: `Třída ${t}: schválený rozpočet ${P + 1} se od výhledu liší o ${Math.round(rozdil).toLocaleString('cs-CZ')} Kč.` });
+      if (velky) upozorneni.push({ uroven: 'varovani', text: `Třída ${t}: schválený rozpočet ${rokSchvaleny} se od výhledu liší o ${Math.round(rozdil).toLocaleString('cs-CZ')} Kč.` });
     }
   }
 
@@ -188,7 +191,7 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
   }
   // Inflační koeficient DNV se jako upozornění nezobrazuje (obec ho neovlivní); je vidět v podrobnostech DNV.
   const skutecnost = Object.keys(rozpocet.historieTrid).map(Number).sort().map((y) => skutecnostRoku(obec, rozpocet, y));
-  return { rud, dnv, rozpocet, bilance, skutecnost, prubezna, srovnaniSchvaleny, upozorneni, prvniRok: P, rokRozpoctu: P + 1, dnvVstup: dnvObec };
+  return { rud, dnv, rozpocet, bilance, skutecnost, prubezna, srovnaniSchvaleny, upozorneni, prvniRok: P, rokRozpoctu: P + 1, dnvVstup: dnvObec, predikceDatum: sp.predikce.zdroj[0]?.datum ?? null };
 }
 
 /**

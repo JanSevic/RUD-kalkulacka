@@ -20,7 +20,8 @@ export function zarazeni(cislo: string, meta: Meta): Polozka {
   const od = meta.datumUcinnostiZneniOd ?? '';
   const [r, n] = cislo.split('/').reverse();
   const eli = meta.staleUrl ?? `/sb/${r}/${n}`;
-  if (/-09-01$/.test(od)) return { cislo, eli, rokPrijmu: Number(od.slice(0, 4)) };
+  // Zářijová (účinnost od 1. 9., případně jindy ve 2. pololetí) určuje příjem celého roku.
+  if (!/-01-01$/.test(od) && Number(od.slice(5, 7)) >= 7) return { cislo, eli, rokPrijmu: Number(od.slice(0, 4)) };
   const rok = od.slice(0, 4);
   return { cislo, eli, rokPrijmu: null, poznamka: `Platí od ${od.split('-').reverse().map(Number).join('. ')} do zářijové vyhlášky ${rok}, která ji nahradí zpětně od 1. 1. Jen pro informaci.` };
 }
@@ -39,8 +40,11 @@ async function main() {
     let chybi = 0;
     while (chybi < MEZERA) {
       n++;
-      // Nevyhlášené číslo: prázdná odpověď nebo HTTP 400.
-      const meta = await fetchJson<Meta>(API + encodeURIComponent(`/sb/${rok}/${n}`), { cacheHours: 12, retries: 1 }).catch(() => null);
+      // Nevyhlášené číslo: prázdná odpověď nebo HTTP 400/404. Jiná chyba ukončí běh (kurzor se neposune).
+      const meta = await fetchJson<Meta>(API + encodeURIComponent(`/sb/${rok}/${n}`), { cacheHours: 12, retries: 2 }).catch((e: Error) => {
+        if (/HTTP 400|^404/.test(e.message)) return null;
+        throw e;
+      });
       if (!meta?.zkracenaCitace) { chybi++; continue; }
       chybi = 0;
       posledniExistujici = n;
@@ -59,8 +63,9 @@ async function main() {
     const [nb, rb] = b.cislo.split('/').map(Number);
     return ra - rb || na - nb;
   });
-  writeFileSync(SEZNAM, JSON.stringify(data, null, 2).replace(/\{\n\s+("cislo"[^}]*?)\n\s+\}/g, (_, x) => `{ ${x.replace(/,\n\s+/g, ', ')} }`) + '\n');
+  // Bez nové vyhlášky se soubor nemění (kurzor by jinak každý týden vytvořil změnu v datech).
   if (!nove.length) return console.log('Žádná nová vyhláška.');
+  writeFileSync(SEZNAM, JSON.stringify(data, null, 2).replace(/\{\n\s+("cislo"[^}]*?)\n\s+\}/g, (_, x) => `{ ${x.replace(/,\n\s+/g, ', ')} }`) + '\n');
   if (process.argv.includes('--jen-hledat')) return;
   // Zpracování: tabulka obcí, celkové procento, součet násobků přechodů a kontrolní součty (při chybě skončí s chybou).
   execFileSync('npx', ['tsx', 'scripts/fetch-vyhlaska.ts', ...nove], { stdio: 'inherit' });

@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { join } from 'node:path';
 import type { DnvObec, KonstantyVyhlasky, ObecData, SpolecnaData, Vyhlaska, Zakon } from '../src/core/types.ts';
 import { nasobekPP } from '../src/core/rud.ts';
+import { makroKDatu } from '../src/core/stav.ts';
 import { koeficientSkupiny, koeficientVelikosti, type OzvPredpis } from '../src/core/ozv.ts';
 
 const DATA = join(import.meta.dirname, '..', 'data');
@@ -16,7 +17,8 @@ export function loadSpolecna(): SpolecnaData {
   return {
     zakon,
     predikce: read('mf-predikce.json'),
-    makro: read('mf-makro.json'),
+    // Nejnovější makro predikce: ručně opsaná plná, nebo novější verze z podkladů pro výbor.
+    makro: makroKDatu(read('mf-makro.json'), verze('mf-makro-verze.json'), new Date().toISOString().slice(0, 10)),
     polozky,
     vyhlasky: loadVyhlasky()
       .filter((v) => v.rokPrijmu != null || /-01-01$/.test(v.ucinnostOd))
@@ -105,6 +107,7 @@ export function loadObec(kod: string): ObecData {
     monitor: JSON.parse(readFileSync(monitorFile, 'utf8')),
     dnv: cfg.dnv ? dnvSKoeficienty(cfg.dnv, cfg.ico, row.obyv) : null,
     vychoziVstupy: cfg.vychoziVstupy,
+    vychoziVstupyVyhlaska: cfg.vychoziVstupyVyhlaska,
   };
 }
 
@@ -122,7 +125,8 @@ export function dnvSKoeficienty(cfg: any, ico: string, obyv: number): DnvObec {
   const posledni = Math.max(y0 + 1, ...pred.map((p) => Number(p.ucinnostOd.slice(0, 4))).filter(Number.isFinite));
   const skupiny = cfg.skupiny.map((s: any) => {
     const koef: Record<string, number> = {};
-    for (let y = y0 + 1; y <= posledni; y++) koef[y] = koeficientSkupiny(pred, y, s.id);
+    // Od 2021 (i před výchozím rokem): výhled k dřívějšímu datu posouvá výchozí rok zpět.
+    for (let y = Math.min(2021, y0 + 1); y <= posledni; y++) if (y !== y0) koef[y] = koeficientSkupiny(pred, y, s.id);
     return { ...s, koefVychozi: koeficientSkupiny(pred, y0, s.id), koef };
   });
   const zakonny = zakon.dnv.koefVelikosti.find((k) => k.doObyv == null || obyv <= k.doObyv)!.koef;

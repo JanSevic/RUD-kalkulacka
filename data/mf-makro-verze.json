@@ -1,6 +1,5 @@
 {
   "popis": "Verze makroekonomické predikce MF (podklad pro Výbor pro rozpočtové prognózy): inflace (CPI) a růst průměrné mzdy odvozený jako růst objemu mezd a platů / růst zaměstnanosti. Výhled k dřívějšímu datu použije poslední verzi zveřejněnou do toho data; aktuální predikce je v mf-makro.json.",
-  "prohledanoDo": "2026-11-30",
   "verze": [
     {
       "datum": "2024-08-29",

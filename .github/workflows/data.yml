@@ -1,9 +1,10 @@
 # Automatická aktualizace dat živého webu (každé pondělí):
-#  - Monitor státní pokladny (nové měsíce; období starší než 15 měsíců se nestahují znovu),
+#  - Monitor státní pokladny (nové měsíce; znovu jen poslední 4 měsíce, chybějící z otevřených extraktů),
 #  - nová vyhláška MF o podílu obcí na daních (e-Sbírka; hledá nová čísla předpisů a rovnou je zpracuje),
 #  - nové verze predikce MF (podklady pro Výbor pro rozpočtové prognózy, PDF),
 #  - index spotřebitelských cen za květen (ČSÚ).
-# Když se data změní a testy projdou, změna se uloží do main a web se znovu nasadí.
+# Když se data změní a testy projdou, změna se uloží do main a web se znovu nasadí. Výpadek jednoho zdroje
+# nezastaví ostatní: uloží se, co se podařilo, a běh pak skončí chybou (upozornění e-mailem z GitHubu).
 # Testy s konkrétními čísly počítají nad zmrazeným stavem dat (tests/data), takže je nová data nerozbijí;
 # kontrolují ale, že výpočet s novými daty funguje ve všech měsících (paměť) i v budoucích letech.
 name: Aktualizace dat
@@ -23,10 +24,14 @@ concurrency:
 
 jobs:
   data:
+    # Jen nad main: spuštění z jiné větve by do main poslalo i její neschválené změny.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -35,12 +40,20 @@ jobs:
       - name: Nástroje (pdftotext pro predikce MF, LibreOffice pro test exportu)
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils libreoffice-calc
       - name: Monitor státní pokladny
+        id: monitor
+        continue-on-error: true
         run: npm run data:monitor -- 00236802 --force
       - name: Vyhláška MF o podílu obcí na daních (nová čísla v e-Sbírce)
+        id: vyhlasky
+        continue-on-error: true
         run: npm run data:vyhlasky-nove
       - name: Predikce MF (daně, makro)
+        id: predikce
+        continue-on-error: true
         run: npm run data:predikce
       - name: Index cen za květen (ČSÚ)
+        id: cpi
+        continue-on-error: true
         run: npm run data:cpi
       - name: Testy a sestavení
         run: npm test && npm run build
@@ -56,3 +69,8 @@ jobs:
           git push origin HEAD:main
           # Push tokenem akce nespouští další workflow – nasazení se spustí ručně.
           gh workflow run ci-deploy.yml --ref main
+      - name: Některý zdroj se nepodařilo stáhnout
+        if: steps.monitor.outcome == 'failure' || steps.vyhlasky.outcome == 'failure' || steps.predikce.outcome == 'failure' || steps.cpi.outcome == 'failure'
+        run: |
+          echo "monitor=${{ steps.monitor.outcome }} vyhlasky=${{ steps.vyhlasky.outcome }} predikce=${{ steps.predikce.outcome }} cpi=${{ steps.cpi.outcome }}"
+          exit 1

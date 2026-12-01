@@ -4,7 +4,7 @@
 //  - makroekonomická („Tabulka I Makro“): inflace a růst mezd → data/mf-makro-verze.json.
 // Výhled k dřívějšímu datu (paměť) použije verzi, která tehdy byla zveřejněná.
 //
-//   npm run data:predikce                     – hledá nové tabulky po dnech od posledního prohledaného dne
+//   npm run data:predikce                     – hledá nové tabulky po dnech za posledních 45 dní
 //   npm run data:predikce -- 2025-08-28 ...   – zkusí zadaná data
 //
 // Vyžaduje pdftotext (poppler-utils).
@@ -20,7 +20,7 @@ const AKTUALNI = 'data/mf-predikce.json';
 export interface VerzeDani { datum: string; url: string; roky: Record<string, { dph: number; dpfo: number; dppo: number }> }
 /** Mzdy = růst objemu mezd a platů / růst zaměstnanosti (VRP tabulka průměrnou mzdu neuvádí). */
 export interface VerzeMakro { datum: string; url: string; nazev?: string; cpi: Record<string, number>; mzdy: Record<string, number> }
-interface Soubor<T> { popis: string; prohledanoDo?: string; verze: T[] }
+interface Soubor<T> { popis: string; verze: T[] }
 
 const czNum = (s: string) => Number(s.replace(/\s/g, '').replace(',', '.'));
 const CISLO = /-?\d{1,3}(?: \d{3})*,\d/g;
@@ -81,8 +81,11 @@ async function pdf(datum: string, nazvy: string[]): Promise<{ url: string; text:
     const url = `${URL0}/${datum}_${n}.pdf`;
     const f = join(dir, `${datum}_${n}.pdf`);
     if (!existsSync(f)) {
-      const r = await fetch(url).catch(() => null);
-      if (!r?.ok || !/pdf/.test(r.headers.get('content-type') ?? '')) continue;
+      // Chyba sítě nebo serveru ukončí běh (nesmí se tvářit jako „tabulka nevyšla“); 404 = není.
+      const r = await fetch(url, { signal: AbortSignal.timeout(120_000) });
+      if (r.status === 404) continue;
+      if (!r.ok) throw new Error(`HTTP ${r.status} ${url}`);
+      if (!/pdf/.test(r.headers.get('content-type') ?? '')) continue;
       writeFileSync(f, Buffer.from(await r.arrayBuffer()));
     }
     return { url, text: execFileSync('pdftotext', ['-layout', f, '-'], { encoding: 'utf8' }) };
@@ -107,9 +110,9 @@ async function main() {
   const dnes = new Date().toISOString().slice(0, 10);
   let dny = zadane;
   if (!dny.length) {
-    const od = dane.prohledanoDo ?? '2024-08-01';
+    // Okno 45 dní: týdenní běh projde každý den víckrát (soubor může přibýt později se starším datem).
     dny = [];
-    for (let d = dalsiDen(od); d <= dnes; d = dalsiDen(d)) dny.push(d);
+    for (let d = new Date(Date.now() - 45 * 864e5).toISOString().slice(0, 10); d <= dnes; d = dalsiDen(d)) dny.push(d);
   }
   let noveDane = 0;
   for (const d of dny) {
@@ -129,7 +132,6 @@ async function main() {
       }
     }
   }
-  if (!zadane.length) dane.prohledanoDo = makro.prohledanoDo = dnes;
   // Ručně aktualizovaná plná makroekonomická predikce (mf-makro.json) se archivuje jako další verze.
   const m = JSON.parse(readFileSync('data/mf-makro.json', 'utf8'));
   const z = m.zdroj?.[0];

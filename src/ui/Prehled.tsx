@@ -310,7 +310,7 @@ export function Prehled(props: Props) {
                 return (
                   <tr key={t}>
                     <td>Třída {t}</td>
-                    <td><NumIn label={`Schválený rozpočet třída ${t}`} value={v.schvalenyRozpocet[t] ?? null} onChange={(x) => set('schvalenyRozpocet', { ...v.schvalenyRozpocet, [t]: x })} /></td>
+                    <td><NumIn label={`Schválený rozpočet třída ${t}`} value={v.schvalenyRozpocet[t] ?? null} onChange={(x) => { set('schvalenyRozpocet', { ...v.schvalenyRozpocet, [t]: x }); if (v.schvalenyRozpocetRok == null) set('schvalenyRozpocetRok', P + 1); }} /></td>
                     <td class="n">{c ? kc(c.vyhled) : ''}</td>
                     <td class={`n ${c?.velky ? 'neg' : ''}`}>{c ? kc(c.rozdil) : ''}</td>
                   </tr>
@@ -405,7 +405,7 @@ function DnvDetail(props: Props & { Det: any; Text: any }) {
             <table class="mini" style="margin-top:6px">
               <thead><tr><th>Skupina</th><th>podíl</th><th>{d.vychoziRok}</th>{roky.map((y) => <th key={y}>{y}</th>)}</tr></thead>
               <tbody>
-                {obec.dnv!.skupiny.map((sk) => (
+                {(r.dnvVstup ?? obec.dnv!).skupiny.map((sk) => (
                   <tr key={sk.id}>
                     <td title={sk.poznamka}>{sk.druh === 'stavba' ? 'Stavby ' : 'Pozemky '}{sk.nazev}</td>
                     <td>{pct(sk.podil)}</td>

@@ -123,7 +123,7 @@ describe.skipIf(!soffice)('export do Excelu – přepočet v LibreOffice = výpo
 
   // Paměť: výhled k dřívějšímu měsíci. Květen 2025 = výhled začíná rokem po vyhlášce (250/2024, staré
   // váhy a prostý počet žáků); září 2025 = nová vyhláška 301/2025; březen 2026 = lednová 511/2025.
-  for (const k of ['2025-05', '2025-09', '2026-03']) {
+  for (const k of ['2025-02', '2025-05', '2025-09', '2026-01', '2026-02', '2026-03']) {
     it(`stav dat ${k}: všechny vzorce dávají hodnoty jádra`, async () => {
       const d = keStavu(spolecnaPlna, drinovPlne, stavZKlice(k)!);
       const v = { ...vychoziVstupy(d.obec), akce: [{ nazev: 'Chodník', rok: Number(k.slice(0, 4)) + 1, castka: 3_000_000 }] } as Vstupy;

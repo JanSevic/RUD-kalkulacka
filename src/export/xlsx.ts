@@ -202,7 +202,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
       }
     }
   });
-  b.note(wsZ, `${col(3 + H - Y0 + 2)}8`, 'MF ČR, VRP Tabulka II Příjmy (8/2026), hotovostní metodika; 2022–2023 z dubna 2024. Za horizontem = tempo posledního roku.');
+  b.note(wsZ, `${col(3 + H - Y0 + 2)}8`, `${p.zdroj[0]?.nazev ?? 'Predikce MF'} (${p.zdroj[0]?.datum ?? ''}). Za horizontem = tempo posledního roku.`);
   b.put(wsZ, 'A11', 'Stav dat', { font: fNote });
   for (const y of ZY) b.put(wsZ, `${ZC(y)}11`, p.roky[y]?.stav ?? 'extrapol.', { font: fNote });
   b.put(wsZ, 'A12', 'Z toho daň z neočekávaných zisků (celá státu, odečte se)');
@@ -643,7 +643,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
       const zc = ZC(y);
       b.put(wsD, `${c}${rInf}`, { f: `=IF(${V}!$C$24="ANO",${Z}!${zc}47,$C$${rInf})`, v: ry.inflacniKoef }, { fmt: '0.0' });
       b.put(wsD, `${c}${rFak}`, { f: `=SUM(${c}${pStart}:${c}${pStart + n - 1})`, v: ry.faktorSkupin }, { fmt: '0.0000' });
-      b.put(wsD, `${c}${rZakl}`, { f: `=IF(AND(${V}!$C$26="ANO",N($D$4)>0,N($C$4)/N($D$4)<1),$C$3*($C$4/$D$4),$C$3)`, v: ry.zaklad }, { fmt: KC });
+      b.put(wsD, `${c}${rZakl}`, { f: `=IF(AND(${V}!$C$26="ANO",N($D$4)>0),IF(N($C$4)<N($D$4),$C$3*N($C$4)/N($D$4),$C$3),$C$3)`, v: ry.zaklad }, { fmt: KC });
       b.put(wsD, `${c}${rStavba}`, { f: `=$B$${pr}*(${Z}!$C$50+${Z}!$C$51*$C$${pr})*$D$${pr}*${c}${stRow}*(${c}${rInf}/$C$${rInf})`, v: ry.danDomuStavba }, { fmt: KC });
       b.put(wsD, `${c}${rZahrada}`, { f: `=$E$${pr}*$F$${pr}*${Z}!$C$52*${c}${zaRow}*IF($D$${zaRow}="ANO",1,${c}${rInf}/$C$${rInf})`, v: ry.danDomuZahrada }, { fmt: KC });
       b.put(wsD, `${c}${rDum}`, { f: `=${c}${rStavba}+${c}${rZahrada}`, v: ry.danDomu }, { fmt: KC });
@@ -946,7 +946,10 @@ function vyhledList(b: Builder, ws: ExcelJS.Worksheet, obec: ObecData, v: Vstupy
   ws.views = [{ state: 'frozen', xSplit: 2, ySplit: 4 }];
 }
 
-const sp_datum = (_r: Vysledek) => 'srpen 2026';
+const sp_datum = (r: Vysledek) => {
+  const d = r.predikceDatum;
+  return d ? new Date(d).toLocaleDateString('cs-CZ', { month: 'long', year: 'numeric' }) : 'MF';
+};
 
 /** Celý sešit se vzorci (pro web). */
 export async function excelSeVzorci(sp: SpolecnaData, obec: ObecData, v: Vstupy, r: Vysledek): Promise<ArrayBuffer> {

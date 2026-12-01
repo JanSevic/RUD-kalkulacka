@@ -49,6 +49,8 @@ export interface Zakon {
   vahy: { od: number; vymera: number; obyvatele: number; zaci: number; prechody: number };
   /** Váhy dřívějších znění pro vyhlášky do roku `doVyhlasky` (výpočet ke staršímu datu). */
   vahyDrive?: { doVyhlasky: number; vymera: number; obyvatele: number; zaci: number; prechody: number }[];
+  /** Změny zákona (váhy, přepočet žáků, podíl obcí) od roku `odRoku`, známé od data `znamaOd` – pro paměť. */
+  zmenyZakona?: { odRoku: number; znamaOd: string; popis: string }[];
   /** Příloha č. 2 zákona – postupné přechody: hranice (nad), koeficient, násobek na hranici. */
   prechody: { nad: number; koef: number; zaklad: number }[];
   /** NV č. 427/2025 Sb. */
@@ -181,6 +183,8 @@ export interface ObecData {
   dnv: DnvObec | null;
   /** Výchozí vstupy, které obec dříve zadala (např. z Excelu). */
   vychoziVstupy?: Partial<Vstupy>;
+  /** Vyhláška MF, ke které patří děti a žáci ve výchozích vstupech (k 30. 9. před jejím rokem). */
+  vychoziVstupyVyhlaska?: string;
 }
 
 /** Rozpočtová skladba (vyhláška č. 412/2021 Sb., příloha č. 2): názvy a upřesnění položek a skupin. */
@@ -262,5 +266,7 @@ export interface Vstupy {
   /** Přepis 8115 (změna stavu prostředků na účtech): + zapojení zůstatku, − uložení. Prázdné = dopočítá se. */
   zmenaStavuUctu: RokMapa;
   komentar: string;
-  schvalenyRozpocet: Record<string, number | null>; // třída → Kč (první rok výhledu)
+  schvalenyRozpocet: Record<string, number | null>; // třída → Kč
+  /** Rok, pro který byl schválený rozpočet zadán (bez něj rozpočtový rok výhledu). */
+  schvalenyRozpocetRok?: number;
 }

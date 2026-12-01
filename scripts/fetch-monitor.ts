@@ -107,7 +107,14 @@ async function obec(ico: string, stare?: MonitorObec): Promise<MonitorObec> {
   let nazev = stare?.nazev ?? '';
   // Všechny měsíce od PRVNI_ROK do posledního zveřejněného období: výhled lze spočítat i k dřívějšímu
   // měsíci (paměť) a pro zbytek roku je k dispozici stejný měsíc předchozích let.
-  const [lr, lm] = await posledniObdobi(ico);
+  // Poslední období: z API, ale nikdy starší než poslední uložené (výpadek API nesmí data zkrátit).
+  let [lr, lm] = await posledniObdobi(ico).catch((e) => {
+    if (!stare) throw e;
+    console.warn(`${ico}: ${(e as Error).message}`);
+    return [0, 0] as [number, number];
+  });
+  const ulozene = stare ? Object.keys(stare.obdobi).sort().pop() : undefined;
+  if (ulozene && ulozene > `${lr}-${String(lm).padStart(2, '0')}`) [lr, lm] = [Number(ulozene.slice(0, 4)), Number(ulozene.slice(5))];
   const periods: [number, number][] = [];
   for (let r = PRVNI_ROK; r <= lr; r++) for (let mm = 1; mm <= (r === lr ? lm : 12); mm++) periods.push([r, mm]);
   // Znovu se stahují jen poslední 4 měsíce a do dubna loňský prosinec (roční uzávěrka); starší

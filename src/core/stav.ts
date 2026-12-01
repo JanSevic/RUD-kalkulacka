@@ -1,27 +1,29 @@
 // Paměť: výhled tak, jak by ho web ukázal ve zvoleném měsíci – Monitor za předchozí měsíc (data za měsíc
-// vycházejí v průběhu dalšího), vyhlášky MF účinné a predikce MF zveřejněné do konce zvoleného měsíce.
-// Výpočet pak proběhne stejně jako dnes, takže výsledek lze porovnat s tím, co se skutečně stalo.
+// vycházejí v průběhu dalšího; prosinec až v únoru), vyhlášky MF účinné, predikce MF zveřejněné a změny
+// zákona vyhlášené do konce zvoleného měsíce. Výpočet pak proběhne stejně jako dnes, takže výsledek lze
+// porovnat s tím, co se skutečně stalo.
 import { posledniCelyRok } from './roky';
-import type { MfMakro, MfPredikce, ObecData, SpolecnaData } from './types';
+import type { MfMakro, MfPredikce, ObecData, SpolecnaData, Zakon } from './types';
 
-/** Měsíc, ve kterém se výhled počítá (data Monitoru za měsíc předchozí). */
+/** Měsíc, ve kterém se výhled počítá. */
 export interface StavDat { rok: number; mesic: number }
 
-/** Nejdřívější měsíc, ke kterému paměť počítá: od 2025 je výchozí rok daně z nemovitostí po změně
- * zákona od 2024 (konsolidační balíček) a nejstarší dostupná predikce MF je ze srpna 2024. */
-export const NEJDRIVE: StavDat = { rok: 2025, mesic: 1 };
+/** Nejdřívější měsíc, ke kterému paměť počítá: výchozí rok daně z nemovitostí musí být až po změně
+ * zákona od 2024 (konsolidační balíček, v modelu není) a nejstarší dostupná predikce MF je ze srpna 2024. */
+export const NEJDRIVE: StavDat = { rok: 2025, mesic: 2 };
 
 const pad = (m: number) => String(m).padStart(2, '0');
 export const klicStavu = (s: StavDat) => `${s.rok}-${pad(s.mesic)}`;
 export const stavZKlice = (k: string): StavDat | null => {
   const m = /^(\d{4})-(\d{2})$/.exec(k);
-  return m ? { rok: Number(m[1]), mesic: Number(m[2]) } : null;
+  return m && Number(m[2]) >= 1 && Number(m[2]) <= 12 ? { rok: Number(m[1]), mesic: Number(m[2]) } : null;
 };
-const posledniDen = (s: StavDat) => new Date(Date.UTC(s.rok, s.mesic, 0)).toISOString().slice(0, 10);
+export const posledniDen = (s: StavDat) => new Date(Date.UTC(s.rok, s.mesic, 0)).toISOString().slice(0, 10);
 const porovnej = (a: StavDat, b: StavDat) => a.rok - b.rok || a.mesic - b.mesic;
 const dalsi = (s: StavDat): StavDat => (s.mesic === 12 ? { rok: s.rok + 1, mesic: 1 } : { rok: s.rok, mesic: s.mesic + 1 });
-/** Měsíc dat Monitoru, která jsou ve stavu `s` k dispozici. */
-export const mesicMonitoru = (s: StavDat): StavDat => (s.mesic === 1 ? { rok: s.rok - 1, mesic: 12 } : { rok: s.rok, mesic: s.mesic - 1 });
+const predchozi = (s: StavDat): StavDat => (s.mesic === 1 ? { rok: s.rok - 1, mesic: 12 } : { rok: s.rok, mesic: s.mesic - 1 });
+/** Nejnovější měsíc dat Monitoru, který mohl být ve stavu `s` zveřejněný (prosinec až v únoru). */
+export const mesicMonitoru = (s: StavDat): StavDat => (s.mesic === 1 ? { rok: s.rok - 1, mesic: 11 } : predchozi(s));
 
 /** Stav nejnovějších dat: měsíc po posledním měsíci, za který má Monitor data obce. */
 export function nejnovejsiStav(obec: Pick<ObecData, 'monitor'>): StavDat {
@@ -32,7 +34,7 @@ export function nejnovejsiStav(obec: Pick<ObecData, 'monitor'>): StavDat {
 export function dostupneStavy(sp: SpolecnaData, obec: ObecData): StavDat[] {
   if (!sp.vyhlasky?.length) return [nejnovejsiStav(obec)];
   const out: StavDat[] = [];
-  for (let s = nejnovejsiStav(obec); porovnej(s, NEJDRIVE) >= 0; s = mesicMonitoru(s)) {
+  for (let s = nejnovejsiStav(obec); porovnej(s, NEJDRIVE) >= 0; s = predchozi(s)) {
     try {
       keStavu(sp, obec, s);
       out.push(s);
@@ -43,7 +45,9 @@ export function dostupneStavy(sp: SpolecnaData, obec: ObecData): StavDat[] {
   return out;
 }
 
-function predikceKDatu(sp: SpolecnaData, D: string): { predikce: MfPredikce; varovani: string[] } {
+const nazevMesice = (d: string) => new Date(d).toLocaleDateString('cs-CZ', { month: 'long', year: 'numeric' });
+
+function predikceKDatu(sp: SpolecnaData, D: string): MfPredikce {
   const v = (sp.predikceVerze ?? []).filter((x) => x.datum <= D).pop();
   if (!v) throw new Error(`K ${D} není v datech žádná predikce MF`);
   const rokV = Number(v.datum.slice(0, 4));
@@ -54,38 +58,58 @@ function predikceKDatu(sp: SpolecnaData, D: string): { predikce: MfPredikce; var
   for (const [y, x] of Object.entries(v.roky)) {
     roky[y] = { ...x, stav: Number(y) < rokV ? 'skut' : Number(y) <= rokV + 1 ? 'predikce' : 'vyhled' };
   }
-  const mesic = new Date(v.datum).toLocaleDateString('cs-CZ', { month: 'long', year: 'numeric' });
-  return {
-    predikce: { ...sp.predikce, roky, zdroj: [{ nazev: `MF ČR – podklady pro Výbor pro rozpočtové prognózy, Tabulka II Příjmy (${mesic}), hotovostní metodika`, url: v.url, datum: v.datum }] },
-    varovani: [],
-  };
-}
-
-function makroKDatu(sp: SpolecnaData, s: StavDat, D: string): MfMakro {
-  const akt = sp.makro;
-  const kveten = Object.fromEntries(Object.entries(akt.cpiKveten).filter(([y]) => Number(y) < s.rok || (Number(y) === s.rok && s.mesic >= 6)));
-  if ((akt.zdroj[0]?.datum ?? '') <= D) return { ...akt, cpiKveten: kveten };
-  const v = (sp.makroVerze ?? []).filter((x) => x.datum <= D).pop();
-  if (!v) throw new Error(`K ${D} není v datech žádná makroekonomická predikce MF`);
-  const prvni = Math.min(...Object.keys(v.cpi).map(Number));
-  const starsi = (m: Record<string, number>) => Object.fromEntries(Object.entries(m).filter(([y]) => Number(y) < prvni));
-  const mesic = new Date(v.datum).toLocaleDateString('cs-CZ', { month: 'long', year: 'numeric' });
-  return {
-    ...akt,
-    cpi: { ...starsi(akt.cpi), ...v.cpi },
-    mzdy: { ...starsi(akt.mzdy), ...v.mzdy },
-    cpiKveten: kveten,
-    zdroj: [{ nazev: v.nazev ?? `MF ČR – makroekonomická predikce pro Výbor pro rozpočtové prognózy (${mesic}); mzdy = objem mezd / zaměstnanost`, url: v.url, datum: v.datum }],
-  };
+  return { ...sp.predikce, roky, zdroj: [{ nazev: `MF ČR – podklady pro Výbor pro rozpočtové prognózy, Tabulka II Příjmy (${nazevMesice(v.datum)}), hotovostní metodika`, url: v.url, datum: v.datum }] };
 }
 
 /**
- * Data obce a společná data tak, jak byla známá ve měsíci `s` (Monitor za předchozí měsíc,
- * vyhlášky a predikce MF do konce měsíce `s`). Vyhodí chybu, když k tomu datu chybí potřebná data.
+ * Nejnovější makroekonomická predikce MF zveřejněná do data D: ručně opsaná plná predikce
+ * (mf-makro.json) nebo novější verze z podkladů pro Výbor pro rozpočtové prognózy.
+ * Index cen za květen jen za roky, kdy už byl zveřejněný (v červnu).
+ */
+export function makroKDatu(makro: MfMakro, verze: SpolecnaData['makroVerze'], D: string): MfMakro {
+  const kveten = Object.fromEntries(Object.entries(makro.cpiKveten).filter(([y]) => `${y}-06-15` <= D));
+  const datumAkt = makro.zdroj[0]?.datum ?? '';
+  const v = (verze ?? []).filter((x) => x.datum <= D && x.datum > (datumAkt <= D ? datumAkt : '')).pop();
+  if (!v) {
+    if (datumAkt > D) throw new Error(`K ${D} není v datech žádná makroekonomická predikce MF`);
+    return { ...makro, cpiKveten: kveten };
+  }
+  const prvni = Math.min(...Object.keys(v.cpi).map(Number));
+  const starsi = (m: Record<string, number>) => Object.fromEntries(Object.entries(m).filter(([y]) => Number(y) < prvni));
+  return {
+    ...makro,
+    cpi: { ...starsi(makro.cpi), ...v.cpi },
+    mzdy: { ...starsi(makro.mzdy), ...v.mzdy },
+    cpiKveten: kveten,
+    zdroj: [{ nazev: v.nazev ?? `MF ČR – makroekonomická predikce pro Výbor pro rozpočtové prognózy (${nazevMesice(v.datum)}); mzdy = objem mezd / zaměstnanost`, url: v.url, datum: v.datum }],
+  };
+}
+
+/** Zákon tak, jak byl znám k datu D: nevyhlášená změna (nové váhy, přepočet žáků, podíl obcí) se neuplatní. */
+export function zakonKDatu(z: Zakon, D: string): Zakon {
+  let out = z;
+  for (const zm of z.zmenyZakona ?? []) {
+    if (zm.znamaOd <= D) continue;
+    const drive = (z.vahyDrive ?? []).find((x) => x.doVyhlasky === zm.odRoku - 1);
+    const podilObci = Object.fromEntries(Object.entries(out.podilObci).filter(([y]) => Number(y) < zm.odRoku));
+    out = {
+      ...out,
+      podilObci,
+      vahy: drive && out.vahy.od === zm.odRoku ? { od: out.vahy.od, vymera: drive.vymera, obyvatele: drive.obyvatele, zaci: drive.zaci, prechody: drive.prechody } : out.vahy,
+      vahyDrive: drive && out.vahy.od === zm.odRoku ? [] : out.vahyDrive,
+      zaci: (out.zaci.odVyhlasky ?? 0) >= zm.odRoku ? { ...out.zaci, odVyhlasky: 9999 } : out.zaci,
+    };
+  }
+  return out;
+}
+
+/**
+ * Data obce a společná data tak, jak byla známá ve měsíci `s`. Vyhodí chybu, když k tomu datu
+ * chybí potřebná data.
  */
 export function keStavu(sp: SpolecnaData, obec: ObecData, s: StavDat): { sp: SpolecnaData; obec: ObecData } {
   const D = posledniDen(s);
-  // Monitor za předchozí měsíc; leden a červenec Monitor nezveřejňuje → poslední dostupný měsíc.
+  // Leden a červenec Monitor nezveřejňuje → poslední dostupný měsíc.
   const kM = Object.keys(obec.monitor.obdobi).filter((k) => k <= klicStavu(mesicMonitoru(s))).sort().pop();
   if (!kM) throw new Error(`Monitor nemá data do ${klicStavu(mesicMonitoru(s))}`);
   const M = stavZKlice(kM)!;
@@ -97,14 +121,14 @@ export function keStavu(sp: SpolecnaData, obec: ObecData, s: StavDat): { sp: Spo
     const m = k.slice(5);
     if ((y < M.rok && (m === '12' || m === mm)) || (y === M.rok && m === mm)) obdobi[k] = o;
   }
-  if (!obdobi[klicStavu(M)]) throw new Error(`Monitor nemá data za ${klicStavu(M)}`);
   const monitor = { ...obec.monitor, obdobi, zdroj: { ...obec.monitor.zdroj, nazev: `${obec.monitor.zdroj.nazev} – data za ${M.mesic}/${M.rok}`, datum: D } };
-  posledniCelyRok(monitor);
+  const posledni = posledniCelyRok(monitor);
 
-  // Vyhlášky MF účinné do konce měsíce; lednová platí, dokud nevyjde zářijová téhož roku.
+  // Vyhlášky MF účinné do konce měsíce; lednová platí, dokud nevyjde zářijová téhož roku. Nejvýš pro rok,
+  // který navazuje na Monitor (v lednu ještě bez loňského prosince se lednová vyhláška nového roku nepoužije).
   const vyhlasky: ObecData['vyhlasky'] = {};
-  for (const [y, x] of Object.entries(obec.vyhlasky)) if (x.ucinnostOd <= D) vyhlasky[y] = x;
-  for (const [y, x] of Object.entries(obec.vyhlaskyPrechodne ?? {})) if (x.ucinnostOd <= D && !vyhlasky[y]) vyhlasky[y] = x;
+  for (const [y, x] of Object.entries(obec.vyhlasky)) if (x.ucinnostOd <= D && Number(y) <= posledni + 1) vyhlasky[y] = x;
+  for (const [y, x] of Object.entries(obec.vyhlaskyPrechodne ?? {})) if (x.ucinnostOd <= D && Number(y) <= posledni + 1 && !vyhlasky[y]) vyhlasky[y] = x;
   const roky = Object.keys(vyhlasky).map(Number);
   if (!roky.length) throw new Error(`K ${D} není účinná žádná vyhláška MF v datech`);
   const B = Math.max(...roky);
@@ -112,17 +136,15 @@ export function keStavu(sp: SpolecnaData, obec: ObecData, s: StavDat): { sp: Spo
   if (!k) throw new Error(`Chybí celostátní údaje vyhlášky ${vyhlasky[B].cislo}`);
   const { ucinnostOd: _u, prechodna: _p, ...vychoziVyhlaska } = k;
 
-  // Výchozí vstupy obce (děti, žáci) patří k nejnovější vyhlášce; ke starší se odhadnou z ní.
-  const vychoziVstupy = { ...(obec.vychoziVstupy ?? {}) };
-  if (vyhlasky[B].cislo !== obec.vychoziVyhlaska.cislo) {
-    delete vychoziVstupy.detiMS;
-    delete vychoziVstupy.zaciZS;
-  }
+  // Vyhlášky obce o koeficientech DNV: účinnost od 1. 1. roku Y, vyhlášené nejpozději 1. 10. roku Y−1
+  // (§ 12 zákona č. 338/1992 Sb.) – koeficient roku Y je znám od 1. 10. Y−1.
+  const dnv = obec.dnv && {
+    ...obec.dnv,
+    skupiny: obec.dnv.skupiny.map((x) => ({ ...x, koef: Object.fromEntries(Object.entries(x.koef).filter(([y]) => `${Number(y) - 1}-10-01` <= D)) })),
+  };
 
-  const { predikce } = predikceKDatu(sp, D);
-  const makro = makroKDatu(sp, s, D);
   return {
-    sp: { ...sp, predikce, makro },
-    obec: { ...obec, monitor, vyhlasky, vychoziVyhlaska, vychoziVstupy },
+    sp: { ...sp, zakon: zakonKDatu(sp.zakon, D), predikce: predikceKDatu(sp, D), makro: makroKDatu(sp.makro, sp.makroVerze, D) },
+    obec: { ...obec, monitor, vyhlasky, vychoziVyhlaska, dnv },
   };
 }

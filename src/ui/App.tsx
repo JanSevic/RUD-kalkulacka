@@ -97,8 +97,8 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
       )}
 
       {pohled === 'prehled'
-        ? <Prehled sp={sp} obec={obec} v={v} set={set} r={r} otevriNastaveni={() => setOkno('nastaveni')} />
-        : <Zprava sp={sp} obec={obec} v={v} set={set} r={r} exportuj={(jednotka, odRoku) => { setExportVolby({ jednotka, odRoku }); setOkno('export'); }} />}
+        ? <Prehled key={klicStavu(stav ?? nejnovejsi)} sp={sp} obec={obec} v={v} set={set} r={r} otevriNastaveni={() => setOkno('nastaveni')} />
+        : <Zprava key={klicStavu(stav ?? nejnovejsi)} sp={sp} obec={obec} v={v} set={set} r={r} exportuj={(jednotka, odRoku) => { setExportVolby({ jednotka, odRoku }); setOkno('export'); }} />}
 
       <footer class="paticka">
         <p class="autor">

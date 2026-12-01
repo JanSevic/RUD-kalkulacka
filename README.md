@@ -81,11 +81,13 @@ Monitor ani e-Sbírka nepovolují čtení z cizí domény (CORS). Prohlížeč p
 
 - **Roky se odvozují z dat, ne z kalendáře** (`src/core/roky.ts`). První rok výhledu = první rok, který ještě není v Monitoru uzavřený (nejdřív rok poslední vyhlášky MF). Konec výhledu je o 4 roky dál (volitelně +2 až +6, zákon č. 250/2000 Sb., § 3).
 - **Únor–srpen:** Monitor už má celý loňský rok, ale zářijová vyhláška MF pro letošek ještě nevyšla. Výhled pak začíná letoškem a procento obce na sdílených daních se pro něj odhaduje modelem z poslední vyhlášky (web na to upozorní). Daň z nemovitostí vychází z výnosu posledního celého roku.
-- **Paměť (Stav dat v pruhu se zdroji):** výhled tak, jak by vyšel ve zvoleném měsíci od ledna 2025 – Monitor za předchozí měsíc, vyhlášky MF účinné a predikce MF zveřejněné do konce měsíce (`src/core/stav.ts`). Pod výkazem je porovnání se skutečností let, které už jsou uzavřené. Stav je i v odkazu (`k=2025-09`).
-  - Data: Monitor po měsících od 2021 (`data/monitor`), všechny vyhlášky MF včetně lednové přechodné 511/2025, verze daňové a makroekonomické predikce MF (`data/mf-predikce-verze.json`, `data/mf-makro-verze.json`, od srpna 2024).
-  - Zákon se bere podle roku vyhlášky: váhy kritérií pro vyhlášky 2022–2025 (3/10/9/78 %) a od 2026 (2,8/9,32/15,15/72,73 %), počet dětí a žáků do 2025 prostý, od 2026 přepočtený (NV 427/2025). Ověřeno regresí na vyhláškách.
-  - Od ledna 2025, protože výchozí rok daně z nemovitostí musí být po změně zákona od 2024 a nejstarší dostupná predikce MF je ze srpna 2024.
-  - Růst mezd ve starších verzích makro predikce = růst objemu mezd a platů / růst zaměstnanosti (tabulka pro výbor průměrnou mzdu neuvádí).
+- **Paměť (Stav dat v pruhu se zdroji):** výhled tak, jak by vyšel ve zvoleném měsíci od února 2025 (`src/core/stav.ts`): jen z údajů, které tehdy byly známé. Pod pruhem je porovnání se skutečností let, které už jsou uzavřené. Stav je i v odkazu (`k=2025-09`).
+  - Monitor za předchozí měsíc; prosinec až od února, leden a červenec se nezveřejňují (použije se poslední dostupný měsíc). Monitor Dřínova je po měsících od 2021 (API, chybějící měsíce z otevřených extraktů).
+  - Vyhlášky MF účinné do konce měsíce, včetně lednové přechodné 511/2025 (platila leden–srpen 2026); vyhláška nejvýš pro rok, který navazuje na Monitor.
+  - Verze daňové a makroekonomické predikce MF zveřejněné do konce měsíce (`data/mf-predikce-verze.json`, `data/mf-makro-verze.json`, od srpna 2024). Růst mezd ve verzích z podkladů pro výbor = růst objemu mezd a platů / růst zaměstnanosti. Index cen za květen až od poloviny června.
+  - Zákon podle toho, co bylo vyhlášené: novela RUD od 2026 (váhy 2,8/9,32/15,15/72,73 %, přepočtený počet dětí a žáků, podíl obcí 25,93 %) až od vyhlášení NV č. 427/2025 Sb. (24. 10. 2025); dřív váhy 3/10/9/78 % a prostý počet (ověřeno regresí na vyhláškách 2022–2025).
+  - Vyhlášky obce o koeficientech DNV: koeficient roku Y je známý od 1. 10. Y−1 (§ 12 zákona č. 338/1992 Sb.).
+  - Od února 2025, protože výchozí rok daně z nemovitostí musí být po změně zákona od 2024 (v modelu není) a nejstarší dostupná predikce MF je ze srpna 2024. Daň z neočekávaných zisků a revize Monitoru se neverzují.
 
 ## Aktualizace dat
 

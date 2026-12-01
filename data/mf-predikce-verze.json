@@ -1,6 +1,5 @@
 {
   "popis": "Verze predikce celostátních daní MF (hotovostní metodika, mld. Kč) podle data zveřejnění. Výhled k dřívějšímu datu použije poslední verzi zveřejněnou do toho data.",
-  "prohledanoDo": "2026-11-30",
   "verze": [
     {
       "datum": "2024-08-29",
