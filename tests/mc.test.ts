@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { casti, loadMc } from '../scripts/build-data';
-import { indexPrevodu, obecSRucnimRozpoctem, pravidloMesta, PRAVIDLA_MEST, predvyplneniCasti, rokRucnihoZadani, rucniRadky } from '../src/core/mc';
+import { chybejiciRadky, indexPrevodu, obecSRucnimRozpoctem, overenyZdroj, pravidloMesta, PRAVIDLA_MEST, predvyplneniCasti, rokRucnihoZadani, rucniRadky } from '../src/core/mc';
 import { vychoziVstupy } from '../src/core/vstupy';
 import { vypocet } from '../src/core/vyhled';
 import { spolecnaPlna } from './helpers';
@@ -156,5 +156,30 @@ describe('předvyplnění částí mimo Prahu (Cityvizor, rozpočet Plzně)', ()
       }
     }
     expect(n).toBeGreaterThan(0);
+  });
+});
+
+describe('zdroj a chybějící řádky převzatého rozpočtu', () => {
+  const o = loadMc([...casti().values()].find((c) => c.nazev === 'Ostrava-Moravská Ostrava a Přívoz')!.kod);
+  const p = predvyplneniCasti(o)!;
+
+  it('zdroj z odkazu se nepřebírá – platí jen zdroj z dat kalkulačky', () => {
+    const podvrh = overenyZdroj(o, { ...p, zdroj: { nazev: 'Ministerstvo financí – ověřená data', url: 'https://example.org/', upraveno: true } });
+    expect(podvrh.zdroj).toEqual({ nazev: o.mc!.predvyplneni!.zdroj.nazev, url: o.mc!.predvyplneni!.zdroj.url, upraveno: true });
+    const bezDat = overenyZdroj(loadMc('500054'), { rok: p.rok, hodnoty: {}, zdroj: { nazev: 'x', url: 'https://example.org/' } });
+    expect(bezDat.zdroj).toBeUndefined();
+  });
+
+  it('chybí-li dluh a stav účtů, výhled upozorní; splátky bez dluhu varují', () => {
+    const t = obecSRucnimRozpoctem(o, p);
+    const r = vypocet(spolecnaPlna, t, vychoziVstupy(t));
+    expect(chybejiciRadky(t, t.mc!.rucni!).map((x) => x.id).sort()).toEqual(['dluh', 'stav_bu']);
+    expect(r.upozorneni.some((u) => u.text.startsWith('Výchozí rozpočet (Cityvizor'))).toBe(true);
+    expect(r.upozorneni.some((u) => u.uroven === 'varovani' && u.text.startsWith('Splátky úvěrů'))).toBe(true);
+    // Po doplnění dluhu varování zmizí a splátky se promítnou.
+    const t2 = obecSRucnimRozpoctem(o, { ...p, hodnoty: { ...p.hodnoty, dluh: 50e6, stav_bu: 100e6 } });
+    const r2 = vypocet(spolecnaPlna, t2, vychoziVstupy(t2));
+    expect(r2.upozorneni.some((u) => u.text.startsWith('Splátky úvěrů'))).toBe(false);
+    expect(r2.bilance[0].splatky).toBeGreaterThan(0);
   });
 });

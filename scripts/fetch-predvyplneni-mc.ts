@@ -5,7 +5,7 @@
 // Výstup data/obce/mc-predvyplneni.json: { casti: { "<kód>": { zdroj, roky: { "<rok>": { hodnoty, chybi } } } } }.
 // Ukládají se uzavřené roky (předloni a loni); web použije rok, za který by část zadávala skutečnost.
 //   npm run data:mc-predvyplneni
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fetchText } from './http.ts';
 
 type Hodnoty = Record<string, number>;
@@ -18,7 +18,8 @@ const klic = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
 const dnes = new Date().toISOString().slice(0, 10);
 const letos = Number(dnes.slice(0, 4));
 const ROKY = [letos - 2, letos - 1];
-const zaokrouhli = (h: Hodnoty) => Object.fromEntries(Object.entries(h).map(([k, v]) => [k, Math.round(v * 100) / 100]));
+// Řádky jsou kladné částky (opravy mohou dát záporný součet – bere se 0, stejně jako při zadání).
+const zaokrouhli = (h: Hodnoty) => Object.fromEntries(Object.entries(h).map(([k, v]) => [k, Math.max(0, Math.round(v * 100) / 100)]));
 
 // Převody mezi vlastními účty a fondy (jako konsolidace v Monitoru); převody s městem (4137, 4251, 5347, 6363) zůstávají.
 const VLASTNI = new Set([4133, 4134, 4138, 4139, 5342, 5344, 5345, 5348, 5349]);
@@ -45,12 +46,13 @@ async function cityvizor(): Promise<Record<string, Predvyplneni>> {
       const vydaj = (f: (i: number) => boolean) => zaznamy.filter((z) => f(z.item)).reduce((a, z) => a + z.expenditureAmount, 0);
       const trida = (i: number) => Math.floor(i / 1000);
       const hodnoty: Hodnoty = {
-        '4137': prijem((i) => i === 4137),
+        // Neinvestiční (4137) i investiční (4251) převody od města – statut je odvozuje od daní města.
+        '4137': prijem((i) => i === 4137 || i === 4251),
         '1511': prijem((i) => i === 1511),
         '1o': prijem((i) => trida(i) === 1 && i !== 1511 && !SDILENE.has(i)),
         '2': prijem((i) => trida(i) === 2),
         '3': prijem((i) => trida(i) === 3),
-        '4o': prijem((i) => trida(i) === 4 && i !== 4137),
+        '4o': prijem((i) => trida(i) === 4 && i !== 4137 && i !== 4251),
         '50': vydaj((i) => Math.floor(i / 100) === 50),
         '5o': vydaj((i) => trida(i) === 5 && Math.floor(i / 100) !== 50),
         '6': vydaj((i) => trida(i) === 6),
@@ -115,14 +117,18 @@ async function plzen(): Promise<Record<string, Predvyplneni>> {
     if (!cislo) continue;
     const roky: Record<string, Rok> = {};
     for (const rok of ROKY) {
+      // Skutečnost roku je v rozpočtu města uzavřená po finančním vypořádání (do konce února dalšího roku).
+      if (dnes < `${rok + 1}-03-01`) continue;
       const m = await strom(`UMO${cislo}`, rok);
       if (!m.size) continue;
       if (!m.has('Převody MMPxMO - podíl na daních') || !m.has('Provozní výdaje')) throw new Error(`Rozpočet Plzně ${c.nazev} ${rok}: nečekaná struktura (změnil se web?)`);
       // Řádek, který obvod v roce nemá (např. žádné kapitálové příjmy), je 0.
       const v = (t: string) => m.get(t) ?? 0;
-      // Převody od města podle statutu (podíl na daních, na výkonu státní správy, fixní složka); vypořádání
-      // a ostatní převody jsou jednorázové.
+      // Převody od města podle statutu (podíl na daních, na výkonu státní správy, fixní složka). Ostatní převody
+      // a finanční vypořádání s městem: příjem (+) mezi ostatní přijaté transfery, odvod (−) do běžných výdajů.
       const prevody = v('Převody MMPxMO - podíl na daních') + v('Převody MMPxMO - podíl na VSS') + v('Převody MMPxMO - fixní složka finančního vztahu');
+      const ostatniPrijem = v('Převody MMPxMO ostatní (+)') + v('Převody MMPxMO v rámci fin. vypořádání (+)');
+      const ostatniOdvod = -(v('Převody MMPxMO ostatní (-)') + v('Převody MMPxMO v rámci fin. vypořádání (-)'));
       if (!(prevody > 0)) continue;
       roky[rok] = {
         hodnoty: zaokrouhli({
@@ -130,9 +136,9 @@ async function plzen(): Promise<Record<string, Predvyplneni>> {
           '1o': v('Vlastní příjmy daňové'),
           '2': v('Vlastní příjmy nedaňové'),
           '3': v('Kapitálové příjmy') - v('Přijaté transfery investiční'),
-          '4o': v('Přijaté transfery provozní') + v('Přijaté transfery investiční'),
-          // Město neuvádí platy zvlášť – provozní výdaje celkem jako ostatní běžné výdaje.
-          '5o': v('Provozní výdaje'),
+          '4o': v('Přijaté transfery provozní') + v('Přijaté transfery investiční') + ostatniPrijem,
+          // Město neuvádí platy zvlášť – provozní výdaje celkem (včetně platů) jako ostatní běžné výdaje.
+          '5o': v('Provozní výdaje') + ostatniOdvod,
           '6': v('Kapitálové výdaje'),
         }),
         chybi: ['50', '8124', 'stav_bu', 'dluh'],
@@ -143,7 +149,27 @@ async function plzen(): Promise<Record<string, Predvyplneni>> {
   return out;
 }
 
-const vysledek: Record<string, Predvyplneni> = { ...(await cityvizor()), ...(await plzen()) };
-writeFileSync('data/obce/mc-predvyplneni.json', JSON.stringify({ datum: dnes, casti: Object.fromEntries(Object.entries(vysledek).sort()) }, null, 1) + '\n');
+const SOUBOR = 'data/obce/mc-predvyplneni.json';
+const predchozi: Record<string, Predvyplneni> = existsSync(SOUBOR) ? JSON.parse(readFileSync(SOUBOR, 'utf8')).casti : {};
+const nove: Record<string, Predvyplneni> = { ...(await cityvizor()), ...(await plzen()) };
+const vysledek: Record<string, Predvyplneni> = {};
+for (const [kod, x] of Object.entries(nove)) {
+  const p = predchozi[kod];
+  // Roky, které zdroj teď nevrátil (např. starší), zůstanou; datum se mění, jen když se změnila čísla.
+  const roky = { ...(p?.roky ?? {}), ...x.roky };
+  const stejne = p && p.zdroj.nazev === x.zdroj.nazev && JSON.stringify(p.roky) === JSON.stringify(roky);
+  vysledek[kod] = { zdroj: stejne ? p.zdroj : x.zdroj, roky };
+}
+// Část, kterou zdroj tentokrát nevrátil (výpadek, změna webu), si ponechá předchozí data – a úloha selže,
+// aby se to prověřilo.
+const chybejici = Object.keys(predchozi).filter((k) => !nove[k]);
+for (const k of chybejici) vysledek[k] = predchozi[k];
+const zmena = JSON.stringify(vysledek) !== JSON.stringify(predchozi);
+const datum = zmena || !existsSync(SOUBOR) ? dnes : JSON.parse(readFileSync(SOUBOR, 'utf8')).datum;
+writeFileSync(SOUBOR, JSON.stringify({ datum, casti: Object.fromEntries(Object.entries(vysledek).sort()) }, null, 1) + '\n');
 const podle = Object.values(vysledek).reduce((a: Record<string, number>, x) => ((a[x.zdroj.nazev] = (a[x.zdroj.nazev] ?? 0) + 1), a), {});
 console.log(`Předvyplněno ${Object.keys(vysledek).length} z ${rucne.length} částí`, podle);
+if (chybejici.length) {
+  console.error(`Zdroj nevrátil data částí ${chybejici.join(', ')} – ponechána předchozí. Prověřte zdroj.`);
+  process.exit(1);
+}

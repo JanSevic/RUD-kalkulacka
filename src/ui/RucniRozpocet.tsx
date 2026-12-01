@@ -34,15 +34,24 @@ export function RucniRozpocetForm(props: { obec: ObecData; puvodni: RucniRozpoce
   const predv = predvyplneniCasti(obec);
   const chybi = predv ? obec.mc!.predvyplneni!.roky[rok].chybi : [];
   const [h, setH] = useState<Record<string, number>>(() => ({ ...(props.puvodni?.hodnoty ?? predv?.hodnoty ?? {}) }));
+  // Zdroj se uvede, jen když zadání vychází z převzatých dat (ne u vlastního zadání části).
+  const zeZdroje = !!predv && (!props.puvodni || !!props.puvodni.zdroj);
   const stary = props.puvodni && props.puvodni.rok !== rok;
   const ok = (h['4137'] ?? 0) > 0 && radky.filter((r) => r.cast === 'v').some((r) => (h[r.id] ?? 0) > 0);
   const ulozit = (e: Event) => {
     e.preventDefault();
     if (!ok) return;
-    const hodnoty = Object.fromEntries(Object.entries(h).filter(([, x]) => x != null && Number.isFinite(x)));
-    // Zdroj zůstane uvedený; změní-li uživatel některou převzatou částku, je označený jako upravený.
-    const upraveno = !!predv && Object.keys({ ...predv.hodnoty, ...hodnoty }).some((k) => (k in predv.hodnoty) && Math.abs((hodnoty[k] ?? 0) - predv.hodnoty[k]) > 0.5);
-    const rr: RucniRozpocet = { rok, hodnoty, ...(predv?.zdroj ? { zdroj: { ...predv.zdroj, ...(upraveno ? { upraveno: true } : {}) } } : {}) };
+    const hodnoty: Record<string, number> = Object.fromEntries(Object.entries(h).filter(([, x]) => x != null && Number.isFinite(x)));
+    // Zdroj má platy v ostatních běžných výdajích (Plzeň): zadané platy se od nich odečtou.
+    if (zeZdroje && chybi.includes('50') && (hodnoty['50'] ?? 0) > 0 && Math.abs((hodnoty['5o'] ?? 0) - (predv!.hodnoty['5o'] ?? 0)) <= 0.5) {
+      hodnoty['5o'] = Math.max(0, hodnoty['5o'] - hodnoty['50']);
+    }
+    const rr: RucniRozpocet = {
+      rok,
+      hodnoty,
+      // Příznaky upraveno / doplněno doplní overenyZdroj porovnáním s převzatými částkami.
+      ...(zeZdroje && predv!.zdroj ? { zdroj: { ...predv!.zdroj } } : {}),
+    };
     ulozRucni(obec.kod, rr);
     props.onUlozit(rr);
   };
@@ -55,7 +64,7 @@ export function RucniRozpocetForm(props: { obec: ObecData; puvodni: RucniRozpoce
           Městská část / obvod statutárního města {mc.mestoNazev}. Monitor státní pokladny vykazuje části společně s městem, proto zadejte
           skutečnost roku <b>{rok}</b> ze svého výkazu FIN 2-12 M za prosinec nebo ze závěrečného účtu (v Kč, bez konsolidace s městem).
         </p>
-        {predv?.zdroj && (
+        {zeZdroje && predv?.zdroj && (
           <p class="small">
             Předvyplněno: <a href={predv.zdroj.url} target="_blank" rel="noopener">{predv.zdroj.nazev}</a>. Zkontrolujte a doplňte prázdné řádky.
           </p>
@@ -73,6 +82,7 @@ export function RucniRozpocetForm(props: { obec: ObecData; puvodni: RucniRozpoce
                       <td>
                         <label for={`rr-${r.id}`}>{r.nazev}</label>
                         <div class="pozn">{r.napoveda}</div>
+                        {zeZdroje && r.id === '50' && chybi.includes('50') && <div class="pozn">Zdroj má platy v ostatních běžných výdajích – zadané platy se od nich odečtou.</div>}
                       </td>
                       <td><NumIn id={`rr-${r.id}`} label={r.nazev} value={h[r.id]} placeholder={chybi.includes(r.id) ? 'zdroj neuvádí' : undefined} onChange={(x) => setH((s) => ({ ...s, [r.id]: x ?? (undefined as unknown as number) }))} /></td>
                     </tr>

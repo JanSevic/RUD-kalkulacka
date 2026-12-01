@@ -3,6 +3,7 @@
 // přepočtu). Test tests/export-libreoffice.test.ts soubor přepočte v LibreOffice a ověří,
 // že vzorce dávají totéž co jádro.
 import { sdileneSkutecnost, vahyPro } from '../core/rud';
+import { popisZdroje } from '../core/mc';
 import { kvDomuPomer, parametryDomu, velikostPomer } from '../core/dnv';
 import ExcelJS from 'exceljs';
 import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
@@ -811,7 +812,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
   b.put(wsRZ, `${c0}${rr.saldo}`, { f: `=${c0}${rr.prijmy}-${c0}${rr.vydaje}`, v: prijmy0 - (h0['5'] ?? 0) - (h0['6'] ?? 0) }, { font: fBold, fmt: KC });
   b.put(wsRZ, `${c0}${rr.fin}`, { f: `=${hc}46`, v: h0['8'] ?? 0 }, { fmt: KC });
   b.dat(wsRZ, `${c0}${rr.dluhK}`, fz.dluhPocatek, KC, fz.dluhZdroj);
-  b.dat(wsRZ, `${c0}${rr.bu}`, fz.stavUctuPocatek, KC, 'Monitor – stav bankovních účtů k 31. 12.');
+  b.dat(wsRZ, `${c0}${rr.bu}`, fz.stavUctuPocatek, KC, mc?.rucni ? `Výchozí rozpočet ${mc.rucni.rok}: ${popisZdroje(mc.rucni)}` : 'Monitor – stav bankovních účtů k 31. 12.');
   const zakladPlatyF = (y: number) => `SUMIFS(${P}!$${sl(y)}$${p0}:$${sl(y)}$${pl},${P}!$B$${p0}:$B$${pl},"T5",${P}!$${cPla}$${p0}:$${cPla}$${pl},"ANO")`;
   const zakladOstatniF = (y: number) => `SUMIFS(${P}!$${sl(y)}$${p0}:$${sl(y)}$${pl},${P}!$B$${p0}:$B$${pl},"T5",${P}!$${cPla}$${p0}:$${cPla}$${pl},"NE")`;
   for (const y of rokyV) {
@@ -1004,7 +1005,7 @@ function vyhledList(b: Builder, ws: ExcelJS.Worksheet, obec: ObecData, v: Vstupy
   b.put(ws, `A${n++}`, POZNAMKA_SKLADBA, { font: fNote });
   if (vol.jednotka !== 'Kc') b.put(ws, `A${n++}`, `Každý řádek je zaokrouhlen samostatně; součty jsou součty zaokrouhlených řádků a změna stavu na účtech (8115) je dopočtena tak, aby rozdíl byl 0.`, { font: fNote });
   if (vol.zdroje) {
-    b.put(ws, `A${n++}`, `Zdroje: sdílené daně podle predikce MF (${sp_datum(r)}) a vyhlášky MF č. ${obec.vychoziVyhlaska.cislo} Sb.; ${obec.mc?.rucni ? `výchozí rozpočet ${obec.mc.rucni.rok}: ${obec.mc.rucni.zdroj ? `${obec.mc.rucni.zdroj.nazev}${obec.mc.rucni.zdroj.upraveno ? ', upraveno' : ''}` : 'zadaný městskou částí'}` : `skutečnost a stav účtů z Monitoru státní pokladny – zdroj dat MF ČR (${obec.monitor.zdroj.datum})`}; daň z nemovitých věcí podle vyhlášek obce.`, { font: fNote });
+    b.put(ws, `A${n++}`, `Zdroje: sdílené daně podle predikce MF (${sp_datum(r)}) a vyhlášky MF č. ${obec.vychoziVyhlaska.cislo} Sb.; ${obec.mc?.rucni ? `výchozí rozpočet ${obec.mc.rucni.rok}: ${popisZdroje(obec.mc.rucni)}` : `skutečnost a stav účtů z Monitoru státní pokladny – zdroj dat MF ČR (${obec.monitor.zdroj.datum})`}; daň z nemovitých věcí podle vyhlášek obce.`, { font: fNote });
     b.put(ws, `A${n++}`, 'Zpracováno kalkulačkou RUD; MF ji nevydává ani nepodporuje.', { font: fNote });
   }
   ws.pageSetup = { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 1 } as any;

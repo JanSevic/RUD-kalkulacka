@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
 import { App } from './App';
 import { HledaniObce, type IndexObci } from './HledaniObce';
-import { obecSRucnimRozpoctem, predvyplneniCasti, rokRucnihoZadani, type RucniRozpocet } from '../core/mc';
+import { obecSRucnimRozpoctem, overenyZdroj, predvyplneniCasti, rokRucnihoZadani, type RucniRozpocet } from '../core/mc';
 import { RucniRozpocetForm, ulozenyRucni } from './RucniRozpocet';
 import { ctiZUrl, posledniHash, type Pohled } from './stav';
 // Písma z vlastního webu (žádné požadavky na cizí servery); jen latinka a latinka s diakritikou.
@@ -21,7 +21,8 @@ import './styles.css';
 function vychoziRucni(obec: ObecData, zOdkazu: RucniRozpocet | null): RucniRozpocet | null {
   const rok = rokRucnihoZadani(obec);
   const ulozeny = ulozenyRucni(obec.kod);
-  return [zOdkazu, ulozeny].find((x) => x?.rok === rok) ?? predvyplneniCasti(obec) ?? zOdkazu ?? ulozeny;
+  const rr = [zOdkazu, ulozeny].find((x) => x?.rok === rok) ?? predvyplneniCasti(obec) ?? zOdkazu ?? ulozeny;
+  return rr && overenyZdroj(obec, rr);
 }
 
 // Bez obce v odkazu se ukáže úvodní výběr obce. Stav (obec, stav dat, vstupy, pohled) je v části URL za #.
@@ -57,7 +58,7 @@ function Root(props: { sp: SpolecnaData; index: IndexObci }) {
       const k = platny(u.kod);
       if (k !== kod) { setZmeny({ zmeny: u.zmeny, pohled: u.pohled, stavDat: u.stav, rucni: u.rucni }); setKod(k); }
       // Téže obce, ale jiná adresa, než jakou web naposledy zapsal (ruční úprava k= nebo v=): načíst znovu.
-      else if (stav && location.hash !== posledniHash) { setStav({ ...stav, zmeny: u.zmeny, pohled: u.pohled, stavDat: u.stav, rucni: u.rucni ?? stav.rucni }); setVerze((x) => x + 1); }
+      else if (stav && location.hash !== posledniHash) { setStav({ ...stav, zmeny: u.zmeny, pohled: u.pohled, stavDat: u.stav, rucni: u.rucni ? overenyZdroj(stav.obec, u.rucni) : stav.rucni }); setVerze((x) => x + 1); }
     };
     addEventListener('hashchange', h);
     return () => removeEventListener('hashchange', h);
@@ -84,7 +85,7 @@ function Root(props: { sp: SpolecnaData; index: IndexObci }) {
         onUlozit={(rr) => {
           // Změny vstupů provedené mezitím ve výhledu jsou v adrese.
           const u = ctiZUrl();
-          setStav({ ...stav, zmeny: u.kod === kod ? u.zmeny : stav.zmeny, rucni: rr });
+          setStav({ ...stav, zmeny: u.kod === kod ? u.zmeny : stav.zmeny, rucni: overenyZdroj(stav.obec, rr) });
           setUpravaRucni(false);
           setVerze((x) => x + 1);
         }}

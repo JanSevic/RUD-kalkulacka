@@ -3,7 +3,7 @@
 import { vypocetDnv, type DnvVysledek } from './dnv';
 import { CERPANI, SPLATKY_VSE, vypocetRozpoctu, type RozpocetVysledek } from './rozpocet';
 import { sdileneSkutecnost, vypocetRud, type RudVysledek } from './rud';
-import { indexPrevodu, pravidloMesta, type PravidloMesta } from './mc';
+import { chybejiciRadky, indexPrevodu, pravidloMesta, type PravidloMesta } from './mc';
 import { posunDnv, prvniRokVyhledu, rozsahHorizontu } from './roky';
 import { vychoziVstupy } from './vstupy';
 import type { DnvObec, ObecData, SpolecnaData, Vstupy } from './types';
@@ -277,6 +277,18 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
         return { rok: y, castka, index, prepsano: input(v.prevodyPrepis, y) != null };
       })
     : null;
+  // Převzatý výchozí rozpočet bez některých řádků (stav účtů, dluh, platy): upozornit, co doplnit.
+  if (mc?.rucni?.zdroj) {
+    const chybi = chybejiciRadky(obec, mc.rucni);
+    if (chybi.length) {
+      const nazvy = chybi.map((r) => (r.id === '50' ? 'platy (jsou v ostatních běžných výdajích a rostou s inflací)' : r.nazev.toLowerCase()));
+      upozorneni.push({ uroven: 'info', text: `Výchozí rozpočet (${mc.rucni.zdroj.nazev}) neobsahuje: ${nazvy.join(', ')}. Doplňte v „Upravit zadání“.` });
+    }
+    const spl = mc.rucni.hodnoty['8124'] ?? 0;
+    if (spl > 0 && chybi.some((r) => r.id === 'dluh')) {
+      upozorneni.push({ uroven: 'varovani', text: `Splátky úvěrů (${Math.round(spl).toLocaleString('cs-CZ')} Kč v roce ${mc.rucni.rok}) se bez dluhu k 31. 12. do výhledu nepromítnou – doplňte dluh v „Upravit zadání“.` });
+    }
+  }
   if (mc && pravidlo?.prevody.rozhodnuti && !range(P + 1, v.horizont).every((y) => input(v.prevodyPrepis, y) != null)) {
     upozorneni.push({
       uroven: 'info',

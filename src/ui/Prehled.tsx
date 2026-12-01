@@ -1,4 +1,4 @@
-import { RUCNI_RADKY } from '../core/mc';
+import { popisZdroje, RUCNI_RADKY } from '../core/mc';
 import { parametryDomu } from '../core/dnv';
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
@@ -49,7 +49,7 @@ export function CoVite(props: { obec: ObecData; v: Vstupy; set: Nastav; r: Vysle
             <p class="small">
               Výchozí rozpočet (skutečnost {obec.mc.rucni.rok}):{' '}
               {obec.mc.rucni.zdroj
-                ? <><a href={obec.mc.rucni.zdroj.url} target="_blank" rel="noopener">{obec.mc.rucni.zdroj.nazev}</a>{obec.mc.rucni.zdroj.upraveno ? ', upraveno' : ''}.</>
+                ? <><a href={obec.mc.rucni.zdroj.url} target="_blank" rel="noopener">{obec.mc.rucni.zdroj.nazev}</a>{popisZdroje(obec.mc.rucni).slice(obec.mc.rucni.zdroj.nazev.length)}.</>
                 : 'zadaný ručně.'}{' '}
               {props.upravitRucni && <button type="button" class="btn link" onClick={props.upravitRucni}>Upravit zadání</button>}
             </p>

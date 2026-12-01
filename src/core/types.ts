@@ -123,8 +123,8 @@ export interface MonitorObdobi {
 export interface RucniZadani {
   rok: number;
   hodnoty: Record<string, number>;
-  /** Převzato z veřejného zdroje; upraveno = uživatel částky změnil. */
-  zdroj?: { nazev: string; url: string; upraveno?: boolean };
+  /** Převzato z veřejného zdroje; upraveno = uživatel převzatou částku změnil, doplněno = přidal chybějící řádek. */
+  zdroj?: { nazev: string; url: string; upraveno?: boolean; doplneno?: boolean };
 }
 
 export interface MonitorObec {

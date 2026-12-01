@@ -155,6 +155,40 @@ export function indexPrevodu(pravidlo: Pick<PravidloMesta, 'prevody'> | undefine
 /** Rok skutečnosti (poslední celý rok, který má Monitor města), řádek → Kč (kladná čísla), případně zdroj. */
 export type RucniRozpocet = RucniZadani;
 
+/** Popis zdroje výchozího rozpočtu (s příznakem úprav uživatele). */
+export function popisZdroje(rr: RucniZadani): string {
+  if (!rr.zdroj) return 'zadaný městskou částí';
+  return `${rr.zdroj.nazev}${rr.zdroj.upraveno ? ', upraveno' : rr.zdroj.doplneno ? ', doplněno' : ''}`;
+}
+
+/**
+ * Zdroj zadání z odkazu nebo prohlížeče se nepřebírá (mohl by být podvržený): platí jen zdroj z dat
+ * kalkulačky a příznaky úprav se spočítají porovnáním částek s ním.
+ */
+export function overenyZdroj(obec: ObecData, rr: RucniZadani): RucniZadani {
+  const p = obec.mc?.predvyplneni;
+  if (!rr.zdroj || !p || !p.roky[rr.rok]) {
+    const { zdroj: _z, ...bez } = rr;
+    return bez;
+  }
+  return { ...rr, zdroj: { nazev: p.zdroj.nazev, url: p.zdroj.url, ...priznakyUprav(p.roky[rr.rok].hodnoty, rr.hodnoty) } };
+}
+
+/** Příznaky úprav převzatého rozpočtu: změněná převzatá částka = upraveno, přidaný řádek = doplněno. */
+export function priznakyUprav(zdroj: Record<string, number>, hodnoty: Record<string, number>): { upraveno?: true; doplneno?: true } {
+  // Platy doplněné ke zdroji, který je má v ostatních běžných výdajích (Plzeň), se od nich odečetly – to není úprava.
+  const presunPlatu = !('50' in zdroj) && (hodnoty['50'] ?? 0) > 0 && Math.abs((zdroj['5o'] ?? 0) - Math.min(zdroj['5o'] ?? 0, hodnoty['50']) - (hodnoty['5o'] ?? 0)) <= 0.5;
+  const upraveno = Object.keys(zdroj).some((k) => !(k === '5o' && presunPlatu) && Math.abs((hodnoty[k] ?? 0) - zdroj[k]) > 0.5);
+  const doplneno = Object.keys(hodnoty).some((k) => !(k in zdroj) && hodnoty[k] > 0);
+  return { ...(upraveno ? { upraveno: true } : {}), ...(doplneno ? { doplneno: true } : {}) };
+}
+
+/** Řádky, které převzatý zdroj neobsahuje a uživatel je nedoplnil. */
+export function chybejiciRadky(obec: ObecData, rr: RucniZadani): RucniRadek[] {
+  const chybi = rr.zdroj ? obec.mc?.predvyplneni?.roky[rr.rok]?.chybi ?? [] : [];
+  return rucniRadky(obec.mc!.mesto).filter((r) => chybi.includes(r.id) && rr.hodnoty[r.id] == null);
+}
+
 /** Předvyplnění z veřejného zdroje pro rok, za který část zadává skutečnost (jinak null). */
 export function predvyplneniCasti(obec: ObecData): RucniRozpocet | null {
   const p = obec.mc?.predvyplneni;
@@ -176,12 +210,12 @@ export interface RucniRadek {
 }
 
 export const RUCNI_RADKY: RucniRadek[] = [
-  { id: '4137', cast: 'p', kod: '4137', nazev: 'Převody od města', napoveda: 'položka 4137 – převody z rozpočtu města podle statutu' },
+  { id: '4137', cast: 'p', kod: '4137', nazev: 'Převody od města', napoveda: 'položky 4137 a 4251 – neinvestiční a investiční převody od města' },
   { id: '1511', cast: 'p', kod: '1511', nazev: 'Daň z nemovitých věcí', napoveda: 'položka 1511', dnv: true },
   { id: '1o', cast: 'p', kod: '1361', nazev: 'Poplatky a ostatní daňové příjmy', napoveda: 'třída 1 bez sdílených daní a daně z nemovitých věcí (místní a správní poplatky …)' },
   { id: '2', cast: 'p', kod: '2111', nazev: 'Nedaňové příjmy', napoveda: 'třída 2 (nájemné, služby, úroky …)' },
   { id: '3', cast: 'p', kod: '3111', nazev: 'Kapitálové příjmy', napoveda: 'třída 3 (prodej majetku)' },
-  { id: '4o', cast: 'p', kod: '4116', nazev: 'Ostatní přijaté transfery', napoveda: 'třída 4 bez převodů od města (dotace ze státního rozpočtu, kraje …)' },
+  { id: '4o', cast: 'p', kod: '4116', nazev: 'Ostatní přijaté transfery', napoveda: 'třída 4 bez 4137 a 4251 (dotace ze státního rozpočtu, kraje …)' },
   { id: '50', cast: 'v', kod: '5011', nazev: 'Platy a pojistné', napoveda: 'seskupení 50 (rostou s průměrnou mzdou)' },
   { id: '5o', cast: 'v', kod: '5169', nazev: 'Ostatní běžné výdaje', napoveda: 'třída 5 bez seskupení 50 (rostou s inflací)' },
   { id: '6', cast: 'v', kod: '6121', nazev: 'Kapitálové výdaje', napoveda: 'třída 6 (investice)' },
@@ -224,7 +258,7 @@ export function obecSRucnimRozpoctem(obec: ObecData, rr: RucniRozpocet): ObecDat
     monitor: {
       ...obec.monitor,
       zdroj: rr.zdroj
-        ? { nazev: `${rr.zdroj.nazev}${rr.zdroj.upraveno ? ', upraveno' : ''} – skutečnost ${rr.rok}`, url: rr.zdroj.url, datum: obec.mc!.predvyplneni?.zdroj.datum ?? '' }
+        ? { nazev: `${popisZdroje(rr)} – skutečnost ${rr.rok}`, url: rr.zdroj.url, datum: obec.mc!.predvyplneni?.zdroj.datum ?? '' }
         : { nazev: `Rozpočet zadaný městskou částí (skutečnost ${rr.rok})`, url: '', datum: '' },
       obdobi: { [`${rr.rok}-12`]: o },
     },
