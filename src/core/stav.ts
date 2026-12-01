@@ -59,7 +59,11 @@ function predikceKDatu(sp: SpolecnaData, D: string): MfPredikce {
   for (const [y, x] of Object.entries(v.roky)) {
     roky[y] = { ...x, stav: Number(y) < rokV ? 'skut' : Number(y) <= rokV + 1 ? 'predikce' : 'vyhled' };
   }
-  return { ...sp.predikce, roky, zdroj: [{ nazev: `MF ČR – podklady pro Výbor pro rozpočtové prognózy, Tabulka II Příjmy (${nazevMesice(v.datum)}), hotovostní metodika`, url: v.url, datum: v.datum }] };
+  // Doplatky daně z neočekávaných zisků po jejím skončení (windfallDanDo) se před jejich rokem neznají.
+  const rokD = Number(D.slice(0, 4));
+  const doRoku = sp.predikce.windfallDanDo ?? Infinity;
+  const windfall = Object.fromEntries(Object.entries(sp.predikce.windfall).map(([y, x]) => [y, Number(y) > doRoku && Number(y) > rokD ? 0 : x]));
+  return { ...sp.predikce, roky, windfall, zdroj: [{ nazev: `MF ČR – podklady pro Výbor pro rozpočtové prognózy, Tabulka II Příjmy (${nazevMesice(v.datum)}), hotovostní metodika`, url: v.url, datum: v.datum }] };
 }
 
 /**
@@ -122,7 +126,7 @@ export function keStavu(sp: SpolecnaData, obec: ObecData, s: StavDat): { sp: Spo
     const m = k.slice(5);
     if ((y < M.rok && (m === '12' || m === mm)) || (y === M.rok && m === mm)) obdobi[k] = o;
   }
-  const monitor = { ...obec.monitor, obdobi, zdroj: { ...obec.monitor.zdroj, nazev: `${obec.monitor.zdroj.nazev} – data za ${M.mesic}/${M.rok}`, datum: D } };
+  const monitor = { ...obec.monitor, obdobi, zdroj: { ...obec.monitor.zdroj, nazev: `${obec.monitor.zdroj.nazev} – data za ${M.mesic}/${M.rok}` } };
   const posledni = posledniCelyRok(monitor);
 
   // Zářijové vyhlášky MF účinné do konce měsíce, nejvýš pro rok navazující na Monitor. Lednová přechodná

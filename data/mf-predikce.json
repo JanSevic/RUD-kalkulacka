@@ -14,6 +14,7 @@
     "2028": { "dph": 737.9, "dpfo": 369.1, "dppo": 383.1, "stav": "vyhled" },
     "2029": { "dph": 769.9, "dpfo": 395.1, "dppo": 413.6, "stav": "vyhled" }
   },
+  "windfallDanDo": 2025,
   "windfall": { "2022": 0, "2023": 39.1, "2024": 36.7, "2025": 38.4, "2026": 6.0, "2027": 0, "2028": 0, "2029": 0 },
   "windfallZdroj": {
     "nazev": "MF ČR (zadání): 2023 39,1; 2024 36,7; 2025 38,4 mld. Kč; 2026 odhad 6,0 mld. Kč (leden–říjen 5,5 mld., vyrovnání za 2025). Daň skončila rokem 2025. Strojově neověřeno.",

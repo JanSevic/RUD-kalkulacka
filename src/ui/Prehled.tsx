@@ -109,6 +109,7 @@ export function SeznamEditor(props: { druh: 'akce' | 'dotace'; polozky: PolozkaS
         <div class="akce" key={i}>
           <input class="in" aria-label={`Název – ${d.aria}`} value={a.nazev} placeholder="název" onInput={(e) => upd(i, { nazev: (e.target as HTMLInputElement).value })} />
           <select class="in" aria-label={`Rok – ${d.aria}`} value={a.rok} onChange={(e) => upd(i, { rok: Number((e.target as HTMLSelectElement).value) })}>
+            {!props.roky.includes(a.rok) && <option value={a.rok}>{a.rok} – mimo výhled</option>}
             {props.roky.map((y) => <option key={y} value={y}>{y}</option>)}
           </select>
           <NumIn label={`Částka – ${d.aria}`} placeholder="Kč" value={a.castka} onChange={(x) => upd(i, { castka: x ?? 0 })} />
@@ -170,7 +171,7 @@ export function Prehled(props: Props) {
         <Det label="Obyvatelé k 1. 1." f={(s) => (s.hist ? obec.vyhlasky[s.rok]?.obec.obyv : rudRok(r, s.rok)?.obyv)} />
         <Det label="Celostátní DPH + DPFO + DPPO (mld. Kč)" f={(s) => (s.hist ? null : (rudRok(r, s.rok)!.natDph + rudRok(r, s.rok)!.natDpfo + rudRok(r, s.rok)!.natDppo))} fmt={(x) => num(x, 1)} />
         <Text>
-          Celostátní výnos (predikce MF) × podíl obcí {pct(rudRok(r, B)!.podilObci, 2)} × procento obce × zpřesnění {num(r.rud.backtest.koeficient, 4)}.
+          Celostátní výnos (predikce MF) × podíl obcí {pct(rudRok(r, P)!.podilObci, 2)} × procento obce × zpřesnění {num(r.rud.backtest.koeficient, 4)}.
           Procento do budoucna: vyhláška × model(t) / model({B}); model {B} = {proc(r.rud.modelVychozi)} % proti vyhlášce {proc(obec.vyhlasky[B].obec.p9 / 100)} %.
         </Text>
       </>

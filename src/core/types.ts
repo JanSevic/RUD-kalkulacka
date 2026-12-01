@@ -91,6 +91,8 @@ export interface MfPredikce {
   roky: Record<string, { dph: number; dpfo: number; dppo: number; stav: string }>;
   /** Daň z neočekávaných zisků obsažená v DPPO (celá státu), mld. Kč. */
   windfall: Record<string, number>;
+  /** Poslední rok, za který se daň z neočekávaných zisků platila (pozdější hodnoty jsou doplatky). */
+  windfallDanDo?: number;
   windfallZdroj: Zdroj;
 }
 

@@ -4,7 +4,7 @@
 //   npm run data:vyhlasky-nove           – hledá v letošním a loňském roce, nové stáhne
 //   npm run data:vyhlasky-nove -- --jen-hledat
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fetchJson } from './http.ts';
 
 const API = 'https://e-sbirka.gov.cz/sbr-cache/dokumenty-sbirky/';
@@ -13,11 +13,12 @@ const NAZEV = /procentním podílu jednotlivých obcí/i;
 const MEZERA = 25; // tolik neexistujících čísel za sebou = konec vyhlášených předpisů
 
 interface Polozka { cislo: string; eli: string; rokPrijmu: number | null; poznamka?: string }
-interface Meta { zkracenaCitace?: string | null; nazev?: string | null; staleUrl?: string | null; datumUcinnostiZneniOd?: string | null }
+interface Meta { zkracenaCitace?: string | null; nazev?: string | null; staleUrl?: string | null; datumUcinnostiZneniOd?: string | null; datumUcinnostiOd?: string | null }
 
 /** Zářijová vyhláška (účinnost 1. 9.) určuje příjem celého roku zpětně od 1. 1.; lednová platí jen do září. */
-export function zarazeni(cislo: string, meta: Meta): Polozka {
-  const od = meta.datumUcinnostiZneniOd ?? '';
+export function zarazeni(cislo: string, meta: Meta): Polozka | null {
+  const od = meta.datumUcinnostiZneniOd ?? meta.datumUcinnostiOd ?? '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(od)) return null; // účinnost zatím neuvedená – zařadí se při dalším běhu
   const [r, n] = cislo.split('/').reverse();
   const eli = meta.staleUrl ?? `/sb/${r}/${n}`;
   // Zářijová (účinnost od 1. 9., případně jindy ve 2. pololetí) určuje příjem celého roku.
@@ -50,6 +51,10 @@ async function main() {
       posledniExistujici = n;
       if (jeVyhlaskaOPodilu(meta) && !data.vyhlasky.some((v) => v.cislo === `${n}/${rok}`)) {
         const p = zarazeni(`${n}/${rok}`, meta);
+        if (!p) {
+          console.warn(`${meta.zkracenaCitace}: účinnost zatím neuvedená, zařadí se později`);
+          continue;
+        }
         data.vyhlasky.push(p);
         nove.push(p.cislo);
         console.log(`Nová: ${meta.zkracenaCitace} (účinnost ${meta.datumUcinnostiZneniOd}) → rokPrijmu ${p.rokPrijmu ?? '— (jen pro informaci)'}`);
@@ -63,12 +68,21 @@ async function main() {
     const [nb, rb] = b.cislo.split('/').map(Number);
     return ra - rb || na - nb;
   });
+  // Vyhlášky ze seznamu, které ještě nejsou zpracované (např. zpracování minule selhalo).
+  const nezpracovane = data.vyhlasky.filter((v) => !nove.includes(v.cislo) && !existsSync(`data/vyhlasky/${v.cislo.replace('/', '-')}.json`)).map((v) => v.cislo);
+  if (!nove.length && !nezpracovane.length) return console.log('Žádná nová vyhláška.');
+  const puvodni = readFileSync(SEZNAM, 'utf8');
   // Bez nové vyhlášky se soubor nemění (kurzor by jinak každý týden vytvořil změnu v datech).
-  if (!nove.length) return console.log('Žádná nová vyhláška.');
-  writeFileSync(SEZNAM, JSON.stringify(data, null, 2).replace(/\{\n\s+("cislo"[^}]*?)\n\s+\}/g, (_, x) => `{ ${x.replace(/,\n\s+/g, ', ')} }`) + '\n');
+  if (nove.length) writeFileSync(SEZNAM, JSON.stringify(data, null, 2).replace(/\{\n\s+("cislo"[^}]*?)\n\s+\}/g, (_, x) => `{ ${x.replace(/,\n\s+/g, ', ')} }`) + '\n');
   if (process.argv.includes('--jen-hledat')) return;
-  // Zpracování: tabulka obcí, celkové procento, součet násobků přechodů a kontrolní součty (při chybě skončí s chybou).
-  execFileSync('npx', ['tsx', 'scripts/fetch-vyhlaska.ts', ...nove], { stdio: 'inherit' });
+  // Zpracování: tabulka obcí, celkové procento, součet násobků přechodů a kontrolní součty. Když selže,
+  // seznam se vrátí – nová vyhláška se zkusí znovu při dalším běhu (jinak by zůstala zapsaná bez dat).
+  try {
+    execFileSync('npx', ['tsx', 'scripts/fetch-vyhlaska.ts', ...nove, ...nezpracovane], { stdio: 'inherit' });
+  } catch (e) {
+    writeFileSync(SEZNAM, puvodni);
+    throw e;
+  }
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) await main();

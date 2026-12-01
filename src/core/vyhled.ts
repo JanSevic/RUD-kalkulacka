@@ -135,6 +135,15 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
       financovani, rozdil: saldo + financovani, stavUctu: bu, dluh: f.dluhKonec[y],
     });
   }
+  // Akce a dotace mimo roky výhledu se nezapočítají – upozornit (např. po přepnutí stavu dat).
+  const mimo = [...v.akce.map((a) => ({ ...a, druh: 'akce' })), ...v.dotace.map((a) => ({ ...a, druh: 'dotace' }))].filter((a) => a.castka && (a.rok < P || a.rok > v.horizont));
+  if (mimo.length) {
+    upozorneni.push({
+      uroven: 'varovani',
+      text: `Mimo roky výhledu ${P}–${v.horizont} (nezapočítá se): ${mimo.map((a) => `${a.druh} „${a.nazev || 'bez názvu'}“ ${a.rok}`).join(', ')}. Změňte rok, nebo položku smažte.`,
+    });
+  }
+
   // Schodky bez krytí jedním upozorněním (rok: částka), ať výpis není dlouhý.
   const chybi = bilance.filter((b) => b.rozdil < -0.5);
   if (chybi.length) {

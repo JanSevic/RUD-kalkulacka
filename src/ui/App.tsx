@@ -28,19 +28,32 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
   const { sp, obec } = useMemo(() => (stav ? keStavu(props.sp, props.obec, stav) : { sp: props.sp, obec: props.obec }), [stav, props.sp, props.obec]);
   const base = useMemo(() => vychoziVstupy(obec), [obec]);
   const [v, setV] = useState<Vstupy>(() => vRozsahu(obec, { ...base, ...props.zmeny }));
-  // Konec výhledu zvolený uživatelem (po přepnutí měsíce se k němu vrátí, je-li v rozsahu).
+  // Údaje, které uživatel zadal (i když se shodují s výchozí hodnotou některého měsíce), a jím zvolený
+  // konec výhledu – po přepnutí měsíce zůstanou, ostatní se vezme z výchozích hodnot zvoleného měsíce.
+  const dotcene = useRef<Set<keyof Vstupy>>(new Set(Object.keys(props.zmeny) as (keyof Vstupy)[]));
   const chtenyHorizont = useRef<number | null>(props.zmeny.horizont ?? null);
   const zmenStav = (k: string) => {
     const s = k ? stavZKlice(k) : null;
     const novy = s && klicStavu(s) !== klicStavu(nejnovejsi) ? s : null;
     const d = novy ? keStavu(props.sp, props.obec, novy) : { sp: props.sp, obec: props.obec };
-    // Vlastní zadání obce zůstanou, výchozí hodnoty se vezmou podle dat ke zvolenému měsíci.
     setV((cur) => {
-      const { horizont: _h, ...zmeny } = diff(cur, base);
-      const nv = { ...vychoziVstupy(d.obec), ...zmeny };
+      const nv: Vstupy = { ...vychoziVstupy(d.obec) };
+      for (const key of new Set([...dotcene.current, ...(Object.keys(diff(cur, base)) as (keyof Vstupy)[])])) {
+        if (key !== 'horizont') (nv as any)[key] = cur[key];
+      }
       return vRozsahu(d.obec, chtenyHorizont.current != null ? { ...nv, horizont: chtenyHorizont.current } : nv);
     });
     setStavDat(novy);
+  };
+  const setVUzivatel = (nv: Vstupy) => {
+    for (const key of Object.keys(nv) as (keyof Vstupy)[]) if (JSON.stringify(nv[key]) !== JSON.stringify(v[key])) dotcene.current.add(key);
+    if (nv.horizont !== v.horizont) chtenyHorizont.current = nv.horizont;
+    setV(nv);
+  };
+  const obnovit = () => {
+    dotcene.current.clear();
+    chtenyHorizont.current = null;
+    setV(base);
   };
   // Pro porovnání: dnes známá skutečnost let, která v době zvoleného stavu byla budoucností.
   const skutecnostDnes = useMemo(() => (stav ? vypocet(props.sp, props.obec, vychoziVstupy(props.obec)).skutecnost : null), [stav]);
@@ -49,6 +62,7 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
   const [exportVolby, setExportVolby] = useState<{ jednotka?: Jednotka; odRoku?: number } | undefined>();
   const [zkopirovano, setZkopirovano] = useState(false);
   const set: Nastav = (k, val) => {
+    dotcene.current.add(k);
     if (k === 'horizont') chtenyHorizont.current = val as number;
     setV((s) => ({ ...s, [k]: val }));
   };
@@ -115,10 +129,10 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
         </p>
         Data: vyhlášky MF (e-Sbírka), predikce MF, Monitor státní pokladny – zdroj dat MF ČR (<a href="https://monitor.statnipokladna.gov.cz/datovy-katalog/licence" target="_blank" rel="noopener">podmínky užití</a>, staženo {datum(obec.monitor.zdroj.datum)}), ČSÚ, Sbírka právních předpisů ÚSC.
         Ministerstvo financí kalkulačku nevydává ani nepodporuje. Výpočet je odhad, nenahrazuje rozpočtovou odpovědnost obce. Členění výkazu podle vyhlášky č. 412/2021 Sb., o rozpočtové skladbě.
-        {' '}<button type="button" class="btn link" onClick={() => setV(base)}>Obnovit výchozí hodnoty</button>
+        {' '}<button type="button" class="btn link" onClick={obnovit}>Obnovit výchozí hodnoty</button>
       </footer>
 
-      {okno === 'pruvodce' && <Pruvodce sp={sp} obec={obec} v={v} setV={setV} zavrit={() => setOkno(null)} />}
+      {okno === 'pruvodce' && <Pruvodce sp={sp} obec={obec} v={v} setV={setVUzivatel} zavrit={() => setOkno(null)} />}
       {okno === 'nastaveni' && <Nastaveni v={v} set={set} r={r} zavrit={() => setOkno(null)} />}
       {okno === 'export' && <ExportDialog sp={sp} obec={obec} v={v} r={r} vychozi={exportVolby} zavrit={() => setOkno(null)} />}
     </>
