@@ -200,4 +200,9 @@ describe('kontrola etapy 2, 6. kolo: k. ú., výjimky, „pro město“, zrušen
   it('číslo usnesení není číslo rušené vyhlášky', () => {
     expect(parseOzv('Zrušuje se obecně závazná vyhláška obce ze dne 30.5.2024, usnesení č.19/16VZ. Místní koeficient pro obec ve výši 2.').zrusuje).toEqual([]);
   });
+  it('„usn…“ uvnitř názvu obce nebrání čtení rušené vyhlášky; vlastní číslo vyhlášku neruší', () => {
+    expect(parseOzv('Zrušuje se obecně závazná vyhláška obce Dolní Brusnice č. 1/2010. Místní koeficient pro obec ve výši 2.').zrusuje).toEqual(['1/2010']);
+    const pred = [v('14/2019', '2020-01-01', undefined, { obec: 1.5, zrusuje: ['14/2019'] })];
+    expect(koeficientSkupiny(pred, 2024, 'st_c')).toBe(1.5);
+  });
 });

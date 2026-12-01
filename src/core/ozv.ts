@@ -87,7 +87,7 @@ export function parseOzv(text: string): OzvKoeficienty {
   const res: OzvKoeficienty = { koefVelikosti: null, obec: null, skupiny: {}, zrusuje: [], varovani: [] };
 
   // Zrušované vyhlášky
-  for (const m of t.matchAll(/\bz?ruš\S*[\s\S]{0,250}?(?<!usn\S*\s*)č\.\s*(\d+)\s*\/\s*(\d{4}|\d{2})(?!\d)/gi)) {
+  for (const m of t.matchAll(/\bz?ruš\S*[\s\S]{0,250}?(?<!\busn\S*\s*)č\.\s*(\d+)\s*\/\s*(\d{4}|\d{2})(?!\d)/gi)) {
     const r = m[2].length === 2 ? (Number(m[2]) > 30 ? '19' : '20') + m[2] : m[2];
     res.zrusuje.push(`${m[1]}/${r}`);
   }
@@ -356,7 +356,8 @@ export function platneKRoku(predpisy: OzvPredpis[], rok: number): OzvPredpis[] {
   // Zrušená podle Sbírky („Zrušeno k DD.MM.RRRR“) neplatí od roku, kdy začne platit rušící vyhláška.
   const zrusena = (p: OzvPredpis) => (zrusenaOdRoku(p, predpisy) ?? Infinity) <= rok;
   const ucinne = predpisy.filter((p) => odRoku(p) <= rok && p.koeficienty && !necitelna(p) && !nikdyNeplatila(p) && !zrusena(p));
-  const zrusene = new Set(ucinne.flatMap((p) => p.koeficienty!.zrusuje));
+  // Vlastní číslo (např. „Příloha k vyhlášce č. 14/2019“) vyhlášku neruší.
+  const zrusene = new Set(ucinne.flatMap((p) => p.koeficienty!.zrusuje.filter((c) => c !== p.cislo)));
   return ucinne.filter((p) => !zrusene.has(p.cislo));
 }
 

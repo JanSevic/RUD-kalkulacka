@@ -288,6 +288,7 @@ if (process.argv[1]?.endsWith('build-data.ts')) {
   // Index pro vyhledávání: [kód, název, okres] – kompaktní, načítá se při startu webu.
   const index: [string, string, string][] = [];
   const sp = loadSpolecna();
+  let vynechano = 0;
   for (const kod of dostupneObce()) {
     const o = loadObec(kod);
     // Obec, pro kterou výpočet neproběhne (např. Monitor bez celého roku), se na web nedá – stránka by spadla.
@@ -295,6 +296,8 @@ if (process.argv[1]?.endsWith('build-data.ts')) {
       vypocet(sp, o, vychoziVstupy(o));
     } catch (e) {
       console.log(`Vynechána obec ${kod} ${o.nazev}: ${(e as Error).message}`);
+      // Výpadek dat u mnoha obcí nesmí potichu zmenšit web – sestavení selže.
+      if (++vynechano > 20) throw new Error('Vynecháno víc než 20 obcí – zkontrolujte data Monitoru.');
       continue;
     }
     writeFileSync(join(out, 'obce', `${kod}.json`), JSON.stringify(o));
