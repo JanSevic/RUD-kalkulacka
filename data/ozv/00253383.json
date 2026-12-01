@@ -27,7 +27,8 @@
    "text": null,
    "varovani": [
     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2024-08-13"
   },
   {
    "cislo": "2/2008",
@@ -51,7 +52,8 @@
    "text": null,
    "varovani": [
     "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2024-09-20"
   },
   {
    "cislo": "3/2009",
@@ -72,7 +74,8 @@
    "text": null,
    "varovani": [
     "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2024-09-20"
   },
   {
    "cislo": "2/2024",
@@ -98,7 +101,8 @@
     "varovani": []
    },
    "text": null,
-   "varovani": []
+   "varovani": [],
+   "zverejneno": "2024-09-24"
   }
  ]
 }

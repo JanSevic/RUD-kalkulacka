@@ -34,7 +34,8 @@
    "varovani": [
     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2022-01-20"
   },
   {
    "cislo": "3/2022",
@@ -60,7 +61,8 @@
    "text": null,
    "varovani": [
     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2022-09-27"
   },
   {
    "cislo": "4/2023",
@@ -71,17 +73,14 @@
    "soubor": "ozv-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci-ke-zverejneni-ve-spp.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 2,
     "skupiny": {},
     "zrusuje": [],
-    "varovani": [
-     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2023-09-25"
   }
  ]
 }

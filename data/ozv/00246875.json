@@ -27,7 +27,8 @@
    "text": null,
    "varovani": [
     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2023-09-27"
   },
   {
    "cislo": "3/2024",
@@ -68,7 +69,8 @@
    "text": null,
    "varovani": [
     "Různé koeficienty pro katastrální území (Jindřichův Hradec 1,4, Otín 1,4, Radouňka 1,4) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
-   ]
+   ],
+   "zverejneno": "2024-09-03"
   }
  ]
 }

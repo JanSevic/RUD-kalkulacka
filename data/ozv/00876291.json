@@ -17,17 +17,14 @@
    "soubor": "petihosty-vyhlaska-o-mistnim-koeficientu-dane-z-nemovitych-veci-v22022-06-29-2.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 1.5,
     "skupiny": {},
     "zrusuje": [],
-    "varovani": [
-     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2022-08-24"
   },
   {
    "cislo": "1/2024",
@@ -38,19 +35,16 @@
    "soubor": "ozv-o-dani-z-nemovitych-veci-petihosty-2025-v1.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 1.5,
     "skupiny": {},
     "zrusuje": [
      "2/2022"
     ],
-    "varovani": [
-     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2024-09-24"
   }
  ]
 }

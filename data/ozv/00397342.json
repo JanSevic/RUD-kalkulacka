@@ -17,17 +17,14 @@
    "soubor": "mistni-koeficient-1-.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 1.5,
     "skupiny": {},
     "zrusuje": [],
-    "varovani": [
-     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2023-09-20"
   }
  ]
 }

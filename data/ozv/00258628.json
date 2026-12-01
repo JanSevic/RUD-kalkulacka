@@ -35,7 +35,8 @@
    "text": null,
    "varovani": [
     "Různé koeficienty pro katastrální území (Břasy 1,6, Stupno 1,6, Kříše 1,4, Vranovice u Břas 1,4) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
-   ]
+   ],
+   "zverejneno": "2022-03-17"
   },
   {
    "cislo": "1/2024",
@@ -71,7 +72,8 @@
     "varovani": []
    },
    "text": null,
-   "varovani": []
+   "varovani": [],
+   "zverejneno": "2024-07-08"
   }
  ]
 }

@@ -27,7 +27,8 @@
    "text": null,
    "varovani": [
     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2022-11-07"
   },
   {
    "cislo": "3/2022",
@@ -56,7 +57,8 @@
     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2022-09-26"
   },
   {
    "cislo": "2/2022",
@@ -83,7 +85,8 @@
     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2022-07-25"
   },
   {
    "cislo": "7/2023",
@@ -106,7 +109,8 @@
    "text": null,
    "varovani": [
     "Koeficient 5 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
-   ]
+   ],
+   "zverejneno": "2023-10-09"
   },
   {
    "cislo": "1/2024",
@@ -128,7 +132,8 @@
     }
    },
    "text": null,
-   "varovani": []
+   "varovani": [],
+   "zverejneno": "2024-06-21"
   }
  ]
 }

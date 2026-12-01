@@ -35,7 +35,8 @@
     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 5,0 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2022-05-05"
   },
   {
    "cislo": "2/2023",
@@ -64,7 +65,8 @@
     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 2,8 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2023-09-29"
   },
   {
    "cislo": "1/2024",
@@ -87,7 +89,8 @@
    "text": null,
    "varovani": [
     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2024-09-20"
   }
  ]
 }

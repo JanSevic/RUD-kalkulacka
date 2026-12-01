@@ -19,7 +19,8 @@
    "text": null,
    "varovani": [
     "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2022-01-06"
   },
   {
    "cislo": "5/2023",
@@ -46,7 +47,8 @@
     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2023-09-07"
   },
   {
    "cislo": "2/2024",
@@ -69,7 +71,8 @@
    "text": null,
    "varovani": [
     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2024-06-12"
   }
  ]
 }

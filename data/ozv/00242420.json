@@ -19,7 +19,8 @@
    "text": null,
    "varovani": [
     "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2022-09-12"
   },
   {
    "cislo": "1/2024",
@@ -38,7 +39,8 @@
     "varovani": []
    },
    "text": null,
-   "varovani": []
+   "varovani": [],
+   "zverejneno": "2024-09-26"
   },
   {
    "cislo": "2/2026",
@@ -59,7 +61,8 @@
     "varovani": []
    },
    "text": null,
-   "varovani": []
+   "varovani": [],
+   "zverejneno": "2026-09-24"
   }
  ]
 }

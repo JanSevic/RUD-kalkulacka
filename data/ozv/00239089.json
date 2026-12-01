@@ -19,7 +19,8 @@
    "text": null,
    "varovani": [
     "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2023-06-15"
   },
   {
    "cislo": "1/2024",
@@ -30,19 +31,18 @@
    "soubor": "ozv-1-2024-dan-z-nemovitosti.odt",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
-    "skupiny": {},
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3
+    },
     "zrusuje": [
      "1/2019"
     ],
-    "varovani": [
-     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2024-07-11"
   }
  ]
 }

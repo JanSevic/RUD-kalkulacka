@@ -17,19 +17,16 @@
    "soubor": "stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitosti-vyhlaska-c.1-2026.odt",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 3,
     "skupiny": {},
     "zrusuje": [
      "1/2012"
     ],
-    "varovani": [
-     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2026-09-17"
   }
  ]
 }

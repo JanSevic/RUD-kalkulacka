@@ -27,7 +27,8 @@
    "text": null,
    "varovani": [
     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2022-03-09"
   },
   {
    "cislo": "2/2023",
@@ -44,13 +45,16 @@
      "4/1998"
     ],
     "varovani": [
-     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+     "Nerozpoznaný koeficient 5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
     ]
    },
    "text": null,
    "varovani": [
-    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+    "Nerozpoznaný koeficient 5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
+   ],
+   "zverejneno": "2023-06-23"
   },
   {
    "cislo": "1/2024",
@@ -65,13 +69,14 @@
     "skupiny": {},
     "zrusuje": [],
     "varovani": [
-     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+     "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
     ]
    },
    "text": null,
    "varovani": [
-    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+    "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
+   ],
+   "zverejneno": "2024-06-28"
   }
  ]
 }

@@ -17,20 +17,17 @@
    "soubor": "ozv-obec-pistin-dan-z-nemovitosti-2024.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 2,
     "skupiny": {},
     "zrusuje": [
      "2/1999",
      "1/2013"
     ],
-    "varovani": [
-     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2024-07-15"
   }
  ]
 }

@@ -21,13 +21,14 @@
     "skupiny": {},
     "zrusuje": [],
     "varovani": [
-     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+     "Nerozpoznaný koeficient 5 – zkontrolujte ručně."
     ]
    },
    "text": null,
    "varovani": [
-    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+    "Nerozpoznaný koeficient 5 – zkontrolujte ručně."
+   ],
+   "zverejneno": "2022-02-11"
   }
  ]
 }

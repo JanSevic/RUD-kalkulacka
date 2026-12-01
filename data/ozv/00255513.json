@@ -16,20 +16,19 @@
    "platnost": "Zrušeno k 01.01.2025",
    "soubor": "ozv-1-2009.pdf",
    "koeficienty": {
-    "koefVelikosti": 1,
+    "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
     "zrusuje": [],
     "varovani": [
-     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
      "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně."
     ]
    },
    "text": null,
    "varovani": [
-    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2022-01-06"
   },
   {
    "cislo": "3/2012",
@@ -50,7 +49,8 @@
    "text": null,
    "varovani": [
     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2022-01-13"
   },
   {
    "cislo": "2/2024",
@@ -77,7 +77,8 @@
     "velikostOKategorii": true
    },
    "text": null,
-   "varovani": []
+   "varovani": [],
+   "zverejneno": "2024-09-25"
   }
  ]
 }

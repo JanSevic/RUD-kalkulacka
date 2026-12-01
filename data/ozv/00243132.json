@@ -27,7 +27,8 @@
    "text": null,
    "varovani": [
     "Koeficient 2 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
-   ]
+   ],
+   "zverejneno": "2022-11-07"
   },
   {
    "cislo": "3/2024",
@@ -50,7 +51,8 @@
    "text": null,
    "varovani": [
     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2024-08-15"
   }
  ]
 }

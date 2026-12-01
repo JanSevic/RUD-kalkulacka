@@ -19,7 +19,8 @@
    "text": null,
    "varovani": [
     "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2023-12-15"
   },
   {
    "cislo": "7/2024",
@@ -53,7 +54,8 @@
    "text": null,
    "varovani": [
     "Různé koeficienty pro katastrální území (Klatovy 1, Kalu Klatov 1, Luby 1, Sobětice u Klatov 1, Štěpánovice u Klatov 1, Tajanov u Tupadel 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
-   ]
+   ],
+   "zverejneno": "2024-09-25"
   }
  ]
 }

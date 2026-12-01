@@ -30,7 +30,8 @@
    "text": null,
    "varovani": [
     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2024-12-19"
   },
   {
    "cislo": "1/2025",
@@ -43,27 +44,20 @@
     "koefVelikosti": null,
     "obec": 2,
     "skupiny": {
-     "st_b": 3
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
     },
     "zrusuje": [
      "1/1996"
     ],
-    "varovani": [
-     "Skupiny st_b rozpoznány jen podle názvu – zkontrolujte.",
-     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Skupiny st_b rozpoznány jen podle názvu – zkontrolujte.",
-    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2025-06-24"
   }
  ]
 }

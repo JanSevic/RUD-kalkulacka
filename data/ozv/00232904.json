@@ -55,7 +55,8 @@
    "text": null,
    "varovani": [
     "Různé koeficienty pro katastrální území (Týnec nad Sázavou 2,5, Pecerady 4, Krusičany 4, Čakovice 4, Podělusy 4) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
-   ]
+   ],
+   "zverejneno": "2024-06-19"
   },
   {
    "cislo": "6/2025",
@@ -68,7 +69,8 @@
    "text": null,
    "varovani": [
     "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2025-09-16"
   },
   {
    "cislo": "2/2025",
@@ -81,7 +83,8 @@
    "text": null,
    "varovani": [
     "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2025-04-29"
   }
  ]
 }

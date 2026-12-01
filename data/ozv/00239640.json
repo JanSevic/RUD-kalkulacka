@@ -16,20 +16,17 @@
    "platnost": "Zrušeno k 01.01.2025",
    "soubor": "ozv-c02-2016.pdf",
    "koeficienty": {
-    "koefVelikosti": null,
+    "koefVelikosti": 3.5,
     "obec": null,
     "skupiny": {},
     "zrusuje": [
      "3/2007"
     ],
-    "varovani": [
-     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2023-01-11"
   },
   {
    "cislo": "4/2024",
@@ -64,7 +61,8 @@
     "varovani": []
    },
    "text": null,
-   "varovani": []
+   "varovani": [],
+   "zverejneno": "2024-09-06"
   }
  ]
 }

@@ -17,17 +17,14 @@
    "soubor": "ozv-dan-z-nemovitosti-2024.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 2.5,
     "skupiny": {},
     "zrusuje": [],
-    "varovani": [
-     "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2023-09-20"
   },
   {
    "cislo": "5/2024",
@@ -54,7 +51,8 @@
     "velikostOKategorii": true
    },
    "text": null,
-   "varovani": []
+   "varovani": [],
+   "zverejneno": "2024-09-18"
   }
  ]
 }

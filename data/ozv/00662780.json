@@ -19,7 +19,8 @@
    "text": null,
    "varovani": [
     "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2024-05-27"
   },
   {
    "cislo": "2/2024",
@@ -37,14 +38,11 @@
     "zrusuje": [
      "1/2012"
     ],
-    "varovani": [
-     "Skupiny st_b rozpoznány jen podle názvu – zkontrolujte."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Skupiny st_b rozpoznány jen podle názvu – zkontrolujte."
-   ]
+   "varovani": [],
+   "zverejneno": "2024-06-05"
   }
  ]
 }

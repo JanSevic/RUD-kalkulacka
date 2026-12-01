@@ -19,7 +19,8 @@
    "text": null,
    "varovani": [
     "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2022-12-20"
   },
   {
    "cislo": "1/2024",
@@ -36,13 +37,21 @@
      "03/2021"
     ],
     "varovani": [
-     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-    ]
+     "Různé koeficienty pro katastrální území (Hvožďany 2, Leletice 1, Vacíkov 1, Roželov 1, Pozdyně 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Hvožďany": 2,
+     "Leletice": 1,
+     "Vacíkov": 1,
+     "Roželov": 1,
+     "Pozdyně": 1
+    }
    },
    "text": null,
    "varovani": [
-    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+    "Různé koeficienty pro katastrální území (Hvožďany 2, Leletice 1, Vacíkov 1, Roželov 1, Pozdyně 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ],
+   "zverejneno": "2024-07-01"
   }
  ]
 }

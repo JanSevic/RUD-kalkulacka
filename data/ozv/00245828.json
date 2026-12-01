@@ -29,7 +29,8 @@
    "text": null,
    "varovani": [
     "Nerozpoznaný koeficient 5 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2022-09-20"
   },
   {
    "cislo": "1/2022",
@@ -42,7 +43,8 @@
    "text": null,
    "varovani": [
     "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2022-09-02"
   },
   {
    "cislo": "3/2023",
@@ -63,7 +65,8 @@
    "text": null,
    "varovani": [
     "Nerozpoznaný koeficient 5 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2023-09-27"
   },
   {
    "cislo": "1/2024",
@@ -85,7 +88,8 @@
     "varovani": []
    },
    "text": null,
-   "varovani": []
+   "varovani": [],
+   "zverejneno": "2024-06-13"
   }
  ]
 }

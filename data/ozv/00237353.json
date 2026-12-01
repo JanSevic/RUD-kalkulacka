@@ -17,17 +17,14 @@
    "soubor": "ozv-vyhlaska-koeficcient-dan-z-nemovitosti.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 2,
     "skupiny": {},
     "zrusuje": [],
-    "varovani": [
-     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2023-10-02"
   },
   {
    "cislo": "1/2024",
@@ -38,17 +35,14 @@
    "soubor": "ozv-vyhlaska-koeficcient-dan-z-nemovitosti-2024.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 2,
     "skupiny": {},
     "zrusuje": [],
-    "varovani": [
-     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2024-09-17"
   }
  ]
 }

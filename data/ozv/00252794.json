@@ -19,7 +19,8 @@
    "text": null,
    "varovani": [
     "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2022-12-21"
   },
   {
    "cislo": "1/2024",
@@ -49,7 +50,8 @@
    "text": null,
    "varovani": [
     "Různé koeficienty pro katastrální území (Ratibořské Hory 1,4, Ratibořice u Tábora 1, Dub u Ratibořských Hor 1, Podolí u Ratibořských Hor 1, Vřesce 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
-   ]
+   ],
+   "zverejneno": "2024-07-23"
   }
  ]
 }

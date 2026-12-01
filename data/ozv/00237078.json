@@ -16,9 +16,11 @@
    "platnost": "Platné",
    "soubor": "ozv-mesta-msena-c.-1-2024-o-koeficientech-dane-z-nemovitych-veci.pdf",
    "koeficienty": {
-    "koefVelikosti": 3,
-    "obec": null,
-    "skupiny": {},
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3
+    },
     "zrusuje": [
      "3/2008"
     ],
@@ -26,7 +28,8 @@
     "velikostOKategorii": true
    },
    "text": null,
-   "varovani": []
+   "varovani": [],
+   "zverejneno": "2024-09-10"
   }
  ]
 }

@@ -18,10 +18,11 @@
    "koeficienty": {
     "koefVelikosti": null,
     "obec": null,
-    "skupiny": {},
+    "skupiny": {
+     "po_f": 1
+    },
     "zrusuje": [],
     "varovani": [
-     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
      "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
      "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
     ]
@@ -29,9 +30,9 @@
    "text": null,
    "varovani": [
     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2022-01-19"
   }
  ]
 }

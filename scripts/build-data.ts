@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import type { DnvObec, KonstantyVyhlasky, MonitorObec, ObecData, SpolecnaData, Vyhlaska, Zakon } from '../src/core/types.ts';
 import { nasobekPP } from '../src/core/rud.ts';
 import { makroKDatu } from '../src/core/stav.ts';
-import { koeficientSkupiny, koeficientVelikosti, type OzvPredpis } from '../src/core/ozv.ts';
+import { koeficientSkupiny, koeficientVelikosti, odRoku, type OzvPredpis } from '../src/core/ozv.ts';
 import { zakonnyKoefVelikosti } from '../src/core/dnv.ts';
 
 const DATA = join(import.meta.dirname, '..', 'data');
@@ -165,7 +165,8 @@ export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string
   const ozv = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
   const pred: OzvPredpis[] = ozv?.predpisy ?? [];
   const y0: number = cfg.vychoziRok;
-  const posledni = Math.max(y0 + 1, ...pred.map((p) => Number(p.ucinnostOd.slice(0, 4))).filter(Number.isFinite));
+  // Poslední rok, od kterého se mění koeficienty (vyhláška účinná v roce R platí až od R+1, příp. R+2).
+  const posledni = Math.max(y0 + 1, ...pred.map((p) => odRoku(p)).filter(Number.isFinite));
   const skupiny = cfg.skupiny.map((s: any) => {
     const koef: Record<string, number> = {};
     // Pojistka: koeficient mimo zákonný rozsah 0,5–5,0 (chyba čtení vyhlášky) se nahradí 1,0.

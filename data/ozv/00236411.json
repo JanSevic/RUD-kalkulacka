@@ -32,7 +32,8 @@
    "varovani": [
     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2022-02-04"
   },
   {
    "cislo": "1/2008",
@@ -53,7 +54,8 @@
    "text": null,
    "varovani": [
     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2022-02-04"
   },
   {
    "cislo": "4/2021",
@@ -78,7 +80,8 @@
    "varovani": [
     "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2022-02-04"
   },
   {
    "cislo": "3/2024",
@@ -88,7 +91,7 @@
    "platnost": "Platné",
    "soubor": "ozv-2024-koeficienty-dnv-final.docx",
    "koeficienty": {
-    "koefVelikosti": 1.8,
+    "koefVelikosti": null,
     "obec": null,
     "skupiny": {
      "po_c": 5,
@@ -109,10 +112,11 @@
      "5/2001"
     ],
     "varovani": [
-     "Různé koeficienty pro katastrální území (Černé Budy 2,5, Čeřenice 1,8, Dojetřice 1,8, Sázava 2,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+     "Různé koeficienty pro katastrální území (Bělokozly 1,8, Černé Budy 2,5, Čeřenice 1,8, Dojetřice 1,8, Sázava 2,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
     ],
     "velikostOKategorii": true,
     "katastralniUzemi": {
+     "Bělokozly": 1.8,
      "Černé Budy": 2.5,
      "Čeřenice": 1.8,
      "Dojetřice": 1.8,
@@ -121,8 +125,9 @@
    },
    "text": null,
    "varovani": [
-    "Různé koeficienty pro katastrální území (Černé Budy 2,5, Čeřenice 1,8, Dojetřice 1,8, Sázava 2,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
-   ]
+    "Různé koeficienty pro katastrální území (Bělokozly 1,8, Černé Budy 2,5, Čeřenice 1,8, Dojetřice 1,8, Sázava 2,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ],
+   "zverejneno": "2024-09-23"
   }
  ]
 }

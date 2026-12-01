@@ -24,14 +24,11 @@
     "zrusuje": [
      "1/2008"
     ],
-    "varovani": [
-     "Skupiny st_b rozpoznány jen podle názvu – zkontrolujte."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Skupiny st_b rozpoznány jen podle názvu – zkontrolujte."
-   ]
+   "varovani": [],
+   "zverejneno": "2024-06-27"
   }
  ]
 }

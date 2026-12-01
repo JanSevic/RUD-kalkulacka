@@ -27,7 +27,8 @@
    "text": null,
    "varovani": [
     "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2023-05-23"
   },
   {
    "cislo": "3/2024",
@@ -41,7 +42,7 @@
     "obec": 3,
     "skupiny": {
      "st_b": 3.5,
-     "st_c": 4.5,
+     "st_c": 1.5,
      "st_d": 4.5,
      "st_e": 4.5,
      "st_f": 4.5
@@ -52,7 +53,8 @@
     "varovani": []
    },
    "text": null,
-   "varovani": []
+   "varovani": [],
+   "zverejneno": "2024-09-26"
   }
  ]
 }

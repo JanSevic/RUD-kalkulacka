@@ -23,13 +23,26 @@
      "1/2009"
     ],
     "varovani": [
-     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-    ]
+     "Různé koeficienty pro katastrální území (Březí u Týna nad Vltavou 0,5, Knín 5, Kočín 0,5, Křtěnov 5, Lhota pod Horami 0,5, Litoradlice 0,5, Sedlec u Temelína 0,5, Temelín 0,5, Temelínec 5, Zvěrkovice u Týna nad Vltavou 0,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Březí u Týna nad Vltavou": 0.5,
+     "Knín": 5,
+     "Kočín": 0.5,
+     "Křtěnov": 5,
+     "Lhota pod Horami": 0.5,
+     "Litoradlice": 0.5,
+     "Sedlec u Temelína": 0.5,
+     "Temelín": 0.5,
+     "Temelínec": 5,
+     "Zvěrkovice u Týna nad Vltavou": 0.5
+    }
    },
    "text": null,
    "varovani": [
-    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+    "Různé koeficienty pro katastrální území (Březí u Týna nad Vltavou 0,5, Knín 5, Kočín 0,5, Křtěnov 5, Lhota pod Horami 0,5, Litoradlice 0,5, Sedlec u Temelína 0,5, Temelín 0,5, Temelínec 5, Zvěrkovice u Týna nad Vltavou 0,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ],
+   "zverejneno": "2024-08-06"
   },
   {
    "cislo": "1/2025",
@@ -44,13 +57,26 @@
     "skupiny": {},
     "zrusuje": [],
     "varovani": [
-     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-    ]
+     "Různé koeficienty pro katastrální území (Březí u Týna nad Vltavou 2,5, Knín 5, Kočín 2,5, Křtěnov 5, Lhota pod Horami 2,5, Litoradlice 2,5, Sedlec u Temelína 2,5, Temelín 2,5, Temelínec 5, Zvěrkovice u Týna nad Vltavou 2,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Březí u Týna nad Vltavou": 2.5,
+     "Knín": 5,
+     "Kočín": 2.5,
+     "Křtěnov": 5,
+     "Lhota pod Horami": 2.5,
+     "Litoradlice": 2.5,
+     "Sedlec u Temelína": 2.5,
+     "Temelín": 2.5,
+     "Temelínec": 5,
+     "Zvěrkovice u Týna nad Vltavou": 2.5
+    }
    },
    "text": null,
    "varovani": [
-    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+    "Různé koeficienty pro katastrální území (Březí u Týna nad Vltavou 2,5, Knín 5, Kočín 2,5, Křtěnov 5, Lhota pod Horami 2,5, Litoradlice 2,5, Sedlec u Temelína 2,5, Temelín 2,5, Temelínec 5, Zvěrkovice u Týna nad Vltavou 2,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ],
+   "zverejneno": "2025-09-29"
   }
  ]
 }

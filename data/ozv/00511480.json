@@ -27,7 +27,8 @@
    "text": null,
    "varovani": [
     "Nerozpoznaný koeficient 2,2 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2023-02-15"
   },
   {
    "cislo": "1/2024",
@@ -50,7 +51,8 @@
    "text": null,
    "varovani": [
     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2024-06-06"
   }
  ]
 }

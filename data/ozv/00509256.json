@@ -17,19 +17,16 @@
    "soubor": "ozv-01-2024-o-stanoveni-mistniho-koeficientu-pro-obec.odt",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 1.5,
     "skupiny": {},
     "zrusuje": [
      "1/2004"
     ],
-    "varovani": [
-     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2024-09-12"
   }
  ]
 }

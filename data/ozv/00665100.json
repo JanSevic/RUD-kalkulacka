@@ -17,17 +17,14 @@
    "soubor": "ozv-o-dani-z-nemovitych-veci-hradesin-2025-v1-1-.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 2,
     "skupiny": {},
     "zrusuje": [],
-    "varovani": [
-     "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2024-06-24"
   }
  ]
 }

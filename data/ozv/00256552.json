@@ -21,17 +21,16 @@
     "skupiny": {},
     "zrusuje": [],
     "varovani": [
-     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
      "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
      "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
     ]
    },
    "text": null,
    "varovani": [
-    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2022-12-29"
   },
   {
    "cislo": "2/2024",
@@ -64,7 +63,8 @@
    "varovani": [
     "Koeficient 0,6 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec.",
     "Nerozpoznaný koeficient 0,6 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2024-09-24"
   }
  ]
 }

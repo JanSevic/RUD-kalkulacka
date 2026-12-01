@@ -31,7 +31,8 @@
    "varovani": [
     "Nerozpoznaný koeficient 5 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2023-09-19"
   },
   {
    "cislo": "3/2024",
@@ -53,7 +54,8 @@
     "varovani": []
    },
    "text": null,
-   "varovani": []
+   "varovani": [],
+   "zverejneno": "2024-08-14"
   }
  ]
 }

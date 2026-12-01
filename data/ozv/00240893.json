@@ -29,7 +29,8 @@
    "text": null,
    "varovani": [
     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2024-10-14"
   },
   {
    "cislo": "2/2024",
@@ -47,7 +48,8 @@
     "velikostOKategorii": true
    },
    "text": null,
-   "varovani": []
+   "varovani": [],
+   "zverejneno": "2024-10-14"
   },
   {
    "cislo": "1/2024",
@@ -77,7 +79,8 @@
    "varovani": [
     "Nerozpoznaný koeficient 1,8 – zkontrolujte ručně.",
     "Skupiny st_b, st_c, st_e, st_f, st_g, st_h rozpoznány jen podle názvu – zkontrolujte."
-   ]
+   ],
+   "zverejneno": "2024-10-14"
   }
  ]
 }

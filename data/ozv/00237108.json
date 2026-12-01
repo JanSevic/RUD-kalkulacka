@@ -19,7 +19,8 @@
    "text": null,
    "varovani": [
     "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2022-08-22"
   },
   {
    "cislo": "2/2024",
@@ -49,7 +50,8 @@
    "text": null,
    "varovani": [
     "Různé koeficienty pro katastrální území (Neratovice 2,5, Lobkovice 2,5, Byškovice 2,5, Mlékojedy 2,5, Korycany 2,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
-   ]
+   ],
+   "zverejneno": "2024-06-24"
   }
  ]
 }

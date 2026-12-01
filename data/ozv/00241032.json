@@ -23,7 +23,8 @@
     "varovani": []
    },
    "text": null,
-   "varovani": []
+   "varovani": [],
+   "zverejneno": "2023-10-25"
   },
   {
    "cislo": "3/2024",
@@ -44,7 +45,8 @@
    "text": null,
    "varovani": [
     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2024-09-20"
   }
  ]
 }

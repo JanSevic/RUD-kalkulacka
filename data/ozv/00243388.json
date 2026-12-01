@@ -29,7 +29,8 @@
    "text": null,
    "varovani": [
     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2022-11-02"
   },
   {
    "cislo": "1/2011",
@@ -43,14 +44,11 @@
     "obec": null,
     "skupiny": {},
     "zrusuje": [],
-    "varovani": [
-     "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2022-11-02"
   },
   {
    "cislo": "1/2024",
@@ -75,7 +73,8 @@
     "varovani": []
    },
    "text": null,
-   "varovani": []
+   "varovani": [],
+   "zverejneno": "2024-09-20"
   }
  ]
 }

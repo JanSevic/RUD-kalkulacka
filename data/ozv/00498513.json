@@ -19,7 +19,8 @@
    "text": null,
    "varovani": [
     "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2024-09-16"
   },
   {
    "cislo": "1/2024",
@@ -30,27 +31,21 @@
    "soubor": "ozv-1-2024-o-mist-koef-dane-z-nemov-veci-002-.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 2,
     "skupiny": {
-     "st_b": 3
+     "st_b": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
     },
     "zrusuje": [
      "1/2010"
     ],
-    "varovani": [
-     "Skupiny st_b rozpoznány jen podle názvu – zkontrolujte.",
-     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Skupiny st_b rozpoznány jen podle názvu – zkontrolujte.",
-    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2024-09-16"
   }
  ]
 }

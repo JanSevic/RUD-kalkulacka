@@ -19,7 +19,8 @@
    "text": null,
    "varovani": [
     "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2024-10-03"
   },
   {
    "cislo": "4/2024",
@@ -46,7 +47,8 @@
    "varovani": [
     "Koeficient 0,8 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec.",
     "Nerozpoznaný koeficient 0,8 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2024-09-17"
   },
   {
    "cislo": "3/2024",
@@ -67,7 +69,8 @@
    "text": null,
    "varovani": [
     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2024-09-17"
   },
   {
    "cislo": "2/2024",
@@ -85,7 +88,8 @@
     "velikostOKategorii": true
    },
    "text": null,
-   "varovani": []
+   "varovani": [],
+   "zverejneno": "2024-09-17"
   }
  ]
 }

@@ -29,8 +29,7 @@
      "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně.",
      "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně.",
      "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně.",
-     "Koeficient 3,0 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
+     "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně."
     ]
    },
    "text": null,
@@ -39,9 +38,9 @@
     "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně.",
-    "Koeficient 3,0 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
-   ]
+    "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně."
+   ],
+   "zverejneno": "2022-07-27"
   },
   {
    "cislo": "2/2024",
@@ -67,7 +66,8 @@
     "varovani": []
    },
    "text": null,
-   "varovani": []
+   "varovani": [],
+   "zverejneno": "2024-06-19"
   }
  ]
 }

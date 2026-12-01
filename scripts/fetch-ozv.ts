@@ -4,6 +4,7 @@
 // Text: .docx/.odt přes JSZip, .pdf přes `pdftotext` (balík poppler-utils). Skenované PDF bez
 // textové vrstvy se označí k ruční kontrole.
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -99,11 +100,13 @@ async function obec(ico: string) {
     const t = stripTags(html.replace(/<script[\s\S]*?<\/script>/g, ''));
     if (!/daň z nemovitých věcí/i.test(t)) continue;
     const ucinnostOd = datum(t.match(/Datum nabytí účinnosti\s+([\d. ]+)/)?.[1]) ?? '';
+    // Datum vyhlášení (zveřejnění ve Sbírce) – rozhoduje, od kterého roku se koeficienty použijí (§ 16a).
+    const zverejneno = datum(t.match(/zveřejnění ve sbírce\s+([\d. ]+)/i)?.[1]) ?? undefined;
     const platnost = t.match(/Platnost\s+(.+?)\s+(?:Verze|Předchozí|ID zprávy)/)?.[1] ?? '';
     const { soubor, text } = await textPrilohy(p.id);
     const koeficienty = text ? parseOzv(text) : null;
     predpisy.push({
-      cislo: p.cislo, nazev: p.nazev, url: `${BASE}/detail/${p.id}`, ucinnostOd, platnost, soubor, koeficienty, text,
+      cislo: p.cislo, nazev: p.nazev, url: `${BASE}/detail/${p.id}`, ucinnostOd, zverejneno, platnost, soubor, koeficienty, text,
       varovani: text ? koeficienty!.varovani : ['Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně.'],
     });
   }
@@ -124,6 +127,13 @@ if (args.includes('--preparsovat')) {
       const id = p.url.split('/').pop();
       const cache = join(TEXTY, `${id}.json`);
       const text = p.text ?? (existsSync(cache) ? JSON.parse(readFileSync(cache, 'utf8')).text : null);
+      if (!p.zverejneno) {
+        const det = join('.tmp', 'cache', createHash('sha1').update(p.url).digest('hex'));
+        if (existsSync(det)) {
+          const z = datum(stripTags(JSON.parse(readFileSync(det, 'utf8')).body).match(/zveřejnění ve sbírce\s+([\d. ]+)/i)?.[1]);
+          if (z) p.zverejneno = z;
+        }
+      }
       if (!text) continue;
       p.koeficienty = parseOzv(text);
       p.varovani = p.koeficienty.varovani;

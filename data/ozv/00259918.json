@@ -17,13 +17,12 @@
    "soubor": "ozv-o-stanoveni-koeficentu-pro-vypocet-dane-z-nemovitych-veci.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 2,
     "skupiny": {},
     "zrusuje": [
      "03/2008"
     ],
     "varovani": [
-     "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
      "Různé koeficienty pro katastrální území (Konstantinovy Lázně 1,4, Okrouhlé Hradiště 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
     ],
     "katastralniUzemi": {
@@ -33,9 +32,9 @@
    },
    "text": null,
    "varovani": [
-    "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
     "Různé koeficienty pro katastrální území (Konstantinovy Lázně 1,4, Okrouhlé Hradiště 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
-   ]
+   ],
+   "zverejneno": "2022-07-12"
   },
   {
    "cislo": "1/2024",
@@ -55,7 +54,8 @@
     "velikostOKategorii": true
    },
    "text": null,
-   "varovani": []
+   "varovani": [],
+   "zverejneno": "2024-09-03"
   }
  ]
 }

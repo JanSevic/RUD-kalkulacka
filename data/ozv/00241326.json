@@ -17,19 +17,16 @@
    "soubor": "20230404105034.pdf",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 3,
     "skupiny": {},
     "zrusuje": [
      "1/2009"
     ],
-    "varovani": [
-     "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2023-04-04"
   },
   {
    "cislo": "10/2024",
@@ -67,7 +64,8 @@
     "varovani": []
    },
    "text": null,
-   "varovani": []
+   "varovani": [],
+   "zverejneno": "2024-10-07"
   }
  ]
 }

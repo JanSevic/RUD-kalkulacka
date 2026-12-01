@@ -19,7 +19,8 @@
    "text": null,
    "varovani": [
     "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2024-07-23"
   },
   {
    "cislo": "2/2009",
@@ -32,7 +33,8 @@
    "text": null,
    "varovani": [
     "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2024-07-23"
   },
   {
    "cislo": "4/2024",
@@ -70,7 +72,8 @@
     "varovani": []
    },
    "text": null,
-   "varovani": []
+   "varovani": [],
+   "zverejneno": "2024-07-25"
   },
   {
    "cislo": "3/2025",
@@ -108,7 +111,8 @@
     "varovani": []
    },
    "text": null,
-   "varovani": []
+   "varovani": [],
+   "zverejneno": "2025-07-17"
   }
  ]
 }

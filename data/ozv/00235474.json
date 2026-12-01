@@ -17,19 +17,18 @@
    "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 1.8,
     "skupiny": {},
     "zrusuje": [],
     "varovani": [
-     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 1,8 – zkontrolujte ručně."
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
     ]
    },
    "text": null,
    "varovani": [
-    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 1,8 – zkontrolujte ručně."
-   ]
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ],
+   "zverejneno": "2023-09-18"
   }
  ]
 }

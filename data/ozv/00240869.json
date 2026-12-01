@@ -17,19 +17,16 @@
    "soubor": "ozv-dan-z-nemovitosti-koeficienty.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 2,
     "skupiny": {},
     "zrusuje": [
      "1/2003"
     ],
-    "varovani": [
-     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2023-07-19"
   },
   {
    "cislo": "4/2024",
@@ -55,7 +52,8 @@
     "varovani": []
    },
    "text": null,
-   "varovani": []
+   "varovani": [],
+   "zverejneno": "2024-09-11"
   }
  ]
 }

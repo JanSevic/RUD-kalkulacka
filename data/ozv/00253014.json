@@ -21,15 +21,18 @@
     "skupiny": {},
     "zrusuje": [],
     "varovani": [
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
      "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
      "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
     ]
    },
    "text": null,
    "varovani": [
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2022-03-09"
   },
   {
    "cislo": "5/2024",
@@ -85,7 +88,8 @@
     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-   ]
+   ],
+   "zverejneno": "2024-09-09"
   }
  ]
 }

@@ -17,19 +17,16 @@
    "soubor": "ozv-o-stanoveni-koeficientu-dane-z-nemovitych-veci-2023.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 1.4,
     "skupiny": {},
     "zrusuje": [
      "5/2009"
     ],
-    "varovani": [
-     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2023-09-20"
   }
  ]
 }

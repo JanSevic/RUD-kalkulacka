@@ -19,21 +19,17 @@
     "koefVelikosti": null,
     "obec": 2.2,
     "skupiny": {
-     "st_e": 3.3
+     "st_e": 3.3,
+     "st_f": 3.3
     },
     "zrusuje": [
      "1/2019"
     ],
-    "varovani": [
-     "Skupiny st_e rozpoznány jen podle názvu – zkontrolujte.",
-     "Nerozpoznaný koeficient 3,3 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Skupiny st_e rozpoznány jen podle názvu – zkontrolujte.",
-    "Nerozpoznaný koeficient 3,3 – zkontrolujte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2024-09-26"
   }
  ]
 }

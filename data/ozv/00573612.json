@@ -17,19 +17,16 @@
    "soubor": "ozv-1-2023-koeficient-daneoselin.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 3,
     "skupiny": {},
     "zrusuje": [
      "4/2017"
     ],
-    "varovani": [
-     "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2024-12-26"
   },
   {
    "cislo": "1/2025",
@@ -42,7 +39,8 @@
    "text": null,
    "varovani": [
     "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
-   ]
+   ],
+   "zverejneno": "2025-05-21"
   }
  ]
 }

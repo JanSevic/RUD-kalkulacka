@@ -17,19 +17,16 @@
    "soubor": "ozv-o-dani-z-nemovitych-veci-svetice-2025-2-2024.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 4,
     "skupiny": {},
     "zrusuje": [
      "1/2012"
     ],
-    "varovani": [
-     "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 4,0 – zkontrolujte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2024-09-24"
   }
  ]
 }

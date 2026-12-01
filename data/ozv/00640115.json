@@ -17,19 +17,16 @@
    "soubor": "ozv-o-dani-z-nemovitych-veci-cakovicky-2025-v1-002-.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 2,
     "skupiny": {},
     "zrusuje": [
      "2/2012"
     ],
-    "varovani": [
-     "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2024-09-26"
   }
  ]
 }

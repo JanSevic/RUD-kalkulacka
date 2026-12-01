@@ -19,27 +19,20 @@
     "koefVelikosti": null,
     "obec": 3,
     "skupiny": {
-     "st_b": 4.5
+     "st_b": 4.5,
+     "st_c": 4.5,
+     "st_d": 4.5,
+     "st_e": 4.5,
+     "st_f": 4.5
     },
     "zrusuje": [
      "2/2021"
     ],
-    "varovani": [
-     "Skupiny st_b rozpoznány jen podle názvu – zkontrolujte.",
-     "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Skupiny st_b rozpoznány jen podle názvu – zkontrolujte.",
-    "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 4,5 – zkontrolujte ručně."
-   ]
+   "varovani": [],
+   "zverejneno": "2024-09-13"
   }
  ]
 }

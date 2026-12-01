@@ -18,18 +18,24 @@
    "koeficienty": {
     "koefVelikosti": null,
     "obec": null,
-    "skupiny": {},
+    "skupiny": {
+     "st_b": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
     "zrusuje": [
      "2/2021"
     ],
     "varovani": [
-     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
     ]
    },
    "text": null,
    "varovani": [
-    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ],
+   "zverejneno": "2024-09-12"
   }
  ]
 }
