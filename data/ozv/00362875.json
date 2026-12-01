@@ -1,0 +1,52 @@
+{
+ "ico": "00362875",
+ "datovaSchranka": "2aeajwu",
+ "vydavatel": "Obec Hradčany, Jihomoravský kraj (PSČ 66603, ID DS: 2aeajwu, IČO: 00362875)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/2aeajwu",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "9/2022",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientu pro výpočet daně z nemovitých věcí a o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPP2ZYFDFS27UR2",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-09-13",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-a-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitosti věcí a o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPI4XU7K4JZB76M",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-30",
+   "platnost": "Platné",
+   "soubor": "ovz-o-stanoveni-mistnich-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3
+    },
+    "zrusuje": [
+     "9/2022"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

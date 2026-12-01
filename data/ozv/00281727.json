@@ -1,0 +1,63 @@
+{
+ "ico": "00281727",
+ "datovaSchranka": "9qaataw",
+ "vydavatel": "Městys Drásov, Jihomoravský kraj (PSČ 66424, ID DS: 9qaataw, IČO: 00281727)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/9qaataw",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "7/2020",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNSGG6XYLY3MWC",
+   "ucinnostOd": "2021-01-01",
+   "zverejneno": "2022-06-17",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-c.-72020-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP276QGVBWK7UZS",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-01",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-dan-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "po_f": 1.5,
+     "st_a": 1.5,
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3,
+     "st_h": 1.5
+    },
+    "zrusuje": [
+     "7/2020"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}
