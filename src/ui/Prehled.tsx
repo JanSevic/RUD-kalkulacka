@@ -1,3 +1,4 @@
+import { RUCNI_RADKY } from '../core/mc';
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import type { ObecData, PolozkaSeznamu, RokMapa, SpolecnaData, Vstupy } from '../core/types';
@@ -19,12 +20,13 @@ interface Props {
   set: Nastav;
   r: Vysledek;
   otevriNastaveni: () => void;
+  upravitRucni?: () => void;
 }
 
 interface Sloupec { rok: number; hist: boolean; b: BilanceRok }
 
 // ------------------------------------------------------------------ levý panel: co ví obec
-export function CoVite(props: { obec: ObecData; v: Vstupy; set: Nastav; r: Vysledek; otevriNastaveni?: () => void }) {
+export function CoVite(props: { obec: ObecData; v: Vstupy; set: Nastav; r: Vysledek; otevriNastaveni?: () => void; upravitRucni?: () => void }) {
   const { obec, v, set, r } = props;
   const B = r.rud.vychoziRok; // rok výchozí vyhlášky (děti, domy)
   const P = r.prvniRok; // první rok výhledu
@@ -41,6 +43,12 @@ export function CoVite(props: { obec: ObecData; v: Vstupy; set: Nastav; r: Vysle
               <p class="small"><b>Daň z nemovitých věcí:</b> {r.pravidloMesta.dnv.popis}</p>
               <p class="pozn">Zdroj: {r.pravidloMesta.statut}.</p>
             </>
+          )}
+          {obec.mc.rucni && (
+            <p class="small">
+              Výchozí rozpočet: skutečnost {obec.mc.rucni.rok} zadaná ručně (Monitor vykazuje část společně s městem).{' '}
+              {props.upravitRucni && <button type="button" class="btn link" onClick={props.upravitRucni}>Upravit zadání</button>}
+            </p>
           )}
         </div>
       )}
@@ -66,12 +74,13 @@ export function CoVite(props: { obec: ObecData; v: Vstupy; set: Nastav; r: Vysle
           <p class="small" style="margin:0">Z vašich počtů vychází přepočtený počet {num(r.rud.zaciVychoziVypocet, 1)}, vyhláška MF uvádí {num(r.rud.zaciVychoziVyhlaska, 1)}.</p>
         )}
       </div>}
-      <div class="blok">
+      {/* Městské části bez daně z nemovitých věcí nové domy neovlivní (sdílené daně dostává město). */}
+      {(!obec.mc || r.dnv) && <div class="blok">
         <h3>Výstavba – dokončené rodinné domy</h3>
         <RokyVstup label="" roky={range(B - 1, v.horizont - 1)} mapa={v.domyDokoncene} onChange={(m) => set('domyDokoncene', m)} placeholder="0" />
         <Pole label="Obyvatel na jeden dům" id="obd"><NumIn id="obd" label="Obyvatel na dům" decimals={1} value={v.obyvatelNaDum} onChange={(x) => set('obyvatelNaDum', x ?? 0)} /></Pole>
         <p class="small muted" style="margin:0">Dům dokončený v roce t se daní a jeho obyvatelé se počítají od 1. 1. t+1.</p>
-      </div>
+      </div>}
       <div class="blok">
         <h3>Investiční akce</h3>
         <SeznamEditor druh="akce" polozky={v.akce} roky={range(P, v.horizont)} onChange={(a) => set('akce', a)} />
@@ -292,7 +301,7 @@ export function Prehled(props: Props) {
 
   return (
     <div class="layout">
-      <CoVite obec={obec} v={v} set={set} r={r} otevriNastaveni={props.otevriNastaveni} />
+      <CoVite obec={obec} v={v} set={set} r={r} otevriNastaveni={props.otevriNastaveni} upravitRucni={props.upravitRucni} />
       <main class="main">
         {uzky && (
           <div class="rokovky" role="group" aria-label="Rok">
@@ -320,12 +329,12 @@ export function Prehled(props: Props) {
             </tbody>
           </table>
         </div>
-        <p class="pozn">
+        {!obec.mc && <p class="pozn">
           Kontrola modelu proti skutečnosti (Monitor) {r.rud.backtest.roky[0]?.rok}–{r.rud.backtest.roky.at(-1)?.rok}: poměr {num(Math.min(...r.rud.backtest.roky.map((x) => x.pomer)), 3)}–{num(Math.max(...r.rud.backtest.roky.map((x) => x.pomer)), 3)}
           {r.prubezna && ` · letos 1–${r.prubezna.mesic}: ${num(r.prubezna.pomer, 3)}`} ·{' '}
           <button type="button" class="btn link" aria-expanded={kontrola} onClick={() => setKontrola(!kontrola)}>rozpis</button>
-        </p>
-        {kontrola && <Kontrola r={r} v={v} set={set} />}
+        </p>}
+        {kontrola && !obec.mc && <Kontrola r={r} v={v} set={set} />}
         <details style="margin-top:10px">
           <summary class="small" style="cursor:pointer">Porovnat se schváleným rozpočtem {v.schvalenyRozpocetRok ?? P + 1}</summary>
           <table class="mini" style="margin-top:6px">
@@ -397,7 +406,7 @@ function Polozky(props: Props & { trida: string; Vstup: any; Text: any; bezPrepi
               <tbody>
                 {pol.map((p) => (
                   <tr key={p.kod}>
-                    <td>{p.kod}<Vysvetlivka kod={p.kod} rs={props.sp.polozky} /></td>
+                    <td>{props.obec.mc?.rucni ? (RUCNI_RADKY.find((x) => x.kod === p.kod)?.nazev ?? p.kod) : <>{p.kod}<Vysvetlivka kod={p.kod} rs={props.sp.polozky} /></>}</td>
                     {hist.map((y) => <td key={y}>{kc(p.historie[y])}</td>)}
                     {L && <><td>{kc(p.letosSkutecnost ?? 0)}</td><td>{kc(p.ocekavano ?? 0)}</td></>}
                     <td>{kc(p.zaklad)}</td>

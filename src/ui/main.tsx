@@ -3,6 +3,8 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
 import { App } from './App';
 import { HledaniObce, type IndexObci } from './HledaniObce';
+import { obecSRucnimRozpoctem, rokRucnihoZadani, type RucniRozpocet } from '../core/mc';
+import { RucniRozpocetForm, ulozenyRucni } from './RucniRozpocet';
 import { ctiZUrl, posledniHash, type Pohled } from './stav';
 // Písma z vlastního webu (žádné požadavky na cizí servery); jen latinka a latinka s diakritikou.
 import '@fontsource/source-sans-3/latin-400.css';
@@ -20,10 +22,14 @@ function Root(props: { sp: SpolecnaData; index: IndexObci }) {
   const prvni = useMemo(() => ctiZUrl(), []);
   const platny = (k: string | null) => (k && props.index.some((o) => o[0] === k) ? k : null);
   const [kod, setKod] = useState<string | null>(platny(prvni.kod));
-  const [stav, setStav] = useState<{ obec: ObecData; zmeny: Partial<Vstupy>; pohled: Pohled; stavDat: string | null } | null>(null);
+  const [stav, setStav] = useState<{ obec: ObecData; zmeny: Partial<Vstupy>; pohled: Pohled; stavDat: string | null; rucni: RucniRozpocet | null } | null>(null);
+  const [upravaRucni, setUpravaRucni] = useState(false);
+  // Část s ručním zadáním počítá s jednoročním „Monitorem“ ze zadaných částek (zadání k jinému roku = znovu zadat).
+  const rucniPlatny = !!stav?.rucni && stav.obec.mc?.data === 'rucne' && stav.rucni.rok === rokRucnihoZadani(stav.obec);
+  const obecVypoctu = useMemo(() => (stav && rucniPlatny ? obecSRucnimRozpoctem(stav.obec, stav.rucni!) : stav?.obec ?? null), [stav, rucniPlatny]);
   const [chyba, setChyba] = useState<string | null>(null);
   const [verze, setVerze] = useState(0);
-  const [zmeny, setZmeny] = useState<{ zmeny: Partial<Vstupy>; pohled: Pohled; stavDat: string | null }>({ zmeny: prvni.zmeny, pohled: prvni.pohled, stavDat: prvni.stav });
+  const [zmeny, setZmeny] = useState<{ zmeny: Partial<Vstupy>; pohled: Pohled; stavDat: string | null; rucni: RucniRozpocet | null }>({ zmeny: prvni.zmeny, pohled: prvni.pohled, stavDat: prvni.stav, rucni: prvni.rucni });
 
   useEffect(() => {
     if (!kod) { setStav(null); return; }
@@ -31,7 +37,8 @@ function Root(props: { sp: SpolecnaData; index: IndexObci }) {
     setChyba(null);
     fetch(`./data/obce/${kod}.json`)
       .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json() as Promise<ObecData>; })
-      .then((obec) => { if (!zruseno) setStav({ obec, ...zmeny }); })
+      // Městská část s ručním zadáním: rozpočet z odkazu, jinak naposledy zadaný v tomto prohlížeči.
+      .then((obec) => { if (!zruseno) { setUpravaRucni(false); setStav({ obec, ...zmeny, rucni: obec.mc?.data === 'rucne' ? zmeny.rucni ?? ulozenyRucni(obec.kod) : null }); } })
       .catch((e) => !zruseno && setChyba((e as Error).message));
     return () => { zruseno = true; };
   }, [kod]);
@@ -41,9 +48,9 @@ function Root(props: { sp: SpolecnaData; index: IndexObci }) {
     const h = () => {
       const u = ctiZUrl();
       const k = platny(u.kod);
-      if (k !== kod) { setZmeny({ zmeny: u.zmeny, pohled: u.pohled, stavDat: u.stav }); setKod(k); }
+      if (k !== kod) { setZmeny({ zmeny: u.zmeny, pohled: u.pohled, stavDat: u.stav, rucni: u.rucni }); setKod(k); }
       // Téže obce, ale jiná adresa, než jakou web naposledy zapsal (ruční úprava k= nebo v=): načíst znovu.
-      else if (stav && location.hash !== posledniHash) { setStav({ ...stav, zmeny: u.zmeny, pohled: u.pohled, stavDat: u.stav }); setVerze((x) => x + 1); }
+      else if (stav && location.hash !== posledniHash) { setStav({ ...stav, zmeny: u.zmeny, pohled: u.pohled, stavDat: u.stav, rucni: u.rucni ?? stav.rucni }); setVerze((x) => x + 1); }
     };
     addEventListener('hashchange', h);
     return () => removeEventListener('hashchange', h);
@@ -51,7 +58,7 @@ function Root(props: { sp: SpolecnaData; index: IndexObci }) {
 
   const zmenitObec = (k: string) => {
     // Vstupy patří k obci – u jiné obce se začíná od výchozích hodnot.
-    setZmeny({ zmeny: {}, pohled: stav?.pohled ?? 'prehled', stavDat: null });
+    setZmeny({ zmeny: {}, pohled: stav?.pohled ?? 'prehled', stavDat: null, rucni: null });
     history.pushState(null, '', `#obec=${k}`);
     setKod(k);
   };
@@ -59,6 +66,29 @@ function Root(props: { sp: SpolecnaData; index: IndexObci }) {
   if (!kod) return <Uvod index={props.index} onVyber={zmenitObec} />;
   if (chyba) return <p style="padding:16px">Data obce se nepodařilo načíst: {chyba}</p>;
   if (!stav || stav.obec.kod !== kod) return <p style="padding:16px">Načítám data obce…</p>;
+  // Městská část mimo Prahu: nejdřív zadání výchozího rozpočtu (Monitor ji vykazuje s městem).
+  if (stav.obec.mc?.data === 'rucne' && (!rucniPlatny || upravaRucni)) {
+    return (
+      <RucniRozpocetForm
+        key={kod}
+        obec={stav.obec}
+        puvodni={stav.rucni}
+        lzeZpet={rucniPlatny && upravaRucni}
+        onUlozit={(rr) => {
+          // Změny vstupů provedené mezitím ve výhledu jsou v adrese.
+          const u = ctiZUrl();
+          setStav({ ...stav, zmeny: u.kod === kod ? u.zmeny : stav.zmeny, rucni: rr });
+          setUpravaRucni(false);
+          setVerze((x) => x + 1);
+        }}
+        onZpet={() => {
+          if (rucniPlatny && upravaRucni) setUpravaRucni(false);
+          else { history.pushState(null, '', '#'); setKod(null); }
+        }}
+      />
+    );
+  }
+  const obec = obecVypoctu!;
   return (
     <Pojistka key={`${kod}|${verze}`} fallback={(chyba) => (
       <>
@@ -66,7 +96,7 @@ function Root(props: { sp: SpolecnaData; index: IndexObci }) {
         <p class="uvod small" role="alert">Výhled pro obec {stav.obec.nazev} se nepodařilo spočítat ({chyba}). Zvolte jinou obec.</p>
       </>
     )}>
-      <App sp={props.sp} obec={stav.obec} zmeny={stav.zmeny} pohled={stav.pohled} stav={stav.stavDat} index={props.index} zmenitObec={zmenitObec} />
+      <App sp={props.sp} obec={obec} zmeny={stav.zmeny} pohled={stav.pohled} stav={stav.stavDat} index={props.index} zmenitObec={zmenitObec} upravitRucni={obec.mc?.rucni ? () => setUpravaRucni(true) : undefined} />
     </Pojistka>
   );
 }

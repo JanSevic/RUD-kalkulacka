@@ -18,7 +18,7 @@ const AUTOR_WEB = 'https://jansevic.cz/';
 const MESICE = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
 const nazevStavu = (s: StavDat) => `${MESICE[s.mesic - 1]} ${s.rok}`;
 
-export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vstupy>; pohled: Pohled; stav?: string | null; index: IndexObci; zmenitObec: (kod: string) => void }) {
+export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vstupy>; pohled: Pohled; stav?: string | null; index: IndexObci; zmenitObec: (kod: string) => void; upravitRucni?: () => void }) {
   const nejnovejsi = useMemo(() => nejnovejsiStav(props.obec), [props.obec]);
   const stavy = useMemo(() => dostupneStavy(props.sp, props.obec), [props.sp, props.obec]);
   // Paměť: výpočet podle dat známých ve zvoleném měsíci (null = nejnovější data).
@@ -69,7 +69,7 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
     if (k === 'horizont') chtenyHorizont.current = val as number;
     setV((s) => ({ ...s, [k]: val }));
   };
-  useEffect(() => zapisDoUrl(obec.kod, v, base, pohled, stav ? klicStavu(stav) : null), [v, pohled, stav]);
+  useEffect(() => zapisDoUrl(obec.kod, v, base, pohled, stav ? klicStavu(stav) : null, props.obec.mc?.rucni), [v, pohled, stav]);
   const r = useMemo(() => vypocet(sp, obec, v), [sp, obec, v]);
   const vv = obec.vyhlasky[r.rud.vychoziRok];
 
@@ -131,7 +131,7 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
       )}
 
       {pohled === 'prehled'
-        ? <Prehled key={klicStavu(stav ?? nejnovejsi)} sp={sp} obec={obec} v={v} set={set} r={r} otevriNastaveni={() => setOkno('nastaveni')} />
+        ? <Prehled key={klicStavu(stav ?? nejnovejsi)} sp={sp} obec={obec} v={v} set={set} r={r} otevriNastaveni={() => setOkno('nastaveni')} upravitRucni={props.upravitRucni} />
         : <Zprava key={klicStavu(stav ?? nejnovejsi)} sp={sp} obec={obec} v={v} set={set} r={r} exportuj={(jednotka, odRoku) => { setExportVolby({ jednotka, odRoku }); setOkno('export'); }} />}
 
       <footer class="paticka">

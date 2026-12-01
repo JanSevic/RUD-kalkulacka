@@ -9,6 +9,7 @@ import { koeficientSkupiny, koeficientVelikosti, kuHlavni, odRoku, type FsKoefic
 import { zakonnyKoefVelikosti } from '../src/core/dnv.ts';
 import { vypocet } from '../src/core/vyhled.ts';
 import { vychoziVstupy } from '../src/core/vstupy.ts';
+import { obecSRucnimRozpoctem, pravidloMesta, rokRucnihoZadani } from '../src/core/mc.ts';
 
 const DATA = join(import.meta.dirname, '..', 'data');
 const read = (p: string) => JSON.parse(readFileSync(join(DATA, p), 'utf8'));
@@ -293,7 +294,7 @@ let odhadCache: { zdroj: any; obce: Record<string, { dan: Record<string, number>
  * skupiny podle odhadu (× místní koeficient z vyhlášky obce, je-li známa). RÚIAN nezná vlastníky ani
  * zpevněné plochy, proto jsou podíly ostatních skupin hrubší; celková částka vždy odpovídá skutečnosti.
  */
-export function dnvZOdhadu(kod: string, ico: string, obyv: number, monitor: MonitorObec, odhadKod = kod, nazev?: string): DnvObec | null {
+export function dnvZOdhadu(kod: string, ico: string, obyv: number, monitor: MonitorObec, odhadKod = kod, nazev?: string, rokBezVynosu?: number): DnvObec | null {
   if (odhadCache === undefined) {
     const f = join(DATA, 'dnv', 'odhad.json');
     odhadCache = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null;
@@ -301,9 +302,10 @@ export function dnvZOdhadu(kod: string, ico: string, obyv: number, monitor: Moni
   const o = odhadCache?.obce[odhadKod];
   if (!o) return null;
   const roky = Object.keys(monitor.obdobi).filter((k) => k.endsWith('-12')).map((k) => Number(k.slice(0, 4)));
-  const y0 = Math.max(...roky);
-  const vynos = monitor.obdobi[`${y0}-12`]?.p['1511']?.[0] ?? 0;
-  if (!(vynos > 0)) return null;
+  // Část s ručně zadaným rozpočtem: výnos zadá až uživatel – podíly skupin podle odhadu bez ukotvení.
+  const y0 = roky.length ? Math.max(...roky) : rokBezVynosu!;
+  let vynos = monitor.obdobi[`${y0}-12`]?.p['1511']?.[0] ?? 0;
+  if (!(vynos > 0) && rokBezVynosu == null) return null;
   medianCenyCache ??= (() => {
     const c = Object.values(JSON.parse(readFileSync(join(DATA, 'dnv', 'ceny-pudy.json'), 'utf8')).ceny as Record<string, number>).sort((a, b) => a - b);
     return c[c.length >> 1];
@@ -327,6 +329,7 @@ export function dnvZOdhadu(kod: string, ico: string, obyv: number, monitor: Moni
   const ostatni = d.skupiny.filter((s) => !s.zemedelsky).reduce((a, s) => a + vaha(s.id), 0);
   const zemOdhad = vaha('po_a') + vaha('po_b');
   if (!ostatni && !zemOdhad) return null;
+  if (!(vynos > 0)) vynos = ostatni + zemOdhad;
   // Podíl zemědělských pozemků: jejich odhadnutá daň / skutečný výnos (nejvýš 90 %, bez ostatních 100 %).
   const zem = ostatni ? Math.min(0.9, zemOdhad / vynos) : 1;
   for (const s of d.skupiny) {
@@ -346,8 +349,8 @@ export function casti() {
   return castiCache;
 }
 export function dostupneCasti(): string[] {
-  // Části s ručním zadáním rozpočtu přibudou s formulářem pro zadání (zatím jen části s daty Monitoru).
-  return [...casti().values()].filter((c) => c.ico && monitorSoubor(c.ico)).map((c) => c.kod);
+  // Části s daty Monitoru (Praha) a části mimo Prahu s ručním zadáním výchozího rozpočtu.
+  return [...casti().values()].filter((c) => (c.ico && monitorSoubor(c.ico)) || c.data === 'rucne').map((c) => c.kod);
 }
 
 /**
@@ -368,7 +371,11 @@ export function loadMc(kod: string): ObecData {
   };
   const obyv = mesto.vyhlasky[mesto.vychoziVyhlaska.rok]?.obec.obyv ?? 0;
   // Koeficienty DNV stanovuje vyhláškou město (pro své části / k. ú.); registr FS je vede po částech.
-  const dnv = c.data === 'monitor' && c.ico ? dnvZOdhadu(kod, mesto.ico, obyv, monitor, c.mesto, c.nazev) : null;
+  const dnvCasti = ['vlastni', 'cast'].includes(pravidloMesta(c.mesto)?.dnv.druh ?? '');
+  const rokMesta = Math.max(...Object.keys(mesto.monitor.obdobi).filter((k) => k.endsWith('-12')).map((k) => Number(k.slice(0, 4))));
+  const dnv = !dnvCasti ? null
+    : c.data === 'monitor' && c.ico ? dnvZOdhadu(kod, mesto.ico, obyv, monitor, c.mesto, c.nazev)
+    : dnvZOdhadu(kod, mesto.ico, obyv, prazdny, c.mesto, c.nazev, rokMesta);
   return {
     ...mesto,
     kod,
@@ -398,7 +405,9 @@ if (process.argv[1]?.endsWith('build-data.ts')) {
     // Obec, pro kterou výpočet neproběhne (např. Monitor bez celého roku), se na web nedá – stránka by spadla.
     // Městská část s ručně zadávaným rozpočtem nemá data Monitoru – výpočet proběhne až po zadání.
     try {
-      if (o.mc?.data !== 'rucne') vypocet(sp, o, vychoziVstupy(o));
+      // Část s ručním zadáním: zkušební výpočet se vzorovým rozpočtem (ověří data města).
+      const t = o.mc?.data === 'rucne' ? obecSRucnimRozpoctem(o, { rok: rokRucnihoZadani(o), hodnoty: { '4137': 50e6, '1511': 5e6, '1o': 2e6, '2': 5e6, '50': 30e6, '5o': 30e6, stav_bu: 10e6 } }) : o;
+      vypocet(sp, t, vychoziVstupy(t));
     } catch (e) {
       console.log(`Vynechána obec ${kod} ${o.nazev}: ${(e as Error).message}`);
       // Výpadek dat u mnoha obcí nesmí potichu zmenšit web – sestavení selže.

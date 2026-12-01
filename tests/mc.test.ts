@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { loadMc } from '../scripts/build-data';
-import { indexPrevodu, pravidloMesta, PRAVIDLA_MEST } from '../src/core/mc';
+import { casti, loadMc } from '../scripts/build-data';
+import { indexPrevodu, obecSRucnimRozpoctem, pravidloMesta, PRAVIDLA_MEST, rokRucnihoZadani, rucniRadky } from '../src/core/mc';
 import { vychoziVstupy } from '../src/core/vstupy';
 import { vypocet } from '../src/core/vyhled';
 import { spolecnaPlna } from './helpers';
@@ -60,5 +60,44 @@ describe('pražská městská část (Praha 1)', () => {
     expect(p2.castka).toBeCloseTo(puvodni.castka + 1_000_000);
     const t = (rr: typeof r) => rr.bilance.find((b) => b.rok === y)!.trida4;
     expect(t(r2) - t(r)).toBeCloseTo(1_000_000, -1);
+  });
+});
+
+describe('část s ručně zadaným rozpočtem (Brno-střed)', () => {
+  const kod = [...casti().values()].find((c) => c.nazev === 'Brno-Střed')!.kod;
+  const o0 = loadMc(kod);
+  const rok = rokRucnihoZadani(o0);
+  const obec = obecSRucnimRozpoctem(o0, { rok, hodnoty: { '4137': 180e6, '1o': 12e6, '2': 40e6, '4o': 15e6, '50': 120e6, '5o': 110e6, '6': 20e6, stav_bu: 60e6 } });
+  const r = vypocet(spolecnaPlna, obec, vychoziVstupy(obec));
+
+  it('bez dat Monitoru, statut Brna nepřiznává DNV', () => {
+    expect(Object.keys(o0.monitor.obdobi)).toEqual([]);
+    expect(rucniRadky(o0.mc!.mesto).some((x) => x.id === '1511')).toBe(false);
+    expect(r.dnv).toBeNull();
+  });
+
+  it('výhled začíná rokem po zadané skutečnosti a skutečnost je vyrovnaná (8115)', () => {
+    expect(r.prvniRok).toBe(rok + 1);
+    const s = r.skutecnost.find((x) => x.rok === rok)!;
+    expect(s.prijmy).toBe(247e6);
+    expect(s.vydaje).toBe(250e6);
+    expect(Math.abs(s.rozdil)).toBeLessThan(0.5);
+  });
+
+  it('převody od města: zadaná částka × index Brna (t − 2, neklesá), jednorázovost se nehledá', () => {
+    expect(r.rozpocet.polozky.find((p) => p.kod === '4137')!.zaklad).toBe(180e6);
+    const ix = r.prevodyMesta!.map((x) => x.index);
+    for (let i = 1; i < ix.length; i++) expect(ix[i]).toBeGreaterThanOrEqual(ix[i - 1] - 1e-12);
+    expect(r.prevodyMesta![0].castka).toBeCloseTo(180e6 * ix[0]);
+  });
+
+  it('Liberec-Vratislavice: DNV z vlastního území se zadaným výnosem', () => {
+    const k = [...casti().values()].find((c) => c.nazev.startsWith('Liberec-Vratislavice'))!.kod;
+    const l0 = loadMc(k);
+    expect(rucniRadky(l0.mc!.mesto).some((x) => x.id === '1511')).toBe(true);
+    const l = obecSRucnimRozpoctem(l0, { rok: rokRucnihoZadani(l0), hodnoty: { '4137': 60e6, '1511': 8e6, '5o': 60e6 } });
+    const rl = vypocet(spolecnaPlna, l, vychoziVstupy(l));
+    expect(rl.dnv).not.toBeNull();
+    expect(rl.dnv!.vynosVychozi).toBe(8e6);
   });
 });

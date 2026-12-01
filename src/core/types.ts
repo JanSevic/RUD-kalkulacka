@@ -200,7 +200,7 @@ export interface ObecData {
    * (4137) rostou se sdílenými daněmi města. Vyhlášky MF a vstupy pro sdílené daně jsou města,
    * `mestoMonitor` jsou sdílené daně města z Monitoru (pro model města).
    */
-  mc?: { mesto: string; mestoNazev: string; data: 'monitor' | 'rucne'; mestoMonitor: MonitorObec };
+  mc?: { mesto: string; mestoNazev: string; data: 'monitor' | 'rucne'; mestoMonitor: MonitorObec; /** Ručně zadaný výchozí rozpočet (části mimo Prahu). */ rucni?: { rok: number; hodnoty: Record<string, number> } };
   /**
    * Děti v MŠ a žáci ZŠ obce: skutečné počty z tabulky MF k 30. 9. („mf“), jinak kapacity škol podle
    * rejstříku MŠMT („kapacity“) – rozdělení přepočteného počtu z vyhlášky MF na MŠ a ZŠ.

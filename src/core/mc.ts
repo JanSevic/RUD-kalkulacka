@@ -1,3 +1,5 @@
+import type { MonitorHodnota, MonitorObdobi, ObecData } from './types';
+
 // Městské části a městské obvody: jak jim město dělí příjmy (statuty měst, stav 2026).
 //
 // Sdílené daně dostává vždy obec – statutární město (zákon č. 243/2000 Sb., § 4). Části mají jen
@@ -142,5 +144,78 @@ export function indexPrevodu(pravidlo: Pick<PravidloMesta, 'prevody'> | undefine
       for (let t = rokZakladu + 1; t < y; t++) ix = Math.max(ix, zakl(t));
     }
     return ix;
+  };
+}
+
+// ---------------------------------------------------------------- ruční zadání rozpočtu části
+// Části mimo Prahu nemají v Monitoru vlastní výkazy (vykazují se s městem pod jeho IČO). Výchozí
+// rozpočet zadá část sama ze svého výkazu FIN 2-12 M za prosinec (závěrečného účtu) po souhrnných
+// řádcích; z nich se sestaví jednoroční „Monitor“ a výhled se počítá stejně jako u obce.
+
+export interface RucniRozpocet {
+  /** Rok skutečnosti (poslední celý rok, který má Monitor města). */
+  rok: number;
+  /** Řádek → Kč (kladná čísla). */
+  hodnoty: Record<string, number>;
+}
+
+export interface RucniRadek {
+  id: string;
+  cast: 'p' | 'v' | 'f' | 'u';
+  /** Položka rozpočtové skladby, pod kterou se řádek ve výhledu vede (určuje třídu a způsob růstu). */
+  kod: string;
+  nazev: string;
+  napoveda: string;
+  /** Jen pro části, kterým statut daň z nemovitých věcí přiznává. */
+  dnv?: boolean;
+}
+
+export const RUCNI_RADKY: RucniRadek[] = [
+  { id: '4137', cast: 'p', kod: '4137', nazev: 'Převody od města', napoveda: 'položka 4137 – převody z rozpočtu města podle statutu' },
+  { id: '1511', cast: 'p', kod: '1511', nazev: 'Daň z nemovitých věcí', napoveda: 'položka 1511', dnv: true },
+  { id: '1o', cast: 'p', kod: '1361', nazev: 'Poplatky a ostatní daňové příjmy', napoveda: 'třída 1 bez sdílených daní a daně z nemovitých věcí (místní a správní poplatky …)' },
+  { id: '2', cast: 'p', kod: '2111', nazev: 'Nedaňové příjmy', napoveda: 'třída 2 (nájemné, služby, úroky …)' },
+  { id: '3', cast: 'p', kod: '3111', nazev: 'Kapitálové příjmy', napoveda: 'třída 3 (prodej majetku)' },
+  { id: '4o', cast: 'p', kod: '4116', nazev: 'Ostatní přijaté transfery', napoveda: 'třída 4 bez převodů od města (dotace ze státního rozpočtu, kraje …)' },
+  { id: '50', cast: 'v', kod: '5011', nazev: 'Platy a pojistné', napoveda: 'seskupení 50 (rostou s průměrnou mzdou)' },
+  { id: '5o', cast: 'v', kod: '5169', nazev: 'Ostatní běžné výdaje', napoveda: 'třída 5 bez seskupení 50 (rostou s inflací)' },
+  { id: '6', cast: 'v', kod: '6121', nazev: 'Kapitálové výdaje', napoveda: 'třída 6 (investice)' },
+  { id: '8124', cast: 'f', kod: '8124', nazev: 'Splátky úvěrů', napoveda: 'splátky jistin dlouhodobých úvěrů (8124) za rok' },
+  { id: 'stav_bu', cast: 'u', kod: 'stav_bu', nazev: 'Prostředky na účtech k 31. 12.', napoveda: 'bankovní účty a pokladna' },
+  { id: 'dluh', cast: 'u', kod: 'dluh', nazev: 'Úvěry a půjčky k 31. 12.', napoveda: 'nesplacené úvěry, půjčky a dluhopisy' },
+];
+
+/** Řádky formuláře pro část (bez DNV, kterou statut části nepřiznává). */
+export function rucniRadky(kodMesta: string): RucniRadek[] {
+  const p = pravidloMesta(kodMesta);
+  const dnv = p?.dnv.druh === 'vlastni' || p?.dnv.druh === 'cast';
+  return RUCNI_RADKY.filter((r) => !r.dnv || dnv);
+}
+
+/** Rok, za který část zadává skutečnost: poslední celý rok v Monitoru města. */
+export function rokRucnihoZadani(obec: ObecData): number {
+  const roky = Object.keys(obec.mc?.mestoMonitor.obdobi ?? {}).filter((k) => k.endsWith('-12')).map((k) => Number(k.slice(0, 4)));
+  return Math.max(...roky);
+}
+
+/** Data části s ručně zadaným rozpočtem: jednoroční Monitor sestavený ze zadaných řádků. */
+export function obecSRucnimRozpoctem(obec: ObecData, rr: RucniRozpocet): ObecData {
+  const o: MonitorObdobi = { p: {}, v: {}, f: {}, u: {} };
+  for (const r of rucniRadky(obec.mc!.mesto)) {
+    const x = rr.hodnoty[r.id];
+    if (x == null || !Number.isFinite(x)) continue;
+    if (r.cast === 'u') o.u[r.kod] = x;
+    else if (r.cast === 'f') o.f[r.kod] = [-Math.abs(x), 0, 0];
+    else o[r.cast][r.kod] = [x, 0, 0];
+  }
+  // Skutečnost roku je vyrovnaná: rozdíl příjmů, výdajů a úvěrů jde na změnu stavu účtů (8115).
+  const soucet = (x: Record<string, MonitorHodnota>) => Object.values(x).reduce((a, q) => a + q[0], 0);
+  o.f['8115'] = [-(soucet(o.p) - soucet(o.v) + soucet(o.f)), 0, 0];
+  return {
+    ...obec,
+    // Bez zadané daně z nemovitých věcí (nebo když ji statut části nepřiznává) se počítat nedá.
+    dnv: o.p['1511']?.[0] ? obec.dnv && { ...obec.dnv, vychoziRok: rr.rok } : null,
+    monitor: { ...obec.monitor, zdroj: { nazev: `Rozpočet zadaný městskou částí (skutečnost ${rr.rok})`, url: '', datum: '' }, obdobi: { [`${rr.rok}-12`]: o } },
+    mc: { ...obec.mc!, rucni: rr },
   };
 }

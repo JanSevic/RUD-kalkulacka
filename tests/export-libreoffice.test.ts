@@ -13,7 +13,9 @@ import { vychoziVstupy } from '../src/core/vstupy';
 import type { Vstupy } from '../src/core/types';
 import { drinov, drinovPlne, spolecna, spolecnaPlna } from './helpers';
 import { keStavu, stavZKlice } from '../src/core/stav';
-import { ciselnik, loadObec, monitorSoubor } from '../scripts/build-data';
+import { casti, ciselnik, loadMc, loadObec, monitorSoubor } from '../scripts/build-data';
+import { obecSRucnimRozpoctem, rokRucnihoZadani } from '../src/core/mc';
+import { prvniRokVyhledu } from '../src/core/roky';
 
 const soffice = ['/usr/bin/soffice', '/usr/bin/libreoffice', '/Applications/LibreOffice.app/Contents/MacOS/soffice'].find(existsSync);
 const TMP = join(process.cwd(), '.tmp', 'lo-test');
@@ -138,6 +140,24 @@ describe.skipIf(!soffice)('export do Excelu – přepočet v LibreOffice = výpo
       expect(chyby.slice(0, 15)).toEqual([]);
     });
   }
+
+  // Městské části: Praha 1 (Monitor, převody od města s ručním přepisem) a Brno-střed (ručně zadaný rozpočet).
+  it('městské části: všechny vzorce dávají hodnoty jádra', async () => {
+    const p1 = loadMc('500054');
+    const brno = [...casti().values()].find((c) => c.nazev === 'Brno-Střed')!;
+    const bs0 = loadMc(brno.kod);
+    const bs = obecSRucnimRozpoctem(bs0, { rok: rokRucnihoZadani(bs0), hodnoty: { '4137': 180e6, '1o': 12e6, '2': 40e6, '4o': 15e6, '50': 120e6, '5o': 110e6, '6': 20e6, stav_bu: 60e6 } });
+    for (const [nazev, obec, over] of [['praha1', p1, { prevodyPrepis: { [prvniRokVyhledu(p1) + 1]: 9e8 } }], ['brno_stred', bs, {}]] as const) {
+      const v = { ...vychoziVstupy(obec), ...over } as Vstupy;
+      const r = vypocet(spolecnaPlna, obec, v);
+      const { buffer, ocekavane } = await vytvorExcel(spolecnaPlna, obec, v, r, { cacheHodnoty: false });
+      const wb = await prepocti(`mc_${nazev}`, buffer);
+      const { chyby, n } = porovnej(wb, ocekavane);
+      console.log(`${nazev}: porovnáno ${n} buněk se vzorcem`);
+      expect(n).toBeGreaterThan(200);
+      expect(chyby.slice(0, 15)).toEqual([]);
+    }
+  });
 
   // Paměť: výhled k dřívějšímu měsíci. Květen 2025 = výhled začíná rokem po vyhlášce (250/2024, staré
   // váhy a prostý počet žáků); září 2025 = nová vyhláška 301/2025; leden–březen 2026 = model z 301/2025.

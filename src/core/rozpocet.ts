@@ -188,9 +188,10 @@ export function vypocetRozpoctu(args: {
     const mad = median(hodnoty.map((x) => Math.abs(x - med)));
     const skok = J.mad != null ? vychozi - med > J.mad * mad && vychozi > med : vychozi > (J.pomer ?? 1.5) * med;
     const pp = J.prahPodil != null ? J.prahPodil * (part === 'p' ? (H['1'] ?? 0) + (H['2'] ?? 0) + (H['3'] ?? 0) + (H['4'] ?? 0) : (H['5'] ?? 0) + (H['6'] ?? 0)) : p;
-    const jednorazovaAuto = !J.vypnuto && trida !== '6' && (!J.tridy || J.tridy.includes(trida)) && skok && (!(J.prah || J.prahPodil != null) || vychozi - med > pp) && !trvala;
+    // Bez předchozích celých let (např. ručně zadaný jediný rok) není s čím srovnat.
+    const jednorazovaAuto = hodnoty.length > 0 && !J.vypnuto && trida !== '6' && (!J.tridy || J.tridy.includes(trida)) && skok && (!(J.prah || J.prahPodil != null) || vychozi - med > pp) && !trvala;
     const vyrazena = jednorazovaAuto && v.jednorazoveVypnute.includes(kod);
-    const oznacena = !jednorazovaAuto && (v.jednorazovePridane ?? []).includes(kod);
+    const oznacena = !jednorazovaAuto && hodnoty.length > 0 && (v.jednorazovePridane ?? []).includes(kod);
     const jednorazova = (jednorazovaAuto && !vyrazena) || oznacena;
     const zaklad = jednorazova && v.bezJednorazovych ? med : vychozi;
     polozky.push({

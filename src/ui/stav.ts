@@ -1,4 +1,5 @@
 // Sdílení výpočtu odkazem: kód obce a změny vstupů proti výchozím hodnotám v části URL za #.
+import type { RucniRozpocet } from '../core/mc';
 import type { Vstupy } from '../core/types';
 
 function b64urlEncode(s: string): string {
@@ -36,14 +37,14 @@ export type Pohled = 'prehled' | 'zprava';
 /** Adresa, kterou naposledy zapsal web (jiná při hashchange = ruční úprava nebo zpět/vpřed). */
 export let posledniHash = '';
 
-export function zapisDoUrl(kod: string, v: Vstupy, base: Vstupy, pohled: Pohled = 'prehled', stav: string | null = null) {
+export function zapisDoUrl(kod: string, v: Vstupy, base: Vstupy, pohled: Pohled = 'prehled', stav: string | null = null, rucni?: RucniRozpocet | null) {
   const d = diff(v, base);
-  const hash = `#obec=${kod}` + (stav ? `&k=${stav}` : '') + (pohled !== 'prehled' ? `&p=${pohled}` : '') + (Object.keys(d).length ? `&v=${b64urlEncode(JSON.stringify(d))}` : '');
+  const hash = `#obec=${kod}` + (stav ? `&k=${stav}` : '') + (pohled !== 'prehled' ? `&p=${pohled}` : '') + (rucni ? `&r=${b64urlEncode(JSON.stringify(rucni))}` : '') + (Object.keys(d).length ? `&v=${b64urlEncode(JSON.stringify(d))}` : '');
   posledniHash = hash;
   if (location.hash !== hash) history.replaceState(null, '', hash);
 }
 
-export function ctiZUrl(): { kod: string | null; zmeny: Partial<Vstupy>; pohled: Pohled; stav: string | null } {
+export function ctiZUrl(): { kod: string | null; zmeny: Partial<Vstupy>; pohled: Pohled; stav: string | null; rucni: RucniRozpocet | null } {
   const p = new URLSearchParams(location.hash.replace(/^#/, ''));
   let zmeny: Partial<Vstupy> = {};
   const v = p.get('v');
@@ -54,5 +55,18 @@ export function ctiZUrl(): { kod: string | null; zmeny: Partial<Vstupy>; pohled:
       zmeny = {};
     }
   }
-  return { kod: p.get('obec'), zmeny: migruj(zmeny), pohled: p.get('p') === 'zprava' ? 'zprava' : 'prehled', stav: p.get('k') };
+  return { kod: p.get('obec'), zmeny: migruj(zmeny), pohled: p.get('p') === 'zprava' ? 'zprava' : 'prehled', stav: p.get('k'), rucni: ctiRucni(p.get('r')) };
+}
+
+/** Ručně zadaný rozpočet městské části z odkazu (neplatný = žádný). */
+function ctiRucni(r: string | null): RucniRozpocet | null {
+  if (!r) return null;
+  try {
+    const x = JSON.parse(b64urlDecode(r));
+    if (!Number.isInteger(x?.rok) || typeof x.hodnoty !== 'object' || !x.hodnoty) return null;
+    const hodnoty = Object.fromEntries(Object.entries(x.hodnoty).filter(([, v]) => typeof v === 'number' && Number.isFinite(v))) as Record<string, number>;
+    return { rok: x.rok, hodnoty };
+  } catch {
+    return null;
+  }
 }

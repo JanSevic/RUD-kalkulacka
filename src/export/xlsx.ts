@@ -2,7 +2,7 @@
 // Každá buňka se vzorcem dostane i hodnotu spočtenou jádrem (soubor se otevře s čísly i bez
 // přepočtu). Test tests/export-libreoffice.test.ts soubor přepočte v LibreOffice a ověří,
 // že vzorce dávají totéž co jádro.
-import { vahyPro } from '../core/rud';
+import { sdileneSkutecnost, vahyPro } from '../core/rud';
 import { velikostPomer } from '../core/dnv';
 import ExcelJS from 'exceljs';
 import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
@@ -108,6 +108,10 @@ const ano = (b: boolean) => (b ? 'ANO' : 'NE');
 export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r: Vysledek, opt: { cacheHodnoty?: boolean } = {}): Promise<ExportVysledek> {
   const b = new Builder(opt.cacheHodnoty ?? true);
   const { zakon: z, predikce: p, makro: mk } = sp;
+  // Městská část: sdílené daně (list Vysledek) se počítají za město – z jeho Monitoru; rozpočet je části.
+  const mc = obec.mc;
+  const monitorRud = mc ? mc.mestoMonitor : obec.monitor;
+  const sdileneHist = (y: number) => (mc ? sdileneSkutecnost(mc.mestoMonitor.obdobi[`${y}-12`] ?? { p: {} }) : r.rozpocet.historieTrid[y]?.sdilene);
   const B = r.rud.vychoziRok;
   const H = v.horizont;
   const roky = range(B, H); // sdílené daně a vstupy: od roku výchozí vyhlášky
@@ -403,7 +407,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
 
   // =================================================================== Výsledek
   const wsR = b.sheet(R, { A: 46, B: 8, C: 13, D: 13, ...Object.fromEntries(roky.map((y) => [YC(y), 13])) });
-  b.put(wsR, 'A1', 'Výhled daňových příjmů obce', { font: fTitle });
+  b.put(wsR, 'A1', mc ? `Sdílené daně města ${mc.mestoNazev} (podklad pro převody od města)` : 'Výhled daňových příjmů obce', { font: fTitle });
   b.put(wsR, 'A2', { f: `=${V}!C4&" · scénář daní: "&${V}!C21&" · zpřesnění: "&${V}!C22`, v: `${obec.nazev} · scénář daní: ${v.scenar === 'MF' ? 'MF' : 'Konzervativní'} · zpřesnění: ${ano(v.kalibrace)}` }, { font: fBold });
   b.header(wsR, 4, [[YC(B - 1), `${B - 1} skut.`], ...yearCols(YC)], 'Příjem');
   const labels: [number, string, string][] = [
@@ -414,9 +418,9 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     b.put(wsR, `A${row}`, t, { font: row === 10 ? fBold : font });
     b.put(wsR, `B${row}`, u);
   }
-  const last = obec.monitor.obdobi[`${B - 1}-12`];
+  const last = monitorRud.obdobi[`${B - 1}-12`];
   ['1111', '1112', '1113', '1121', '1211'].forEach((c, i) => b.dat(wsR, `${YC(B - 1)}${5 + i}`, last?.p[c]?.[0] ?? 0, KC));
-  b.put(wsR, `${YC(B - 1)}10`, { f: `=SUM(${YC(B - 1)}5:${YC(B - 1)}9)`, v: r.rozpocet.historieTrid[B - 1]?.sdilene }, { font: fBold, fmt: KC });
+  b.put(wsR, `${YC(B - 1)}10`, { f: `=SUM(${YC(B - 1)}5:${YC(B - 1)}9)`, v: sdileneHist(B - 1) }, { font: fBold, fmt: KC });
   b.dat(wsR, `${YC(B - 1)}11`, last?.p['1511']?.[0] ?? 0, KC);
   b.section(wsR, 14, 'Mezivýpočet', 4 + H - B + 1);
   const mid: [number, string, string][] = [
@@ -435,7 +439,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
   b.put(wsR, 'A31', `Struktura DPFO podle skutečnosti ${posl}`, { font: fBold });
   ['1111', '1112', '1113'].forEach((c, i) => {
     b.put(wsR, `A${32 + i}`, `  ${c}`);
-    b.dat(wsR, `C${32 + i}`, obec.monitor.obdobi[`${posl}-12`]?.p[c]?.[0] ?? 0, KC);
+    b.dat(wsR, `C${32 + i}`, monitorRud.obdobi[`${posl}-12`]?.p[c]?.[0] ?? 0, KC);
   });
   b.section(wsR, 36, 'Výchozí stav (kontrola proti vyhlášce)', 4 + H - B + 1);
   b.put(wsR, 'A37', `Násobek postupných přechodů ${B}`);
@@ -512,7 +516,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     } else {
       b.put(wsR, `${c}11`, obec.dnv ? { f: `=${D}!${c}${dnvRowTotal(obec)}`, v: bl.dnv } : { f: `=${YC(B - 1)}11`, v: bl.dnv }, { font: fLink, fmt: KC });
     }
-    b.put(wsR, `${c}12`, { f: `=${c}10/${pc}10-1`, v: x.celkem / (y === B ? r.rozpocet.historieTrid[B - 1].sdilene : rudY(y - 1).celkem) - 1 }, { fmt: PCT });
+    b.put(wsR, `${c}12`, { f: `=${c}10/${pc}10-1`, v: x.celkem / (y === B ? sdileneHist(B - 1)! : rudY(y - 1).celkem) - 1 }, { fmt: PCT });
   }
   b.note(wsR, `${col(5 + H - B + 1)}25`, 'Zářijová vyhláška: obyvatelé k 1. 1., děti k 30. 9. předchozího roku; v září se přepočte celý rok.');
   for (let row = 14; row <= 40; row++) wsR.getRow(row).outlineLevel = 1;
@@ -719,9 +723,13 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     b.put(wsP, `${cZbyt}${row}`, { f: `=IF(N($C$4)=0,"",IF(COUNT(${dr})=0,N(${cLet}${row})*(12-$C$4)/$C$4,MEDIAN(${dr})))`, v: q.zbytekRoku ?? '' }, { fmt: KC });
     b.put(wsP, `${cOS}${row}`, { f: `=IF(N($C$4)=0,${lastCol}${row},N(${cLet}${row})+${cZbyt}${row})`, v: q.ocekavano ?? q.historie[r.rozpocet.posledniRok] ?? 0 }, { fmt: KC });
     b.dat(wsP, `${cSch}${row}`, q.letosSchvaleno, KC);
-    b.put(wsP, `${cMed}${row}`, { f: `=IF(N($C$4)=0,MEDIAN(${HC(0)}${row}:${HC(nh - 2)}${row}),MEDIAN(${HC(0)}${row}:${lastCol}${row}))`, v: q.medianPredchozich }, { fmt: KC });
+    // Jediný celý rok bez letošních dat (ručně zadaný rozpočet městské části): není s čím srovnat.
+    const bezSrovnani = nh < 2 && !L;
+    if (bezSrovnani) b.dat(wsP, `${cMed}${row}`, null, KC);
+    else b.put(wsP, `${cMed}${row}`, { f: `=IF(N($C$4)=0,MEDIAN(${HC(0)}${row}:${HC(nh - 2)}${row}),MEDIAN(${HC(0)}${row}:${lastCol}${row}))`, v: q.medianPredchozich }, { fmt: KC });
     const trvala = `AND(N($C$4)>0,B${row}<>"T4",${lastCol}${row}>=0.5*${cOS}${row})`;
-    b.put(wsP, `${cAuto}${row}`, { f: `=IF(AND(OR(B${row}="T3",B${row}="T4"),${cOS}${row}>1.5*${cMed}${row},NOT(${trvala})),"ANO","NE")`, v: ano(q.jednorazovaAuto) });
+    if (bezSrovnani) b.dat(wsP, `${cAuto}${row}`, 'NE');
+    else b.put(wsP, `${cAuto}${row}`, { f: `=IF(AND(OR(B${row}="T3",B${row}="T4"),${cOS}${row}>1.5*${cMed}${row},NOT(${trvala})),"ANO","NE")`, v: ano(q.jednorazovaAuto) });
     b.inp(wsP, `${cRuc}${row}`, q.oznacena ? 'ANO' : q.vyrazena ? 'NE' : null);
     b.list(wsP, `${cRuc}${row}`, 'ANO,NE');
     b.put(wsP, `${cJed}${row}`, { f: `=IF(${cRuc}${row}="ANO","ANO",IF(${cRuc}${row}="NE","NE",${cAuto}${row}))`, v: ano(q.jednorazova) });
@@ -739,6 +747,8 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
   const rokZakladu = r.rozpocet.rokZakladu;
   const sl = (y: number) => (L && y === L.rok ? cOS : cZak);
   const sumifs = (t: string, y: number) => `SUMIFS(${P}!$${sl(y)}$${p0}:$${sl(y)}$${pl},${P}!$B$${p0}:$B$${pl},"T${t}")`;
+  const zaklad4137 = (y: number) => `SUMIFS(${P}!$${sl(y)}$${p0}:$${sl(y)}$${pl},${P}!$A$${p0}:$A$${pl},"4137")`;
+  const MC_R = { nadpis: 48, index: 49, prepis: 50, prevody: 51, zdroj: 52 };
   const rr = {
     t1: 5, sdil: 6, dnv: 7, o1: 8, t2: 9, t3: 10, t4: 11, prijmy: 12, bezne: 13, platy: 14, ostatni: 15, im: 16, ic: 17, kap: 18, vydaje: 19, saldo: 20,
     dluhZ: 22, splPrav: 23, spl: 24, nove: 25, zap: 26, dluhK: 27, fin: 28, bu: 29, zbyva: 31,
@@ -805,13 +815,17 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     const pc = YC(y - 1);
     const bl = r.bilance.find((q) => q.rok === y)!;
     const zc = ZC(y);
-    b.put(wsRZ, `${c}${rr.sdil}`, { f: `=${R}!${c}10`, v: bl.sdilene }, { font: fLink, fmt: KC });
+    // Městská část sdílené daně nedostává (dostává je město; v listu Vysledek jsou jen jako podklad převodů).
+    if (mc) b.dat(wsRZ, `${c}${rr.sdil}`, 0, KC);
+    else b.put(wsRZ, `${c}${rr.sdil}`, { f: `=${R}!${c}10`, v: bl.sdilene }, { font: fLink, fmt: KC });
     b.put(wsRZ, `${c}${rr.dnv}`, { f: `=${R}!${c}11`, v: bl.dnv }, { font: fLink, fmt: KC });
     b.put(wsRZ, `${c}${rr.o1}`, { f: `=IF(${V}!${c}36="",${sumifs('1o', y)},${V}!${c}36)`, v: bl.ostatniDanove }, { fmt: KC });
     b.put(wsRZ, `${c}${rr.t1}`, { f: `=${c}${rr.sdil}+${c}${rr.dnv}+${c}${rr.o1}`, v: bl.trida1 }, { font: fBold, fmt: KC });
     b.put(wsRZ, `${c}${rr.t2}`, { f: `=IF(${V}!${c}37="",${sumifs('2', y)},${V}!${c}37)`, v: bl.trida2 }, { fmt: KC });
     b.put(wsRZ, `${c}${rr.t3}`, { f: `=IF(${V}!${c}38="",${sumifs('3', y)},${V}!${c}38)`, v: bl.trida3 }, { fmt: KC });
-    b.put(wsRZ, `${c}${rr.t4}`, { f: `=IF(${V}!${c}39="",${sumifs('4', y)}+SUMIFS(${dotaceRng('D')},${dotaceRng('C')},${y}),${V}!${c}39)`, v: bl.trida4 }, { fmt: KC });
+    // Městská část: převody od města (4137) = základ × index sdílených daní města, nebo zadaná částka (řádek 51).
+    const t4 = mc ? `${sumifs('4', y)}-${zaklad4137(y)}+${c}${MC_R.prevody}` : sumifs('4', y);
+    b.put(wsRZ, `${c}${rr.t4}`, { f: `=IF(${V}!${c}39="",${t4}+SUMIFS(${dotaceRng('D')},${dotaceRng('C')},${y}),${V}!${c}39)`, v: bl.trida4 }, { fmt: KC });
     b.put(wsRZ, `${c}${rr.prijmy}`, { f: `=${c}${rr.t1}+${c}${rr.t2}+${c}${rr.t3}+${c}${rr.t4}`, v: bl.prijmy }, { font: fBold, fmt: KC });
     // Index růstu od roku výchozího bodu (v něm 1).
     const idx = (radek: number, g: number) => (y <= rokZakladu ? '=1' : y === PR ? `=1+${Z}!${zc}${g}` : `=${pc}${radek}*(1+${Z}!${zc}${g})`);
@@ -837,6 +851,19 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     b.put(wsRZ, `${c}${rr.fin}`, { f: `=${c}${rr.nove}-${c}${rr.spl}+${c}${rr.zap}`, v: bl.financovani }, { font: fBold, fmt: KC });
     b.put(wsRZ, `${c}${rr.bu}`, { f: `=IF(${pc}${rr.bu}="","",${pc}${rr.bu}-${c}${rr.zap})`, v: bl.stavUctu }, { fmt: KC });
     b.put(wsRZ, `${c}${rr.zbyva}`, { f: `=${c}${rr.saldo}+${c}${rr.fin}`, v: bl.rozdil }, { font: fBold, fmt: KC });
+  }
+  if (mc && r.prevodyMesta) {
+    b.put(wsRZ, `A${MC_R.nadpis}`, `Převody od města ${mc.mestoNazev} (položka 4137)`, { font: fBold });
+    b.put(wsRZ, `A${MC_R.index}`, `  index sdílených daní města${r.pravidloMesta?.prevody.zpozdeni ? ` (roku t − ${r.pravidloMesta.prevody.zpozdeni})` : ''}`);
+    b.put(wsRZ, `A${MC_R.prepis}`, '  zadané převody (návrh rozpočtu města)');
+    b.put(wsRZ, `A${MC_R.prevody}`, '  převody od města ve výhledu');
+    for (const x of r.prevodyMesta) {
+      const c = YC(x.rok);
+      b.dat(wsRZ, `${c}${MC_R.index}`, x.index, '0.0000', r.pravidloMesta ? `Podle statutu: ${r.pravidloMesta.prevody.popis}` : undefined);
+      b.inp(wsRZ, `${c}${MC_R.prepis}`, input(v.prevodyPrepis, x.rok), KC);
+      b.put(wsRZ, `${c}${MC_R.prevody}`, { f: `=IF(${c}${MC_R.prepis}="",${zaklad4137(x.rok)}*${c}${MC_R.index},${c}${MC_R.prepis})`, v: x.castka }, { fmt: KC });
+    }
+    if (r.pravidloMesta) b.note(wsRZ, `A${MC_R.zdroj}`, `${r.pravidloMesta.prevody.popis} Zdroj: ${r.pravidloMesta.statut}.`);
   }
   b.note(wsRZ, 'A32', 'Rozdíl má být 0. Záporný = zůstatek na účtech nestačí a chybí zdroje (úvěr, dotace, úspora). ' + POZNAMKA_SKLADBA);
   wsRZ.views = [{ state: 'frozen', xSplit: 2, ySplit: 3 }];
