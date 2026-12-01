@@ -93,7 +93,7 @@ export function parseOzv(text: string): OzvKoeficienty {
       continue;
     }
     // Koeficient velikosti obce v nejbližším úseku (věta se skupinou obytných budov, ale o § 11 odst. 4/5).
-    if (/§\s*11\s+odst\.\s*[45]\b|o\s+jednu\s+kategorii|násobí\s+základní\s+sazba/i.test(bl) && !/místní koeficient/i.test(bl)) {
+    if ((/§\s*11\s+odst\.\s*[45]\b|o\s+jednu\s+kategorii/i.test(bl) || (/násobí\s+základní\s+sazba/i.test(bl) && /§\s*11\s+odst\.\s*1\s+písm\.\s*a\)/i.test(bl))) && !/místní koeficient/i.test(bl)) {
       res.koefVelikosti = k;
       continue;
     }
@@ -181,6 +181,8 @@ export interface OzvPredpis {
   nazev: string;
   url: string;
   ucinnostOd: string; // ISO
+  /** Stav ve Sbírce, např. „Platné“, „Zrušeno k 01.01.2025“, „Bude zrušeno k …“. */
+  platnost?: string;
   soubor: string | null;
   koeficienty: OzvKoeficienty | null;
 }
@@ -188,7 +190,12 @@ export interface OzvPredpis {
 /** Vyhlášky platné k 1. 1. daného roku (účinné a nezrušené pozdější účinnou vyhláškou). */
 export function platneKRoku(predpisy: OzvPredpis[], rok: number): OzvPredpis[] {
   const den = `${rok}-01-01`;
-  const ucinne = predpisy.filter((p) => p.ucinnostOd <= den && p.koeficienty);
+  // Zrušená podle Sbírky („Zrušeno k DD.MM.RRRR“) neplatí od data zrušení (i když ji ruší nečitelná vyhláška).
+  const zruseno = (p: OzvPredpis) => {
+    const m = /^zrušeno k (\d{2})\.(\d{2})\.(\d{4})/i.exec(p.platnost ?? '');
+    return m ? `${m[3]}-${m[2]}-${m[1]}` <= den : false;
+  };
+  const ucinne = predpisy.filter((p) => p.ucinnostOd <= den && p.koeficienty && !zruseno(p));
   const zrusene = new Set(ucinne.flatMap((p) => p.koeficienty!.zrusuje));
   return ucinne.filter((p) => !zrusene.has(p.cislo));
 }
@@ -215,7 +222,8 @@ const KATEGORIE_VELIKOSTI = [1.0, 1.4, 1.6, 2.0, 2.5, 3.5, 4.5, 5.0];
 export function koeficientVelikosti(predpisy: OzvPredpis[], rok: number, zakonny?: number): number | null {
   let k: number | null = null;
   for (const p of platneKRoku(predpisy, rok).sort((a, b) => a.ucinnostOd.localeCompare(b.ucinnostOd))) {
-    if (p.koeficienty!.koefVelikosti != null) k = p.koeficienty!.koefVelikosti;
+    // Jen platné kategorie (§ 11 odst. 4); jiná hodnota je chyba čtení (např. 1,5 z § 11 odst. 1 písm. b–d).
+    if (p.koeficienty!.koefVelikosti != null && KATEGORIE_VELIKOSTI.includes(p.koeficienty!.koefVelikosti)) k = p.koeficienty!.koefVelikosti;
     else if (p.koeficienty!.velikostOKategorii && zakonny != null) {
       const i = KATEGORIE_VELIKOSTI.indexOf(zakonny);
       k = i >= 0 && i < KATEGORIE_VELIKOSTI.length - 1 ? KATEGORIE_VELIKOSTI[i + 1] : zakonny;

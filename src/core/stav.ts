@@ -36,6 +36,11 @@ export function dostupneStavy(sp: SpolecnaData, obec: ObecData): StavDat[] {
   if (!sp.vyhlasky?.length) return [nejnovejsiStav(obec)];
   const out: StavDat[] = [];
   for (let s = nejnovejsiStav(obec); porovnej(s, NEJDRIVE) >= 0; s = predchozi(s)) {
+    // Jen měsíce, kdy má obec data Monitoru za předchozí měsíc (leden a červenec se nezveřejňují –
+    // pak platí měsíc před nimi). Obce z hromadného zpracování mají jen prosince a aktuální měsíc.
+    const M = mesicMonitoru(s);
+    const ma = (x: StavDat) => !!obec.monitor.obdobi[klicStavu(x)];
+    if (!ma(M) && !((M.mesic === 1 || M.mesic === 7) && ma(predchozi(M)))) continue;
     try {
       keStavu(sp, obec, s);
       out.push(s);

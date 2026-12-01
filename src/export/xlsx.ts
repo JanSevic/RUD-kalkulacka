@@ -761,6 +761,8 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
   b.put(wsRZ, 'C34', { f: `=MEDIAN(D34:${col(3 + posl3.length)}34)`, v: fz.medianSplatek }, { fmt: KC });
   b.put(wsRZ, 'A35', `Letos splaceno (leden–${L?.mesic ?? '?'})`);
   b.dat(wsRZ, 'C35', fz.letosSplaceno, KC);
+  b.put(wsRZ, 'A37', `Letos načerpané úvěry (leden–${L?.mesic ?? '?'}) – výchozí čerpání letoška`);
+  b.dat(wsRZ, 'C37', fz.letosNacerpano, KC);
   b.put(wsRZ, 'A36', 'Minimální roční splátka v % dluhu');
   b.inp(wsRZ, 'C36', 0.05, PCT);
   b.put(wsRZ, 'A38', 'Historie po třídách (Monitor, konsolidováno)', { font: fBold });
@@ -822,7 +824,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     b.put(wsRZ, `${c}${rr.dluhZ}`, { f: `=${pc}${rr.dluhK}`, v: dz }, { fmt: KC });
     const rule = `MIN(${c}${rr.dluhZ},MAX($C$34,$C$36*${c}${rr.dluhZ}))`;
     const withLetos = L && y === L.rok ? `MAX(${rule},N($C$35))` : rule;
-    b.put(wsRZ, `${c}${rr.nove}`, { f: `=N(${V}!${c}41)`, v: fz.noveUvery[y] }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.nove}`, { f: L && y === L.rok ? `=IF(${V}!${c}41="",N($C$37),${V}!${c}41)` : `=N(${V}!${c}41)`, v: fz.noveUvery[y] }, { fmt: KC });
     b.put(wsRZ, `${c}${rr.splPrav}`, { f: `=MIN(${withLetos},${c}${rr.dluhZ}+${c}${rr.nove})`, v: fz.splatkyPravidlo[y] }, { fmt: KC });
     b.put(wsRZ, `${c}${rr.spl}`, { f: `=IF(${V}!${c}40="",${c}${rr.splPrav},${V}!${c}40)`, v: fz.splatky[y] }, { fmt: KC });
     const auto = `-(${c}${rr.saldo}+${c}${rr.nove}-${c}${rr.spl})`;

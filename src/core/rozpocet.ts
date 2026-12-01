@@ -57,6 +57,8 @@ export interface RozpocetVysledek {
     splatky: RadekRoky;
     splatkyPravidlo: RadekRoky;
     letosSplaceno: number | null;
+    /** Úvěry a dluhopisy načerpané letos leden–M (výchozí čerpání letoška). */
+    letosNacerpano: number | null;
     noveUvery: RadekRoky;
     dluhKonec: RadekRoky;
     poHorizontu: { zbyva: number; splacenoVRoce: number | null; splatkyCelkem: number };
@@ -242,6 +244,8 @@ export function vypocetRozpoctu(args: {
   const uk = O(posledniRok)?.u ?? {};
   const dluhPocatek = uk.dluh ?? 0;
   const letosSplaceno = cur ? -sum(SPLATKY_DLOUHODOBE.map((c) => val(cur, 'f', c))) : null;
+  // Letos už načerpané úvěry a dluhopisy (leden–M) – bez nich by výdaje letoška kryté úvěrem vypadaly jako schodek.
+  const letosNacerpano = cur ? Math.max(0, sum(CERPANI.map((c) => val(cur, 'f', c)))) : null;
   const splatky: RadekRoky = {};
   const splatkyPravidlo: RadekRoky = {};
   const noveUvery: RadekRoky = {};
@@ -250,7 +254,7 @@ export function vypocetRozpoctu(args: {
   let dluh = dluhPocatek;
   const pravidlo = (d: number) => Math.min(d, Math.max(medianSplatek, 0.05 * d));
   for (const y of roky) {
-    noveUvery[y] = input(v.noveUvery, y) ?? 0;
+    noveUvery[y] = input(v.noveUvery, y) ?? (letos && y === letos.rok ? letosNacerpano ?? 0 : 0);
     let s = pravidlo(dluh);
     if (letos && y === letos.rok && letosSplaceno != null) s = Math.max(s, letosSplaceno);
     splatkyPravidlo[y] = Math.min(s, dluh + noveUvery[y]);
@@ -291,6 +295,7 @@ export function vypocetRozpoctu(args: {
       splatky,
       splatkyPravidlo,
       letosSplaceno,
+      letosNacerpano,
       noveUvery,
       dluhKonec,
       poHorizontu: { zbyva: dluh, splacenoVRoce, splatkyCelkem },

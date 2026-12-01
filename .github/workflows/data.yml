@@ -102,6 +102,8 @@ jobs:
           key: monitor-${{ github.run_id }}
           restore-keys: monitor-
       - name: Monitor pro všechny obce (extrakty FIN 2-12 M a rozvaha)
+        id: hromadne
+        continue-on-error: true # výpadek extraktů nesmí zahodit ostatní data – testy pak ověří aspoň Dřínov
         run: npm run data:monitor-hromadne -- --overit --jen-uzavrene
       - name: Testy a sestavení (všechny obce)
         run: npm test && npm run build
@@ -118,7 +120,7 @@ jobs:
           # Push tokenem akce nespouští další workflow – nasazení se spustí ručně.
           gh workflow run ci-deploy.yml --ref main
       - name: Některý zdroj se nepodařilo stáhnout
-        if: steps.monitor.outcome == 'failure' || steps.vyhlasky.outcome == 'failure' || steps.predikce.outcome == 'failure' || steps.cpi.outcome == 'failure' || steps.ceny.outcome == 'failure' || steps.ciselnik.outcome == 'failure' || steps.ruian.outcome == 'failure' || steps.ozv.outcome == 'failure'
+        if: steps.hromadne.outcome == 'failure' || steps.monitor.outcome == 'failure' || steps.vyhlasky.outcome == 'failure' || steps.predikce.outcome == 'failure' || steps.cpi.outcome == 'failure' || steps.ceny.outcome == 'failure' || steps.ciselnik.outcome == 'failure' || steps.ruian.outcome == 'failure' || steps.ozv.outcome == 'failure'
         run: |
-          echo "monitor=${{ steps.monitor.outcome }} vyhlasky=${{ steps.vyhlasky.outcome }} predikce=${{ steps.predikce.outcome }} cpi=${{ steps.cpi.outcome }} ceny=${{ steps.ceny.outcome }} ciselnik=${{ steps.ciselnik.outcome }} ruian=${{ steps.ruian.outcome }} ozv=${{ steps.ozv.outcome }}"
+          echo "hromadne=${{ steps.hromadne.outcome }} monitor=${{ steps.monitor.outcome }} vyhlasky=${{ steps.vyhlasky.outcome }} predikce=${{ steps.predikce.outcome }} cpi=${{ steps.cpi.outcome }} ceny=${{ steps.ceny.outcome }} ciselnik=${{ steps.ciselnik.outcome }} ruian=${{ steps.ruian.outcome }} ozv=${{ steps.ozv.outcome }}"
           exit 1
