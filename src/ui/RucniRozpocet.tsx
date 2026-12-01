@@ -34,6 +34,7 @@ export function RucniRozpocetForm(props: { obec: ObecData; puvodni: RucniRozpoce
   const predv = predvyplneniCasti(obec);
   const chybi = predv ? obec.mc!.predvyplneni!.roky[rok].chybi : [];
   const [h, setH] = useState<Record<string, number>>(() => ({ ...(props.puvodni?.hodnoty ?? predv?.hodnoty ?? {}) }));
+  const [h0] = useState(h); // hodnoty při otevření formuláře
   // Zdroj se uvede, jen když zadání vychází z převzatých dat (ne u vlastního zadání části).
   const zeZdroje = !!predv && (!props.puvodni || !!props.puvodni.zdroj);
   const stary = props.puvodni && props.puvodni.rok !== rok;
@@ -42,9 +43,13 @@ export function RucniRozpocetForm(props: { obec: ObecData; puvodni: RucniRozpoce
     e.preventDefault();
     if (!ok) return;
     const hodnoty: Record<string, number> = Object.fromEntries(Object.entries(h).filter(([, x]) => x != null && Number.isFinite(x)));
-    // Zdroj má platy v ostatních běžných výdajích (Plzeň): zadané platy se od nich odečtou.
-    if (zeZdroje && chybi.includes('50') && (hodnoty['50'] ?? 0) > 0 && Math.abs((hodnoty['5o'] ?? 0) - (predv!.hodnoty['5o'] ?? 0)) <= 0.5) {
-      hodnoty['5o'] = Math.max(0, hodnoty['5o'] - hodnoty['50']);
+    // Zdroj má platy v ostatních běžných výdajích (Plzeň): zadané platy se od nich odečtou. Platí, dokud
+    // uživatel ostatní běžné výdaje sám nezměnil (při otevření = zdroj − dříve zadané platy); vymazané
+    // platy vrátí ostatní běžné výdaje na hodnotu zdroje.
+    if (zeZdroje && chybi.includes('50')) {
+      const zdroj5o = predv!.hodnoty['5o'] ?? 0;
+      const nedotceno = Math.abs((hodnoty['5o'] ?? 0) - (h0['5o'] ?? 0)) <= 0.5 && Math.abs((h0['5o'] ?? 0) - Math.max(0, zdroj5o - (h0['50'] ?? 0))) <= 0.5;
+      if (nedotceno) hodnoty['5o'] = Math.max(0, zdroj5o - (hodnoty['50'] ?? 0));
     }
     const rr: RucniRozpocet = {
       rok,

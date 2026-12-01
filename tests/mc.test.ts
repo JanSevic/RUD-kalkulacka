@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { casti, loadMc } from '../scripts/build-data';
-import { chybejiciRadky, indexPrevodu, obecSRucnimRozpoctem, overenyZdroj, pravidloMesta, PRAVIDLA_MEST, predvyplneniCasti, rokRucnihoZadani, rucniRadky } from '../src/core/mc';
+import { chybejiciRadky, indexPrevodu, obecSRucnimRozpoctem, overenyZdroj, pravidloMesta, PRAVIDLA_MEST, predvyplneniCasti, priznakyUprav, rokRucnihoZadani, rucniRadky } from '../src/core/mc';
 import { vychoziVstupy } from '../src/core/vstupy';
 import { vypocet } from '../src/core/vyhled';
 import { spolecnaPlna } from './helpers';
@@ -185,5 +185,14 @@ describe('zdroj a chybějící řádky převzatého rozpočtu', () => {
     const r2 = vypocet(spolecnaPlna, t2, vychoziVstupy(t2));
     expect(r2.upozorneni.some((u) => u.text.startsWith('Splátky úvěrů'))).toBe(false);
     expect(r2.bilance[0].splatky).toBeGreaterThan(0);
+  });
+});
+
+describe('příznaky úprav – platy u zdroje bez platů (Plzeň)', () => {
+  it('platy přesunuté z ostatních běžných výdajů = doplněno; platy nad ně = upraveno', () => {
+    const z = { '4137': 100, '5o': 100 };
+    expect(priznakyUprav(z, { '4137': 100, '5o': 40, '50': 60 })).toEqual({ doplneno: true });
+    expect(priznakyUprav(z, { '4137': 100, '5o': 0, '50': 150 })).toEqual({ upraveno: true, doplneno: true });
+    expect(priznakyUprav(z, { '4137': 100, '5o': 100 })).toEqual({});
   });
 });

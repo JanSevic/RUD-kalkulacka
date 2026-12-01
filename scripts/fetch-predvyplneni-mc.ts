@@ -157,7 +157,7 @@ for (const [kod, x] of Object.entries(nove)) {
   const p = predchozi[kod];
   // Roky, které zdroj teď nevrátil (např. starší), zůstanou; datum se mění, jen když se změnila čísla.
   const roky = { ...(p?.roky ?? {}), ...x.roky };
-  const stejne = p && p.zdroj.nazev === x.zdroj.nazev && JSON.stringify(p.roky) === JSON.stringify(roky);
+  const stejne = p && p.zdroj.nazev === x.zdroj.nazev && p.zdroj.url === x.zdroj.url && JSON.stringify(p.roky) === JSON.stringify(roky);
   vysledek[kod] = { zdroj: stejne ? p.zdroj : x.zdroj, roky };
 }
 // Část, kterou zdroj tentokrát nevrátil (výpadek, změna webu), si ponechá předchozí data – a úloha selže,

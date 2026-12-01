@@ -282,7 +282,7 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
     const chybi = chybejiciRadky(obec, mc.rucni);
     if (chybi.length) {
       const nazvy = chybi.map((r) => (r.id === '50' ? 'platy (jsou v ostatních běžných výdajích a rostou s inflací)' : r.nazev.toLowerCase()));
-      upozorneni.push({ uroven: 'info', text: `Výchozí rozpočet (${mc.rucni.zdroj.nazev}) neobsahuje: ${nazvy.join(', ')}. Doplňte v „Upravit zadání“.` });
+      upozorneni.push({ uroven: 'info', text: `Výchozí rozpočet (${mc.rucni.zdroj.nazev}) neobsahuje: ${nazvy.join(', ').replace(/\.$/, '')}. Doplňte v „Upravit zadání“.` });
     }
     const spl = mc.rucni.hodnoty['8124'] ?? 0;
     if (spl > 0 && chybi.some((r) => r.id === 'dluh')) {

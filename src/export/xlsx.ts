@@ -811,8 +811,15 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
   b.put(wsRZ, `${c0}${rr.vydaje}`, { f: `=${c0}${rr.bezne}+${c0}${rr.kap}`, v: (h0['5'] ?? 0) + (h0['6'] ?? 0) }, { font: fBold, fmt: KC });
   b.put(wsRZ, `${c0}${rr.saldo}`, { f: `=${c0}${rr.prijmy}-${c0}${rr.vydaje}`, v: prijmy0 - (h0['5'] ?? 0) - (h0['6'] ?? 0) }, { font: fBold, fmt: KC });
   b.put(wsRZ, `${c0}${rr.fin}`, { f: `=${hc}46`, v: h0['8'] ?? 0 }, { fmt: KC });
-  b.dat(wsRZ, `${c0}${rr.dluhK}`, fz.dluhPocatek, KC, fz.dluhZdroj);
-  b.dat(wsRZ, `${c0}${rr.bu}`, fz.stavUctuPocatek, KC, mc?.rucni ? `Výchozí rozpočet ${mc.rucni.rok}: ${popisZdroje(mc.rucni)}` : 'Monitor – stav bankovních účtů k 31. 12.');
+  // Městská část s výchozím rozpočtem mimo Monitor: odkud je dluh a stav účtů (zdroj je nemusí uvádět).
+  const puvodRadku = (id: string) => {
+    const rr = mc!.rucni!;
+    if (rr.hodnoty[id] == null) return 'nezadáno';
+    const chybi = rr.zdroj ? mc!.predvyplneni?.roky[rr.rok]?.chybi ?? [] : [];
+    return !rr.zdroj || chybi.includes(id) ? 'zadáno uživatelem' : `výchozí rozpočet ${rr.rok}: ${popisZdroje(rr)}`;
+  };
+  b.dat(wsRZ, `${c0}${rr.dluhK}`, fz.dluhPocatek, KC, mc?.rucni ? `Dluh k 31. 12.: ${puvodRadku('dluh')}` : fz.dluhZdroj);
+  b.dat(wsRZ, `${c0}${rr.bu}`, fz.stavUctuPocatek, KC, mc?.rucni ? `Stav účtů k 31. 12.: ${puvodRadku('stav_bu')}` : 'Monitor – stav bankovních účtů k 31. 12.');
   const zakladPlatyF = (y: number) => `SUMIFS(${P}!$${sl(y)}$${p0}:$${sl(y)}$${pl},${P}!$B$${p0}:$B$${pl},"T5",${P}!$${cPla}$${p0}:$${cPla}$${pl},"ANO")`;
   const zakladOstatniF = (y: number) => `SUMIFS(${P}!$${sl(y)}$${p0}:$${sl(y)}$${pl},${P}!$B$${p0}:$B$${pl},"T5",${P}!$${cPla}$${p0}:$${cPla}$${pl},"NE")`;
   for (const y of rokyV) {

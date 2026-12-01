@@ -177,7 +177,8 @@ export function overenyZdroj(obec: ObecData, rr: RucniZadani): RucniZadani {
 /** Příznaky úprav převzatého rozpočtu: změněná převzatá částka = upraveno, přidaný řádek = doplněno. */
 export function priznakyUprav(zdroj: Record<string, number>, hodnoty: Record<string, number>): { upraveno?: true; doplneno?: true } {
   // Platy doplněné ke zdroji, který je má v ostatních běžných výdajích (Plzeň), se od nich odečetly – to není úprava.
-  const presunPlatu = !('50' in zdroj) && (hodnoty['50'] ?? 0) > 0 && Math.abs((zdroj['5o'] ?? 0) - Math.min(zdroj['5o'] ?? 0, hodnoty['50']) - (hodnoty['5o'] ?? 0)) <= 0.5;
+  const p50 = hodnoty['50'] ?? 0;
+  const presunPlatu = !('50' in zdroj) && p50 > 0 && p50 <= (zdroj['5o'] ?? 0) + 0.5 && Math.abs((zdroj['5o'] ?? 0) - p50 - (hodnoty['5o'] ?? 0)) <= 0.5;
   const upraveno = Object.keys(zdroj).some((k) => !(k === '5o' && presunPlatu) && Math.abs((hodnoty[k] ?? 0) - zdroj[k]) > 0.5);
   const doplneno = Object.keys(hodnoty).some((k) => !(k in zdroj) && hodnoty[k] > 0);
   return { ...(upraveno ? { upraveno: true } : {}), ...(doplneno ? { doplneno: true } : {}) };
