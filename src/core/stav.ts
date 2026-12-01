@@ -32,9 +32,7 @@ export function nejnovejsiStav(obec: Pick<ObecData, 'monitor'>): StavDat {
 export function dostupneStavy(sp: SpolecnaData, obec: ObecData): StavDat[] {
   if (!sp.vyhlasky?.length) return [nejnovejsiStav(obec)];
   const out: StavDat[] = [];
-  for (const k of Object.keys(obec.monitor.obdobi).sort().reverse()) {
-    const s = dalsi(stavZKlice(k)!);
-    if (porovnej(s, NEJDRIVE) < 0) break;
+  for (let s = nejnovejsiStav(obec); porovnej(s, NEJDRIVE) >= 0; s = mesicMonitoru(s)) {
     try {
       keStavu(sp, obec, s);
       out.push(s);
@@ -87,7 +85,10 @@ function makroKDatu(sp: SpolecnaData, s: StavDat, D: string): MfMakro {
  */
 export function keStavu(sp: SpolecnaData, obec: ObecData, s: StavDat): { sp: SpolecnaData; obec: ObecData } {
   const D = posledniDen(s);
-  const M = mesicMonitoru(s);
+  // Monitor za předchozí měsíc; leden a červenec Monitor nezveřejňuje → poslední dostupný měsíc.
+  const kM = Object.keys(obec.monitor.obdobi).filter((k) => k <= klicStavu(mesicMonitoru(s))).sort().pop();
+  if (!kM) throw new Error(`Monitor nemá data do ${klicStavu(mesicMonitoru(s))}`);
+  const M = stavZKlice(kM)!;
   const mm = pad(M.mesic);
   // Monitor: celé roky do roku dat, stejný měsíc předchozích let a měsíc dat.
   const obdobi: ObecData['monitor']['obdobi'] = {};

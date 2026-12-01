@@ -133,13 +133,17 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
       financovani, rozdil: saldo + financovani, stavUctu: bu, dluh: f.dluhKonec[y],
     });
   }
+  // Schodky bez krytí jedním upozorněním (rok: částka), ať výpis není dlouhý.
+  const chybi = bilance.filter((b) => b.rozdil < -0.5);
+  if (chybi.length) {
+    const mil = (x: number) => (x / 1e6).toLocaleString('cs-CZ', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    upozorneni.push({
+      uroven: 'varovani',
+      text: `Zůstatek na účtech nestačí – chybí ${chybi.map((b) => `${b.rok}: ${mil(-b.rozdil)} mil. Kč`).join(', ')}. Doplňte úvěr (8123), dotaci nebo snižte výdaje.`,
+    });
+  }
   for (const b of bilance) {
-    if (b.rozdil < -0.5) {
-      upozorneni.push({
-        uroven: 'varovani',
-        text: `V roce ${b.rok} chybí ${Math.round(-b.rozdil).toLocaleString('cs-CZ')} Kč – zůstatek na účtech nestačí. Doplňte úvěr (8123), dotaci nebo snižte výdaje.`,
-      });
-    } else if (b.rozdil > 0.5) {
+    if (b.rozdil > 0.5) {
       upozorneni.push({ uroven: 'varovani', text: `V roce ${b.rok} je nezařazený přebytek ${Math.round(b.rozdil).toLocaleString('cs-CZ')} Kč (ruční změna stavu účtů 8115).` });
     }
   }

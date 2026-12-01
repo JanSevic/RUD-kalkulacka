@@ -11,7 +11,8 @@ import { vytvorExcel, vyhledProZastupitelstvo } from '../src/export/xlsx';
 import { vypocet } from '../src/core/vyhled';
 import { vychoziVstupy } from '../src/core/vstupy';
 import type { Vstupy } from '../src/core/types';
-import { drinov, spolecna } from './helpers';
+import { drinov, drinovPlne, spolecna, spolecnaPlna } from './helpers';
+import { keStavu, stavZKlice } from '../src/core/stav';
 
 const soffice = ['/usr/bin/soffice', '/usr/bin/libreoffice', '/Applications/LibreOffice.app/Contents/MacOS/soffice'].find(existsSync);
 const TMP = join(process.cwd(), '.tmp', 'lo-test');
@@ -115,6 +116,22 @@ describe.skipIf(!soffice)('export do Excelu – přepočet v LibreOffice = výpo
       const wb = await prepocti(name, buffer);
       const { chyby, n } = porovnej(wb, ocekavane);
       console.log(`varianta ${name}: porovnáno ${n} buněk se vzorcem`);
+      expect(n).toBeGreaterThan(300);
+      expect(chyby.slice(0, 15)).toEqual([]);
+    });
+  }
+
+  // Paměť: výhled k dřívějšímu měsíci. Květen 2025 = výhled začíná rokem po vyhlášce (250/2024, staré
+  // váhy a prostý počet žáků); září 2025 = nová vyhláška 301/2025; březen 2026 = lednová 511/2025.
+  for (const k of ['2025-05', '2025-09', '2026-03']) {
+    it(`stav dat ${k}: všechny vzorce dávají hodnoty jádra`, async () => {
+      const d = keStavu(spolecnaPlna, drinovPlne, stavZKlice(k)!);
+      const v = { ...vychoziVstupy(d.obec), akce: [{ nazev: 'Chodník', rok: Number(k.slice(0, 4)) + 1, castka: 3_000_000 }] } as Vstupy;
+      const r = vypocet(d.sp, d.obec, v);
+      const { buffer, ocekavane } = await vytvorExcel(d.sp, d.obec, v, r, { cacheHodnoty: false });
+      const wb = await prepocti(`stav_${k}`, buffer);
+      const { chyby, n } = porovnej(wb, ocekavane);
+      console.log(`stav ${k}: porovnáno ${n} buněk se vzorcem`);
       expect(n).toBeGreaterThan(300);
       expect(chyby.slice(0, 15)).toEqual([]);
     });

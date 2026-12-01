@@ -2,6 +2,7 @@
 // Každá buňka se vzorcem dostane i hodnotu spočtenou jádrem (soubor se otevře s čísly i bez
 // přepočtu). Test tests/export-libreoffice.test.ts soubor přepočte v LibreOffice a ověří,
 // že vzorce dávají totéž co jádro.
+import { vahyPro } from '../core/rud';
 import ExcelJS from 'exceljs';
 import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
 import type { Vysledek } from '../core/vyhled';
@@ -207,11 +208,11 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
   b.put(wsZ, 'A12', 'Z toho daň z neočekávaných zisků (celá státu, odečte se)');
   b.put(wsZ, 'B12', 'mld. Kč');
   for (const y of ZY) b.dat(wsZ, `${ZC(y)}12`, p.windfall[y] ?? 0, MLD);
-  b.section(wsZ, 13, 'Rozdělení mezi obce (§ 4 odst. 2, od 2026)');
-  ([['Váha – výměra katastru', z.vahy.vymera], ['Váha – počet obyvatel', z.vahy.obyvatele], ['Váha – přepočtený počet dětí a žáků', z.vahy.zaci], ['Váha – postupné přechody', z.vahy.prechody]] as const).forEach(
-    ([t, x], i) => {
+  b.section(wsZ, 13, 'Rozdělení mezi obce (§ 4 odst. 2) – váhy podle roku vyhlášky');
+  ([['Váha – výměra katastru', 'vymera'], ['Váha – počet obyvatel', 'obyvatele'], ['Váha – počet dětí a žáků', 'zaci'], ['Váha – postupné přechody', 'prechody']] as const).forEach(
+    ([t, k], i) => {
       b.put(wsZ, `A${14 + i}`, t);
-      b.dat(wsZ, `C${14 + i}`, x, '0.0000');
+      for (const y of ZY) b.dat(wsZ, `${ZC(y)}${14 + i}`, vahyPro(z, y)[k], '0.0000');
     },
   );
   b.section(wsZ, 19, 'Postupné přechody (příloha č. 2 zákona)');
@@ -235,6 +236,9 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
   b.dat(wsZ, 'C29', z.zaci.hraniceZvyseni, '0');
   b.put(wsZ, 'A30', 'Poslední zářijová vyhláška se zvýšením');
   b.dat(wsZ, 'C30', z.zaci.posledniVyhlaskaSeZvysenim, '0', '§ 2 NV 427/2025 pozbývá platnosti 31. 12. 2026.');
+  b.put(wsZ, 'A31', 'První vyhláška s přepočteným počtem (dřív prostý počet) / poměr přepočtený : prostý');
+  b.dat(wsZ, 'C31', z.zaci.odVyhlasky ?? 0, '0');
+  b.dat(wsZ, 'D31', z.zaci.pomerPrepoctu ?? 1, '0.000000', 'Celostátní součet podle vyhlášek 511/2025 a 301/2025 – pro výhled od vyhlášky s prostým počtem.');
   b.section(wsZ, 32, `Celostátní součty kritérií (vyhláška ${obec.vychoziVyhlaska.cislo})`);
   const vvx = obec.vychoziVyhlaska;
   b.put(wsZ, 'A33', 'Σ výměra všech obcí');
@@ -425,10 +429,12 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     b.put(wsR, `A${row}`, t);
     b.put(wsR, `B${row}`, u);
   }
-  b.put(wsR, 'A31', `Struktura DPFO podle skutečnosti ${B - 1}`, { font: fBold });
+  // Struktura DPFO podle posledního celého roku v Monitoru (jako jádro).
+  const posl = r.rozpocet.posledniRok;
+  b.put(wsR, 'A31', `Struktura DPFO podle skutečnosti ${posl}`, { font: fBold });
   ['1111', '1112', '1113'].forEach((c, i) => {
     b.put(wsR, `A${32 + i}`, `  ${c}`);
-    b.dat(wsR, `C${32 + i}`, last?.p[c]?.[0] ?? 0, KC);
+    b.dat(wsR, `C${32 + i}`, obec.monitor.obdobi[`${posl}-12`]?.p[c]?.[0] ?? 0, KC);
   });
   b.section(wsR, 36, 'Výchozí stav (kontrola proti vyhlášce)', 4 + H - B + 1);
   b.put(wsR, 'A37', `Násobek postupných přechodů ${B}`);
@@ -441,15 +447,22 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     `IF(${ref}<=${Z}!$C$23,${Z}!$E$22+(${ref}-${Z}!$C$22)*${Z}!$D$22,${Z}!$E$23+(${ref}-${Z}!$C$23)*${Z}!$D$23)))`;
   const prep = (ms: string, zs: string, year: number) => {
     const tot = `(N(${ms})+N(${zs}))`;
-    return `N(${ms})*${Z}!$C$26+N(${zs})*${Z}!$C$27+IF(AND(${year}<=${Z}!$C$30,${tot}>0,${tot}<=${Z}!$C$29),${Z}!$C$28,0)`;
+    return `IF(${year}<${Z}!$C$31,${tot},N(${ms})*${Z}!$C$26+N(${zs})*${Z}!$C$27+IF(AND(${year}<=${Z}!$C$30,${tot}>0,${tot}<=${Z}!$C$29),${Z}!$C$28,0))`;
   };
-  const model = (pop: string, ppr: string, pupils: string, cpo: string, sumZ: string) =>
-    `${Z}!$C$14*${V}!$C$11/${Z}!$C$33+${Z}!$C$15*${pop}/${Z}!$C$34+${Z}!$C$16*${pupils}/${sumZ}+${Z}!$C$17*${cpo}*${ppr}/${Z}!$C$36`;
-  const sumZf = (year: number) => `IF(AND(${V}!$C$23="ANO",${year}>${Z}!$C$30),${Z}!$C$35-${Z}!$C$28*${Z}!$C$37,${Z}!$C$35)`;
+  // Váhy z listu Zakon_a_data podle roku vyhlášky.
+  const model = (pop: string, ppr: string, pupils: string, cpo: string, sumZ: string, year: number) => {
+    const w = (row: number) => `${Z}!$${ZC(year)}$${row}`;
+    return `${w(14)}*${V}!$C$11/${Z}!$C$33+${w(15)}*${pop}/${Z}!$C$34+${w(16)}*${pupils}/${sumZ}+${w(17)}*${cpo}*${ppr}/${Z}!$C$36`;
+  };
+  // Σ žáků: výchozí vyhláška s prostým počtem a rok s přepočteným → přepočet poměrem; po skončení +10 bez zvýšení.
+  const sumZf = (year: number) => {
+    const zaklad = `${Z}!$C$35*IF(AND(${B}<${Z}!$C$31,${year}>=${Z}!$C$31),${Z}!$D$31,1)`;
+    return `IF(AND(${V}!$C$23="ANO",${year}>${Z}!$C$30),${zaklad}-${Z}!$C$28*${Z}!$C$37,${zaklad})`;
+  };
 
   b.put(wsR, 'C37', { f: '=' + pp(`${V}!C10`), v: obec.vyhlasky[B] ? r.rud.roky[0].nasobekPP : 0 }, { fmt: '#,##0.00' });
   b.put(wsR, 'C38', { f: '=' + prep(`${V}!C18`, `${V}!C19`, B), v: r.rud.zaciVychoziVypocet }, { fmt: '#,##0.0' });
-  b.put(wsR, 'C39', { f: '=' + model(`${V}!C10`, 'C37', 'C38', `${Z}!${ZC(B)}7`, `${YC(B)}24`), v: r.rud.modelVychozi }, { fmt: PCT6 });
+  b.put(wsR, 'C39', { f: '=' + model(`${V}!C10`, 'C37', 'C38', `${Z}!${ZC(B)}7`, `${YC(B)}24`, B), v: r.rud.modelVychozi }, { fmt: PCT6 });
   b.put(wsR, 'C40', { f: `=C39/(${V}!C12/100)-1`, v: r.rud.odchylkaModelu }, { fmt: '0.000%' });
 
   for (const y of roky) {
@@ -477,7 +490,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
       b.put(wsR, `${c}28`, { f: `=${pc}28+N(${V}!${pc}32)`, v: x.domyKumul }, { fmt: '#,##0' });
       b.put(wsR, `${c}20`, { f: `=IF(${V}!${c}30="",${pc}20,${V}!${c}30)`, v: x.detiMS }, { fmt: '#,##0' });
       b.put(wsR, `${c}21`, { f: `=IF(${V}!${c}31="",${pc}21,${V}!${c}31)`, v: x.zaciZS }, { fmt: '#,##0' });
-      b.put(wsR, `${c}25`, { f: `=${V}!$C$12/100*(${model(`${c}19`, `${c}23`, `${pc}22`, `${Z}!${zc}7`, `${c}24`)})/$C$39`, v: x.procento }, { fmt: PCT6 });
+      b.put(wsR, `${c}25`, { f: `=${V}!$C$12/100*(${model(`${c}19`, `${c}23`, `${pc}22`, `${Z}!${zc}7`, `${c}24`, y)})/$C$39`, v: x.procento }, { fmt: PCT6 });
     }
     b.put(wsR, `${c}22`, { f: '=' + prep(`${c}20`, `${c}21`, y + 1), v: x.zaciPrepocteny }, { fmt: '#,##0.0' });
     b.put(wsR, `${c}23`, { f: '=' + pp(`${c}19`), v: x.nasobekPP }, { fmt: '#,##0.00' });

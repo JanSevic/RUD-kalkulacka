@@ -1,6 +1,6 @@
 // Sestaví z ručně kurátorovaných a stažených dat v data/ statické balíčky pro web (public/data).
 // Stejné funkce používají testy, takže web i testy počítají ze stejných dat.
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { DnvObec, KonstantyVyhlasky, ObecData, SpolecnaData, Vyhlaska, Zakon } from '../src/core/types.ts';
 import { nasobekPP } from '../src/core/rud.ts';
@@ -144,6 +144,7 @@ export function dostupneObce(): string[] {
 
 if (process.argv[1]?.endsWith('build-data.ts')) {
   const out = join(import.meta.dirname, '..', 'public', 'data');
+  rmSync(join(out, 'obce'), { recursive: true, force: true }); // žádné zbytky z dřívějšího sestavení
   mkdirSync(join(out, 'obce'), { recursive: true });
   writeFileSync(join(out, 'spolecna.json'), JSON.stringify(loadSpolecna()));
   const index = [];
