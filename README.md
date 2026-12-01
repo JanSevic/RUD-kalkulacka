@@ -118,7 +118,7 @@ Všechny požadavky jdou přes `scripts/http.ts`, které zajišťuje šetrné te
 ## Testy a ověření
 
 - Testy s konkrétními čísly Dřínova počítají ve stavu dat „listopad 2026“ nad zmrazeným Monitorem (`tests/data`), takže je pravidelná aktualizace dat nerozbije.
-- `tests/pamet.test.ts` – výhled v každém měsíci od ledna 2025 (bez chyb, první rok podle dat, rozdíl 0, model sedí na tehdejší vyhlášku, nic z pozdější doby) a data posunutá do let 2027 a 2028 včetně února 2027 (celý rok 2026 v Monitoru, vyhláška stále 2026).
+- `tests/pamet.test.ts` – výhled v každém měsíci od února 2025 (bez chyb, první rok podle dat, rozdíl 0, model sedí na tehdejší vyhlášku, nic z pozdější doby) a data posunutá do let 2027 a 2028 včetně února 2027 (celý rok 2026 v Monitoru, vyhláška stále 2026).
 - `tests/rud.test.ts` – **orákulum**: Dřínov, scénář MF, 15 dětí v MŠ, domy 0/2/5/6 → sdílené daně 2026–2030 = 10 678 961 / 10 762 622 / 11 549 818 / 12 546 375 / 13 689 445 Kč.
   - Největší odchylka od referenčního Excelu je 0,00006 Kč; se skutečností přímo z Monitoru 0,04 Kč.
   - Model procenta 2026 = 0,0030653 %, kalibrace 0,995884, poměry 0,9901 / 0,9986 / 0,9995 / 0,9953.

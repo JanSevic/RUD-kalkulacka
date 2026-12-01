@@ -233,7 +233,10 @@ export interface Vstupy {
   scenar: 'MF' | 'konzervativni';
   kalibrace: boolean;
   /** Roky zahrnuté do kalibrace (výchozí všechny celé roky s daty). */
+  /** Starší odkazy: roky zahrnuté do zpřesnění (nové roky by vypadly) – nahrazeno kalibraceVynechane. */
   kalibraceRoky: number[] | null;
+  /** Roky vynechané ze zpřesnění sdílených daní (nové roky se zahrnou samy). */
+  kalibraceVynechane?: number[];
   /** Přepočítat celostátní ΣŽ po skončení zvýšení +10 (výchozí od etapy 2 ANO). */
   prepocetSumyZaku: boolean;
   /** Děti v MŠ a žáci ZŠ obce k 30. 9. roku předcházejícího výchozí vyhlášce. */

@@ -257,18 +257,10 @@ export function Prehled(props: Props) {
     if (det && open) radky.push(<>{det()}</>);
   }
 
-  const chybi = r.bilance.filter((b) => Math.abs(b.rozdil) > 0.5);
   return (
     <div class="layout">
       <CoVite obec={obec} v={v} set={set} r={r} otevriNastaveni={props.otevriNastaveni} />
       <main class="main">
-        {chybi.map((b) => (
-          <div class="alert" key={b.rok}>
-            {b.rozdil < 0
-              ? `${b.rok}: chybí ${kc(-b.rozdil)} Kč – prostředky na účtech nestačí. Doplňte úvěr, dotaci nebo snižte výdaje.`
-              : `${b.rok}: nezařazený přebytek ${kc(b.rozdil)} Kč (ručně zadaná změna stavu účtů).`}
-          </div>
-        ))}
         {uzky && (
           <div class="rokovky" role="group" aria-label="Rok">
             {r.bilance.map((b) => (
@@ -470,8 +462,9 @@ function Kontrola(props: { r: Vysledek; v: Vstupy; set: Nastav }) {
               <td key={x.rok}>
                 <input type="checkbox" aria-label={`Započítat ${x.rok}`} checked={x.zahrnout} onChange={(e) => {
                   const on = (e.target as HTMLInputElement).checked;
-                  const cur = v.kalibraceRoky ?? bt.roky.map((q) => q.rok);
-                  set('kalibraceRoky', on ? [...new Set([...cur, x.rok])].sort() : cur.filter((q) => q !== x.rok));
+                  const vyn = bt.roky.filter((q) => !q.zahrnout).map((q) => q.rok);
+                  set('kalibraceVynechane', on ? vyn.filter((q) => q !== x.rok) : [...new Set([...vyn, x.rok])].sort());
+                  if (v.kalibraceRoky) set('kalibraceRoky', null);
                 }} />
               </td>
             ))}

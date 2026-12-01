@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { join } from 'node:path';
 import type { DnvObec, KonstantyVyhlasky, ObecData, SpolecnaData, Vyhlaska, Zakon } from '../src/core/types.ts';
 import { nasobekPP } from '../src/core/rud.ts';
+import { zakonnyKoefVelikosti } from '../src/core/dnv.ts';
 import { makroKDatu } from '../src/core/stav.ts';
 import { koeficientSkupiny, koeficientVelikosti, type OzvPredpis } from '../src/core/ozv.ts';
 
@@ -92,7 +93,7 @@ export function loadObec(kod: string): ObecData {
   for (const y of Object.keys(vyhlasky)) if (Number(y) > base.rokPrijmu!) delete vyhlasky[y];
   const row = vyhlasky[base.rokPrijmu!]?.obec;
   if (!row) throw new Error(`Obec ${kod} chybí ve vyhlášce ${base.cislo}`);
-  if (base.cpo == null || base.sumPPostatni == null) throw new Error(`Vyhláška ${base.cislo} nemá CPO nebo ΣPP`);
+  if (base.cpo == null) throw new Error(`Vyhláška ${base.cislo} nemá celkové procento ostatních obcí`);
   const monitorFile = join(DATA, 'monitor', `${cfg.ico}.json`);
   if (!existsSync(monitorFile)) throw new Error(`Chybí data Monitoru pro IČO ${cfg.ico} – spusťte npm run data:monitor -- ${cfg.ico}`);
   const { ucinnostOd: _u, prechodna: _p, ...vychoziVyhlaska } = konstantyVyhlasky(base, loadSpolecna().zakon);
@@ -111,7 +112,7 @@ export function loadObec(kod: string): ObecData {
     vyhlaskyPrechodne,
     vychoziVyhlaska,
     monitor: JSON.parse(readFileSync(monitorFile, 'utf8')),
-    dnv: cfg.dnv ? dnvSKoeficienty(cfg.dnv, cfg.ico, row.obyv) : null,
+    dnv: cfg.dnv ? dnvSKoeficienty(cfg.dnv, cfg.ico, row.obyv, kod, row.nazev) : null,
     vychoziVstupy: cfg.vychoziVstupy,
     vychoziVstupyVyhlaska: cfg.vychoziVstupyVyhlaska,
   };
@@ -122,7 +123,7 @@ export function loadObec(kod: string): ObecData {
  * (data/ozv/<IČO>.json ze Sbírky právních předpisů ÚSC). Bez vyhlášky platí zákon: místní koeficient 1,0
  * a koeficient velikosti podle počtu obyvatel (§ 11 odst. 4).
  */
-export function dnvSKoeficienty(cfg: any, ico: string, obyv: number): DnvObec {
+export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string, nazevObce?: string): DnvObec {
   const zakon = loadSpolecna().zakon;
   const file = join(DATA, 'ozv', `${ico}.json`);
   const ozv = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
@@ -131,19 +132,26 @@ export function dnvSKoeficienty(cfg: any, ico: string, obyv: number): DnvObec {
   const posledni = Math.max(y0 + 1, ...pred.map((p) => Number(p.ucinnostOd.slice(0, 4))).filter(Number.isFinite));
   const skupiny = cfg.skupiny.map((s: any) => {
     const koef: Record<string, number> = {};
-    // Od 2021 (i před výchozím rokem): výhled k dřívějšímu datu posouvá výchozí rok zpět.
-    for (let y = Math.min(2021, y0 + 1); y <= posledni; y++) if (y !== y0) koef[y] = koeficientSkupiny(pred, y, s.id);
-    return { ...s, koefVychozi: koeficientSkupiny(pred, y0, s.id), koef };
+    // Pojistka: koeficient mimo zákonný rozsah 0,5–5,0 (chyba čtení vyhlášky) se nahradí 1,0.
+    const k = (y: number) => { const x = koeficientSkupiny(pred, y, s.id, nazevObce); return x >= 0.5 && x <= 5 ? x : 1; };
+    // Všechny roky od 2021 včetně výchozího: výhled k dřívějšímu datu posouvá výchozí rok zpět a filtruje
+    // koeficienty podle toho, kdy byly vyhlášené.
+    for (let y = Math.min(2021, y0); y <= posledni; y++) koef[y] = k(y);
+    return { ...s, koefVychozi: k(y0), koef };
   });
-  const zakonny = zakon.dnv.koefVelikosti.find((k) => k.doObyv == null || obyv <= k.doObyv)!.koef;
-  const koefVelikosti = koeficientVelikosti(pred, posledni) ?? zakonny;
+  const zakonny = zakonnyKoefVelikosti(zakon, kod, obyv);
+  const koefVelikosti = koeficientVelikosti(pred, posledni, zakonny) ?? zakonny;
   const zdroj = [
     ...cfg.zdroj,
     ...(pred.length
       ? pred.map((p) => ({ nazev: `Vyhláška obce č. ${p.cislo} ${p.nazev} (účinnost od ${p.ucinnostOd})`, url: p.url, datum: ozv.zdroj.datum }))
       : [{ nazev: 'Obec nemá vyhlášku o koeficientech DNV – místní koeficient 1,0 (§ 12 odst. 3), koeficient velikosti dle § 11 odst. 4', datum: new Date().toISOString().slice(0, 10) }]),
   ];
-  return { ...cfg, zdroj, skupiny, dum: { ...cfg.dum, koefVelikosti } };
+  // Jen platné nebo budoucí vyhlášky – u zrušených varování nevadí.
+  const varovani = pred
+    .filter((p: any) => !/zrušeno/i.test(p.platnost ?? '') && (p.varovani?.length ?? 0) > 0)
+    .map((p: any) => ({ vyhlaska: `č. ${p.cislo}`, url: p.url, text: p.varovani.join(' ') }));
+  return { ...cfg, zdroj, skupiny, dum: { ...cfg.dum, koefVelikosti }, ...(varovani.length ? { varovani } : {}) };
 }
 
 export function dostupneObce(): string[] {

@@ -149,11 +149,13 @@ async function obec(ico: string, stare?: MonitorObec): Promise<MonitorObec> {
     if (!Object.keys(u).length && stare?.obdobi[klic]?.u && Object.keys(stare.obdobi[klic].u).length) {
       console.warn(`${ico} ${klic}: ukazatele z rozvahy nedostupné – ponechány uložené`);
       u = stare.obdobi[klic].u;
-    } else if (!Object.keys(u).length && mm === 12) {
-      // Roční rozvaha ještě není: prosinec ani pozdější měsíce se zatím neuloží (zkusí se příště).
+    } else if (!Object.keys(u).length && mm === 12 && (r === lr || (r === lr - 1 && lm <= 4))) {
+      // Roční rozvaha posledního roku ještě není: prosinec ani pozdější měsíce se zatím neuloží (příště).
       console.warn(`${ico} ${klic}: ukazatele z rozvahy za prosinec zatím nejsou – období od ${klic} se uloží později`);
       for (const k2 of Object.keys(stare?.obdobi ?? {})) if (k2 >= klic) obdobi[k2] = stare!.obdobi[k2];
       break;
+    } else if (!Object.keys(u).length && mm === 12) {
+      console.warn(`${ico} ${klic}: ukazatele z rozvahy nejsou (starší rok – uloženo bez nich)`);
     }
     if (mm !== 12 && Object.keys(u).length) u._obdobiUkazatelu = Number(uq);
     obdobi[klic] = { ...pvf, u };

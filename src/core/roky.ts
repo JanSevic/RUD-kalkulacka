@@ -35,6 +35,8 @@ export function posunDnv(dnv: DnvObec, rok: number): DnvObec {
     const drive = Object.keys(s.koef).map(Number).filter((y) => y <= rok && s.koef[y] != null).sort((a, b) => a - b);
     return drive.length ? s.koef[drive[drive.length - 1]] : s.koefVychozi;
   };
+  // Mapa koeficientů obsahuje i výchozí rok (build-data), takže po posunu zpět koefSkupiny najde
+  // koeficienty pozdějších let; v paměti z ní jsou vyřazené ty, které ještě nebyly vyhlášené.
   const nove = dnv.skupiny.map((s) => ({ s, k: koefV(s), w: (s.podil / s.koefVychozi) * koefV(s) }));
   const soucet = nove.reduce((a, x) => a + x.w, 0) || 1;
   const podilCelkem = dnv.skupiny.reduce((a, s) => a + s.podil, 0);

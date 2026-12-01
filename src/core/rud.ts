@@ -153,7 +153,7 @@ export function sdileneSkutecnost(o: { p: Record<string, [number, number, number
   return SDILENE.reduce((s, k) => s + (o.p[k]?.[0] ?? 0), 0);
 }
 
-export function backtest(obec: ObecData, z: Zakon, p: MfPredikce, vstupy: Pick<Vstupy, 'kalibraceRoky'>, skutecnostPrepis?: Record<number, number>): Backtest {
+export function backtest(obec: ObecData, z: Zakon, p: MfPredikce, vstupy: Pick<Vstupy, 'kalibraceRoky' | 'kalibraceVynechane'>, skutecnostPrepis?: Record<number, number>): Backtest {
   const roky: Backtest['roky'] = [];
   for (const [key, o] of Object.entries(obec.monitor.obdobi)) {
     const [ys, ms] = key.split('-');
@@ -172,9 +172,11 @@ export function backtest(obec: ObecData, z: Zakon, p: MfPredikce, vstupy: Pick<V
     roky.push({ rok, skutecnost, model, pomer: skutecnost / model, zahrnout: true, vyhlaska: v.cislo, p9: v.obec.p9, p11: v.obec.p11, celyRok });
   }
   roky.sort((a, b) => a.rok - b.rok);
-  // Vybrané roky, z nichž žádný v datech není (např. po přepnutí stavu dat), se neuplatní.
+  // Vynechané roky; starší odkazy ukládaly zahrnuté (rok, který ve výběru není, se vynechá jen tehdy,
+  // když výběr pokrývá aspoň jeden rok dat – jinak se neuplatní vůbec).
   const sel = vstupy.kalibraceRoky && roky.some((r) => vstupy.kalibraceRoky!.includes(r.rok)) ? vstupy.kalibraceRoky : null;
-  for (const r of roky) r.zahrnout = sel ? sel.includes(r.rok) : true;
+  const vyn = vstupy.kalibraceVynechane ?? (sel ? roky.map((r) => r.rok).filter((y) => !sel.includes(y)) : []);
+  for (const r of roky) r.zahrnout = !vyn.includes(r.rok);
   const inc = roky.filter((r) => r.zahrnout);
   const koeficient = inc.length ? inc.reduce((s, r) => s + r.pomer, 0) / inc.length : 1;
   return { roky, koeficient };

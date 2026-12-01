@@ -95,7 +95,7 @@ const varianty: [string, Partial<Vstupy>][] = [
   [
     'zmeny',
     {
-      scenar: 'konzervativni', horizont: 2032, prepocetSumyZaku: true, kalibraceRoky: [2023, 2024, 2025], dnvDolniOdhad: true,
+      scenar: 'konzervativni', horizont: 2032, prepocetSumyZaku: true, kalibraceVynechane: [2022], dnvDolniOdhad: true,
       detiMSRoky: { 2027: 22 }, zaciZSRoky: { 2028: 30 }, kapitalove: { 2027: 4_000_000 }, bezneZmeny: { 2028: 250_000 },
       splatkyPrepis: { 2027: 1_800_000 }, noveUvery: { 2028: 3_000_000 }, zmenaStavuUctu: { 2027: 1_000_000 },
       akce: [{ nazev: 'Chodník', rok: 2028, castka: 9_000_000 }, { nazev: 'Hřiště', rok: 2029, castka: 500_000 }],

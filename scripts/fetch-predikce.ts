@@ -82,7 +82,9 @@ async function pdf(datum: string, nazvy: string[]): Promise<{ url: string; text:
     const f = join(dir, `${datum}_${n}.pdf`);
     if (!existsSync(f)) {
       // Chyba sítě nebo serveru ukončí běh (nesmí se tvářit jako „tabulka nevyšla“); 404 = není.
-      const r = await fetch(url, { signal: AbortSignal.timeout(120_000) });
+      // Šetrně: jeden požadavek najednou s pauzou (stejně jako scripts/http.ts).
+      await new Promise((ok) => setTimeout(ok, Number(process.env.FETCH_DELAY_MS ?? 700)));
+      const r = await fetch(url, { signal: AbortSignal.timeout(120_000), headers: { 'User-Agent': 'rud-kalkulacka (open-source data job)' } });
       if (r.status === 404) continue;
       if (!r.ok) throw new Error(`HTTP ${r.status} ${url}`);
       if (!/pdf/.test(r.headers.get('content-type') ?? '')) continue;
