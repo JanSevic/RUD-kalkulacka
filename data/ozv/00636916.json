@@ -1,0 +1,52 @@
+{
+ "ico": "00636916",
+ "datovaSchranka": "e9mbqba",
+ "vydavatel": "Obec Plenkovice, Jihomoravský kraj (ID DS: e9mbqba, IČO: 00636916)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/e9mbqba",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2021",
+   "nazev": "Obecně závazná vyhláška č 2/2021 o stanovení koeficientu pro výpočet daně z nemovitých věcí u zdanitelných staveb a zdanitelných jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKXTV3BYTO6TQI",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2023-12-11",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "image111223122854.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška obce Plenkovice o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPO6PUTRLKO2BGU",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-04",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci2024.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "2/2021"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

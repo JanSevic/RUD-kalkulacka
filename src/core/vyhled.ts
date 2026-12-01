@@ -54,6 +54,8 @@ export interface Vysledek {
   dnvVstup: DnvObec | null;
   /** Datum použité predikce celostátních daní MF (zdroj). */
   predikceDatum: string | null;
+  /** Městská část: převody od města (4137) po letech výhledu a index sdílených daní města. */
+  prevodyMesta: { rok: number; castka: number; index: number }[] | null;
 }
 
 export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek {
@@ -61,10 +63,24 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
   const P = prvniRokVyhledu(obec);
   const H = rozsahHorizontu(P);
   const v: Vstupy = { ...v0, horizont: Math.min(H.max, Math.max(H.min, v0.horizont)) };
-  const rud = vypocetRud({ zakon: sp.zakon, predikce: sp.predikce, obec, vstupy: v });
+  // Městská část: sdílené daně se počítají za město (z jeho Monitoru) – části nepatří, slouží jako index
+  // převodů od města (4137 podle statutu: podíl na sdílených daních města).
+  const mc = obec.mc;
+  const rud = vypocetRud({ zakon: sp.zakon, predikce: sp.predikce, obec: mc ? { ...obec, monitor: mc.mestoMonitor } : obec, vstupy: v });
   const B = rud.vychoziRok;
   const domy = (y: number) => rud.roky.find((r) => r.rok === y)?.domyKumul ?? 0;
-  const rozpocet = vypocetRozpoctu({ monitor: obec.monitor, makro: sp.makro, vstupy: v });
+  const sdileneMesta = (y: number) => rud.roky.find((r) => r.rok === y)?.celkem ?? (mc && mc.mestoMonitor.obdobi[`${y}-12`] ? sdileneSkutecnost(mc.mestoMonitor.obdobi[`${y}-12`]) : 0);
+  const indexPolozek = mc
+    ? (() => {
+        const roky = Object.keys(obec.monitor.obdobi).sort();
+        const posl = roky.filter((k) => k.endsWith('-12')).pop()!;
+        const letos = roky.filter((k) => !k.endsWith('-12') && k > posl).pop();
+        const zaklad = sdileneMesta(Number((letos ?? posl).slice(0, 4)));
+        const ix = (y: number) => (zaklad > 0 ? sdileneMesta(y) / zaklad : 1);
+        return { '4137': ix };
+      })()
+    : undefined;
+  const rozpocet = vypocetRozpoctu({ monitor: obec.monitor, makro: sp.makro, vstupy: v, indexPolozek });
   // Daň z nemovitostí vychází z výnosu posledního celého roku v Monitoru.
   const dnvObec = obec.dnv ? posunDnv(obec.dnv, rozpocet.posledniRok) : null;
   const dnv = dnvObec
@@ -74,7 +90,7 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
 
   // Rok s výrazně jiným poměrem skutečnost/model (např. platba zaúčtovaná do jiného roku) zkreslí
   // zpřesňující koeficient. Výpočet ho nevyřazuje sám (průměr jako v Excelu), jen upozorní.
-  if (v.kalibrace) {
+  if (v.kalibrace && !mc) {
     const bt = rud.backtest.roky.filter((x) => x.zahrnout);
     const s = bt.map((x) => x.pomer).sort((a, b) => a - b);
     const med = s.length % 2 ? s[s.length >> 1] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
@@ -144,7 +160,9 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
     const dnvY = dnv?.roky.find((x) => x.rok === y)?.celkem ?? rozpocet.historieTrid[rozpocet.posledniRok]['1511'] ?? 0;
     const p = rozpocet.prijmy;
     const ostatniDanove = p['1o'][y];
-    const trida1 = r.celkem + dnvY + ostatniDanove;
+    // Městská část sdílené daně nedostává (převody od města jsou v přijatých transferech).
+    const sdilene = mc ? 0 : r.celkem;
+    const trida1 = sdilene + dnvY + ostatniDanove;
     const prijmy = trida1 + p['2'][y] + p['3'][y] + p['4'][y];
     const bezne = rozpocet.bezne[y];
     const kapitalove = rozpocet.kapitalove[y];
@@ -157,7 +175,7 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
     const financovani = f.noveUvery[y] - f.splatky[y] + zmenaStavuUctu;
     if (bu != null) bu = bu - zmenaStavuUctu;
     bilance.push({
-      rok: y, sdilene: r.celkem, dnv: dnvY, ostatniDanove, trida1, trida2: p['2'][y], trida3: p['3'][y], trida4: p['4'][y], prijmy,
+      rok: y, sdilene, dnv: dnvY, ostatniDanove, trida1, trida2: p['2'][y], trida3: p['3'][y], trida4: p['4'][y], prijmy,
       bezne, kapitalove, vydaje, saldo, noveUvery: f.noveUvery[y], splatky: f.splatky[y], zmenaStavuUctu, zmenaStavuUctuPrepsana: prepis != null,
       financovani, rozdil: saldo + financovani, stavUctu: bu, dluh: f.dluhKonec[y],
     });
@@ -190,7 +208,7 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
   let prubezna: Vysledek['prubezna'] = null;
   const L = rozpocet.letos;
   const rudL = L ? rud.roky.find((x) => x.rok === L.rok) : undefined;
-  if (L && rudL) {
+  if (L && rudL && !mc) {
     const cur = obec.monitor.obdobi[`${L.rok}-${String(L.mesic).padStart(2, '0')}`];
     const loniCast = obec.monitor.obdobi[`${L.rok - 1}-${String(L.mesic).padStart(2, '0')}`];
     const loniCely = obec.monitor.obdobi[`${L.rok - 1}-12`];
@@ -223,7 +241,7 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
   // číslem dětí nemusí trefit přesně a výpočet je relativní k vyhlášce).
   const zv = vychoziVstupy(obec);
   const zadaneDeti = v.detiMS !== zv.detiMS || v.zaciZS !== zv.zaciZS;
-  if (zadaneDeti && Math.abs(rud.odchylkaModelu) > 0.001) {
+  if (zadaneDeti && !mc && Math.abs(rud.odchylkaModelu) > 0.001) {
     upozorneni.push({
       uroven: 'varovani',
       text: `Model procenta obce se od vyhlášky liší o ${(rud.odchylkaModelu * 100).toLocaleString('cs-CZ', { maximumFractionDigits: 2 })} %. Zkontrolujte počet dětí a žáků (z vašich údajů vychází přepočtený počet ${rud.zaciVychoziVypocet.toLocaleString('cs-CZ')}, vyhláška uvádí ${rud.zaciVychoziVyhlaska.toLocaleString('cs-CZ')}).`,
@@ -231,7 +249,15 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
   }
   // Inflační koeficient DNV se jako upozornění nezobrazuje (obec ho neovlivní); je vidět v podrobnostech DNV.
   const skutecnost = Object.keys(rozpocet.historieTrid).map(Number).sort().map((y) => skutecnostRoku(obec, rozpocet, y));
-  return { rud, dnv, rozpocet, bilance, skutecnost, prubezna, srovnaniSchvaleny, upozorneni, prvniRok: P, rokRozpoctu: P + 1, dnvVstup: dnvObec, predikceDatum: sp.predikce.zdroj[0]?.datum ?? null };
+  const p4137 = rozpocet.polozky.find((p) => p.kod === '4137');
+  const prevodyMesta = mc && indexPolozek
+    ? range(P, v.horizont).map((y) => {
+        const index = y > rozpocet.rokZakladu ? indexPolozek['4137'](y) : 1;
+        const castka = p4137 ? (rozpocet.letos && y === rozpocet.letos.rok ? p4137.ocekavano! : p4137.zaklad * index) : 0;
+        return { rok: y, castka, index };
+      })
+    : null;
+  return { rud, dnv, rozpocet, bilance, skutecnost, prubezna, srovnaniSchvaleny, upozorneni, prvniRok: P, rokRozpoctu: P + 1, dnvVstup: dnvObec, predikceDatum: sp.predikce.zdroj[0]?.datum ?? null, prevodyMesta };
 }
 
 /**

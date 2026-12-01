@@ -1,0 +1,50 @@
+{
+ "ico": "00285331",
+ "datovaSchranka": "5fxb4vd",
+ "vydavatel": "Obec Sudoměřice, Jihomoravský kraj (ID DS: 5fxb4vd, IČO: 00285331)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5fxb4vd",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2021",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJE4KX2CSKJNXM",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2024-04-15",
+   "platnost": "Zrušeno k 30.05.2025",
+   "soubor": "ozv-c.-3-2021-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2025",
+   "nazev": "kterou se zrušuje obecně závazná vyhláška č. 3/2021,o stanovení místního koeficientu pro výpočet daně z nemovitých věcí, ze dne 13.9.2021",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBKXWUHYU3GA6O",
+   "ucinnostOd": "2025-05-30",
+   "zverejneno": "2025-05-15",
+   "platnost": "Platné",
+   "soubor": "sudomerice-nozv-zrusovaci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2021"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

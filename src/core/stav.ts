@@ -157,8 +157,13 @@ export function keStavu(sp: SpolecnaData, obec: ObecData, s: StavDat): { sp: Spo
     })),
   };
 
+  // Městská část: sdílené daně města (model převodů) se stejným výběrem období.
+  const mc = obec.mc && {
+    ...obec.mc,
+    mestoMonitor: { ...obec.mc.mestoMonitor, obdobi: Object.fromEntries(Object.entries(obec.mc.mestoMonitor.obdobi).filter(([k]) => k <= kM)) },
+  };
   return {
     sp: { ...sp, zakon: zakonKDatu(sp.zakon, D), predikce: predikceKDatu(sp, D), makro: makroKDatu(sp.makro, sp.makroVerze, D) },
-    obec: { ...obec, monitor, vyhlasky, vychoziVyhlaska, dnv },
+    obec: { ...obec, monitor, vyhlasky, vychoziVyhlaska, dnv, ...(mc ? { mc } : {}) },
   };
 }

@@ -1,0 +1,30 @@
+{
+ "ico": "00299260",
+ "datovaSchranka": "2fabckg",
+ "vydavatel": "Městys Náměšť na Hané, Olomoucký kraj (ID DS: 2fabckg, IČO: 00299260)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/2fabckg",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2023",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí u zdanitelných staveb a zdanitelných jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIA4WAROOSDJA2",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-11",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-u-zdanitelnych-staveb-a-zdanitelnych-jednotek-v.r.schvalena.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

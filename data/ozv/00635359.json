@@ -1,0 +1,50 @@
+{
+ "ico": "00635359",
+ "datovaSchranka": "7aqbktg",
+ "vydavatel": "Obec Daskabát, Olomoucký kraj (ID DS: 7aqbktg, IČO: 00635359)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/7aqbktg",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/1996",
+   "nazev": "Vyhláška č. 2/96 o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPAGY5UDRDTUZIM",
+   "ucinnostOd": "1996-05-01",
+   "zverejneno": "2023-10-10",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-c.-2-96.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2023",
+   "nazev": "Nařízení obce Daskabát, kterým se ruší Obecně závazná vyhláška č. 2/96 obce Daskabát o stanovení koeficientu pro výpočet daně v nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPAXDPVMBIQ534W",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-10-10",
+   "platnost": "Platné",
+   "soubor": "narizeni-dznem.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/1996"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

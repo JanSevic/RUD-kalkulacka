@@ -1,0 +1,32 @@
+{
+ "ico": "00293512",
+ "datovaSchranka": "5qkbjen",
+ "vydavatel": "Obec Starý Petřín, Jihomoravský kraj (ID DS: 5qkbjen, IČO: 00293512)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5qkbjen",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQGZ25GKVR2CZ2",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-06-05",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 3
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

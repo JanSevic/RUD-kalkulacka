@@ -1,0 +1,26 @@
+{
+ "ico": "00291927",
+ "datovaSchranka": "d42bv5e",
+ "vydavatel": "Obec Krásensko, Jihomoravský kraj (ID DS: d42bv5e, IČO: 00291927)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/d42bv5e",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2001",
+   "nazev": "Obecně závazná vyhláška o stanovení keoficientu pro výpočet daně z nemovitostí č. 4/2001",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZD3XX75R63BMM",
+   "ucinnostOd": "2002-01-01",
+   "zverejneno": "2022-05-24",
+   "platnost": "Zrušeno k 07.01.2023",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti-c.-4-2001.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

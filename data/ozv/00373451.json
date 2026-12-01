@@ -1,0 +1,37 @@
+{
+ "ico": "00373451",
+ "datovaSchranka": "9pba8ea",
+ "vydavatel": "Obec Malínky, Jihomoravský kraj (ID DS: 9pba8ea, IČO: 00373451)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/9pba8ea",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFEWWGVRFXXMY4",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-10-01",
+   "platnost": "Platné",
+   "soubor": "03-2025-ozv-koeficienty-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_g": 1.5,
+     "st_a": 1.1,
+     "st_b": 1.5,
+     "st_f": 3.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

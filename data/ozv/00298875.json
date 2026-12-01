@@ -1,0 +1,26 @@
+{
+ "ico": "00298875",
+ "datovaSchranka": "m2najff",
+ "vydavatel": "Obec Grygov, Olomoucký kraj (ID DS: m2najff, IČO: 00298875)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/m2najff",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/1992",
+   "nazev": "Obecně závazná vyhláška č. 2 obce Grygov ze dne 15.12.1992 o použití koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHHB62RMIIRJTW",
+   "ucinnostOd": "1993-01-01",
+   "zverejneno": "2024-12-20",
+   "platnost": "Platné",
+   "soubor": "1992-2-ozv-1992-2koeficient-dan-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

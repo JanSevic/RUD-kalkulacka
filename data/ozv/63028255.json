@@ -1,0 +1,78 @@
+{
+ "ico": "63028255",
+ "datovaSchranka": "yrnbnbs",
+ "vydavatel": "Obec Křelov-Břuchotín, Olomoucký kraj (ID DS: yrnbnbs, IČO: 63028255)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/yrnbnbs",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2023",
+   "nazev": "Nařízení obce Křelov-Břuchotín, kterým se ruší obecně závazná vyhláška obce Křelov-Břuchotín č. 1/95 o stanovení koeficientů pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOI2LNNJIC3MFS",
+   "ucinnostOd": "2023-10-18",
+   "zverejneno": "2023-10-03",
+   "platnost": "Platné",
+   "soubor": "zrusovaci-ustanoveni-koeficient-pro-vypocet-dane-z-nemovitosti.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/1995"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2023",
+   "nazev": "Obecně závazná vyhláška obce Křelov-Břuchotín o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYNPBJRMZPIJLU",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-10-03",
+   "platnost": "Zrušeno k 23.10.2024",
+   "soubor": "obecne-zavazna-vyhlaska-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "kterou se zrušuje obecně závazná vyhláška č. 3/2023, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP67HAZ3O7FG7R2",
+   "ucinnostOd": "2024-10-23",
+   "zverejneno": "2024-10-08",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2024-o-zruseni-ozv-3-2023-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2023"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

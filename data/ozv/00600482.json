@@ -1,0 +1,49 @@
+{
+ "ico": "00600482",
+ "datovaSchranka": "f3ba2xe",
+ "vydavatel": "Obec Lesná, Jihomoravský kraj (PSČ 67102, ID DS: f3ba2xe, IČO: 00600482)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/f3ba2xe",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6CVQHLT6KGYIA",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-23",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-koeficient-lesna.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 1,
+     "po_d": 2,
+     "po_e": 2,
+     "po_f": 1,
+     "po_g": 1,
+     "po_h": 1,
+     "po_i": 1.5,
+     "po_j": 1,
+     "st_a": 1,
+     "st_b": 3,
+     "st_c": 1,
+     "st_d": 2,
+     "st_e": 2,
+     "st_f": 2,
+     "st_g": 2,
+     "st_h": 1
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

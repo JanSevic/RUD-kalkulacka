@@ -1,0 +1,42 @@
+{
+ "ico": "00285226",
+ "datovaSchranka": "eg4bbvn",
+ "vydavatel": "Obec Prušánky, Jihomoravský kraj (ID DS: eg4bbvn, IČO: 00285226)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/eg4bbvn",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2025",
+   "nazev": "Obecně závazná vyhláška obce Prušánky o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWQPEL6ZMEPLWY",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-09-29",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci-2-.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_g": 1.5
+    },
+    "zrusuje": [],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Obec Prušánky touto vyhláškou stanovuje 3, Prušánky 3) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Obec Prušánky touto vyhláškou stanovuje": 3,
+     "Prušánky": 3
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Obec Prušánky touto vyhláškou stanovuje 3, Prušánky 3) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

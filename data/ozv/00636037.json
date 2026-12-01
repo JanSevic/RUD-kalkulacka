@@ -1,0 +1,32 @@
+{
+ "ico": "00636037",
+ "datovaSchranka": "dy5aqbf",
+ "vydavatel": "Obec Česká Ves, Olomoucký kraj (ID DS: dy5aqbf, IČO: 00636037)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/dy5aqbf",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Česká Ves o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRMB2LBPFU3XAU",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-11-04",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-dane-z-nemovitych-veci-k-01.01.2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_e": 1.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

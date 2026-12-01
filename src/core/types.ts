@@ -195,6 +195,12 @@ export interface ObecData {
   vychoziVstupy?: Partial<Vstupy>;
   /** Vyhláška MF, ke které patří děti a žáci ve výchozích vstupech (k 30. 9. před jejím rokem). */
   vychoziVstupyVyhlaska?: string;
+  /**
+   * Městská část / městský obvod statutárního města. Sdílené daně nedostává přímo – převody od města
+   * (4137) rostou se sdílenými daněmi města. Vyhlášky MF a vstupy pro sdílené daně jsou města,
+   * `mestoMonitor` jsou sdílené daně města z Monitoru (pro model města).
+   */
+  mc?: { mesto: string; mestoNazev: string; data: 'monitor' | 'rucne'; mestoMonitor: MonitorObec };
 }
 
 /** Rozpočtová skladba (vyhláška č. 412/2021 Sb., příloha č. 2): názvy a upřesnění položek a skupin. */

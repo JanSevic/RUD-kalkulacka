@@ -1,0 +1,30 @@
+{
+ "ico": "00288039",
+ "datovaSchranka": "n54bffu",
+ "vydavatel": "Obec Bohuslavice, Olomoucký kraj (PSČ 79856, ID DS: n54bffu, IČO: 00288039)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/n54bffu",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2019",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPV4STKBIEHVSDE",
+   "ucinnostOd": "2020-01-01",
+   "zverejneno": "2023-12-24",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2019-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

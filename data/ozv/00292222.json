@@ -1,0 +1,26 @@
+{
+ "ico": "00292222",
+ "datovaSchranka": "t88bjbh",
+ "vydavatel": "Obec Prusy-Boškůvky, Jihomoravský kraj (ID DS: t88bjbh, IČO: 00292222)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/t88bjbh",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2003",
+   "nazev": "Obecně závazná vyhláška obce Prusy-Boškůvky o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6MJRZLBS7B73C",
+   "ucinnostOd": "2004-01-01",
+   "zverejneno": "2022-05-05",
+   "platnost": "Zrušeno k 22.05.2024",
+   "soubor": "ozv-1-2003-prusy-boskuvky.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

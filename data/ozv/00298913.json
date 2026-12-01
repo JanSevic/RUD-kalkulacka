@@ -1,0 +1,32 @@
+{
+ "ico": "00298913",
+ "datovaSchranka": "5b2aw3e",
+ "vydavatel": "Obec Hněvotín, Olomoucký kraj (ID DS: 5b2aw3e, IČO: 00298913)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5b2aw3e",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "Obecně závazná vyhláška obce Hněvotín o stanovení místního koeficientu daně z nemovitých věcí na území obce Hněvotín",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLRIW5VXPRMVAO",
+   "ucinnostOd": "2025-09-11",
+   "zverejneno": "2025-08-27",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-dane-z-nemovitych-veci-hnevotin-002-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_e": 2.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

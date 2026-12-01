@@ -1,0 +1,63 @@
+{
+ "ico": "00293806",
+ "datovaSchranka": "4ugbuf7",
+ "vydavatel": "Městys Vranov nad Dyjí, Jihomoravský kraj (ID DS: 4ugbuf7, IČO: 00293806)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4ugbuf7",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí u zdanitelných staveb a zdanitelných jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPPB325F3A34KL6U",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-03-09",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-o-stanoveni-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "9/2024",
+   "nazev": "Obecně závazná vyhláška městyse Vranov nad Dyjí o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXYYAYTRR52J54",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-19",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {
+     "st_a": 1.5,
+     "st_b": 2.5,
+     "st_c": 2.5,
+     "st_d": 2.5,
+     "st_e": 2.5,
+     "st_f": 2.5,
+     "st_g": 1.5,
+     "st_h": 1.5
+    },
+    "zrusuje": [
+     "1/2022"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

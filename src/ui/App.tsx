@@ -79,7 +79,7 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
         <span class="brand">Kalkulačka RUD</span>
         <div class="obec-vyber">
           <button type="button" class="obec" aria-expanded={hledat} onClick={() => setHledat(!hledat)} title="Změnit obec">
-            {obec.nazev} <span class="muted small">okres {obec.okres}{dvojice.has(obec.kod) && ` · kód ${obec.kod}`}</span> <span aria-hidden="true" class="sipka-dolu">▾</span>
+            {obec.nazev} <span class="muted small">{obec.mc ? `městská část · ${obec.mc.mestoNazev}` : `okres ${obec.okres}`}{dvojice.has(obec.kod) && ` · kód ${obec.kod}`}</span> <span aria-hidden="true" class="sipka-dolu">▾</span>
           </button>
           {hledat && (
             <div class="obec-popover">

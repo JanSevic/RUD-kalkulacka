@@ -1,0 +1,33 @@
+{
+ "ico": "00636908",
+ "datovaSchranka": "prra27v",
+ "vydavatel": "Obec Oslnovice, Jihomoravský kraj (ID DS: prra27v, IČO: 00636908)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/prra27v",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2025",
+   "nazev": "Obecně závazná vyhláška obce Oslnovice o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7PHPA2NAROOA4",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-06-15",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2,
+     "st_f": 2
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "ico": "00635626",
+ "datovaSchranka": "mieawwe",
+ "vydavatel": "Obec Tovéř, Olomoucký kraj (ID DS: mieawwe, IČO: 00635626)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/mieawwe",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška č.1/2023 o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPORJMXB4GI7BPE",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-27",
+   "platnost": "Bude zrušeno k 01.01.2027",
+   "soubor": "obecne-zavazna-vyhlaska-1-2023.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [
+     "2/1995"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2026",
+   "nazev": "Obecně závazná vyhláška obce Tovéř o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMUBIA6CZ3DH7E",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-09-18",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci-po-zapracovani-z-fin.spravy.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {
+     "st_b": 2
+    },
+    "zrusuje": [
+     "1/2026"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2026",
+   "nazev": "Obecně závazná vyhláška o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPA3UR7WH4646HE",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-09-01",
+   "platnost": "Bude zrušeno k 01.01.2027",
+   "soubor": "obecne-zavazna-vyhlaska-o-stanoveni-mistnich-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2023"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "ico": "00292311",
+ "datovaSchranka": "zrvbwe4",
+ "vydavatel": "Město Slavkov u Brna, Jihomoravský kraj (ID DS: zrvbwe4, IČO: 00292311)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/zrvbwe4",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2020",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPA3UI4RGQZY5DY",
+   "ucinnostOd": "2021-01-01",
+   "zverejneno": "2023-03-02",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "2020-03-ozv-o-stanoveni-koeficientu-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.6,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "6/2024",
+   "nazev": "Obecně závazná vyhláška města Slavkov u Brna o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2G43KWN6WA4L2",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-10",
+   "platnost": "Platné",
+   "soubor": "nova-ozv-koeficient-pro-vypocet-dane.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.6,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "3/2020"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

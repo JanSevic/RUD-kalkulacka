@@ -123,6 +123,9 @@ async function obec(ico: string, stare?: MonitorObec): Promise<MonitorObec> {
   // období se převezmou z uloženého souboru.
   const znovu = (r: number, mm: number) => r * 12 + mm > lr * 12 + lm - 4 || (r === lr - 1 && mm === 12 && lm <= 4);
   for (const [r, mm] of periods) {
+    // --rocne: jen prosince a poslední zveřejněný měsíc (s týmž měsícem předchozích let) – jako hromadné
+    // zpracování obcí; pro městské části (API, bez extraktů).
+    if (ROCNE && mm !== 12 && mm !== lm) continue;
     const o = kodObdobi(r, mm);
     const klic = `${r}-${String(mm).padStart(2, '0')}`;
     if (stare?.obdobi[klic] && !znovu(r, mm)) {
@@ -187,7 +190,12 @@ function kanon(x: unknown): string {
 
 const args = process.argv.slice(2);
 const force = args.includes('--force');
+const ROCNE = args.includes('--rocne');
 let icos = args.filter((a) => /^\d{8}$/.test(a));
+if (args.includes('--mc')) {
+  // Městské části s vlastním IČO a daty v Monitoru (Praha) – data/obce/mc.json (scripts/fetch-mc.ts).
+  icos = JSON.parse(readFileSync('data/obce/mc.json', 'utf8')).casti.filter((x: any) => x.ico).map((x: any) => x.ico);
+}
 if (args.includes('--all')) {
   const c = JSON.parse(readFileSync('data/obce/ico.json', 'utf8'));
   icos = (Array.isArray(c) ? c : c.obce).map((x: any) => x.ico);

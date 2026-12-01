@@ -1,0 +1,41 @@
+{
+ "ico": "00299529",
+ "datovaSchranka": "ud7bzn4",
+ "vydavatel": "Město Šternberk, Olomoucký kraj (ID DS: ud7bzn4, IČO: 00299529)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ud7bzn4",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUIG7DGODEU3IM",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-26",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-pro-vypocet-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": [
+     "Koeficient 2 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+     "Koeficient 3 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
+    ],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 2 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+    "Koeficient 3 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
+   ]
+  }
+ ]
+}

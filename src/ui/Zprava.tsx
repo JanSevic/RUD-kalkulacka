@@ -59,25 +59,31 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
       </div>
 
       <article class="dokument">
-        <div class="small muted" style="text-transform:uppercase;letter-spacing:.06em">Obec {obec.nazev} · okres {obec.okres}</div>
+        <div class="small muted" style="text-transform:uppercase;letter-spacing:.06em">{obec.mc ? `Městská část ${obec.nazev} · statutární město ${obec.mc.mestoNazev}` : `Obec ${obec.nazev} · okres ${obec.okres}`}</div>
         <h1>Střednědobý výhled rozpočtu na roky {B + 2}–{v.horizont}</h1>
         <p class="muted">včetně rozpočtu na rok {B + 1}{odRoku <= B ? ` a očekávané skutečnosti ${B}` : ''}</p>
 
         <h2>1. Výchozí předpoklady</h2>
         <p class="veta">
-          Mateřskou školu obce navštěvuje{' '}
-          <NumIn label="Děti v MŠ" value={v.detiMS} onChange={(x) => set('detiMS', x ?? 0)} /> dětí a základní školu{' '}
-          <NumIn label="Žáci ZŠ" value={v.zaciZS} onChange={(x) => set('zaciZS', x ?? 0)} /> žáků.{' '}
+          {!obec.mc && (
+            <>
+              Mateřskou školu obce navštěvuje{' '}
+              <NumIn label="Děti v MŠ" value={v.detiMS} onChange={(x) => set('detiMS', x ?? 0)} /> dětí a základní školu{' '}
+              <NumIn label="Žáci ZŠ" value={v.zaciZS} onChange={(x) => set('zaciZS', x ?? 0)} /> žáků.{' '}
+            </>
+          )}
           {domyCelkem > 0 ? `Dokončí se ${domyCelkem} rodinných domů (${domy.join(', ')}), ` : 'Nepočítá se s novými rodinnými domy, '}
           v každém bydlí v průměru <NumIn label="Obyvatel na dům" decimals={1} value={v.obyvatelNaDum} onChange={(x) => set('obyvatelNaDum', x ?? 0)} /> obyvatelé.{' '}
           {v.akce.length ? `Plánované investice: ${v.akce.map((a) => `${a.nazev || 'akce'} (${a.rok}, ${kc(a.castka)} Kč)`).join('; ')}.` : 'Investiční akce zatím nejsou zadané.'}{' '}
           {v.dotace.length ? `Očekávané dotace: ${v.dotace.map((a) => `${a.nazev || 'dotace'} (${a.rok}, ${kc(a.castka)} Kč)`).join('; ')}.` : ''}
         </p>
         <p class="muted" style="margin-top:8px;font-size:14px">
-          Sdílené daně vycházejí z predikce Ministerstva financí ({datum(sp.predikce.zdroj[0].datum)}) a z procenta obce podle vyhlášky MF č. {obec.vychoziVyhlaska.cislo} Sb.
-          {bt.length > 0 && ` Model se za roky ${bt[0].rok}–${bt[bt.length - 1].rok} od skutečnosti liší nejvýš o ${num(Math.max(...bt.map((x) => Math.abs(1 - x.pomer))) * 100, 1)} %.`}
+          {obec.mc
+            ? `Městská část sdílené daně nedostává přímo; převody od města ${obec.mc.mestoNazev} (položka 4137) rostou se sdílenými daněmi města podle predikce Ministerstva financí (${datum(sp.predikce.zdroj[0].datum)}) a vyhlášky MF č. ${obec.vychoziVyhlaska.cislo} Sb.`
+            : <>Sdílené daně vycházejí z predikce Ministerstva financí ({datum(sp.predikce.zdroj[0].datum)}) a z procenta obce podle vyhlášky MF č. {obec.vychoziVyhlaska.cislo} Sb.
+              {bt.length > 0 && ` Model se za roky ${bt[0].rok}–${bt[bt.length - 1].rok} od skutečnosti liší nejvýš o ${num(Math.max(...bt.map((x) => Math.abs(1 - x.pomer))) * 100, 1)} %.`}</>}
           {' '}Ostatní příjmy a výdaje vycházejí {r.rozpocet.letos ? `z očekávané skutečnosti ${r.rozpocet.letos.rok} (leden–${r.rozpocet.letos.mesic}. měsíc podle Monitoru a obvyklý zbytek roku)` : `ze skutečnosti ${r.rozpocet.posledniRok}`}, u mimořádných položek z mediánu předchozích let; běžné výdaje dál rostou s inflací a mzdami podle predikce MF.
-          {obec.dnv && ' Daň z nemovitých věcí odpovídá platným vyhláškám obce o koeficientech.'}
+          {obec.dnv && (obec.mc ? ` Daň z nemovitých věcí odpovídá koeficientům podle registru Finanční správy a vyhlášek města ${obec.mc.mestoNazev}.` : ' Daň z nemovitých věcí odpovídá platným vyhláškám obce o koeficientech.')}
         </p>
 
         <h2>2. Rekapitulace ({J.zkratka})</h2>

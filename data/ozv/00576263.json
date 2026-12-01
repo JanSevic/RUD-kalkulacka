@@ -1,0 +1,41 @@
+{
+ "ico": "00576263",
+ "datovaSchranka": "rnyaxgc",
+ "vydavatel": "Obec Bukovany, Olomoucký kraj (PSČ 77900, ID DS: rnyaxgc, IČO: 00576263)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/rnyaxgc",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientu daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3XCXCJFUDOJAM",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-28",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1.1,
+     "po_f": 2,
+     "st_b": 2,
+     "st_c": 2,
+     "st_d": 2,
+     "st_f": 2,
+     "st_g": 2,
+     "st_h": 2
+    },
+    "zrusuje": [
+     "4/2012"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

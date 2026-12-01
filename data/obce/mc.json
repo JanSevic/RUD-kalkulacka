@@ -1,0 +1,1217 @@
+{
+ "zdroj": {
+  "nazev": "Číselník obcí Finanční správy (portál MOJE daně) a číselník účetních jednotek Monitoru",
+  "datum": "2026-12-01"
+ },
+ "mesta": [
+  {
+   "kod": "554782",
+   "ico": "00064581",
+   "nazev": "Hlavní město Praha",
+   "prefix": "PRAHA",
+   "okres": null
+  },
+  {
+   "kod": "582786",
+   "ico": "44992785",
+   "nazev": "Brno",
+   "prefix": "BRNO",
+   "okres": null
+  },
+  {
+   "kod": "554821",
+   "ico": "00845451",
+   "nazev": "Ostrava",
+   "prefix": "OSTRAVA",
+   "okres": "OKRES OSTRAVA-MĚSTO"
+  },
+  {
+   "kod": "554791",
+   "ico": "00075370",
+   "nazev": "Plzeň",
+   "prefix": "PLZEŇ",
+   "okres": null
+  },
+  {
+   "kod": "554804",
+   "ico": "00081531",
+   "nazev": "Ústí nad Labem",
+   "prefix": "ÚSTÍ NAD LABEM",
+   "okres": null
+  },
+  {
+   "kod": "555134",
+   "ico": "00274046",
+   "nazev": "Pardubice",
+   "prefix": "PARDUBICE",
+   "okres": null
+  },
+  {
+   "kod": "563889",
+   "ico": "00262978",
+   "nazev": "Liberec",
+   "prefix": "LIBEREC",
+   "okres": null
+  },
+  {
+   "kod": "505927",
+   "ico": "00300535",
+   "nazev": "Opava",
+   "prefix": "OPAVA",
+   "okres": "OKRES OPAVA"
+  }
+ ],
+ "casti": [
+  {
+   "kod": "551082",
+   "nazev": "Brno-Bohunice",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551325",
+   "nazev": "Brno-Bosonohy",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551198",
+   "nazev": "Brno-Bystrc",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551066",
+   "nazev": "Brno-Černovice",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551317",
+   "nazev": "Brno-Chrlice",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551376",
+   "nazev": "Brno-Ivanovice",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551406",
+   "nazev": "Brno-Jehnice",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551074",
+   "nazev": "Brno-Jih",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551171",
+   "nazev": "Brno-Jundrov",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551210",
+   "nazev": "Brno-Kníničky",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551147",
+   "nazev": "Brno-Kohoutovice",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551228",
+   "nazev": "Brno-Komín",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551007",
+   "nazev": "Brno-Královo Pole",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551287",
+   "nazev": "Brno-Líšeň",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551252",
+   "nazev": "Brno-Maloměřice a Obřany",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551236",
+   "nazev": "Brno-Medlánky",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551112",
+   "nazev": "Brno-Nový Lískovec",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551422",
+   "nazev": "Brno-Ořešín",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551244",
+   "nazev": "Brno-Řečkovice a Mokrá Hora",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551031",
+   "nazev": "Brno-Sever",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551295",
+   "nazev": "Brno-Slatina",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551091",
+   "nazev": "Brno-Starý Lískovec",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "550973",
+   "nazev": "Brno-Střed",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551309",
+   "nazev": "Brno-Tuřany",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551431",
+   "nazev": "Brno-Útěchov",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551279",
+   "nazev": "Brno-Vinohrady",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "550990",
+   "nazev": "Brno-Žabovřesky",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551368",
+   "nazev": "Brno-Žebětín",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "551058",
+   "nazev": "Brno-Židenice",
+   "mesto": "582786",
+   "mestoNazev": "Brno",
+   "data": "rucne"
+  },
+  {
+   "kod": "556891",
+   "nazev": "Liberec-Vratislavice nad Nisou",
+   "mesto": "563889",
+   "mestoNazev": "Liberec",
+   "data": "rucne"
+  },
+  {
+   "kod": "555355",
+   "nazev": "Opava-Komárov",
+   "mesto": "505927",
+   "mestoNazev": "Opava",
+   "data": "rucne"
+  },
+  {
+   "kod": "555339",
+   "nazev": "Opava-Malé Hoštice",
+   "mesto": "505927",
+   "mestoNazev": "Opava",
+   "data": "rucne"
+  },
+  {
+   "kod": "555436",
+   "nazev": "Opava-Milostovice",
+   "mesto": "505927",
+   "mestoNazev": "Opava",
+   "data": "rucne"
+  },
+  {
+   "kod": "555401",
+   "nazev": "Opava-Podvihov",
+   "mesto": "505927",
+   "mestoNazev": "Opava",
+   "data": "rucne"
+  },
+  {
+   "kod": "555371",
+   "nazev": "Opava-Suché Lazce",
+   "mesto": "505927",
+   "mestoNazev": "Opava",
+   "data": "rucne"
+  },
+  {
+   "kod": "556700",
+   "nazev": "Opava-Vávrovice",
+   "mesto": "505927",
+   "mestoNazev": "Opava",
+   "data": "rucne"
+  },
+  {
+   "kod": "555461",
+   "nazev": "Opava-Vlaštovičky",
+   "mesto": "505927",
+   "mestoNazev": "Opava",
+   "data": "rucne"
+  },
+  {
+   "kod": "555410",
+   "nazev": "Opava-Zlatníky",
+   "mesto": "505927",
+   "mestoNazev": "Opava",
+   "data": "rucne"
+  },
+  {
+   "kod": "554332",
+   "nazev": "Ostrava-Hošťálkovice",
+   "mesto": "554821",
+   "mestoNazev": "Ostrava",
+   "data": "rucne"
+  },
+  {
+   "kod": "554669",
+   "nazev": "Ostrava-Hrabová",
+   "mesto": "554821",
+   "mestoNazev": "Ostrava",
+   "data": "rucne"
+  },
+  {
+   "kod": "546135",
+   "nazev": "Ostrava-Jih",
+   "mesto": "554821",
+   "mestoNazev": "Ostrava",
+   "data": "rucne"
+  },
+  {
+   "kod": "554561",
+   "nazev": "Ostrava-Krásné Pole",
+   "mesto": "554821",
+   "mestoNazev": "Ostrava",
+   "data": "rucne"
+  },
+  {
+   "kod": "554324",
+   "nazev": "Ostrava-Lhotka",
+   "mesto": "554821",
+   "mestoNazev": "Ostrava",
+   "data": "rucne"
+  },
+  {
+   "kod": "554286",
+   "nazev": "Ostrava-Mariánské Hory a Hulváky",
+   "mesto": "554821",
+   "mestoNazev": "Ostrava",
+   "data": "rucne"
+  },
+  {
+   "kod": "554570",
+   "nazev": "Ostrava-Martinov",
+   "mesto": "554821",
+   "mestoNazev": "Ostrava",
+   "data": "rucne"
+  },
+  {
+   "kod": "554430",
+   "nazev": "Ostrava-Michálkovice",
+   "mesto": "554821",
+   "mestoNazev": "Ostrava",
+   "data": "rucne"
+  },
+  {
+   "kod": "545911",
+   "nazev": "Ostrava-Moravská Ostrava a Přívoz",
+   "mesto": "554821",
+   "mestoNazev": "Ostrava",
+   "data": "rucne"
+  },
+  {
+   "kod": "554219",
+   "nazev": "Ostrava-Nová Bělá",
+   "mesto": "554821",
+   "mestoNazev": "Ostrava",
+   "data": "rucne"
+  },
+  {
+   "kod": "554367",
+   "nazev": "Ostrava-Nová Ves",
+   "mesto": "554821",
+   "mestoNazev": "Ostrava",
+   "data": "rucne"
+  },
+  {
+   "kod": "554308",
+   "nazev": "Ostrava-Petřkovice",
+   "mesto": "554821",
+   "mestoNazev": "Ostrava",
+   "data": "rucne"
+  },
+  {
+   "kod": "554723",
+   "nazev": "Ostrava-Plesná",
+   "mesto": "554821",
+   "mestoNazev": "Ostrava",
+   "data": "rucne"
+  },
+  {
+   "kod": "554588",
+   "nazev": "Ostrava-Polanka nad Odrou",
+   "mesto": "554821",
+   "mestoNazev": "Ostrava",
+   "data": "rucne"
+  },
+  {
+   "kod": "546224",
+   "nazev": "Ostrava-Poruba",
+   "mesto": "554821",
+   "mestoNazev": "Ostrava",
+   "data": "rucne"
+  },
+  {
+   "kod": "554375",
+   "nazev": "Ostrava-Proskovice",
+   "mesto": "554821",
+   "mestoNazev": "Ostrava",
+   "data": "rucne"
+  },
+  {
+   "kod": "554243",
+   "nazev": "Ostrava-Pustkovec",
+   "mesto": "554821",
+   "mestoNazev": "Ostrava",
+   "data": "rucne"
+  },
+  {
+   "kod": "554537",
+   "nazev": "Ostrava-Radvanice a Bartovice",
+   "mesto": "554821",
+   "mestoNazev": "Ostrava",
+   "data": "rucne"
+  },
+  {
+   "kod": "546046",
+   "nazev": "Ostrava-Slezská Ostrava",
+   "mesto": "554821",
+   "mestoNazev": "Ostrava",
+   "data": "rucne"
+  },
+  {
+   "kod": "554235",
+   "nazev": "Ostrava-Stará Bělá",
+   "mesto": "554821",
+   "mestoNazev": "Ostrava",
+   "data": "rucne"
+  },
+  {
+   "kod": "554685",
+   "nazev": "Ostrava-Svinov",
+   "mesto": "554821",
+   "mestoNazev": "Ostrava",
+   "data": "rucne"
+  },
+  {
+   "kod": "554715",
+   "nazev": "Ostrava-Třebovice",
+   "mesto": "554821",
+   "mestoNazev": "Ostrava",
+   "data": "rucne"
+  },
+  {
+   "kod": "554227",
+   "nazev": "Ostrava-Vítkovice",
+   "mesto": "554821",
+   "mestoNazev": "Ostrava",
+   "data": "rucne"
+  },
+  {
+   "kod": "574716",
+   "nazev": "Pardubice I",
+   "mesto": "555134",
+   "mestoNazev": "Pardubice",
+   "data": "rucne"
+  },
+  {
+   "kod": "555126",
+   "nazev": "Pardubice Ii",
+   "mesto": "555134",
+   "mestoNazev": "Pardubice",
+   "data": "rucne"
+  },
+  {
+   "kod": "557064",
+   "nazev": "Pardubice Iii",
+   "mesto": "555134",
+   "mestoNazev": "Pardubice",
+   "data": "rucne"
+  },
+  {
+   "kod": "555096",
+   "nazev": "Pardubice Iv",
+   "mesto": "555134",
+   "mestoNazev": "Pardubice",
+   "data": "rucne"
+  },
+  {
+   "kod": "557072",
+   "nazev": "Pardubice V",
+   "mesto": "555134",
+   "mestoNazev": "Pardubice",
+   "data": "rucne"
+  },
+  {
+   "kod": "555100",
+   "nazev": "Pardubice Vi",
+   "mesto": "555134",
+   "mestoNazev": "Pardubice",
+   "data": "rucne"
+  },
+  {
+   "kod": "555118",
+   "nazev": "Pardubice Vii",
+   "mesto": "555134",
+   "mestoNazev": "Pardubice",
+   "data": "rucne"
+  },
+  {
+   "kod": "575020",
+   "nazev": "Pardubice Viii",
+   "mesto": "555134",
+   "mestoNazev": "Pardubice",
+   "data": "rucne"
+  },
+  {
+   "kod": "545970",
+   "nazev": "Plzeň 1",
+   "mesto": "554791",
+   "mestoNazev": "Plzeň",
+   "data": "rucne"
+  },
+  {
+   "kod": "557978",
+   "nazev": "Plzeň 10-Lhota",
+   "mesto": "554791",
+   "mestoNazev": "Plzeň",
+   "data": "rucne"
+  },
+  {
+   "kod": "545988",
+   "nazev": "Plzeň 2-Slovany",
+   "mesto": "554791",
+   "mestoNazev": "Plzeň",
+   "data": "rucne"
+  },
+  {
+   "kod": "546003",
+   "nazev": "Plzeň 3",
+   "mesto": "554791",
+   "mestoNazev": "Plzeň",
+   "data": "rucne"
+  },
+  {
+   "kod": "546208",
+   "nazev": "Plzeň 4",
+   "mesto": "554791",
+   "mestoNazev": "Plzeň",
+   "data": "rucne"
+  },
+  {
+   "kod": "554731",
+   "nazev": "Plzeň 5-Křimice",
+   "mesto": "554791",
+   "mestoNazev": "Plzeň",
+   "data": "rucne"
+  },
+  {
+   "kod": "554758",
+   "nazev": "Plzeň 6-Litice",
+   "mesto": "554791",
+   "mestoNazev": "Plzeň",
+   "data": "rucne"
+  },
+  {
+   "kod": "554766",
+   "nazev": "Plzeň 7-Radčice",
+   "mesto": "554791",
+   "mestoNazev": "Plzeň",
+   "data": "rucne"
+  },
+  {
+   "kod": "554774",
+   "nazev": "Plzeň 8-Černice",
+   "mesto": "554791",
+   "mestoNazev": "Plzeň",
+   "data": "rucne"
+  },
+  {
+   "kod": "559199",
+   "nazev": "Plzeň 9-Malesice",
+   "mesto": "554791",
+   "mestoNazev": "Plzeň",
+   "data": "rucne"
+  },
+  {
+   "kod": "500054",
+   "nazev": "Praha 1",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00063410",
+   "ucjed": "1000000068",
+   "nazevUj": "Městská část Praha 1",
+   "data": "monitor"
+  },
+  {
+   "kod": "500224",
+   "nazev": "Praha 10",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00063941",
+   "ucjed": "1000000077",
+   "nazevUj": "Městská část Praha 10",
+   "data": "monitor"
+  },
+  {
+   "kod": "547034",
+   "nazev": "Praha 11",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00231126",
+   "ucjed": "1000000090",
+   "nazevUj": "Městská část Praha 11",
+   "data": "monitor"
+  },
+  {
+   "kod": "547107",
+   "nazev": "Praha 12",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00231151",
+   "ucjed": "1000000091",
+   "nazevUj": "Městská část Praha 12",
+   "data": "monitor"
+  },
+  {
+   "kod": "539694",
+   "nazev": "Praha 13",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00241687",
+   "ucjed": "1000000103",
+   "nazevUj": "Městská část Praha 13",
+   "data": "monitor"
+  },
+  {
+   "kod": "547361",
+   "nazev": "Praha 14",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00231312",
+   "ucjed": "1000000095",
+   "nazevUj": "Městská část Praha 14",
+   "data": "monitor"
+  },
+  {
+   "kod": "547387",
+   "nazev": "Praha 15",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00231355",
+   "ucjed": "1000000097",
+   "nazevUj": "Městská část Praha 15",
+   "data": "monitor"
+  },
+  {
+   "kod": "539601",
+   "nazev": "Praha 16",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00241598",
+   "ucjed": "1000000102",
+   "nazevUj": "Městská část Praha 16",
+   "data": "monitor"
+  },
+  {
+   "kod": "547174",
+   "nazev": "Praha 17",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00231223",
+   "ucjed": "1000017681",
+   "nazevUj": "Městská část Praha 17",
+   "data": "monitor"
+  },
+  {
+   "kod": "547417",
+   "nazev": "Praha 18",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00231321",
+   "ucjed": "1000000096",
+   "nazevUj": "Městská část Praha 18",
+   "data": "monitor"
+  },
+  {
+   "kod": "547344",
+   "nazev": "Praha 19",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00231304",
+   "ucjed": "1000000094",
+   "nazevUj": "Městská část Praha 19",
+   "data": "monitor"
+  },
+  {
+   "kod": "500089",
+   "nazev": "Praha 2",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00063461",
+   "ucjed": "1000000069",
+   "nazevUj": "Městská část Praha 2",
+   "data": "monitor"
+  },
+  {
+   "kod": "538213",
+   "nazev": "Praha 20",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00240192",
+   "ucjed": "1000000099",
+   "nazevUj": "Městská část Praha 20",
+   "data": "monitor"
+  },
+  {
+   "kod": "538949",
+   "nazev": "Praha 21",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00240923",
+   "ucjed": "1000000101",
+   "nazevUj": "Městská část Praha 21",
+   "data": "monitor"
+  },
+  {
+   "kod": "538931",
+   "nazev": "Praha 22",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00240915",
+   "ucjed": "1000000100",
+   "nazevUj": "Městská část Praha 22",
+   "data": "monitor"
+  },
+  {
+   "kod": "500097",
+   "nazev": "Praha 3",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00063517",
+   "ucjed": "1000000070",
+   "nazevUj": "Městská část Praha 3",
+   "data": "monitor"
+  },
+  {
+   "kod": "500119",
+   "nazev": "Praha 4",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00063584",
+   "ucjed": "1000000071",
+   "nazevUj": "Městská část Praha 4",
+   "data": "monitor"
+  },
+  {
+   "kod": "500143",
+   "nazev": "Praha 5",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00063631",
+   "ucjed": "1000000072",
+   "nazevUj": "Městská část Praha 5",
+   "data": "monitor"
+  },
+  {
+   "kod": "500178",
+   "nazev": "Praha 6",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00063703",
+   "ucjed": "1000000073",
+   "nazevUj": "Městská část Praha 6",
+   "data": "monitor"
+  },
+  {
+   "kod": "500186",
+   "nazev": "Praha 7",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00063754",
+   "ucjed": "1000000074",
+   "nazevUj": "Městská část Praha 7",
+   "data": "monitor"
+  },
+  {
+   "kod": "500208",
+   "nazev": "Praha 8",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00063797",
+   "ucjed": "1000000075",
+   "nazevUj": "Městská část Praha 8",
+   "data": "monitor"
+  },
+  {
+   "kod": "500216",
+   "nazev": "Praha 9",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00063894",
+   "ucjed": "1000000076",
+   "nazevUj": "Městská část Praha 9",
+   "data": "monitor"
+  },
+  {
+   "kod": "538060",
+   "nazev": "Praha-Běchovice",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00240044",
+   "ucjed": "1000017734",
+   "nazevUj": "Městská část Praha-Běchovice",
+   "data": "monitor"
+  },
+  {
+   "kod": "538078",
+   "nazev": "Praha-Benice",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00240052",
+   "ucjed": "1000017735",
+   "nazevUj": "Městská část Praha-Benice",
+   "data": "monitor"
+  },
+  {
+   "kod": "538124",
+   "nazev": "Praha-Březiněves",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00240109",
+   "ucjed": "1000017736",
+   "nazevUj": "Městská část Praha-Březiněves",
+   "data": "monitor"
+  },
+  {
+   "kod": "547310",
+   "nazev": "Praha-Čakovice",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00231291",
+   "ucjed": "1000000093",
+   "nazevUj": "Městská část Praha-Čakovice",
+   "data": "monitor"
+  },
+  {
+   "kod": "547298",
+   "nazev": "Praha-Ďáblice",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00231266",
+   "ucjed": "1000017730",
+   "nazevUj": "Městská část Praha-Ďáblice",
+   "data": "monitor"
+  },
+  {
+   "kod": "547301",
+   "nazev": "Praha-Dolní Chabry",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00231274",
+   "ucjed": "1000017731",
+   "nazevUj": "Městská část Praha-Dolní Chabry",
+   "data": "monitor"
+  },
+  {
+   "kod": "547379",
+   "nazev": "Praha-Dolní Měcholupy",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00231347",
+   "ucjed": "1000017732",
+   "nazevUj": "Městská část Praha-Dolní Měcholupy",
+   "data": "monitor"
+  },
+  {
+   "kod": "538175",
+   "nazev": "Praha-Dolní Počernice",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00240150",
+   "ucjed": "1000017737",
+   "nazevUj": "Městská část Praha-Dolní Počernice",
+   "data": "monitor"
+  },
+  {
+   "kod": "538205",
+   "nazev": "Praha-Dubeč",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00240184",
+   "ucjed": "1000017738",
+   "nazevUj": "Městská část Praha-Dubeč",
+   "data": "monitor"
+  },
+  {
+   "kod": "538302",
+   "nazev": "Praha-Klánovice",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00240281",
+   "ucjed": "1000017739",
+   "nazevUj": "Městská část Praha-Klánovice",
+   "data": "monitor"
+  },
+  {
+   "kod": "538353",
+   "nazev": "Praha-Koloděje",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00240338",
+   "ucjed": "1000017740",
+   "nazevUj": "Městská část Praha-Koloděje",
+   "data": "monitor"
+  },
+  {
+   "kod": "538361",
+   "nazev": "Praha-Kolovraty",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00240346",
+   "ucjed": "1000017741",
+   "nazevUj": "Městská část Praha-Kolovraty",
+   "data": "monitor"
+  },
+  {
+   "kod": "538388",
+   "nazev": "Praha-Královice",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00240362",
+   "ucjed": "1000017742",
+   "nazevUj": "Městská část Praha-Královice",
+   "data": "monitor"
+  },
+  {
+   "kod": "538400",
+   "nazev": "Praha-Křeslice",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00240389",
+   "ucjed": "1000017743",
+   "nazevUj": "Městská část Praha-Křeslice",
+   "data": "monitor"
+  },
+  {
+   "kod": "547042",
+   "nazev": "Praha-Kunratice",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00231134",
+   "ucjed": "1000018283",
+   "nazevUj": "Městská část Praha-Kunratice",
+   "data": "monitor"
+  },
+  {
+   "kod": "547051",
+   "nazev": "Praha-Libuš",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00231142",
+   "ucjed": "1000018284",
+   "nazevUj": "Městská část Praha-Libuš",
+   "data": "monitor"
+  },
+  {
+   "kod": "539449",
+   "nazev": "Praha-Lipence",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00241431",
+   "ucjed": "1000017746",
+   "nazevUj": "Městská část Praha-Lipence",
+   "data": "monitor"
+  },
+  {
+   "kod": "539465",
+   "nazev": "Praha-Lochkov",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00241458",
+   "ucjed": "1000017747",
+   "nazevUj": "Městská část Praha-Lochkov",
+   "data": "monitor"
+  },
+  {
+   "kod": "547140",
+   "nazev": "Praha-Lysolaje",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00231207",
+   "ucjed": "1000017728",
+   "nazevUj": "Městská část Praha-Lysolaje",
+   "data": "monitor"
+  },
+  {
+   "kod": "547158",
+   "nazev": "Praha-Nebušice",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00231215",
+   "ucjed": "1000017729",
+   "nazevUj": "Městská část Praha-Nebušice",
+   "data": "monitor"
+  },
+  {
+   "kod": "538531",
+   "nazev": "Praha-Nedvězí",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00240516",
+   "ucjed": "1000017744",
+   "nazevUj": "Městská část Praha-Nedvězí",
+   "data": "monitor"
+  },
+  {
+   "kod": "547395",
+   "nazev": "Praha-Petrovice",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00231363",
+   "ucjed": "1000000098",
+   "nazevUj": "Městská část Praha-Petrovice",
+   "data": "monitor"
+  },
+  {
+   "kod": "539589",
+   "nazev": "Praha-Přední Kopanina",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00241571",
+   "ucjed": "1000017748",
+   "nazevUj": "Městská část Praha-Přední Kopanina",
+   "data": "monitor"
+  },
+  {
+   "kod": "539635",
+   "nazev": "Praha-Řeporyje",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00241628",
+   "ucjed": "1000017749",
+   "nazevUj": "Městská část Praha-Řeporyje",
+   "data": "monitor"
+  },
+  {
+   "kod": "538736",
+   "nazev": "Praha-Satalice",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00240711",
+   "ucjed": "1000017680",
+   "nazevUj": "Městská část Praha-Satalice",
+   "data": "monitor"
+  },
+  {
+   "kod": "539678",
+   "nazev": "Praha-Slivenec",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00241661",
+   "ucjed": "1000017750",
+   "nazevUj": "Městská část Praha-Slivenec",
+   "data": "monitor"
+  },
+  {
+   "kod": "547271",
+   "nazev": "Praha-Suchdol",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00231231",
+   "ucjed": "1000000092",
+   "nazevUj": "Městská část Praha-Suchdol",
+   "data": "monitor"
+  },
+  {
+   "kod": "539724",
+   "nazev": "Praha-Šeberov",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00241717",
+   "ucjed": "1000018285",
+   "nazevUj": "Městská část Praha-Šeberov",
+   "data": "monitor"
+  },
+  {
+   "kod": "547409",
+   "nazev": "Praha-Štěrboholy",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00231371",
+   "ucjed": "1000017733",
+   "nazevUj": "Městská část Praha-Štěrboholy",
+   "data": "monitor"
+  },
+  {
+   "kod": "547328",
+   "nazev": "Praha-Troja",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "45246858",
+   "ucjed": "1000017752",
+   "nazevUj": "Městská část Praha-Troja",
+   "data": "monitor"
+  },
+  {
+   "kod": "539791",
+   "nazev": "Praha-Újezd",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00241784",
+   "ucjed": "1000018286",
+   "nazevUj": "Městská část Praha-Újezd",
+   "data": "monitor"
+  },
+  {
+   "kod": "547115",
+   "nazev": "Praha-Velká Chuchle",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00231185",
+   "ucjed": "1000017727",
+   "nazevUj": "Městská část Praha-Velká Chuchle",
+   "data": "monitor"
+  },
+  {
+   "kod": "539007",
+   "nazev": "Praha-Vinoř",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00240982",
+   "ucjed": "1000017745",
+   "nazevUj": "Městská část Praha-Vinoř",
+   "data": "monitor"
+  },
+  {
+   "kod": "539864",
+   "nazev": "Praha-Zbraslav",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00241857",
+   "ucjed": "1000000104",
+   "nazevUj": "Městská část Praha-Zbraslav",
+   "data": "monitor"
+  },
+  {
+   "kod": "539899",
+   "nazev": "Praha-Zličín",
+   "mesto": "554782",
+   "mestoNazev": "Hlavní město Praha",
+   "ico": "00241881",
+   "ucjed": "1000017751",
+   "nazevUj": "Městská část Praha-Zličín",
+   "data": "monitor"
+  },
+  {
+   "kod": "567892",
+   "nazev": "Ústí nad Labem-Město",
+   "mesto": "554804",
+   "mestoNazev": "Ústí nad Labem",
+   "data": "rucne"
+  },
+  {
+   "kod": "502081",
+   "nazev": "Ústí nad Labem-Neštěmice",
+   "mesto": "554804",
+   "mestoNazev": "Ústí nad Labem",
+   "data": "rucne"
+  },
+  {
+   "kod": "501298",
+   "nazev": "Ústí nad Labem-Severní Terasa",
+   "mesto": "554804",
+   "mestoNazev": "Ústí nad Labem",
+   "data": "rucne"
+  },
+  {
+   "kod": "502316",
+   "nazev": "Ústí nad Labem-Střekov",
+   "mesto": "554804",
+   "mestoNazev": "Ústí nad Labem",
+   "data": "rucne"
+  }
+ ]
+}

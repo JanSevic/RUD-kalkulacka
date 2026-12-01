@@ -1,0 +1,34 @@
+{
+ "ico": "00600393",
+ "datovaSchranka": "6b3btut",
+ "vydavatel": "Obec Chvalatice, Jihomoravský kraj (ID DS: 6b3btut, IČO: 00600393)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6b3btut",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2019",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFKV5YOYEPABXG",
+   "ucinnostOd": "2020-01-01",
+   "zverejneno": "2023-12-14",
+   "platnost": "Platné",
+   "soubor": "ozv-2019-1-mistni-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

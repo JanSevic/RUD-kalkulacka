@@ -1,0 +1,73 @@
+{
+ "ico": "00299421",
+ "datovaSchranka": "89pbbid",
+ "vydavatel": "Obec Senice na Hané, Olomoucký kraj (ID DS: 89pbbid, IČO: 00299421)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/89pbbid",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2008",
+   "nazev": "Obecně závazná vyhláška č. 4/2008, o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUWATFYIY2FNJO",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2024-07-15",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-4-2008.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Senice na Hané o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPABMRUKSFVW6EC",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-11",
+   "platnost": "Platné",
+   "soubor": "07-ozv-koeficienty-dane-z-nemovitych-veci-final-zo-11.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1.3,
+     "po_b": 1.3,
+     "po_c": 2,
+     "po_d": 2,
+     "po_e": 2,
+     "po_f": 2,
+     "po_g": 1.3,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 2,
+     "st_a": 1.4,
+     "st_b": 2,
+     "st_c": 2,
+     "st_d": 2.5,
+     "st_e": 2.5,
+     "st_f": 2.5,
+     "st_g": 2.5,
+     "st_h": 1.4
+    },
+    "zrusuje": [
+     "4/2008"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Obec Senice na Hané touto vyhláškou stanovuje 1,6, Senice na Hané 1,6) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Obec Senice na Hané touto vyhláškou stanovuje": 1.6,
+     "Senice na Hané": 1.6
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Obec Senice na Hané touto vyhláškou stanovuje 1,6, Senice na Hané 1,6) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

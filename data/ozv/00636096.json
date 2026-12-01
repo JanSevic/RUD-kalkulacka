@@ -1,0 +1,57 @@
+{
+ "ico": "00636096",
+ "datovaSchranka": "nseaqb9",
+ "vydavatel": "Obec Ostružná, Olomoucký kraj (ID DS: nseaqb9, IČO: 00636096)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/nseaqb9",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2015",
+   "nazev": "obecně závazná vyhláška č. 1/2015 o stanovení místního koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDZFARNPKJYMAI",
+   "ucinnostOd": "2016-01-01",
+   "zverejneno": "2024-06-18",
+   "platnost": "Bude zrušeno k 01.01.2027",
+   "soubor": "ozv-o-stanoveni-koeficientu.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Ostružná": 4
+    }
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2026",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPA6H73REETSOLU",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-09-30",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 4,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2015"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 4 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 4 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

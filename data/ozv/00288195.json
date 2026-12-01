@@ -1,0 +1,30 @@
+{
+ "ico": "00288195",
+ "datovaSchranka": "74eaxfm",
+ "vydavatel": "Obec Doloplazy, Olomoucký kraj (PSČ 79826, ID DS: 74eaxfm, IČO: 00288195)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/74eaxfm",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "O stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6FQ4PV653BMJ2",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-09-23",
+   "platnost": "Zrušeno k 10.12.2022",
+   "soubor": "ozv-c.-2-2022.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

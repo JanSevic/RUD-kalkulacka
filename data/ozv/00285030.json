@@ -1,0 +1,39 @@
+{
+ "ico": "00285030",
+ "datovaSchranka": "f28bdah",
+ "vydavatel": "Město Kyjov, Jihomoravský kraj (PSČ 69701, ID DS: f28bdah, IČO: 00285030)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/f28bdah",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "11/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3MY7HXD2JSMKQ",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-03",
+   "platnost": "Platné",
+   "soubor": "ozv-stanoveni-koeficientu-dane-z-nemovitych-veci-final-3.9.2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "2/2000"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "ico": "00635685",
+ "datovaSchranka": "8tdaurn",
+ "vydavatel": "Obec Štarnov, Olomoucký kraj (ID DS: 8tdaurn, IČO: 00635685)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/8tdaurn",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHXMI74I4LHCIK",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2024-02-16",
+   "platnost": "Platné",
+   "soubor": "ozv-mk-2021.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2.7,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

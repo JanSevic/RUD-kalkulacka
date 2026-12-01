@@ -1,0 +1,52 @@
+{
+ "ico": "00368067",
+ "datovaSchranka": "6fjbgqp",
+ "vydavatel": "Obec Olšany, Jihomoravský kraj (PSČ 68301, ID DS: 6fjbgqp, IČO: 00368067)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6fjbgqp",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2002",
+   "nazev": "Vyhláška o použití koeficientu k základní sazbě daně ze staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFPM32VHBOB6AC",
+   "ucinnostOd": "2002-02-01",
+   "zverejneno": "2022-04-29",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vy-1-02-do-sbirky.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/1995"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Olšany o stanovení koeficientu daně z nemovitých věci",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNTUV36TNUDYVS",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-19",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-dane-z-nemovitych-veci-olsany-finalni.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2002"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

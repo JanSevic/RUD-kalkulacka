@@ -1,0 +1,128 @@
+{
+ "ico": "00298808",
+ "datovaSchranka": "3vzbesc",
+ "vydavatel": "Obec Dolany, Olomoucký kraj (PSČ 78316, ID DS: 3vzbesc, IČO: 00298808)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/3vzbesc",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2009",
+   "nazev": "o změně Obecně závazné vyhlášky č. 2/2009 o stanovení koeficientu pro výpočet daně z nemovitostí a o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6XVKBDMUEBN3G",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2022-02-24",
+   "platnost": "Zrušeno k 19.07.2023",
+   "soubor": "ozv-32009-koeficient-dane-z-nemovitosti-zmena.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2009",
+   "nazev": "Obecně závazná vyhláška ostanovení koeficientu pro výpočet daně z nemovitosti a o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2APGQU5EQF3H4",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2022-02-24",
+   "platnost": "Zrušeno k 19.07.2023",
+   "soubor": "ozv-22009-koeficient-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2023",
+   "nazev": "Obecně závazná vyhláška obce Dolany o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKANQMDLNOQOKW",
+   "ucinnostOd": "2023-07-19",
+   "zverejneno": "2023-07-04",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "ozv-dan-z-nem..docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 1.6
+    },
+    "zrusuje": [
+     "2/2009"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "3/2023",
+   "nazev": "Obecně závazná vyhláška obce Dolany o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKLJH3MAQJMH2U",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-27",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-dan-z-nem..docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 1.6
+    },
+    "zrusuje": [
+     "2/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBGQT325GRNXOC",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-26",
+   "platnost": "Platné",
+   "soubor": "14z-4-1-ozv-koeficienty-dane-z-nemovitych-veci-1-.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2023"
+    ],
+    "varovani": [
+     "Koeficient 1,6 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 1,6 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

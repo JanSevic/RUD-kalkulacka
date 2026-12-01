@@ -1,0 +1,56 @@
+{
+ "ico": "00637033",
+ "datovaSchranka": "xy2bj88",
+ "vydavatel": "Obec Šafov, Jihomoravský kraj (ID DS: xy2bj88, IČO: 00637033)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/xy2bj88",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška obce Šafov č.1/2022, o stanovení koeficientu pro výpočet daně z nemovitých věcí u zdanitelných staveb a zdanitelných jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7ASWH5NGHNWSU",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-06-10",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "schvalena-ozv-c.1-2022.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Koeficient 2 pro stavby podle § 11 odst. 1 písm. b)–d) ve znění zákona před 2024 – pro výhled se nepoužije."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 2 pro stavby podle § 11 odst. 1 písm. b)–d) ve znění zákona před 2024 – pro výhled se nepoužije."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPME3GLNRJB7O4",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-22",
+   "platnost": "Platné",
+   "soubor": "obec-safov-o-stanoveni-mistnich-koeficientu-d-z-nem.-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3
+    },
+    "zrusuje": [
+     "1/2022"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

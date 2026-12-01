@@ -1,0 +1,30 @@
+{
+ "ico": "00635758",
+ "datovaSchranka": "pgbbc4p",
+ "vydavatel": "Obec Liboš, Olomoucký kraj (ID DS: pgbbc4p, IČO: 00635758)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/pgbbc4p",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2023",
+   "nazev": "Obecně závazná vyhláška obce Liboš o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWGOBCMTGW3DEE",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-25",
+   "platnost": "Platné",
+   "soubor": "2023-vyhlaska-3-2023-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

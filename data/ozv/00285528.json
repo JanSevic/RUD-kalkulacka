@@ -1,0 +1,30 @@
+{
+ "ico": "00285528",
+ "datovaSchranka": "fnab2bh",
+ "vydavatel": "Obec Žarošice, Jihomoravský kraj (ID DS: fnab2bh, IČO: 00285528)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/fnab2bh",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "Obecně závazná vyhláška obce Žarošice o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPS74WSYQ4PANDG",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-09-25",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

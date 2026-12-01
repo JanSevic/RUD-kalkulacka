@@ -1,0 +1,30 @@
+{
+ "ico": "00303429",
+ "datovaSchranka": "scvbj9r",
+ "vydavatel": "Obec Supíkovice, Olomoucký kraj (ID DS: scvbj9r, IČO: 00303429)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/scvbj9r",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "O stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5UM45T47EJYDE",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-15",
+   "platnost": "Platné",
+   "soubor": "bod-8-ozv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

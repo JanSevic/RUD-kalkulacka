@@ -1,0 +1,47 @@
+{
+ "ico": "00635723",
+ "datovaSchranka": "vfnavks",
+ "vydavatel": "Obec Haňovice, Olomoucký kraj (ID DS: vfnavks, IČO: 00635723)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/vfnavks",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2012",
+   "nazev": "Obecně závazná vyhláška č. 1/2012, o stanovení koeficientu daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPD3DCDJXEHSMXO",
+   "ucinnostOd": "2013-01-01",
+   "zverejneno": "2022-05-30",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "1-2012-dan-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška obce Haňovice, kterou se zvyšuje koeficient, jímž se násobí sazba daně u vybraných skupin staveb a jednotek.",
+   "url": "https://sbirkapp.gov.cz/detail/SPPF7BZ5BHPOBSYG",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-03",
+   "platnost": "Platné",
+   "soubor": "2024-vyhl.-3-2024-o-stanoveni-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2012"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

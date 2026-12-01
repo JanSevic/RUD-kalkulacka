@@ -1,0 +1,65 @@
+{
+ "ico": "00299189",
+ "datovaSchranka": "4hjbcve",
+ "vydavatel": "Obec Lutín, Olomoucký kraj (ID DS: 4hjbcve, IČO: 00299189)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4hjbcve",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/1992",
+   "nazev": "o použití koeficientu pro výpočet daně z nemovitostí v katastru obcí Lutín a Třebčín",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDQEOTUEJKTCNK",
+   "ucinnostOd": "1992-12-22",
+   "zverejneno": "2024-04-24",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-2-1992.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "8/1994",
+   "nazev": "Vyhláška o použití koeficientu pro výpočet daně z nemovitostí v katastru obcí Lutín a Třebčín",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVH5YM2EAYHJMK",
+   "ucinnostOd": "1994-12-23",
+   "zverejneno": "2023-07-19",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "894.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "kterým se zrušuje Vyhláška č. 8/94 o použití koeficientu pro výpočet daně z nemovitostí v katastru obcí Lutín a Třebčín ze dne 27.11.1994",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEQQZNNYRD4XV4",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-05-29",
+   "platnost": "Platné",
+   "soubor": "no-zrusovaci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "128/2000",
+     "8/1994"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

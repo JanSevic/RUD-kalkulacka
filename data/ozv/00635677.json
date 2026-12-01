@@ -1,0 +1,26 @@
+{
+ "ico": "00635677",
+ "datovaSchranka": "fn9bk77",
+ "vydavatel": "Obec Hlušovice, Olomoucký kraj (ID DS: fn9bk77, IČO: 00635677)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/fn9bk77",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2006",
+   "nazev": "kterou se stanovují koeficienty pro přepočet sazby daně z nemovitostí pro zdaňovací období 2007",
+   "url": "https://sbirkapp.gov.cz/detail/SPPERMKLOJGWKBQ6",
+   "ucinnostOd": "2007-01-01",
+   "zverejneno": "2023-12-13",
+   "platnost": "Platné",
+   "soubor": "ozv-kterou-se-stanovuji-koeficienty-pro-prepocet-sazby-dane-z-nemovitosti-pro-zdanovaci-obdobi-2007.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

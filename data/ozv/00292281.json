@@ -1,0 +1,65 @@
+{
+ "ico": "00292281",
+ "datovaSchranka": "f92bbqf",
+ "vydavatel": "Město Rousínov, Jihomoravský kraj (ID DS: f92bbqf, IČO: 00292281)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/f92bbqf",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "O stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMPYXXYR5EH3BO",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2023-04-12",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-1-2021.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2019"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "5/2024",
+   "nazev": "O stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLA3M2JZXMJPVG",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-12",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistnich-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2.5,
+    "skupiny": {
+     "po_f": 1.8,
+     "st_a": 1.8,
+     "st_b": 3.8,
+     "st_d": 3.8,
+     "st_e": 3.8,
+     "st_f": 3.8,
+     "st_h": 1.8
+    },
+    "zrusuje": [
+     "338/1992",
+     "1/2021"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "ico": "00285234",
+ "datovaSchranka": "23qa7wb",
+ "vydavatel": "Obec Radějov, Jihomoravský kraj (ID DS: 23qa7wb, IČO: 00285234)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/23qa7wb",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYKK2ZF45UDQHE",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-06",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci-navrh.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 4,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2015"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "ico": "00285455",
+ "datovaSchranka": "ismbss3",
+ "vydavatel": "Město Veselí nad Moravou, Jihomoravský kraj (ID DS: ismbss3, IČO: 00285455)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ismbss3",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2010",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGIBNM25MG4JEI",
+   "ucinnostOd": "2011-01-01",
+   "zverejneno": "2023-12-20",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "1-2010-ozv-c.-1-2010-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "4/2023",
+   "nazev": "o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPC6FKYVUB3LCYG",
+   "ucinnostOd": "2023-10-14",
+   "zverejneno": "2023-09-29",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-mesta-veseli-nad-moravou-o-stanoveni-mistnich-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHG2USQHEZZX7G",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-04-08",
+   "platnost": "Platné",
+   "soubor": "12-2024-ozv-mesta-veseli-nad-moravou-o-stanoveni-mistnich-koeficientu-pro-vypocet-dane-z-nemovitych-veci-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "4/2023",
+     "1/2010"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

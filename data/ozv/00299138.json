@@ -1,0 +1,53 @@
+{
+ "ico": "00299138",
+ "datovaSchranka": "4rub4s3",
+ "vydavatel": "Město Litovel, Olomoucký kraj (ID DS: 4rub4s3, IČO: 00299138)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4rub4s3",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "13/2011",
+   "nazev": "o stanovení koeficientu daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWCG6DCYG6JOYW",
+   "ucinnostOd": "2012-01-01",
+   "zverejneno": "2023-11-06",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-13-2011-o-koeficientu-dane-z-nemovitosti.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "o stanovení koeficientu daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJWBT7DK5U5RS2",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-18",
+   "platnost": "Platné",
+   "soubor": "ozv-4-2024-o-stanoveni-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "13/2011"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

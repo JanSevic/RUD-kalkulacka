@@ -1,0 +1,50 @@
+{
+ "ico": "44164343",
+ "datovaSchranka": "tqabcvi",
+ "vydavatel": "Obec Lužice, Jihomoravský kraj (PSČ 69618, ID DS: tqabcvi, IČO: 44164343)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/tqabcvi",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2012",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOH2KXXRYAQHLS",
+   "ucinnostOd": "2013-01-01",
+   "zverejneno": "2022-08-03",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "2012-2-ozv.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2023",
+   "nazev": "Obecně závazná vyhláška obce Lužice, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí, kterou se zrušuje obecně závazná vyhláška č. 2/2012 ze dne 12.04.2012.",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQGBQSYRWO4QKE",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-15",
+   "platnost": "Platné",
+   "soubor": "obec-luzice-ozv-koeficient-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2012"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

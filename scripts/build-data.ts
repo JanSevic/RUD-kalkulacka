@@ -282,12 +282,12 @@ let odhadCache: { zdroj: any; obce: Record<string, { dan: Record<string, number>
  * skupiny podle odhadu (× místní koeficient z vyhlášky obce, je-li známa). RÚIAN nezná vlastníky ani
  * zpevněné plochy, proto jsou podíly ostatních skupin hrubší; celková částka vždy odpovídá skutečnosti.
  */
-export function dnvZOdhadu(kod: string, ico: string, obyv: number, monitor: MonitorObec): DnvObec | null {
+export function dnvZOdhadu(kod: string, ico: string, obyv: number, monitor: MonitorObec, odhadKod = kod, nazev?: string): DnvObec | null {
   if (odhadCache === undefined) {
     const f = join(DATA, 'dnv', 'odhad.json');
     odhadCache = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null;
   }
-  const o = odhadCache?.obce[kod];
+  const o = odhadCache?.obce[odhadKod];
   if (!o) return null;
   const roky = Object.keys(monitor.obdobi).filter((k) => k.endsWith('-12')).map((k) => Number(k.slice(0, 4)));
   const y0 = Math.max(...roky);
@@ -306,7 +306,7 @@ export function dnvZOdhadu(kod: string, ico: string, obyv: number, monitor: Moni
     skupiny: SKUPINY_DNV.map((s) => ({ ...s, podil: 0, poznamka: o.mira[s.id] ? `RÚIAN: ${fmt(o.mira[s.id])} m²${s.druh === 'stavba' ? '' : ' výměry'}, odhad daně bez koeficientů ${fmt(o.dan[s.id] ?? 0)} Kč` : 'V RÚIAN nezjištěno.' })),
     dum: { zastavenaPlocha: 130, dalsichPodlazi: 0, zahrada: 600, cenaPudy, skupinaStavby: 'st_a', skupinaZahrady: 'po_a' },
   };
-  const d = dnvSKoeficienty(cfg, ico, obyv, kod);
+  const d = dnvSKoeficienty(cfg, ico, obyv, kod, nazev);
   const zakonny = zakonnyKoefVelikosti(loadSpolecna().zakon, kod, obyv);
   const vaha = (id: string) => {
     const s = d.skupiny.find((x) => x.id === id)!;
@@ -325,6 +325,49 @@ export function dnvZOdhadu(kod: string, ico: string, obyv: number, monitor: Moni
   return d;
 }
 
+/** Městské části a obvody statutárních měst (data/obce/mc.json, scripts/fetch-mc.ts). */
+let castiCache: Map<string, { kod: string; nazev: string; mesto: string; mestoNazev: string; ico?: string; data: 'monitor' | 'rucne' }> | undefined;
+export function casti() {
+  if (!castiCache) {
+    const f = join(DATA, 'obce', 'mc.json');
+    castiCache = new Map(existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')).casti.map((c: any) => [c.kod, c]) : []);
+  }
+  return castiCache;
+}
+export function dostupneCasti(): string[] {
+  return [...casti().values()].filter((c) => c.data === 'rucne' || (c.ico && monitorSoubor(c.ico))).map((c) => c.kod);
+}
+
+/**
+ * Data městské části / obvodu: vlastní Monitor (Praha) nebo prázdný (ruční zadání), sdílené daně
+ * a vyhlášky MF města (model převodů od města), DNV podle registru Finanční správy pro část s podíly
+ * skupin odhadnutými za celé město.
+ */
+export function loadMc(kod: string): ObecData {
+  const c = casti().get(kod);
+  if (!c) throw new Error(`Městská část ${kod} není v data/obce/mc.json`);
+  const mesto = loadObec(c.mesto);
+  const prazdny: MonitorObec = { ico: c.ico ?? '', nazev: c.nazev, zdroj: { nazev: 'Rozpočet zadaný ručně (městská část v Monitoru samostatně není)', url: '', datum: '' }, obdobi: {} };
+  const monitor: MonitorObec = c.data === 'monitor' && c.ico ? JSON.parse(readFileSync(monitorSoubor(c.ico)!, 'utf8')) : prazdny;
+  // Sdílené daně města po obdobích (jen položky sdílených daní – zbytek Monitoru města část nepotřebuje).
+  const mestoMonitor: MonitorObec = {
+    ...mesto.monitor,
+    obdobi: Object.fromEntries(Object.entries(mesto.monitor.obdobi).map(([k, o]) => [k, { p: Object.fromEntries(Object.entries(o.p).filter(([pol]) => /^1[12]/.test(pol))), v: {}, f: {}, u: {} }])),
+  };
+  const obyv = mesto.vyhlasky[mesto.vychoziVyhlaska.rok]?.obec.obyv ?? 0;
+  // Koeficienty DNV stanovuje vyhláškou město (pro své části / k. ú.); registr FS je vede po částech.
+  const dnv = c.data === 'monitor' && c.ico ? dnvZOdhadu(kod, mesto.ico, obyv, monitor, c.mesto, c.nazev) : null;
+  return {
+    ...mesto,
+    kod,
+    ico: c.ico ?? '',
+    nazev: c.nazev,
+    monitor,
+    dnv,
+    mc: { mesto: c.mesto, mestoNazev: c.mestoNazev, data: c.data, mestoMonitor },
+  };
+}
+
 export function dostupneObce(): string[] {
   return [...ciselnik().values()].filter((o) => monitorSoubor(o.ico)).map((o) => o.kod);
 }
@@ -338,11 +381,12 @@ if (process.argv[1]?.endsWith('build-data.ts')) {
   const index: [string, string, string][] = [];
   const sp = loadSpolecna();
   let vynechano = 0;
-  for (const kod of dostupneObce()) {
-    const o = loadObec(kod);
+  for (const kod of [...dostupneObce(), ...dostupneCasti()]) {
+    const o = casti().has(kod) ? loadMc(kod) : loadObec(kod);
     // Obec, pro kterou výpočet neproběhne (např. Monitor bez celého roku), se na web nedá – stránka by spadla.
+    // Městská část s ručně zadávaným rozpočtem nemá data Monitoru – výpočet proběhne až po zadání.
     try {
-      vypocet(sp, o, vychoziVstupy(o));
+      if (o.mc?.data !== 'rucne') vypocet(sp, o, vychoziVstupy(o));
     } catch (e) {
       console.log(`Vynechána obec ${kod} ${o.nazev}: ${(e as Error).message}`);
       // Výpadek dat u mnoha obcí nesmí potichu zmenšit web – sestavení selže.

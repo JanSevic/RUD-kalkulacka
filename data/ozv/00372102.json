@@ -1,0 +1,30 @@
+{
+ "ico": "00372102",
+ "datovaSchranka": "bhza2qg",
+ "vydavatel": "Obec Hrušky, Jihomoravský kraj (PSČ 68352, ID DS: bhza2qg, IČO: 00372102)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/bhza2qg",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2026",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZ5BHQKPMIGLJM",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-06-29",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

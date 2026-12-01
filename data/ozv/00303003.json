@@ -1,0 +1,61 @@
+{
+ "ico": "00303003",
+ "datovaSchranka": "9fmbcrk",
+ "vydavatel": "Obec Mikulovice, Olomoucký kraj (PSČ 79084, ID DS: 9fmbcrk, IČO: 00303003)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/9fmbcrk",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2009",
+   "nazev": "Obecně závazná vyhláška č.1/2009 o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP43CLQ5NF2QE7K",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2023-11-03",
+   "platnost": "Bude zrušeno k 01.01.2027",
+   "soubor": "ozv-c.1-2009-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.4,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [
+     "Koeficient 1 pro k. ú. Kolnovice - násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,4 pro k. ú. Mikulovice, Široký Brod - násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,6 pro k. ú. Mikulovice násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 1 pro k. ú. Kolnovice - násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,4 pro k. ú. Mikulovice, Široký Brod - násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,6 pro k. ú. Mikulovice násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+   ]
+  },
+  {
+   "cislo": "2/2026",
+   "nazev": "Obecně závazná vyhláška obce Mikulovice o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPU365HPE2NY4ZK",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-09-23",
+   "platnost": "Platné",
+   "soubor": "ozv-obce-mikulovice-stanoveni-koeficientu-dane-z-nemovitych-veci-2-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2009"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

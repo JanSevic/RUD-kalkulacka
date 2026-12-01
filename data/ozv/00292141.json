@@ -1,0 +1,36 @@
+{
+ "ico": "00292141",
+ "datovaSchranka": "7dcbcgm",
+ "vydavatel": "Obec Nesovice, Jihomoravský kraj (ID DS: 7dcbcgm, IČO: 00292141)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/7dcbcgm",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2008",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPRRLNAAA7W65K",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2024-11-20",
+   "platnost": "Platné",
+   "soubor": "dan-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/1993"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

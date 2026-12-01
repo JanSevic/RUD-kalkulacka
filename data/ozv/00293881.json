@@ -1,0 +1,83 @@
+{
+ "ico": "00293881",
+ "datovaSchranka": "ns4a987",
+ "vydavatel": "Město Znojmo, Jihomoravský kraj (ID DS: ns4a987, IČO: 00293881)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ns4a987",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2011",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPZETMKEWRQZPI",
+   "ucinnostOd": "2012-01-01",
+   "zverejneno": "2023-08-23",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-5-2011.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2,0 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "7/2024",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPB5XI4VXL7XUAA",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-17",
+   "platnost": "Platné",
+   "soubor": "ozv-mesta-znojma-o-stanoveni-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "4/2000",
+     "5/2011"
+    ],
+    "varovani": [
+     "Koeficient 1,8 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,8 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,8 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,8 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,1 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 1,8 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,8 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,8 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,8 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,1 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

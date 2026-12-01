@@ -1,0 +1,50 @@
+{
+ "ico": "44026927",
+ "datovaSchranka": "w8bbugq",
+ "vydavatel": "Obec Nový Šaldorf - Sedlešovice, Jihomoravský kraj (ID DS: w8bbugq, IČO: 44026927)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/w8bbugq",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2019",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEOA2ZBHLJ75IS",
+   "ucinnostOd": "2020-01-01",
+   "zverejneno": "2022-06-23",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-32019-mistni-koeficient-vc..docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWZTCLG3C4V53A",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-10",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficient-final.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.2,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2019"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

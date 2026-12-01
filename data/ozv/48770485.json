@@ -1,0 +1,34 @@
+{
+ "ico": "48770485",
+ "datovaSchranka": "haxb5qm",
+ "vydavatel": "Obec Mutkov, Olomoucký kraj (ID DS: haxb5qm, IČO: 48770485)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/haxb5qm",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Mutkov o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSSG3W6IANGSMI",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-29",
+   "platnost": "Platné",
+   "soubor": "ovz-o-stanoveni-mistniho-koeficientu.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 2,
+     "st_a": 2,
+     "st_b": 4
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

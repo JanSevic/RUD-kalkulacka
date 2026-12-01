@@ -1,0 +1,30 @@
+{
+ "ico": "00228711",
+ "datovaSchranka": "pi2asev",
+ "vydavatel": "Obec Příkazy, Olomoucký kraj (ID DS: pi2asev, IČO: 00228711)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/pi2asev",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2008",
+   "nazev": "O stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBE3DOFQOX6GJC",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2023-08-16",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

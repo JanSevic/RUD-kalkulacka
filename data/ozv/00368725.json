@@ -1,0 +1,26 @@
+{
+ "ico": "00368725",
+ "datovaSchranka": "2z3a25t",
+ "vydavatel": "Obec Vážany nad Litavou, Jihomoravský kraj (ID DS: 2z3a25t, IČO: 00368725)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/2z3a25t",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2021",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBQ2XCQNT7JEVY",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2024-10-15",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

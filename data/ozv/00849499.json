@@ -1,0 +1,30 @@
+{
+ "ico": "00849499",
+ "datovaSchranka": "hdjbvdr",
+ "vydavatel": "Obec Horní Loděnice, Olomoucký kraj (ID DS: hdjbvdr, IČO: 00849499)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hdjbvdr",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6LJ5VS7PIZ3FM",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-06-27",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2022-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

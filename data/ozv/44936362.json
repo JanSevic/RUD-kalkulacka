@@ -1,0 +1,58 @@
+{
+ "ico": "44936362",
+ "datovaSchranka": "k3zasgs",
+ "vydavatel": "Obec Suchonice, Olomoucký kraj (ID DS: k3zasgs, IČO: 44936362)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/k3zasgs",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "6/2023",
+   "nazev": "Změnová obecně závazná vyhláška obce Suchonice č. 1/2023 ze dne 30. 8. 2023 o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPN47P4QWHBPWUG",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-12-18",
+   "platnost": "Platné",
+   "soubor": "zmenova-obecne-zavazna-vyhlaska-obce-suchonice-c.-1-2023-ze-dne-30.-8.-2023-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška obce Suchonice č. 1/2023 o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPISJ2QOEAF6TYM",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-11",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-suchonice-c.-1-2023-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

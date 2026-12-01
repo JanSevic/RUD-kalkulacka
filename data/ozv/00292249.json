@@ -1,0 +1,49 @@
+{
+ "ico": "00292249",
+ "datovaSchranka": "uwibbux",
+ "vydavatel": "Obec Račice - Pístovice, Jihomoravský kraj (ID DS: uwibbux, IČO: 00292249)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/uwibbux",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2003",
+   "nazev": "o použití koeficientů pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUABTTXC4DJTB4",
+   "ucinnostOd": "2004-01-01",
+   "zverejneno": "2024-09-26",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-racice-pistovice-dan-z-nemovitosti-2003.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5KVOE73KAY5GA",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-27",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2024-stanoveni-koeficientu-dane.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_a": 1.2,
+     "st_b": 1.6
+    },
+    "zrusuje": [
+     "1/2003"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

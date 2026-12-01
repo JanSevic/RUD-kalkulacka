@@ -1,0 +1,50 @@
+{
+ "ico": "00636851",
+ "datovaSchranka": "wywazsv",
+ "vydavatel": "Obec Mackovice, Jihomoravský kraj (ID DS: wywazsv, IČO: 00636851)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/wywazsv",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/1999",
+   "nazev": "o koeficientu růstu nájemného z bytu",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPVOYJUOZMX3F6",
+   "ucinnostOd": "1999-06-28",
+   "zverejneno": "2024-02-26",
+   "platnost": "Zrušeno k 12.03.2024",
+   "soubor": "obecne-zavazna-vyhlaska-c.-1-1999-o-koeficientu-rustu-najemneho-z-bytu.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "kterou se zrušuje obecně závazná vyhláška č. 1/1999, o koeficientu růstu nájemného z bytu",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTOF3H2AMFNC7S",
+   "ucinnostOd": "2024-03-12",
+   "zverejneno": "2024-02-26",
+   "platnost": "Platné",
+   "soubor": "ozv-zrusujici-o-koeficientu-rustu-najemneho-z-bytu.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/1999"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

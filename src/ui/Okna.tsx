@@ -53,8 +53,8 @@ export function Nastaveni(props: { v: Vstupy; set: Nastav; r: Vysledek; zavrit: 
           </select>
         </Pole>
         <p class="pozn" style="margin-top:-8px">Zákon č. 250/2000 Sb., § 3: zpravidla 2 až 5 let po rozpočtovém roce.</p>
-        <Check checked={v.kalibrace} onChange={(x) => set('kalibrace', x)}>Zpřesnit sdílené daně podle skutečnosti minulých let (koeficient {num(r.rud.backtest.koeficient, 4)})</Check>
-        <Check checked={v.prepocetSumyZaku} onChange={(x) => set('prepocetSumyZaku', x)}>Přepočítat celostátní počet žáků po skončení zvýšení +10 (od vyhlášky 2027)</Check>
+        {!r.prevodyMesta && <Check checked={v.kalibrace} onChange={(x) => set('kalibrace', x)}>Zpřesnit sdílené daně podle skutečnosti minulých let (koeficient {num(r.rud.backtest.koeficient, 4)})</Check>}
+        {!r.prevodyMesta && <Check checked={v.prepocetSumyZaku} onChange={(x) => set('prepocetSumyZaku', x)}>Přepočítat celostátní počet žáků po skončení zvýšení +10 (od vyhlášky 2027)</Check>}
         <Check checked={v.bezJednorazovych} onChange={(x) => set('bezJednorazovych', x)}>U zaškrtnutých položek použít medián místo posledního roku</Check>
         <Check checked={v.dnvInflacniKoef} onChange={(x) => set('dnvInflacniKoef', x)}>Daň z nemovitých věcí: inflační koeficient podle predikce cen (§ 11f)</Check>
         <p class="pozn">Další přepisy (splátky, změna stavu účtů, třídy příjmů a výdajů, koeficienty daně z nemovitostí) jsou v rozbalených řádcích výkazu.</p>
@@ -69,7 +69,8 @@ const KROKY = ['Školka a škola', 'Výstavba', 'Investice a dotace', 'Úvěry',
 export function Pruvodce(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; setV: (v: Vstupy) => void; zavrit: () => void }) {
   const { v, setV } = props;
   const pocatek = useMemo(() => v, []);
-  const [krok, setKrok] = useState(0);
+  // Městská část nemá krok „Školka a škola“ (podíl na sdílených daních se jí netýká).
+  const [krok, setKrok] = useState(props.obec.mc ? 1 : 0);
   const r = useMemo(() => vypocet(props.sp, props.obec, v), [v]);
   const set: Nastav = (k, val) => setV({ ...v, [k]: val });
   const B = r.rud.vychoziRok; // rok výchozí vyhlášky (děti, domy)
@@ -94,7 +95,7 @@ export function Pruvodce(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; s
       }
     >
       <ol class="kroky" aria-label="Kroky">
-        {KROKY.map((k, i) => (
+        {KROKY.map((k, i) => (props.obec.mc && i === 0 ? null :
           <li key={k}><button type="button" aria-current={i === krok ? 'step' : undefined} onClick={() => setKrok(i)}>{i < krok ? '✓ ' : ''}{i + 1} {k}</button></li>
         ))}
       </ol>
@@ -154,8 +155,14 @@ export function Pruvodce(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; s
         </div>
         <aside aria-label="Dopad na výsledek">
           <b>Dopad na výsledek</b>
-          <div class="radek-dopad"><span>Obyvatelé {H}</span><span class="n">{kc(r.rud.roky.at(-1)!.obyv)}</span></div>
-          <div class="radek-dopad"><span>Sdílené daně {H}</span><span class="n">{kc(r.rud.roky.at(-1)!.celkem)} Kč</span></div>
+          {r.prevodyMesta ? (
+            <div class="radek-dopad"><span>Převody od města {H}</span><span class="n">{kc(r.prevodyMesta.at(-1)!.castka)} Kč</span></div>
+          ) : (
+            <>
+              <div class="radek-dopad"><span>Obyvatelé {H}</span><span class="n">{kc(r.rud.roky.at(-1)!.obyv)}</span></div>
+              <div class="radek-dopad"><span>Sdílené daně {H}</span><span class="n">{kc(r.rud.roky.at(-1)!.celkem)} Kč</span></div>
+            </>
+          )}
           <div class="radek-dopad"><span>Investice {P}–{H}</span><span class="n">{kc(r.bilance.reduce((s, b) => s + b.kapitalove, 0))} Kč</span></div>
           <div class="radek-dopad"><span>Stav účtů k 31. 12. {H}</span><span class="n">{posl.stavUctu == null ? '–' : `${kc(posl.stavUctu)} Kč`}</span></div>
           {r.bilance.some((b) => b.rozdil < -0.5) && (

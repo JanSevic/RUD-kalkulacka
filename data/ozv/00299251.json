@@ -1,0 +1,36 @@
+{
+ "ico": "00299251",
+ "datovaSchranka": "a8jbcma",
+ "vydavatel": "Obec Náklo, Olomoucký kraj (ID DS: a8jbcma, IČO: 00299251)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/a8jbcma",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2023",
+   "nazev": "Nařízení obce Náklo, kterým se ruší obecně závazná vyhláška obce Náklo č. 2/1994 o použití koeficientu pro výpočet daně z nemovitostí, ze dne 27. 10. 1994",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6H5PRWEYENZF2",
+   "ucinnostOd": "2023-10-10",
+   "zverejneno": "2023-09-25",
+   "platnost": "Platné",
+   "soubor": "naklo-zrusovaci-narizeni.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/1994"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

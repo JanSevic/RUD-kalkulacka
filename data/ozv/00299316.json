@@ -1,0 +1,42 @@
+{
+ "ico": "00299316",
+ "datovaSchranka": "m7ibb52",
+ "vydavatel": "Obec Paseka, Olomoucký kraj (ID DS: m7ibb52, IČO: 00299316)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/m7ibb52",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "kterou se stanoví koeficienty pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQDZ5NVPRWTW5U",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-18",
+   "platnost": "Platné",
+   "soubor": "ozv-kterou-se-stanovi-koeficienty-pro-vypocet-dane-z-nemovitych-veci-paseka-16.09.2024-schvaleno-zo.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_a": 1,
+     "st_b": 4.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5,
+     "st_g": 1.5,
+     "st_h": 1
+    },
+    "zrusuje": [
+     "1/2009"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

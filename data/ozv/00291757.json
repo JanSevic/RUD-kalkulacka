@@ -1,0 +1,32 @@
+{
+ "ico": "00291757",
+ "datovaSchranka": "xyca2bc",
+ "vydavatel": "Obec Habrovany, Jihomoravský kraj (PSČ 68301, ID DS: xyca2bc, IČO: 00291757)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/xyca2bc",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLQC3TP256EVT4",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-04",
+   "platnost": "Platné",
+   "soubor": "292-2024-ozv-obec-habrovany.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1,
+    "skupiny": {},
+    "zrusuje": [
+     "8/2000"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "ico": "00283738",
+ "datovaSchranka": "ndja2z8",
+ "vydavatel": "Obec Vrbice, Jihomoravský kraj (PSČ 69109, ID DS: ndja2z8, IČO: 00283738)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ndja2z8",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2015",
+   "nazev": "OZV Obce Vrbice o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPS4R6XFSQRI2MK",
+   "ucinnostOd": "2016-01-01",
+   "zverejneno": "2022-02-10",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2015-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-obec-vrbice.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

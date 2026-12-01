@@ -87,6 +87,11 @@ export function vypocetRozpoctu(args: {
   zbytek?: 'aditivni' | 'skalovany';
   /** Jen pro zpětné testy: pravidlo jednorázovosti (poměr k mediánu, absolutní práh, násobek MAD, vypnuto). */
   jednorazove?: { pomer?: number; prah?: boolean; prahPodil?: number; mad?: number; vypnuto?: boolean; tridy?: string[] };
+  /**
+   * Index příjmové položky podle roku (1 v roce výchozího bodu): položka roste s ním místo konstanty –
+   * u městské části převody od města (4137) se sdílenými daněmi města.
+   */
+  indexPolozek?: Record<string, (rok: number) => number>;
 }): RozpocetVysledek {
   const { monitor, makro, vstupy: v } = args;
   const keys = Object.keys(monitor.obdobi).sort();
@@ -192,8 +197,9 @@ export function vypocetRozpoctu(args: {
     });
   }
   /** Součet za třídu: v roce výchozího bodu očekávaná skutečnost, dál základ výhledu. */
+  const ix = (kod: string, y: number) => (y > rokZakladu ? args.indexPolozek?.[kod]?.(y) ?? 1 : 1);
   const soucet = (filtr: (p: Polozka) => boolean, y: number) =>
-    sum(polozky.filter(filtr).map((p) => (letos && y === letos.rok ? p.ocekavano! : p.zaklad)));
+    sum(polozky.filter(filtr).map((p) => (letos && y === letos.rok ? p.ocekavano! : p.zaklad * ix(p.kod, y))));
 
   // Příjmy: konstantní na základu, přepis uživatele po letech.
   const prijmy = { '1o': {}, '2': {}, '3': {}, '4': {} } as RozpocetVysledek['prijmy'];

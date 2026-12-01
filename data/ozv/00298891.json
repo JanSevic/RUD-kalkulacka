@@ -1,0 +1,26 @@
+{
+ "ico": "00298891",
+ "datovaSchranka": "ne2bugw",
+ "vydavatel": "Obec Hlubočky, Olomoucký kraj (ID DS: ne2bugw, IČO: 00298891)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ne2bugw",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/1993",
+   "nazev": "pro výpočet daně z nemovitostí obce Hlubočky a jejich částí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDNIUCVSF7SLJK",
+   "ucinnostOd": "1994-01-01",
+   "zverejneno": "2022-01-18",
+   "platnost": "Zrušeno k 01.01.2023",
+   "soubor": "ozv.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

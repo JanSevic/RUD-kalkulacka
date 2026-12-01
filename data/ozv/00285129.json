@@ -1,0 +1,32 @@
+{
+ "ico": "00285129",
+ "datovaSchranka": "v7ea2gk",
+ "vydavatel": "Obec Moravany, Jihomoravský kraj (PSČ 69650, ID DS: v7ea2gk, IČO: 00285129)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/v7ea2gk",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "Obecně závazná vyhláška obce Moravany o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMVRN2XD22HZUQ",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-10-06",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-o-stanoveni-koeficientu-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 3
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

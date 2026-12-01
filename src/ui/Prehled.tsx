@@ -31,7 +31,13 @@ export function CoVite(props: { obec: ObecData; v: Vstupy; set: Nastav; r: Vysle
   const uzky = useUzky();
   const obsah = (
     <>
-      <div class="blok">
+      {obec.mc && (
+        <div class="blok">
+          <h3>Městská část</h3>
+          <p class="small" style="margin:0">{obec.nazev} je část statutárního města {obec.mc.mestoNazev}. Sdílené daně nedostává přímo – převody od města (položka 4137) rostou se sdílenými daněmi města podle zákona o rozpočtovém určení daní a predikce MF.</p>
+        </div>
+      )}
+      {!obec.mc && <div class="blok">
         <h3>Školka a škola</h3>
         <Pole label={`Děti v MŠ k 30. 9. ${B - 1}`} id="ms"><NumIn id="ms" label="Děti v MŠ" value={v.detiMS} onChange={(x) => set('detiMS', x ?? 0)} /></Pole>
         <Pole label={`Žáci ZŠ k 30. 9. ${B - 1}`} id="zs"><NumIn id="zs" label="Žáci ZŠ" value={v.zaciZS} onChange={(x) => set('zaciZS', x ?? 0)} /></Pole>
@@ -46,7 +52,7 @@ export function CoVite(props: { obec: ObecData; v: Vstupy; set: Nastav; r: Vysle
         {r.rud.zaciVychoziVypocet !== r.rud.zaciVychoziVyhlaska && (
           <p class="small" style="margin:0">Z vašich počtů vychází přepočtený počet {num(r.rud.zaciVychoziVypocet, 1)}, vyhláška MF uvádí {num(r.rud.zaciVychoziVyhlaska, 1)}.</p>
         )}
-      </div>
+      </div>}
       <div class="blok">
         <h3>Výstavba – dokončené rodinné domy</h3>
         <RokyVstup label="" roky={range(B - 1, v.horizont - 1)} mapa={v.domyDokoncene} onChange={(m) => set('domyDokoncene', m)} placeholder="0" />
@@ -166,7 +172,9 @@ export function Prehled(props: Props) {
   const Text = (p: { children: ComponentChildren }) => <tr class="det"><td class="text" colSpan={ncol}>{p.children}</td></tr>;
 
   const rozbalitelne: Partial<Record<KlicRadku, () => ComponentChildren>> = {
-    sdilene: () => (
+    sdilene: () => obec.mc ? (
+      <Text>Městská část sdílené daně nedostává přímo. Převody od města {obec.mc.mestoNazev} (položka 4137) jsou v přijatých transferech a rostou se sdílenými daněmi města.</Text>
+    ) : (
       <>
         <Det label="DPFO (1111–1113)" f={(s) => (s.hist ? sumPol(obec, s.rok, ['1111', '1112', '1113']) : rudRok(r, s.rok)?.dpfo)} />
         <Det label="DPPO (1121)" f={(s) => (s.hist ? sumPol(obec, s.rok, ['1121']) : rudRok(r, s.rok)?.dppo)} />
@@ -186,8 +194,14 @@ export function Prehled(props: Props) {
     trida3: () => <Polozky {...props} trida="3" Vstup={Vstup} Text={Text} />,
     trida4: () => (
       <>
+        {r.prevodyMesta && (
+          <>
+            <Det label={`převody od města ${obec.mc?.mestoNazev ?? ''} (4137)`} f={(s) => (s.hist ? sumPol(obec, s.rok, ['4137']) : v.prijmyPrepis['4']?.[s.rok] != null ? null : r.prevodyMesta!.find((x) => x.rok === s.rok)?.castka)} />
+            <Det label="index sdílených daní města" f={(s) => (s.hist ? null : r.prevodyMesta!.find((x) => x.rok === s.rok)?.index)} fmt={(x) => num(x, 3)} />
+          </>
+        )}
         <Det label="zadané dotace" f={(s) => (s.hist || v.prijmyPrepis['4']?.[s.rok] != null ? null : soucetRoku(v.dotace, s.rok))} />
-        <Det label="ostatní transfery" f={(s) => (s.hist || v.prijmyPrepis['4']?.[s.rok] != null ? null : s.b.trida4 - soucetRoku(v.dotace, s.rok))} />
+        <Det label="ostatní transfery" f={(s) => (s.hist || v.prijmyPrepis['4']?.[s.rok] != null ? null : s.b.trida4 - soucetRoku(v.dotace, s.rok) - (r.prevodyMesta?.find((x) => x.rok === s.rok)?.castka ?? 0))} />
         <Text><b>Dotace</b><SeznamEditor druh="dotace" polozky={v.dotace} roky={range(P, v.horizont)} onChange={(a) => set('dotace', a)} /></Text>
         <Polozky {...props} trida="4" Vstup={Vstup} Text={Text} />
       </>
