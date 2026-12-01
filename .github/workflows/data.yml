@@ -1,5 +1,5 @@
 # Automatická aktualizace dat, která jsou v repozitáři (data/). Každé pondělí:
-#  - Monitor státní pokladny Dřínova z API (nové měsíce; chybějící z otevřených extraktů) – orákulum,
+#  - Monitor státní pokladny Dřínova a pražských městských částí z API (nové měsíce; chybějící z otevřených extraktů) – orákulum,
 #    Monitor ostatních obcí se zpracuje z extraktů při každém nasazení (ci-deploy.yml),
 #  - nová vyhláška MF o podílu obcí na daních (e-Sbírka; hledá nová čísla předpisů a rovnou je zpracuje),
 #  - nové verze predikce MF (podklady pro Výbor pro rozpočtové prognózy, PDF),
@@ -65,6 +65,10 @@ jobs:
         id: monitor
         continue-on-error: true
         run: npm run data:monitor -- 00236802 --force
+      - name: Monitor pražských městských částí (API)
+        id: monitormc
+        continue-on-error: true
+        run: npm run data:monitor -- --mc --rocne
       - name: Vyhláška MF o podílu obcí na daních (nová čísla v e-Sbírce)
         id: vyhlasky
         continue-on-error: true
@@ -135,7 +139,7 @@ jobs:
           # Push tokenem akce nespouští další workflow – nasazení se spustí ručně.
           gh workflow run ci-deploy.yml --ref main
       - name: Některý zdroj se nepodařilo stáhnout
-        if: steps.hromadne.outcome == 'failure' || steps.monitor.outcome == 'failure' || steps.vyhlasky.outcome == 'failure' || steps.predikce.outcome == 'failure' || steps.fskoef.outcome == 'failure' || steps.cpi.outcome == 'failure' || steps.ceny.outcome == 'failure' || steps.ciselnik.outcome == 'failure' || steps.skoly.outcome == 'failure' || steps.ruian.outcome == 'failure' || steps.ozv.outcome == 'failure'
+        if: steps.hromadne.outcome == 'failure' || steps.monitor.outcome == 'failure' || steps.monitormc.outcome == 'failure' || steps.vyhlasky.outcome == 'failure' || steps.predikce.outcome == 'failure' || steps.fskoef.outcome == 'failure' || steps.cpi.outcome == 'failure' || steps.ceny.outcome == 'failure' || steps.ciselnik.outcome == 'failure' || steps.skoly.outcome == 'failure' || steps.ruian.outcome == 'failure' || steps.ozv.outcome == 'failure'
         run: |
-          echo "hromadne=${{ steps.hromadne.outcome }} monitor=${{ steps.monitor.outcome }} vyhlasky=${{ steps.vyhlasky.outcome }} predikce=${{ steps.predikce.outcome }} fskoef=${{ steps.fskoef.outcome }} cpi=${{ steps.cpi.outcome }} ceny=${{ steps.ceny.outcome }} ciselnik=${{ steps.ciselnik.outcome }} skoly=${{ steps.skoly.outcome }} ruian=${{ steps.ruian.outcome }} ozv=${{ steps.ozv.outcome }}"
+          echo "hromadne=${{ steps.hromadne.outcome }} monitor=${{ steps.monitor.outcome }} monitormc=${{ steps.monitormc.outcome }} vyhlasky=${{ steps.vyhlasky.outcome }} predikce=${{ steps.predikce.outcome }} fskoef=${{ steps.fskoef.outcome }} cpi=${{ steps.cpi.outcome }} ceny=${{ steps.ceny.outcome }} ciselnik=${{ steps.ciselnik.outcome }} skoly=${{ steps.skoly.outcome }} ruian=${{ steps.ruian.outcome }} ozv=${{ steps.ozv.outcome }}"
           exit 1
