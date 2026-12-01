@@ -17,11 +17,8 @@
    "soubor": "ozv-hradistko-2025-dan-z-nemovitosti-koeficienty.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 3,
     "skupiny": {
-     "po_a": 3,
-     "po_b": 3,
-     "po_g": 3,
      "st_b": 5
     },
     "zrusuje": [

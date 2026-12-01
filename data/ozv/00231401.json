@@ -19,15 +19,13 @@
     "koefVelikosti": null,
     "obec": 2,
     "skupiny": {},
-    "zrusuje": [],
-    "varovani": [
-     "Koeficient 2,0 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
-    ]
+    "zrusuje": [
+     "2/2001"
+    ],
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Koeficient 2,0 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
-   ],
+   "varovani": [],
    "zverejneno": "2024-06-25"
   }
  ]

@@ -19,20 +19,22 @@
     "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
-    "zrusuje": [],
+    "zrusuje": [
+     "2/2009"
+    ],
     "varovani": [
      "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
-     "Různé koeficienty pro katastrální území (města Vodňany pod názvem Pražák a Vodňanské Svobodné Hory 1, města Vodňany 1,6) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+     "Různé koeficienty pro katastrální území (Vodňany pod názvem Pražák 1, Vodňany 1,6) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
     ],
     "katastralniUzemi": {
-     "města Vodňany pod názvem Pražák a Vodňanské Svobodné Hory": 1,
-     "města Vodňany": 1.6
+     "Vodňany pod názvem Pražák": 1,
+     "Vodňany": 1.6
     }
    },
    "text": null,
    "varovani": [
     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
-    "Různé koeficienty pro katastrální území (města Vodňany pod názvem Pražák a Vodňanské Svobodné Hory 1, města Vodňany 1,6) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    "Různé koeficienty pro katastrální území (Vodňany pod názvem Pražák 1, Vodňany 1,6) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
    ],
    "zverejneno": "2024-11-08"
   },

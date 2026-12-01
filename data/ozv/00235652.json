@@ -17,11 +17,11 @@
    "soubor": "ozv-koeficienty-.pdf",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": 5,
+    "obec": 3,
     "skupiny": {
-     "po_a": 3,
-     "po_b": 3,
-     "po_g": 3
+     "st_d": 5,
+     "st_e": 5,
+     "st_f": 5
     },
     "zrusuje": [
      "5/2019"

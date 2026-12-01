@@ -41,16 +41,16 @@
      "5/2021"
     ],
     "varovani": [
-     "Různé koeficienty pro katastrální území (Vysoký Újezd se stanovuje místní koeficient 5, Kozolupy a Kuchař se stanovuje místní koeficient 3) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+     "Různé koeficienty pro katastrální území (Vysoký Újezd 5, Kozolupy 3) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
     ],
     "katastralniUzemi": {
-     "Vysoký Újezd se stanovuje místní koeficient": 5,
-     "Kozolupy a Kuchař se stanovuje místní koeficient": 3
+     "Vysoký Újezd": 5,
+     "Kozolupy": 3
     }
    },
    "text": null,
    "varovani": [
-    "Různé koeficienty pro katastrální území (Vysoký Újezd se stanovuje místní koeficient 5, Kozolupy a Kuchař se stanovuje místní koeficient 3) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    "Různé koeficienty pro katastrální území (Vysoký Újezd 5, Kozolupy 3) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
    ],
    "zverejneno": "2023-08-30"
   },
@@ -69,16 +69,16 @@
      "2/2023"
     ],
     "varovani": [
-     "Různé koeficienty pro katastrální území (Vysoký Újezd se stanovuje místní koeficient 3,5, Kozolupy a Kuchař se stanovuje místní koeficient 2,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+     "Různé koeficienty pro katastrální území (Vysoký Újezd 3,5, Kozolupy 2,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
     ],
     "katastralniUzemi": {
-     "Vysoký Újezd se stanovuje místní koeficient": 3.5,
-     "Kozolupy a Kuchař se stanovuje místní koeficient": 2.5
+     "Vysoký Újezd": 3.5,
+     "Kozolupy": 2.5
     }
    },
    "text": null,
    "varovani": [
-    "Různé koeficienty pro katastrální území (Vysoký Újezd se stanovuje místní koeficient 3,5, Kozolupy a Kuchař se stanovuje místní koeficient 2,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    "Různé koeficienty pro katastrální území (Vysoký Újezd 3,5, Kozolupy 2,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
    ],
    "zverejneno": "2024-07-02"
   }

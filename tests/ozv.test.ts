@@ -137,3 +137,48 @@ describe('od kterého roku vyhláška platí (§ 16a: vyhlášena do 1. 10., ú�
     expect([2026, 2027].map((y) => koeficientSkupiny(pozdeji, y, 'st_a'))).toEqual([3, 1.5]);
   });
 });
+
+describe('kontrola etapy 2, 6. kolo: k. ú., výjimky, „pro město“, zrušení', () => {
+  it('k. ú. zkratkou a více k. ú. v jedné větě; nikdy jako koeficient pro obec', () => {
+    const k = parseOzv('Čl. 1 Místní koeficient pro jednotlivé katastrální území Město Tábor stanovuje místní koeficient pro jednotlivé katastrální území, a to v následující výši: k.ú. Hlinice koeficient 1,1, k.ú. Stoklasná Lhota koeficient 1,1, k.ú. Tábor koeficient 2. Čl. 2 (2) Pro katastrální území Malesice a pro katastrální území Dolní Vlkýš se stanovuje místní koeficient pro jednotlivé katastrální území ve výši 0,5.');
+    expect(k.obec).toBeNull();
+    expect(k.katastralniUzemi).toEqual({ Hlinice: 1.1, 'Stoklasná Lhota': 1.1, Tábor: 2, Malesice: 0.5, 'Dolní Vlkýš': 0.5 });
+  });
+
+  it('k. ú. v článku o koeficientu, kterým se násobí sazba (velikost, § 6), se nepoužije', () => {
+    const k = parseOzv('Čl. 1 Pro jednotlivá katastrální území města se stanovují následující koeficienty, jimiž se násobí sazba daně ze staveb uvedených v § 11 odst. 1 písm. a) zákona: a) k.ú. Bolevec koeficient 4,5 k.ú. Plzeň koeficient 4,5 Čl. 2 Místní koeficient');
+    expect(k.katastralniUzemi).toBeUndefined();
+    expect(k.obec).toBeNull();
+  });
+
+  it('výjimka § 5a písm. a), b) a g) není výčet skupin; „pro město“ = koeficient pro obec', () => {
+    const k = parseOzv('Čl. 2 Místní koeficient pro obec Místní koeficient, kterým se násobí daň poplatníka, s výjimkou pozemků uvedených v § 5a odst. 1 písm. a), b) a g) zákona, se pro obec Přišimasy stanoví ve výši 3,0. Čl. 3 Obec stanovuje koeficient pro jednotlivé skupiny staveb a jednotek dle § 10a odst. 1 zákona, a to v následující výši: a. zdanitelné stavby a koeficient ve výši 5,0. zdanitelné jednotky pro podnikání [§ 10a odst. 1 písm. d), e), f)] Čl. 4');
+    expect(k.obec).toBe(3);
+    expect(k.skupiny).toEqual({ st_d: 5, st_e: 5, st_f: 5 });
+    expect(parseOzv('Čl. 1 Místní koeficient pro město Město Dobříš stanovuje místní koeficient pro město ve výši 3.').obec).toBe(3);
+  });
+
+  const v = (cislo: string, ucinnostOd: string, zverejneno: string | undefined, koef: Partial<OzvPredpis['koeficienty'] & object> | null, platnost = 'Platné', nazev = 'o stanovení místního koeficientu'): OzvPredpis => ({
+    cislo, nazev, url: '', ucinnostOd, zverejneno, platnost, soubor: null,
+    koeficienty: koef && { koefVelikosti: null, obec: null, skupiny: {}, zrusuje: [], varovani: [], ...koef },
+  });
+  it('vyhláška zrušená před účinností nikdy neplatila (Krhanice)', () => {
+    const pred = [
+      v('2/2020', '2022-01-01', '2024-05-09', { obec: 2 }, 'Zrušeno k 01.01.2025'),
+      v('7/2023', '2023-12-17', '2023-12-16', { zrusuje: ['6/2023'] }, 'Platné', 'kterou se zrušuje obecně závazná vyhláška č. 6/2023'),
+      v('6/2023', '2024-01-01', '2023-06-19', { obec: 3, zrusuje: ['2/2020'] }, 'Zrušeno k 17.12.2023'),
+      v('4/2024', '2025-01-01', '2024-07-23', { obec: 2.5, zrusuje: ['2/2020'] }),
+    ];
+    expect([2023, 2024, 2025].map((y) => koeficientSkupiny(pred, y, 'st_a'))).toEqual([2, 2, 2.5]);
+  });
+  it('zrušení bez rušící vyhlášky v seznamu: k 1. 1. téhož roku, jinak od následujícího', () => {
+    const pred = [v('3/2021', '2022-01-01', '2021-11-01', { obec: 1.5 }, 'Zrušeno k 15.10.2025')];
+    expect([2025, 2026].map((y) => koeficientSkupiny(pred, y, 'st_a'))).toEqual([1.5, 1]);
+  });
+  it('vyhláška, která ruší neznámou předchozí: dřívější roky s jejími koeficienty', () => {
+    const pred = [v('1/2024', '2025-01-01', '2024-09-09', { obec: 4, zrusuje: ['1/2012'] })];
+    expect([2024, 2025].map((y) => koeficientSkupiny(pred, y, 'st_a'))).toEqual([4, 4]);
+    const nova = [v('1/2024', '2025-01-01', '2024-09-09', { obec: 4 })]; // nic neruší → dřív zákonný koeficient 1
+    expect([2024, 2025].map((y) => koeficientSkupiny(nova, y, 'st_a'))).toEqual([1, 4]);
+  });
+});

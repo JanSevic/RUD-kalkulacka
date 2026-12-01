@@ -19,7 +19,9 @@
     "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
-    "zrusuje": [],
+    "zrusuje": [
+     "01/2001"
+    ],
     "varovani": [
      "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
      "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
@@ -43,7 +45,7 @@
    "soubor": "ozv-koeficienty-final.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": 1.1,
+    "obec": null,
     "skupiny": {
      "po_a": 1,
      "po_b": 1,
@@ -62,32 +64,28 @@
      "st_f": 3,
      "st_g": 2
     },
-    "zrusuje": [],
+    "zrusuje": [
+     "01/2008"
+    ],
     "varovani": [
-     "Koeficient 1,1 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec.",
-     "Nerozpoznaný koeficient 1,1 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 1,1 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-    ]
+     "Různé koeficienty pro katastrální území (Hlinice 1,1, Stoklasná Lhota 1,1, Zárybničná Lhota 1,1, Čelkovice 1,3, Čekanice u Tábora 1,6, Horky u Tábora 1,6, Měšice u Tábora 1,6, Náchod u Tábora 1,6, Klokoty 2, Tábor 2) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Hlinice": 1.1,
+     "Stoklasná Lhota": 1.1,
+     "Zárybničná Lhota": 1.1,
+     "Čelkovice": 1.3,
+     "Čekanice u Tábora": 1.6,
+     "Horky u Tábora": 1.6,
+     "Měšice u Tábora": 1.6,
+     "Náchod u Tábora": 1.6,
+     "Klokoty": 2,
+     "Tábor": 2
+    }
    },
    "text": null,
    "varovani": [
-    "Koeficient 1,1 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec.",
-    "Nerozpoznaný koeficient 1,1 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 1,1 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    "Různé koeficienty pro katastrální území (Hlinice 1,1, Stoklasná Lhota 1,1, Zárybničná Lhota 1,1, Čelkovice 1,3, Čekanice u Tábora 1,6, Horky u Tábora 1,6, Měšice u Tábora 1,6, Náchod u Tábora 1,6, Klokoty 2, Tábor 2) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
    ],
    "zverejneno": "2024-09-09"
   }

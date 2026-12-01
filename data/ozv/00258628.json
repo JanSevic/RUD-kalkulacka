@@ -23,18 +23,24 @@
      "1/2008"
     ],
     "varovani": [
-     "Různé koeficienty pro katastrální území (Břasy 1,6, Stupno 1,6, Kříše 1,4, Vranovice u Břas 1,4) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
-    ],
-    "katastralniUzemi": {
-     "Břasy": 1.6,
-     "Stupno": 1.6,
-     "Kříše": 1.4,
-     "Vranovice u Břas": 1.4
-    }
+     "Koeficient 1,6 pro k. ú. Břasy násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,6 pro k. ú. Stupno násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,4 pro k. ú. Kříše násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,4 pro k. ú. Vranovice u Břas násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,6 pro k. ú. Stupno násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,4 pro k. ú. Kříše násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,4 pro k. ú. Vranovice u Břas násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+    ]
    },
    "text": null,
    "varovani": [
-    "Různé koeficienty pro katastrální území (Břasy 1,6, Stupno 1,6, Kříše 1,4, Vranovice u Břas 1,4) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    "Koeficient 1,6 pro k. ú. Břasy násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,6 pro k. ú. Stupno násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,4 pro k. ú. Kříše násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,4 pro k. ú. Vranovice u Břas násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,6 pro k. ú. Stupno násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,4 pro k. ú. Kříše násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,4 pro k. ú. Vranovice u Břas násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
    ],
    "zverejneno": "2022-03-17"
   },

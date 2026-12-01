@@ -19,7 +19,9 @@
     "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
-    "zrusuje": [],
+    "zrusuje": [
+     "11/1994"
+    ],
     "varovani": []
    },
    "text": null,

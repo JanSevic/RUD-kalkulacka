@@ -61,7 +61,7 @@ const NAZVY: [RegExp, string][] = [
 
 /** Text od poslední hranice věty, dvojtečky nebo středníku (zkratky „odst.“, „písm.“ hranici netvoří). */
 function blizko(okno: string): string {
-  const hr = [...okno.matchAll(/[:;]|\.\s+(?=[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ])/g)].map((m) => m.index! + m[0].length);
+  const hr = [...okno.matchAll(/[:;]|(?<!\bk\.\s?ú)\.\s+(?=[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ])/g)].map((m) => m.index! + m[0].length);
   if (!hr.length) return okno;
   const i = hr[hr.length - 1];
   // Vzor „rekreační budovy: koeficient 3,0“ – za dvojtečkou nic, skupinu (k. ú.) určuje text před ní.
@@ -69,12 +69,28 @@ function blizko(okno: string): string {
   return okno.slice(i);
 }
 
+/** Výjimky z koeficientu pro obec (§ 12ab odst. 6) – zmíněné skupiny nejsou ty, pro které koeficient platí. */
+function bezVyjimek(s: string): string {
+  return s
+    .replace(/s\s*výjimkou[\s\S]{0,200}?písm\.\s*(?:[a-j]\)(?:\s*(?:,|a|až|-|–)\s*)?)+/gi, ' ')
+    .replace(/s\s*výjimkou\s+pozemků[\s\S]{0,250}?nevyužiteln\S*\s+ostatní\S*\s+ploch\S*/gi, ' ');
+}
+
+/** Názvy k. ú. ve větě: „katastrální území Netvořice“, „k. ú. Hlinice“, „pro k. ú. Malesice a pro k. ú. Dolní Vlkýš“. */
+function nazvyKu(bl: string): string[] {
+  const re = /(?:[Kk]atastrální(?:m|ho)?\s+území|[Kk]\.\s*ú\.?)\s*:?\s*(?:č\.\s*)?(?:\d{6}\s+)?(?:(?:obce|města|městyse)\s+)?([A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][\p{L}\d.\- ]*?)(?=\s+a\s|\s*[,(]|\s+se\s|\s+[Kk]oeficient|\s+[Mm]ístní|\s+ve\s+výši|\s*$)/gu;
+  return [...new Set([...bl.matchAll(re)].map((m) => m[1].trim()).filter((n) => n && !/^(?:Obce|Města|Městyse)$/.test(n)))];
+}
+
 export function parseOzv(text: string): OzvKoeficienty {
   const t = text.replace(/ /g, ' ').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, ' ');
   const res: OzvKoeficienty = { koefVelikosti: null, obec: null, skupiny: {}, zrusuje: [], varovani: [] };
 
   // Zrušované vyhlášky
-  for (const m of t.matchAll(/zruš[\s\S]{0,250}?č\.\s*(\d+\/\d{4})/gi)) res.zrusuje.push(m[1]);
+  for (const m of t.matchAll(/\bz?ruš\S*[\s\S]{0,250}?č\.\s*(\d+)\s*\/\s*(\d{4}|\d{2})\b/gi)) {
+    const r = m[2].length === 2 ? (Number(m[2]) > 30 ? '19' : '20') + m[2] : m[2];
+    res.zrusuje.push(`${m[1]}/${r}`);
+  }
   res.zrusuje = [...new Set(res.zrusuje)];
 
   if (/opatřením obecné povahy|vymezené nemovité věci/i.test(t)) res.varovani.push('Vyhláška zmiňuje koeficient pro vymezené nemovité věci (OOP) – ten parser nezpracovává.');
@@ -90,7 +106,7 @@ export function parseOzv(text: string): OzvKoeficienty {
     const okno = t.slice(from, m.index);
     from = m.index! + m[0].length;
     const k = num(m[1]);
-    const bl = blizko(okno);
+    const bl = bezVyjimek(blizko(okno));
     if (!platny(k)) {
       res.varovani.push(`Koeficient ${m[1]} je mimo zákonný rozsah 0,5–5,0 – nepoužit, zkontrolujte ručně.`);
       continue;
@@ -101,7 +117,7 @@ export function parseOzv(text: string): OzvKoeficienty {
     // Zbytek věty za hodnotou – nejvýš po další koeficient (výčty „a) … koeficient 4,2 b) … koeficient 4,2“).
     const za = (() => {
       const r = t.slice(from, Math.min(matches[mi + 1]?.index ?? Infinity, from + 600));
-      const e = r.search(/;|\.\s+(?=[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ(])|\s(?=Čl\.\s*\d)|\s(?=\(\d+\)\s)/); // konec věty, článku, odstavce
+      const e = r.search(/;|(?<!\bk\.\s?ú)\.\s+(?=[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ(])|\s(?=Čl\.\s*\d)|\s(?=\(\d+\)\s)/); // konec věty, článku, odstavce
       return e >= 0 ? r.slice(0, e) : r;
     })();
     const veta = `${bl} ${za}`;
@@ -128,8 +144,13 @@ export function parseOzv(text: string): OzvKoeficienty {
     let st = odkazy(bl, '10a').map((l) => 'st_' + l);
     let po = odkazy(bl, '5a').map((l) => 'po_' + l);
     if (!st.length && !po.length) {
-      st = odkazy(okno, '10a').map((l) => 'st_' + l);
-      po = odkazy(okno, '5a').map((l) => 'po_' + l);
+      // Odkaz až za hodnotou: „koeficient ve výši 5,0. zdanitelné jednotky pro podnikání [§ 10a odst. 1 písm. d), e), f)]“
+      st = odkazy(bezVyjimek(za), '10a').map((l) => 'st_' + l);
+      po = odkazy(bezVyjimek(za), '5a').map((l) => 'po_' + l);
+    }
+    if (!st.length && !po.length) {
+      st = odkazy(bezVyjimek(okno), '10a').map((l) => 'st_' + l);
+      po = odkazy(bezVyjimek(okno), '5a').map((l) => 'po_' + l);
     }
     const lokalni = /místní koeficient/i.test(okno) || st.length + po.length > 0;
     if (st.length || po.length) {
@@ -139,7 +160,7 @@ export function parseOzv(text: string): OzvKoeficienty {
     }
     // Skupina názvem v nejbližším úseku (výčet „… pro: vybrané zemědělské pozemky ve výši 1,5,“).
     const nazvy = NAZVY.filter(([re]) => re.test(bl)).map(([, id]) => id);
-    if (nazvy.length && !/pro\s+obec\b/i.test(bl)) {
+    if (nazvy.length && !/pro\s*(?:obec|(?:statutární\s+)?město|městys)\b/i.test(bl)) {
       for (const id of nazvy) res.skupiny[id] = k;
       if (k < 0.5 || k > 5) res.varovani.push(`Koeficient ${m[1]} je mimo rozsah 0,5–5,0.`);
       continue;
@@ -154,27 +175,37 @@ export function parseOzv(text: string): OzvKoeficienty {
       continue;
     }
     // Koeficient pro celou obec i ve tvaru „pro celé katastrální území obce X“ / „na celém území obce“.
-    if (/místní koeficient/i.test(bl) && /pro\s+obec\b|pro\s+celé\s+(?:katastrální\s+)?území\s+(?:obce|města|městyse)|na\s+celém\s+území\s+(?:obce|města|městyse)/i.test(bl)) {
+    if (/místní koeficient/i.test(bl) && /pro\s*(?:obec|(?:statutární\s+)?město|městys)\b|pro\s+celé\s+(?:katastrální\s+)?území\s+(?:obce|města|městyse)|na\s+celém\s+území\s+(?:obce|města|městyse)/i.test(bl)) {
       res.obec = k;
       continue;
     }
     // (až po koeficientu velikosti – ten může být také uveden „pro katastrální území …“)
     // Koeficient pro katastrální území: „katastrální území Netvořice koeficient 2,5“.
-    const ku = bl.match(/katastrální(?:m|ho)?\s+území\s+(.+?)\s*$/i);
-    if (ku && !/jednotliv/i.test(ku[1])) {
-      (res.katastralniUzemi ??= {})[ku[1].replace(/[,(].*$/, '').trim()] = k;
+    const ku = nazvyKu(bl);
+    if (ku.length) {
+      // Článek o koeficientu, kterým se násobí sazba (velikost obce / § 6 po k. ú.), ne místní koeficient.
+      const cl = t.slice(Math.max(0, ...[...t.slice(0, m.index).matchAll(/Čl(?:ánek)?\.?\s*\d/g)].map((x) => x.index!)), m.index);
+      if (!/místní\s+koeficient/i.test(cl) && /(?:jímž|jimiž|kterým|kterými)\s+se\s+násobí|násobí\s+(?:základní\s+)?sazb/i.test(cl)) {
+        res.varovani.push(`Koeficient ${m[1]} pro k. ú. ${ku.join(', ')} násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.`);
+        continue;
+      }
+      for (const n of ku) (res.katastralniUzemi ??= {})[n] = k;
       continue;
     }
     if (/násobí\s+základní\s+sazba/i.test(okno) && /§\s*11\s+odst\.\s*1\s+písm\.\s*b\)/i.test(okno)) {
       res.varovani.push(`Koeficient ${m[1]} pro stavby podle § 11 odst. 1 písm. b)–d) ve znění zákona před 2024 – pro výhled se nepoužije.`);
       continue;
     }
-    if (/pro\s+obec\b/i.test(bl) && /místní koeficient/i.test(okno)) {
+    if (/pro\s*(?:obec|(?:statutární\s+)?město|městys)\b/i.test(bl) && /místní koeficient/i.test(okno)) {
       res.obec = k;
       continue;
     }
     if (/místní koeficient pro obec|na\s+území\s+(?:celé\s+)?obce/i.test(okno) && /místní koeficient/i.test(okno)) {
       res.obec = k;
+      continue;
+    }
+    if (/jednotliv\S*\s+katastrální/i.test(okno) && lokalni) {
+      res.varovani.push(`Koeficient ${m[1]} pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.`);
       continue;
     }
     if (/katastrální(?:m|ho)?\s+území/i.test(okno) && lokalni) {
@@ -241,7 +272,10 @@ export function odRoku(p: Pick<OzvPredpis, 'ucinnostOd' | 'zverejneno'>): number
   const z = p.zverejneno;
   if (!z || z > u || u < '2021-01-01') return md === '01-01' ? r : md <= '10-01' ? r + 1 : r + 2;
   const podleUcinnosti = md === '01-01' ? r : r + 1;
-  const podleVyhlaseni = Number(z.slice(0, 4)) + (z.slice(5) <= '10-01' ? 1 : 2);
+  const rz = Number(z.slice(0, 4));
+  const den = new Date(Date.UTC(rz, 9, 1)).getUTCDay(); // 1. 10. v sobotu/neděli → lhůta do pondělí
+  const lhuta = `10-0${den === 6 ? 3 : den === 0 ? 2 : 1}`;
+  const podleVyhlaseni = rz + (z.slice(5) <= lhuta ? 1 : 2);
   return Math.max(podleUcinnosti, podleVyhlaseni);
 }
 
@@ -258,9 +292,20 @@ function datumZruseni(p: OzvPredpis): string | null {
 function zrusenaOdRoku(p: OzvPredpis, predpisy: OzvPredpis[]): number | null {
   const d = datumZruseni(p);
   if (!d) return null;
-  const rusici = predpisy.filter((q) => q !== p && (q.ucinnostOd === d || q.koeficienty?.zrusuje.includes(p.cislo)) && q.ucinnostOd <= d);
-  return rusici.length ? Math.min(...rusici.map(odRoku)) : odRoku({ ucinnostOd: d });
+  const rusici = predpisy.filter((q) => q !== p && (q.ucinnostOd === d || q.koeficienty?.zrusuje.includes(p.cislo)) && q.ucinnostOd <= d && !nikdyNeplatila(q));
+  if (rusici.length) return Math.min(...rusici.map(odRoku));
+  return Number(d.slice(0, 4)) + (d.slice(5) === '01-01' ? 0 : 1);
 }
+
+/** Zrušená dřív, než nabyla účinnosti (nebo k témuž dni) – nikdy neplatila. */
+const nikdyNeplatila = (p: OzvPredpis) => { const d = datumZruseni(p); return d != null && d <= p.ucinnostOd; };
+
+/** První rok podle účinnosti (bez ohledu na datum vyhlášení). */
+const odRokuPodleUcinnosti = (p: OzvPredpis) => odRoku({ ucinnostOd: p.ucinnostOd });
+
+/** Vyhláška jen ruší jinou (název „kterou se zrušuje …“ bez stanovení koeficientů). */
+const jenRusi = (p: OzvPredpis) =>
+  /ruš/i.test(p.nazev) && !/stanov|úprav|použití/i.test(p.nazev.replace(/(?:kterou\s+se\s+z?ruš\S*|o\s+zrušení|zrušovací)[\s\S]*$/i, ''));
 
 /**
  * Vyhláška o koeficientech, jejíž koeficienty neznáme: text nejde přečíst, nebo je čitelný, ale nenašla
@@ -272,6 +317,8 @@ function necitelna(p: OzvPredpis): boolean {
   if (/osvoboz|poplat/i.test(p.nazev) && !/koeficient/i.test(p.nazev)) return false;
   const k = p.koeficienty;
   if (!k) return true;
+  // Včas vyhlášené zrušení (Kostelec 2024: Monitor −24 %) platí; pozdě vyhlášené (Úherce, Blatnice) ne.
+  if (jenRusi(p) && k.zrusuje.length && odRoku(p) === odRokuPodleUcinnosti(p)) return false;
   const hodnoty = k.obec != null || k.koefVelikosti != null || !!k.velikostOKategorii || Object.keys(k.skupiny).length > 0 || Object.keys(k.katastralniUzemi ?? {}).length > 0;
   return !hodnoty;
 }
@@ -282,16 +329,30 @@ function necitelna(p: OzvPredpis): boolean {
  * nepočítá.
  */
 function posledniNecitelna(predpisy: OzvPredpis[], rok: number): OzvPredpis | undefined {
-  const plati = predpisy.filter((p) => odRoku(p) <= rok && !((zrusenaOdRoku(p, predpisy) ?? Infinity) <= Math.max(odRoku(p), rok)));
+  const plati = predpisy.filter((p) => odRoku(p) <= rok && !nikdyNeplatila(p) && !((zrusenaOdRoku(p, predpisy) ?? Infinity) <= Math.max(odRoku(p), rok)));
   const nec = plati.filter(necitelna).sort((a, b) => odRoku(b) - odRoku(a))[0];
   if (!nec) return undefined;
   return plati.some((p) => !necitelna(p) && odRoku(p) >= odRoku(nec)) ? undefined : nec;
 }
 
+/**
+ * Rok bez známé vyhlášky, po němž přijde vyhláška, která ruší neznámou (chybí ve Sbírce, nebo nejde
+ * přečíst) – předchozí koeficienty neznáme a nejpravděpodobnější je, že byly stejné jako v nové
+ * (Monitor: u ~80 % obcí žádný skok). Vrátí tu vyhlášku, jinak undefined.
+ */
+function nahrazujeNeznamou(predpisy: OzvPredpis[], rok: number): OzvPredpis | undefined {
+  if (platneKRoku(predpisy, rok).length) return undefined;
+  const znama = (c: string) => predpisy.some((p) => p.cislo === c && !necitelna(p));
+  return predpisy
+    .filter((q) => odRoku(q) > rok && q.koeficienty && !necitelna(q) && !nikdyNeplatila(q) && !jenRusi(q))
+    .filter((q) => q.koeficienty!.zrusuje.some((c) => !znama(c)) || predpisy.some((p) => necitelna(p) && odRoku(p) < odRoku(q)))
+    .sort((a, b) => odRoku(a) - odRoku(b))[0];
+}
+
 export function platneKRoku(predpisy: OzvPredpis[], rok: number): OzvPredpis[] {
   // Zrušená podle Sbírky („Zrušeno k DD.MM.RRRR“) neplatí od roku, kdy začne platit rušící vyhláška.
   const zrusena = (p: OzvPredpis) => (zrusenaOdRoku(p, predpisy) ?? Infinity) <= rok;
-  const ucinne = predpisy.filter((p) => odRoku(p) <= rok && p.koeficienty && !necitelna(p) && !zrusena(p));
+  const ucinne = predpisy.filter((p) => odRoku(p) <= rok && p.koeficienty && !necitelna(p) && !nikdyNeplatila(p) && !zrusena(p));
   const zrusene = new Set(ucinne.flatMap((p) => p.koeficienty!.zrusuje));
   return ucinne.filter((p) => !zrusene.has(p.cislo));
 }
@@ -301,6 +362,8 @@ export function koeficientSkupiny(predpisy: OzvPredpis[], rok: number, id: strin
   // Platí-li nečitelná vyhláška, drží se koeficienty z roku před ní (jako bez vyhlášek).
   const nec = posledniNecitelna(predpisy, rok);
   if (nec) return koeficientSkupiny(predpisy, odRoku(nec) - 1, id, nazevObce);
+  const nahr = nahrazujeNeznamou(predpisy, rok);
+  if (nahr) return koeficientSkupiny(predpisy, odRoku(nahr), id, nazevObce);
   const platne = platneKRoku(predpisy, rok).sort((a, b) => odRoku(a) - odRoku(b) || a.ucinnostOd.localeCompare(b.ucinnostOd));
   let skupina: number | null = null;
   let obec: number | null = null;
@@ -321,6 +384,8 @@ const KATEGORIE_VELIKOSTI = [1.0, 1.4, 1.6, 2.0, 2.5, 3.5, 4.5, 5.0];
 export function koeficientVelikosti(predpisy: OzvPredpis[], rok: number, zakonny?: number): number | null {
   const nec = posledniNecitelna(predpisy, rok);
   if (nec) return koeficientVelikosti(predpisy, odRoku(nec) - 1, zakonny);
+  const nahr = nahrazujeNeznamou(predpisy, rok);
+  if (nahr) return koeficientVelikosti(predpisy, odRoku(nahr), zakonny);
   let k: number | null = null;
   for (const p of platneKRoku(predpisy, rok).sort((a, b) => odRoku(a) - odRoku(b) || a.ucinnostOd.localeCompare(b.ucinnostOd))) {
     // Jen platné kategorie (§ 11 odst. 4); jiná hodnota je chyba čtení (např. 1,5 z § 11 odst. 1 písm. b–d).

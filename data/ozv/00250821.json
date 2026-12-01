@@ -17,18 +17,21 @@
    "soubor": "ozv-c.-1-2008-koeficient-dane-z-nemovitosti.pdf",
    "koeficienty": {
     "koefVelikosti": 1,
-    "obec": 2,
+    "obec": null,
     "skupiny": {},
     "zrusuje": [
      "1/1994"
     ],
     "varovani": [
-     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně."
-    ]
+     "Koeficient 1,0 pro k. ú. Mojkov, Dachov, Horní Kožlí, Dolní Kožlí, Uhřice, Chocholatá Lhota násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+    ],
+    "katastralniUzemi": {
+     "Vlachovo Březí": 2
+    }
    },
    "text": null,
    "varovani": [
-    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně."
+    "Koeficient 1,0 pro k. ú. Mojkov, Dachov, Horní Kožlí, Dolní Kožlí, Uhřice, Chocholatá Lhota násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
    ],
    "zverejneno": "2022-07-18"
   },

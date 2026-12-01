@@ -55,16 +55,17 @@
      "2/2008"
     ],
     "varovani": [
+     "Koeficient 1,6 pro k. ú. Nepomuk násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,6 pro k. ú. Nepomuk násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
      "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
      "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně."
     ],
-    "velikostOKategorii": true,
-    "katastralniUzemi": {
-     "Nepomuk": 1.6
-    }
+    "velikostOKategorii": true
    },
    "text": null,
    "varovani": [
+    "Koeficient 1,6 pro k. ú. Nepomuk násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,6 pro k. ú. Nepomuk násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně."
    ],

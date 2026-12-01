@@ -19,7 +19,9 @@
     "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
-    "zrusuje": [],
+    "zrusuje": [
+     "4/1992"
+    ],
     "varovani": [
      "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
     ]

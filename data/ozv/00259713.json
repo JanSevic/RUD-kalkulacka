@@ -51,31 +51,31 @@
      "2/2020"
     ],
     "varovani": [
-     "Různé koeficienty pro katastrální území (607291 Boječnice 0,7, 607304 Bor u Tachova 0,9, 607312 Borovany u Boru 0,7, 607321 Čečkovice 0,7, 607339 Doly u Boru 0,7, 607347 Kosov u Boru 0,7, 607355 Lužná u Boru 0,7, 607380 Skviřín 0,7, 607398 Vysočany u Boru 0,7, 624705 Bezděkov u Damnova 0,7, 624713 Damnov 0,7, 624721 Velká Ves u Damnova 0,7, 641308 Holostřevy 0,7, 677604 Kurojedy 0,7, 677612 Málkovice 0,7, 715964 Lhota u Tachova 0,7, 715972 Ostrov u Tachova 0,7) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+     "Různé koeficienty pro katastrální území (Boječnice 0,7, Bor u Tachova 0,9, Borovany u Boru 0,7, Čečkovice 0,7, Doly u Boru 0,7, Kosov u Boru 0,7, Lužná u Boru 0,7, Skviřín 0,7, Vysočany u Boru 0,7, Bezděkov u Damnova 0,7, Damnov 0,7, Velká Ves u Damnova 0,7, Holostřevy 0,7, Kurojedy 0,7, Málkovice 0,7, Lhota u Tachova 0,7, Ostrov u Tachova 0,7) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
     ],
     "katastralniUzemi": {
-     "607291 Boječnice": 0.7,
-     "607304 Bor u Tachova": 0.9,
-     "607312 Borovany u Boru": 0.7,
-     "607321 Čečkovice": 0.7,
-     "607339 Doly u Boru": 0.7,
-     "607347 Kosov u Boru": 0.7,
-     "607355 Lužná u Boru": 0.7,
-     "607380 Skviřín": 0.7,
-     "607398 Vysočany u Boru": 0.7,
-     "624705 Bezděkov u Damnova": 0.7,
-     "624713 Damnov": 0.7,
-     "624721 Velká Ves u Damnova": 0.7,
-     "641308 Holostřevy": 0.7,
-     "677604 Kurojedy": 0.7,
-     "677612 Málkovice": 0.7,
-     "715964 Lhota u Tachova": 0.7,
-     "715972 Ostrov u Tachova": 0.7
+     "Boječnice": 0.7,
+     "Bor u Tachova": 0.9,
+     "Borovany u Boru": 0.7,
+     "Čečkovice": 0.7,
+     "Doly u Boru": 0.7,
+     "Kosov u Boru": 0.7,
+     "Lužná u Boru": 0.7,
+     "Skviřín": 0.7,
+     "Vysočany u Boru": 0.7,
+     "Bezděkov u Damnova": 0.7,
+     "Damnov": 0.7,
+     "Velká Ves u Damnova": 0.7,
+     "Holostřevy": 0.7,
+     "Kurojedy": 0.7,
+     "Málkovice": 0.7,
+     "Lhota u Tachova": 0.7,
+     "Ostrov u Tachova": 0.7
     }
    },
    "text": null,
    "varovani": [
-    "Různé koeficienty pro katastrální území (607291 Boječnice 0,7, 607304 Bor u Tachova 0,9, 607312 Borovany u Boru 0,7, 607321 Čečkovice 0,7, 607339 Doly u Boru 0,7, 607347 Kosov u Boru 0,7, 607355 Lužná u Boru 0,7, 607380 Skviřín 0,7, 607398 Vysočany u Boru 0,7, 624705 Bezděkov u Damnova 0,7, 624713 Damnov 0,7, 624721 Velká Ves u Damnova 0,7, 641308 Holostřevy 0,7, 677604 Kurojedy 0,7, 677612 Málkovice 0,7, 715964 Lhota u Tachova 0,7, 715972 Ostrov u Tachova 0,7) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    "Různé koeficienty pro katastrální území (Boječnice 0,7, Bor u Tachova 0,9, Borovany u Boru 0,7, Čečkovice 0,7, Doly u Boru 0,7, Kosov u Boru 0,7, Lužná u Boru 0,7, Skviřín 0,7, Vysočany u Boru 0,7, Bezděkov u Damnova 0,7, Damnov 0,7, Velká Ves u Damnova 0,7, Holostřevy 0,7, Kurojedy 0,7, Málkovice 0,7, Lhota u Tachova 0,7, Ostrov u Tachova 0,7) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
    ],
    "zverejneno": "2024-07-12"
   },
@@ -93,7 +93,7 @@
     "zrusuje": [],
     "varovani": [],
     "katastralniUzemi": {
-     "715972 Ostrov u Tachova": 4
+     "Ostrov u Tachova": 4
     }
    },
    "text": null,

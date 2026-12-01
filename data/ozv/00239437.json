@@ -19,7 +19,9 @@
     "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
-    "zrusuje": [],
+    "zrusuje": [
+     "6/1995"
+    ],
     "varovani": [
      "Koeficient 0.3 je mimo zákonný rozsah 0,5–5,0 – nepoužit, zkontrolujte ručně."
     ]

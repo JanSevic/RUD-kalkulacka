@@ -19,7 +19,9 @@
     "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
-    "zrusuje": [],
+    "zrusuje": [
+     "24/1997"
+    ],
     "varovani": [
      "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
     ]

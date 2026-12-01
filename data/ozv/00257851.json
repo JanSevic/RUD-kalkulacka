@@ -19,7 +19,9 @@
     "koefVelikosti": 1,
     "obec": 2,
     "skupiny": {},
-    "zrusuje": [],
+    "zrusuje": [
+     "2/2005"
+    ],
     "varovani": []
    },
    "text": null,

@@ -67,18 +67,18 @@
      "1/2019"
     ],
     "varovani": [
-     "Různé koeficienty pro katastrální území (734225 PŘEDBOŘ U PRAHY 2,9, 761460 OTICE U SVOJŠOVIC 2,9, 761478 SVOJŠOVICE 2,9, 787094 VŠECHROMY 2,9) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+     "Různé koeficienty pro katastrální území (PŘEDBOŘ U PRAHY 2,9, OTICE U SVOJŠOVIC 2,9, SVOJŠOVICE 2,9, VŠECHROMY 2,9) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
     ],
     "katastralniUzemi": {
-     "734225 PŘEDBOŘ U PRAHY": 2.9,
-     "761460 OTICE U SVOJŠOVIC": 2.9,
-     "761478 SVOJŠOVICE": 2.9,
-     "787094 VŠECHROMY": 2.9
+     "PŘEDBOŘ U PRAHY": 2.9,
+     "OTICE U SVOJŠOVIC": 2.9,
+     "SVOJŠOVICE": 2.9,
+     "VŠECHROMY": 2.9
     }
    },
    "text": null,
    "varovani": [
-    "Různé koeficienty pro katastrální území (734225 PŘEDBOŘ U PRAHY 2,9, 761460 OTICE U SVOJŠOVIC 2,9, 761478 SVOJŠOVICE 2,9, 787094 VŠECHROMY 2,9) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    "Různé koeficienty pro katastrální území (PŘEDBOŘ U PRAHY 2,9, OTICE U SVOJŠOVIC 2,9, SVOJŠOVICE 2,9, VŠECHROMY 2,9) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
    ],
    "zverejneno": "2024-09-10"
   }

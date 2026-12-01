@@ -20,19 +20,22 @@
     "obec": 2,
     "skupiny": {},
     "zrusuje": [
+     "3/2008",
      "03/2008"
     ],
     "varovani": [
-     "Různé koeficienty pro katastrální území (Konstantinovy Lázně 1,4, Okrouhlé Hradiště 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
-    ],
-    "katastralniUzemi": {
-     "Konstantinovy Lázně": 1.4,
-     "Okrouhlé Hradiště": 1
-    }
+     "Koeficient 1,4 pro k. ú. Konstantinovy Lázně násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Okrouhlé Hradiště násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,4 pro k. ú. Konstantinovy Lázně násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Okrouhlé Hradiště násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+    ]
    },
    "text": null,
    "varovani": [
-    "Různé koeficienty pro katastrální území (Konstantinovy Lázně 1,4, Okrouhlé Hradiště 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    "Koeficient 1,4 pro k. ú. Konstantinovy Lázně násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Okrouhlé Hradiště násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,4 pro k. ú. Konstantinovy Lázně násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Okrouhlé Hradiště násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
    ],
    "zverejneno": "2022-07-12"
   },

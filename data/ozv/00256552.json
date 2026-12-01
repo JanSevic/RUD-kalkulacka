@@ -19,16 +19,16 @@
     "koefVelikosti": 1.4,
     "obec": null,
     "skupiny": {},
-    "zrusuje": [],
+    "zrusuje": [
+     "2/2008"
+    ],
     "varovani": [
-     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+     "Koeficient 1 pro k. ú. Dobřany násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
     ]
    },
    "text": null,
    "varovani": [
-    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+    "Koeficient 1 pro k. ú. Dobřany násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
    ],
    "zverejneno": "2022-12-29"
   },
@@ -41,7 +41,7 @@
    "soubor": "ozv-dan-z-nemovitosti-dobrany.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": 0.6,
+    "obec": null,
     "skupiny": {
      "st_b": 1.5,
      "st_c": 1.5,
@@ -55,14 +55,16 @@
      "4/2010"
     ],
     "varovani": [
-     "Koeficient 0,6 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec.",
-     "Nerozpoznaný koeficient 0,6 – zkontrolujte ručně."
-    ]
+     "Různé koeficienty pro katastrální území (Šlovice 0,6, Vodní Újezd 0,6) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Šlovice": 0.6,
+     "Vodní Újezd": 0.6
+    }
    },
    "text": null,
    "varovani": [
-    "Koeficient 0,6 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec.",
-    "Nerozpoznaný koeficient 0,6 – zkontrolujte ručně."
+    "Různé koeficienty pro katastrální území (Šlovice 0,6, Vodní Újezd 0,6) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
    ],
    "zverejneno": "2024-09-24"
   }

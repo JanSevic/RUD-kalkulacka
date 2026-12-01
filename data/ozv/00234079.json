@@ -17,17 +17,13 @@
    "soubor": "mesto-zebrak-ozv-o-stanoveni-mistniho-koeficientu-pro-mesto-2025.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 1,
     "skupiny": {},
     "zrusuje": [],
-    "varovani": [
-     "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
-   ],
+   "varovani": [],
    "zverejneno": "2024-07-16"
   }
  ]

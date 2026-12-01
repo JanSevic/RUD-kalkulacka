@@ -21,19 +21,19 @@
     "skupiny": {},
     "zrusuje": [],
     "varovani": [
-     "Různé koeficienty pro katastrální území (č. 791504 města Zbiroh 2, č. 631787 obce Chotětín 2, č. 655872 obce Jablečno 2, č. 655881 obce Přísednice 2, č. 631795 obce Třebnuška 2) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+     "Různé koeficienty pro katastrální území (Zbiroh 2, Chotětín 2, Jablečno 2, Přísednice 2, Třebnuška 2) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
     ],
     "katastralniUzemi": {
-     "č. 791504 města Zbiroh": 2,
-     "č. 631787 obce Chotětín": 2,
-     "č. 655872 obce Jablečno": 2,
-     "č. 655881 obce Přísednice": 2,
-     "č. 631795 obce Třebnuška": 2
+     "Zbiroh": 2,
+     "Chotětín": 2,
+     "Jablečno": 2,
+     "Přísednice": 2,
+     "Třebnuška": 2
     }
    },
    "text": null,
    "varovani": [
-    "Různé koeficienty pro katastrální území (č. 791504 města Zbiroh 2, č. 631787 obce Chotětín 2, č. 655872 obce Jablečno 2, č. 655881 obce Přísednice 2, č. 631795 obce Třebnuška 2) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    "Různé koeficienty pro katastrální území (Zbiroh 2, Chotětín 2, Jablečno 2, Přísednice 2, Třebnuška 2) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
    ],
    "zverejneno": "2024-04-29"
   }

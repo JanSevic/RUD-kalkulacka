@@ -30,10 +30,13 @@
      "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
      "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
      "Nerozpoznaný koeficient 3 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 3 – zkontrolujte ručně.",
      "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
-    ]
+     "Různé koeficienty pro katastrální území (Švastalova Lhota 3, Švastalova Lhota nad Vltavou parcelní čísla s 3) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Švastalova Lhota": 3,
+     "Švastalova Lhota nad Vltavou parcelní čísla s": 3
+    }
    },
    "text": null,
    "varovani": [
@@ -46,9 +49,8 @@
     "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 3 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 3 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 1,3 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
+    "Různé koeficienty pro katastrální území (Švastalova Lhota 3, Švastalova Lhota nad Vltavou parcelní čísla s 3) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
    ],
    "zverejneno": "2024-02-12"
   },

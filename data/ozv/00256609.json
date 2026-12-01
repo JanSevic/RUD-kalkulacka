@@ -21,7 +21,9 @@
     "skupiny": {
      "st_c": 1
     },
-    "zrusuje": [],
+    "zrusuje": [
+     "5/2009"
+    ],
     "varovani": [
      "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
      "Skupiny st_c rozpoznány jen podle názvu – zkontrolujte."

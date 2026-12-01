@@ -24,16 +24,19 @@
     ],
     "varovani": [
      "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+     "Různé koeficienty pro katastrální území (Hořovice 4, Velká Víska 4) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
     ],
     "katastralniUzemi": {
-     "Hořovice": 4
+     "Hořovice": 4,
+     "Velká Víska": 4
     }
    },
    "text": null,
    "varovani": [
     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+    "Různé koeficienty pro katastrální území (Hořovice 4, Velká Víska 4) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
    ],
    "zverejneno": "2022-01-20"
   },
@@ -52,15 +55,18 @@
      "7/2021"
     ],
     "varovani": [
-     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+     "Různé koeficienty pro katastrální území (Hořovice 4, Velká Víska 4) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
     ],
     "katastralniUzemi": {
-     "Hořovice": 4
+     "Hořovice": 4,
+     "Velká Víska": 4
     }
    },
    "text": null,
    "varovani": [
-    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+    "Různé koeficienty pro katastrální území (Hořovice 4, Velká Víska 4) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
    ],
    "zverejneno": "2022-09-27"
   },

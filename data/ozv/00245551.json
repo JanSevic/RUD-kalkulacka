@@ -41,21 +41,17 @@
    "soubor": "ozv-1-2024-t.-sviny-final-25.4.2024-3.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 2,
     "skupiny": {
      "st_b": 3.5
     },
     "zrusuje": [
      "3/2015"
     ],
-    "varovani": [
-     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-   ],
+   "varovani": [],
    "zverejneno": "2024-07-03"
   }
  ]

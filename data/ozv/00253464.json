@@ -79,22 +79,40 @@
     "skupiny": {},
     "zrusuje": [],
     "varovani": [
-     "Různé koeficienty pro katastrální území (Branišov na Šumavě 1, Dobříkov na Šumavě 1, Hluboká u Kdyně 1, Kdyně 1,4, Podzámčí 1, Prapořiště 1, Smržovice 1, Starec 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
-    ],
-    "katastralniUzemi": {
-     "Branišov na Šumavě": 1,
-     "Dobříkov na Šumavě": 1,
-     "Hluboká u Kdyně": 1,
-     "Kdyně": 1.4,
-     "Podzámčí": 1,
-     "Prapořiště": 1,
-     "Smržovice": 1,
-     "Starec": 1
-    }
+     "Koeficient 1,0 pro k. ú. Branišov na Šumavě násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Dobříkov na Šumavě násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Hluboká u Kdyně násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,4 pro k. ú. Kdyně násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Podzámčí násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Prapořiště násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Smržovice násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Starec násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Dobříkov na Šumavě násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Hluboká u Kdyně násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,4 pro k. ú. Kdyně násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Podzámčí násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Prapořiště násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Smržovice násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Starec násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+    ]
    },
    "text": null,
    "varovani": [
-    "Různé koeficienty pro katastrální území (Branišov na Šumavě 1, Dobříkov na Šumavě 1, Hluboká u Kdyně 1, Kdyně 1,4, Podzámčí 1, Prapořiště 1, Smržovice 1, Starec 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    "Koeficient 1,0 pro k. ú. Branišov na Šumavě násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Dobříkov na Šumavě násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Hluboká u Kdyně násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,4 pro k. ú. Kdyně násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Podzámčí násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Prapořiště násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Smržovice násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Starec násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Dobříkov na Šumavě násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Hluboká u Kdyně násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,4 pro k. ú. Kdyně násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Podzámčí násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Prapořiště násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Smržovice násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Starec násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
    ],
    "zverejneno": "2023-09-19"
   },

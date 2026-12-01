@@ -39,19 +39,15 @@
    "soubor": "ozv-o-stanoveni-mistniho-koeficientu-pro-obec.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 2,
     "skupiny": {},
     "zrusuje": [
      "4/2015"
     ],
-    "varovani": [
-     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-   ],
+   "varovani": [],
    "zverejneno": "2024-08-15"
   }
  ]

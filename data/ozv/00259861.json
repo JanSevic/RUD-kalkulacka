@@ -61,34 +61,29 @@
    "soubor": "ozv-dan-osady.odt",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": 1,
+    "obec": null,
     "skupiny": {},
     "zrusuje": [
      "1/2009"
     ],
     "varovani": [
-     "Koeficient 1 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec.",
-     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
-    ]
+     "Různé koeficienty pro katastrální území (Boněnov 1, Dolní Kramolín 1, Domaslavičky 1, Holubín 1, Hostíčkov 1, Michalovy Hory 1, Pístov 1, Výškov 1, Výškovice 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Boněnov": 1,
+     "Dolní Kramolín": 1,
+     "Domaslavičky": 1,
+     "Holubín": 1,
+     "Hostíčkov": 1,
+     "Michalovy Hory": 1,
+     "Pístov": 1,
+     "Výškov": 1,
+     "Výškovice": 1
+    }
    },
    "text": null,
    "varovani": [
-    "Koeficient 1 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec.",
-    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+    "Různé koeficienty pro katastrální území (Boněnov 1, Dolní Kramolín 1, Domaslavičky 1, Holubín 1, Hostíčkov 1, Michalovy Hory 1, Pístov 1, Výškov 1, Výškovice 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
    ],
    "zverejneno": "2024-05-07"
   }

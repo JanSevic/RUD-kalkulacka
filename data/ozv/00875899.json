@@ -58,18 +58,16 @@
    "koeficienty": {
     "koefVelikosti": null,
     "obec": null,
-    "skupiny": {
-     "po_a": 2,
-     "po_b": 2,
-     "po_g": 2
-    },
-    "zrusuje": [
-     "2/2021"
-    ],
-    "varovani": []
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
    },
    "text": null,
-   "varovani": [],
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ],
    "zverejneno": "2024-09-13"
   }
  ]

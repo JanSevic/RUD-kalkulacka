@@ -41,7 +41,9 @@
     "koefVelikosti": 1,
     "obec": null,
     "skupiny": {},
-    "zrusuje": [],
+    "zrusuje": [
+     "21/1996"
+    ],
     "varovani": []
    },
    "text": null,

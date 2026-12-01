@@ -27,7 +27,9 @@
      "st_e": 1,
      "st_g": 1
     },
-    "zrusuje": [],
+    "zrusuje": [
+     "2/2008"
+    ],
     "varovani": [
      "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
      "Různé koeficienty pro katastrální území (Mnich u Kardašovy Řečice 0,8, Nítovice 0,8) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."

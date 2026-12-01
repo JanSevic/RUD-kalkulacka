@@ -33,7 +33,9 @@
     "koefVelikosti": 1.6,
     "obec": 3,
     "skupiny": {},
-    "zrusuje": [],
+    "zrusuje": [
+     "3/2011"
+    ],
     "varovani": []
    },
    "text": null,

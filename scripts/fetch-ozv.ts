@@ -98,7 +98,8 @@ async function obec(ico: string) {
   for (const p of kandidati) {
     const html = await fetchText(`${BASE}/detail/${p.id}`, { cacheHours: 24 * 7 });
     const t = stripTags(html.replace(/<script[\s\S]*?<\/script>/g, ''));
-    if (!/daň z nemovitých věcí/i.test(t)) continue;
+    // I zrušovací vyhlášky („… o stanovení koeficientu pro výpočet daně z nemovitých věcí“, jen 2. pád).
+    if (!/daň\S*\s+z\s+nemovit|koeficient/i.test(t)) continue;
     const ucinnostOd = datum(t.match(/Datum nabytí účinnosti\s+([\d. ]+)/)?.[1]) ?? '';
     // Datum vyhlášení (zveřejnění ve Sbírce) – rozhoduje, od kterého roku se koeficienty použijí (§ 16a).
     const zverejneno = datum(t.match(/zveřejnění ve sbírce\s+([\d. ]+)/i)?.[1]) ?? undefined;

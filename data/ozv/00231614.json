@@ -17,7 +17,7 @@
    "soubor": "ozv-o-stanoveni-mistnich-koeficientu-pro-vypocet-dane-z-nemovitych-veci.odt",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 2,
     "skupiny": {
      "st_b": 3,
      "st_d": 3,
@@ -27,14 +27,10 @@
     "zrusuje": [
      "2/2021"
     ],
-    "varovani": [
-     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-   ],
+   "varovani": [],
    "zverejneno": "2024-09-12"
   }
  ]

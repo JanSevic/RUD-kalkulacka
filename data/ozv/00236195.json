@@ -17,7 +17,7 @@
    "soubor": "ozv-dzn-kutna-hora.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": 2,
+    "obec": null,
     "skupiny": {
      "po_c": 2,
      "po_d": 2,
@@ -36,7 +36,7 @@
      "4/2015"
     ],
     "varovani": [
-     "Koeficient 2 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec.",
+     "Koeficient 2 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
      "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
      "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
      "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
@@ -47,7 +47,7 @@
    },
    "text": null,
    "varovani": [
-    "Koeficient 2 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec.",
+    "Koeficient 2 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
     "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",

@@ -17,7 +17,7 @@
    "soubor": "ozv-blovice-o-stanoveni-mistniho-koeficientu-pro-dan-z-nemovitosti-2024-na-zm-final.pdf",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 1.2,
     "skupiny": {
      "po_a": 1.2,
      "po_b": 1.2,
@@ -26,14 +26,10 @@
      "st_c": 2
     },
     "zrusuje": [],
-    "varovani": [
-     "Nerozpoznaný koeficient 1,2 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 1,2 – zkontrolujte ručně."
-   ],
+   "varovani": [],
    "zverejneno": "2024-07-02"
   },
   {
@@ -47,7 +43,9 @@
     "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
-    "zrusuje": [],
+    "zrusuje": [
+     "5/2011"
+    ],
     "varovani": [],
     "velikostOKategorii": true
    },
