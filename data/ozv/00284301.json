@@ -1,0 +1,65 @@
+{
+ "ico": "00284301",
+ "datovaSchranka": "jfrb7zs",
+ "vydavatel": "město Otrokovice, Zlínský kraj (ID DS: jfrb7zs, IČO: 00284301)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/jfrb7zs",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2019",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP32AN3FM5C6LES",
+   "ucinnostOd": "2020-01-01",
+   "zverejneno": "2023-04-24",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-koeficienty-dan-z-nemov-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6DPF5HBELENBC",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-25",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficienty-dan-z-nv-2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "2/2019"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

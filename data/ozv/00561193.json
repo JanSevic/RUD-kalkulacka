@@ -1,0 +1,46 @@
+{
+ "ico": "00561193",
+ "datovaSchranka": "vrkbsav",
+ "vydavatel": "Obec Neplachovice, Moravskoslezský kraj (ID DS: vrkbsav, IČO: 00561193)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/vrkbsav",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2016",
+   "nazev": "stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXRVD6C5CQ64GQ",
+   "ucinnostOd": "2017-01-01",
+   "zverejneno": "2022-08-03",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška obce Neplachovice o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPX4VKORBYUQVK",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-25",
+   "platnost": "Platné",
+   "soubor": "neplachovice-mistni-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2016"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

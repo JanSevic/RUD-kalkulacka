@@ -1,0 +1,73 @@
+{
+ "ico": "00297577",
+ "datovaSchranka": "r7qbskc",
+ "vydavatel": "Město Orlová, Moravskoslezský kraj (ID DS: r7qbskc, IČO: 00297577)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/r7qbskc",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2023",
+   "nazev": "Obecně závazná vyhláška města Orlová o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJJBW4SKAAX6SC",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-14",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-mesta-orlova-o-koeficientech-dane-nemivitych-veci-2024-odsouhlaseno-mv-cr-odbor-dozoru-7-2023.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.4,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "5/2000"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Koeficient 1,6 pro k. ú. Lazy násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 2,0 pro k. ú. Orlová násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 2,5 pro k. ú. Poruba násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,6 pro k. ú. Lazy násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 2,0 pro k. ú. Orlová násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+    ],
+    "katastralniUzemi": {
+     "Orlová": 2
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Koeficient 1,6 pro k. ú. Lazy násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 2,0 pro k. ú. Orlová násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 2,5 pro k. ú. Poruba násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,6 pro k. ú. Lazy násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 2,0 pro k. ú. Orlová násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+   ]
+  },
+  {
+   "cislo": "5/2024",
+   "nazev": "Obecně závazná vyhláška město Orlová „o stanovení místního koeficientu pro jednotlivá katastrální území“",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJL3ORHBYDTH3Q",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-13",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistniho-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "4/2023"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

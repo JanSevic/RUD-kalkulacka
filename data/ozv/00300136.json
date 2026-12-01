@@ -1,0 +1,36 @@
+{
+ "ico": "00300136",
+ "datovaSchranka": "zidbd38",
+ "vydavatel": "Obec Hrabyně, Moravskoslezský kraj (ID DS: zidbd38, IČO: 00300136)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/zidbd38",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "kterou se zrušuje obecně závazná vyhláška č. 3/2010, o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUTW2CYIFIPTHE",
+   "ucinnostOd": "2023-06-23",
+   "zverejneno": "2023-06-08",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2023.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2010"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

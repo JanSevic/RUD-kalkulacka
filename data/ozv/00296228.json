@@ -1,0 +1,48 @@
+{
+ "ico": "00296228",
+ "datovaSchranka": "qz9b27r",
+ "vydavatel": "Město Město Albrechtice, Moravskoslezský kraj (PSČ 79395, ID DS: qz9b27r, IČO: 00296228)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/qz9b27r",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé katastrální území",
+   "url": "https://sbirkapp.gov.cz/detail/SPPX3IXJVVJK4ELE",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-26",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistniho-koeficientu-k-dani-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/1992"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Město Albrechtice 1,4, Hynčice u Krnova 1, Opavice 1, Linhartovy 1, Burkvíz 0,6, Česká Ves u Města Albrechtice 0,6, Dlouhá Voda 0,6, Piskořov 0,6, Valštejn 0,6, Ztracená Voda 0,6) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Město Albrechtice": 1.4,
+     "Hynčice u Krnova": 1,
+     "Opavice": 1,
+     "Linhartovy": 1,
+     "Burkvíz": 0.6,
+     "Česká Ves u Města Albrechtice": 0.6,
+     "Dlouhá Voda": 0.6,
+     "Piskořov": 0.6,
+     "Valštejn": 0.6,
+     "Ztracená Voda": 0.6
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Město Albrechtice 1,4, Hynčice u Krnova 1, Opavice 1, Linhartovy 1, Burkvíz 0,6, Česká Ves u Města Albrechtice 0,6, Dlouhá Voda 0,6, Piskořov 0,6, Valštejn 0,6, Ztracená Voda 0,6) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

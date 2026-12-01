@@ -1,0 +1,34 @@
+{
+ "ico": "00300675",
+ "datovaSchranka": "2wdb2xz",
+ "vydavatel": "Obec Služovice, Moravskoslezský kraj (ID DS: 2wdb2xz, IČO: 00300675)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/2wdb2xz",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "kterou se zrušuje OZV o koeficientu růstu nájemného z bytu v závislosti na velikosti obce",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDCB3ZXRGOA662",
+   "ucinnostOd": "2024-10-05",
+   "zverejneno": "2024-09-20",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-zrusovaci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

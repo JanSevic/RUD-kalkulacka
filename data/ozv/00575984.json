@@ -1,0 +1,30 @@
+{
+ "ico": "00575984",
+ "datovaSchranka": "nqgbijy",
+ "vydavatel": "Obec Rudná pod Pradědem, Moravskoslezský kraj (ID DS: nqgbijy, IČO: 00575984)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/nqgbijy",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2019",
+   "nazev": "Obecně závazná vyhláška č. 1/2019, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4IT4O3ZP2X5MK",
+   "ucinnostOd": "2020-01-01",
+   "zverejneno": "2024-12-16",
+   "platnost": "Platné",
+   "soubor": "schvalena-ozv.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

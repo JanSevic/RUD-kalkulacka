@@ -1,0 +1,35 @@
+{
+ "ico": "00577669",
+ "datovaSchranka": "wssbk9s",
+ "vydavatel": "Obec Bílá, Moravskoslezský kraj (PSČ 73915, ID DS: wssbk9s, IČO: 00577669)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/wssbk9s",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "6/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPVXMB2L7OQYQW",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-26",
+   "platnost": "Platné",
+   "soubor": "bila-ozv-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 5,
+    "skupiny": {
+     "st_a": 0.5,
+     "st_c": 0.5
+    },
+    "zrusuje": [
+     "1/2009"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

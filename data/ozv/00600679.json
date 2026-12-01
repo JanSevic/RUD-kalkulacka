@@ -1,0 +1,26 @@
+{
+ "ico": "00600679",
+ "datovaSchranka": "ixsbkfh",
+ "vydavatel": "Obec Velké Albrechtice, Moravskoslezský kraj (ID DS: ixsbkfh, IČO: 00600679)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ixsbkfh",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2021",
+   "nazev": "Obecně závazná vyhláška obce Velké Albrechtice č. 3/2021, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4QC354MQMX7LE",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2022-05-19",
+   "platnost": "Platné",
+   "soubor": "ozv-3-2021.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

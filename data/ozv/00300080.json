@@ -1,0 +1,64 @@
+{
+ "ico": "00300080",
+ "datovaSchranka": "274arzx",
+ "vydavatel": "Obec Holasovice, Moravskoslezský kraj (ID DS: 274arzx, IČO: 00300080)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/274arzx",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška obce Holasovice, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5YENYUTZ4QL4E",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-09-29",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-2022.docx",
+   "koeficienty": {
+    "koefVelikosti": 1,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Holasovice, kterou se zrušuje Obecně závazná vyhláška č. 1/2022, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3UI7AYM2DWLAK",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-04-24",
+   "platnost": "Platné",
+   "soubor": "ozv-zruseni-stanoveni-dane-z-nemovitych-veci-1.1.2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2022"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "ico": "00283843",
+ "datovaSchranka": "c8zbutv",
+ "vydavatel": "Obec Březůvky, Zlínský kraj (ID DS: c8zbutv, IČO: 00283843)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/c8zbutv",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "Obecně závazná vyhláška obce Březůvky o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUDUZ2TC3Y5GCK",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-06-05",
+   "platnost": "Platné",
+   "soubor": "brezuvky-nozv-koeficient-dane-final.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_f": 2
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

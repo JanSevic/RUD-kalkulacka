@@ -1,0 +1,63 @@
+{
+ "ico": "00295906",
+ "datovaSchranka": "f5rbfaq",
+ "vydavatel": "Město Břidličná, Moravskoslezský kraj (ID DS: f5rbfaq, IČO: 00295906)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/f5rbfaq",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2020",
+   "nazev": "Obecně závazná vyhláška č. 1/2020, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJVLRA3D2ZFXBU",
+   "ucinnostOd": "2021-01-01",
+   "zverejneno": "2023-01-23",
+   "platnost": "Bude zrušeno k 01.01.2027",
+   "soubor": "ozv-dan-z-nem.veci-mis.koef.12020.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2026",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYQWC4UVK37ZQE",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-06-15",
+   "platnost": "Platné",
+   "soubor": "bridlicna-ozv-koeficienty-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2,
+     "st_d": 2,
+     "st_e": 2,
+     "st_f": 2
+    },
+    "zrusuje": [
+     "1/2020"
+    ],
+    "varovani": [
+     "Koeficient 1 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 1 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

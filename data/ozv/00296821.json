@@ -1,0 +1,36 @@
+{
+ "ico": "00296821",
+ "datovaSchranka": "iwtbzjv",
+ "vydavatel": "Obec Kozlovice, Moravskoslezský kraj (PSČ 73947, ID DS: iwtbzjv, IČO: 00296821)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/iwtbzjv",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "kterým se zrušuje Vyhláška č. 4/1992, o použití nižšího koeficientu pro výpočet daně z nemovitostí na k. ú. Kozlovice a k. ú. Měrkovice",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSLWNOS7NJ3OWE",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-18",
+   "platnost": "Platné",
+   "soubor": "zruseni-narizeni-koeficient-pro-vypocet-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "4/1992"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

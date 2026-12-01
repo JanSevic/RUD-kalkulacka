@@ -1,0 +1,36 @@
+{
+ "ico": "00284653",
+ "datovaSchranka": "wwybt2j",
+ "vydavatel": "Město Vizovice, Zlínský kraj (ID DS: wwybt2j, IČO: 00284653)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/wwybt2j",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2022",
+   "nazev": "Nařízení, kterým se zrušuje Vyhláška města č. 2/2000 o koeficientu růstu nájemného",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRPLGUNZNKEQ3K",
+   "ucinnostOd": "2022-08-10",
+   "zverejneno": "2022-07-26",
+   "platnost": "Platné",
+   "soubor": "narizeni-mesta-o-zruseni-vyhlasky-c.-2-2000.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2000"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

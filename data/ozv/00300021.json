@@ -1,0 +1,42 @@
+{
+ "ico": "00300021",
+ "datovaSchranka": "cskbqd7",
+ "vydavatel": "Obec Háj ve Slezsku, Moravskoslezský kraj (ID DS: cskbqd7, IČO: 00300021)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/cskbqd7",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věci",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZLIUQXRHVUUWY",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-10",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitych-veci-od-1.1.2025-schvaleno.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5,
+     "st_g": 1
+    },
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [],
+    "katastralniUzemi": {
+     "JILEŠOVICE": 0.7
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

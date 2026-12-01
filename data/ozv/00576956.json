@@ -1,0 +1,38 @@
+{
+ "ico": "00576956",
+ "datovaSchranka": "4qdbbbc",
+ "vydavatel": "Obec Staříč, Moravskoslezský kraj (ID DS: 4qdbbbc, IČO: 00576956)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4qdbbbc",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Staříč o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHEO3LFIJB2Z7S",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-05",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "po_e": 4,
+     "po_c": 1,
+     "st_d": 4,
+     "st_e": 4,
+     "st_f": 4
+    },
+    "zrusuje": [
+     "3/2017"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

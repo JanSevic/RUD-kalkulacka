@@ -1,0 +1,48 @@
+{
+ "ico": "00296287",
+ "datovaSchranka": "emabine",
+ "vydavatel": "Obec Razová, Moravskoslezský kraj (ID DS: emabine, IČO: 00296287)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/emabine",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2021",
+   "nazev": "Obecně závazná vyhláška obce Razová č. 2/2021, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEQQ4F4UANOOGM",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2024-01-31",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-k-dani-z-nemovitosti-2.2021.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Razová o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPI5SU5HXRCYUZY",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-29",
+   "platnost": "Platné",
+   "soubor": "razova-mistni-koeficient-finalni-ozv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3
+    },
+    "zrusuje": [
+     "2/2021"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

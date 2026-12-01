@@ -1,0 +1,72 @@
+{
+ "ico": "67339158",
+ "datovaSchranka": "iq6azbh",
+ "vydavatel": "Obec Chotěbuz, Moravskoslezský kraj (ID DS: iq6azbh, IČO: 67339158)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/iq6azbh",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2001",
+   "nazev": "Obecně závazná vyhláška č. 5/2001 o použití koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOKHQZVGCMO232",
+   "ucinnostOd": "2002-01-01",
+   "zverejneno": "2022-12-28",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "5-2001.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Chotěbuz, kterou se zrušuje obecně závazná vyhláška č. 5/2001, o použití koeficientu pro výpočet daně z nemovitosti, ze dne 3. 10. 2001",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQLRFJICGMIXLW",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-02",
+   "platnost": "Platné",
+   "soubor": "zrusovaci-ozv-o-pouziti-koeficientu-pro-dan-z-nem..docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "5/2001"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2026",
+   "nazev": "Obecně závazná vyhláška obce Chotěbuz o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHAOZ2Z63FCLOS",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-06-24",
+   "platnost": "Platné",
+   "soubor": "chotebuz-ozv-mistni-koeficient-od-2027.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_e": 3,
+     "st_b": 3,
+     "st_e": 3
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

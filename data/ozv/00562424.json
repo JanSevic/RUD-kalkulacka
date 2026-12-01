@@ -1,0 +1,32 @@
+{
+ "ico": "00562424",
+ "datovaSchranka": "n9hbens",
+ "vydavatel": "Obec Doubrava, Moravskoslezský kraj (ID DS: n9hbens, IČO: 00562424)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/n9hbens",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Doubrava o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOMU7B3MV2B2QI",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-16",
+   "platnost": "Platné",
+   "soubor": "doubrava-ozv-mistni-koeficient-pro-obec.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2010"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

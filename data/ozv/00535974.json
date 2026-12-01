@@ -1,0 +1,35 @@
+{
+ "ico": "00535974",
+ "datovaSchranka": "bzdar2p",
+ "vydavatel": "Obec Horní Lomná, Moravskoslezský kraj (ID DS: bzdar2p, IČO: 00535974)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/bzdar2p",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "O stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZCIWZU6FF3JOU",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-08-11",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-horni-lomna-o-stanoveni-mistniho-koeficientu-pro-jednotlive-skupiny-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_a": 1,
+     "st_b": 3,
+     "st_e": 1,
+     "st_f": 1
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

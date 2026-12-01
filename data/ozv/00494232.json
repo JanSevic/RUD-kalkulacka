@@ -1,0 +1,55 @@
+{
+ "ico": "00494232",
+ "datovaSchranka": "v8aaxpb",
+ "vydavatel": "Obec Komorní Lhotka, Moravskoslezský kraj (ID DS: v8aaxpb, IČO: 00494232)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/v8aaxpb",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2019",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUQ7SYDYP5SYOW",
+   "ucinnostOd": "2020-01-01",
+   "zverejneno": "2023-11-13",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-c.-1-2019.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "o stanovení místního pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7LRQWKSZTDYQQ",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-22",
+   "platnost": "Platné",
+   "soubor": "ozv-4-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_a": 1.5,
+     "st_b": 5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "1/2019"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

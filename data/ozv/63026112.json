@@ -1,0 +1,34 @@
+{
+ "ico": "63026112",
+ "datovaSchranka": "5deb2v4",
+ "vydavatel": "Obec Vendryně, Moravskoslezský kraj (ID DS: 5deb2v4, IČO: 63026112)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5deb2v4",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "kterou se stanovují koeficienty pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTHBRX2VDGMZQ2",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-05",
+   "platnost": "Platné",
+   "soubor": "ozv-kterou-se-stanovuji-koeficienty-pro-vypocet-dane-z-nemovitych-veci-obce-vendryne.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 3
+    },
+    "zrusuje": [
+     "1/2010"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

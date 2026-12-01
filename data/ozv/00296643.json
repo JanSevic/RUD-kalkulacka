@@ -1,0 +1,88 @@
+{
+ "ico": "00296643",
+ "datovaSchranka": "w4wbu9s",
+ "vydavatel": "Statutární město Frýdek-Místek, Moravskoslezský kraj (ID DS: w4wbu9s, IČO: 00296643)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/w4wbu9s",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2017",
+   "nazev": "kterou se stanoví koeficienty u daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6Q6QHOQPYKCHM",
+   "ucinnostOd": "2018-01-01",
+   "zverejneno": "2023-04-27",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-2017-1-koeficient-u-dane-z-nem..docx",
+   "koeficienty": {
+    "koefVelikosti": 4.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "4/2015"
+    ],
+    "varovani": [
+     "Koeficient 4,5 pro k. ú. Frýdek, Místek násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 2,5 pro k. ú. Panské Nové Dvory, Lískovec u Frýdku-Místku, Lysůvky, Chlebovice, Skalice u Frýdku-Místku násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 2,5 pro k. ú. Panské Nové Dvory, Lískovec u Frýdku-Místku, Lysůvky, Chlebovice, Skalice u Frýdku-Místku násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 4,5 pro k. ú. Frýdek, Místek násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 2,5 pro k. ú. Panské Nové Dvory, Lískovec u Frýdku-Místku, Lysůvky, Chlebovice, Skalice u Frýdku-Místku násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 2,5 pro k. ú. Panské Nové Dvory, Lískovec u Frýdku-Místku, Lysůvky, Chlebovice, Skalice u Frýdku-Místku násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška, kterou se stanoví koeficienty u daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSSVTJU3BYVGZM",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-12",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nem.veci-2025.docx",
+   "koeficienty": {
+    "koefVelikosti": 4.5,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 1,
+     "po_d": 1,
+     "po_e": 1,
+     "po_g": 1,
+     "po_h": 1,
+     "po_i": 1,
+     "po_j": 1,
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5,
+     "st_g": 1
+    },
+    "zrusuje": [
+     "1/2017"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Chlebovice 0,7, Lískovec u Frýdku-Místku 0,7, Lysůvky 0,7, Panské Nové Dvory 0,7, Skalice u Frýdku-Místku 0,7) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "velikostOKategorii": true,
+    "katastralniUzemi": {
+     "Chlebovice": 0.7,
+     "Lískovec u Frýdku-Místku": 0.7,
+     "Lysůvky": 0.7,
+     "Panské Nové Dvory": 0.7,
+     "Skalice u Frýdku-Místku": 0.7
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Chlebovice 0,7, Lískovec u Frýdku-Místku 0,7, Lysůvky 0,7, Panské Nové Dvory 0,7, Skalice u Frýdku-Místku 0,7) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "ico": "60798432",
+ "datovaSchranka": "dzwaxv8",
+ "vydavatel": "Obec Šenov u Nového Jičína, Moravskoslezský kraj (ID DS: dzwaxv8, IČO: 60798432)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/dzwaxv8",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "OZV č. 1/2022_o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPY2HXGRVIX5TOM",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-11-09",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "sousenovunj22110910180.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška obce Šenov u Nového Jičína o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIVKOLPVXD5Q74",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-13",
+   "platnost": "Platné",
+   "soubor": "ozv-2025-senov-u-nj-002-.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2022"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "ico": "00298352",
+ "datovaSchranka": "z3haxtz",
+ "vydavatel": "Obec Sedlnice, Moravskoslezský kraj (ID DS: z3haxtz, IČO: 00298352)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/z3haxtz",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2023",
+   "nazev": "Obecně závazná vyhláška obce Sedlnice č.4/2023 o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3S5LM35NSRELC",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-13",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "obecne-zavazna-vyhlaska-obce-sedlnice-mistni-koeficienty-003-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2015"
+    ],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Sedlnice dle přílohy č. 1 k této obecně závazné vyhlášce": 4
+    }
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Sedlnice o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEY7VQ7OPSQOYG",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-11-26",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

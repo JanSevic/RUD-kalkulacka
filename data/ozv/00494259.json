@@ -1,0 +1,58 @@
+{
+ "ico": "00494259",
+ "datovaSchranka": "fekb6nv",
+ "vydavatel": "Obec Žermanice, Moravskoslezský kraj (ID DS: fekb6nv, IČO: 00494259)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/fekb6nv",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "Obecně závazná vyhláška obce Žermanice č. 1/2008, o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5K6OZIWSWDIBK",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2023-01-25",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-c.-1.-2008-obce-zermanice-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitossti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Žermanice o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUGJLB4EXXER4K",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-05-10",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitosti-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

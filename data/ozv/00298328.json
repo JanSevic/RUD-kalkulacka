@@ -1,0 +1,46 @@
+{
+ "ico": "00298328",
+ "datovaSchranka": "rfvbx3k",
+ "vydavatel": "Město Příbor, Moravskoslezský kraj (ID DS: rfvbx3k, IČO: 00298328)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/rfvbx3k",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2008",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3B2GWNIVYHCMK",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2022-11-11",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "02-2008-ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení místního koeficientu pro město",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4JHLKNWDJLCLG",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-01",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-mesta-pribora-o-stanoveni-mistniho-koeficientu-pro-mesto.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

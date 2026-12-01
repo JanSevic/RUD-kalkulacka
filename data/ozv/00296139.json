@@ -1,0 +1,50 @@
+{
+ "ico": "00296139",
+ "datovaSchranka": "ndgbdc9",
+ "vydavatel": "Město Krnov, Moravskoslezský kraj (ID DS: ndgbdc9, IČO: 00296139)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ndgbdc9",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2012",
+   "nazev": "OZV o stanovení koeficientů pro výpočet daně z nemovitostí na území města Krnova",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJO6ECJCQTVHTU",
+   "ucinnostOd": "2013-01-01",
+   "zverejneno": "2023-09-11",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "ozv-2012-03.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "8/2023",
+   "nazev": "Obecně závazná vyhláška města Krnov, kterou se zrušuje OZV č.3/2012 o stanovení koeficientů pro výpočet daně s nemovitostí na území města Krnova",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEAJ7HPYOOGDPS",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-11",
+   "platnost": "Platné",
+   "soubor": "ozv-zrusovaci-o-stanoveni-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2012"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

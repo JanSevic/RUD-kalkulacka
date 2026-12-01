@@ -1,0 +1,26 @@
+{
+ "ico": "00534919",
+ "datovaSchranka": "dbtaxsw",
+ "vydavatel": "Obec Nové Lublice, Moravskoslezský kraj (ID DS: dbtaxsw, IČO: 00534919)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/dbtaxsw",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2020",
+   "nazev": "Obecně závazná vyhláška obce Nové o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5ZX2CNFXJ3HSG",
+   "ucinnostOd": "2021-01-01",
+   "zverejneno": "2024-04-24",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-1-2020.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

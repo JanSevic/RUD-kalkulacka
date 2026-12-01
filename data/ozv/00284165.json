@@ -1,0 +1,47 @@
+{
+ "ico": "00284165",
+ "datovaSchranka": "m35bcw4",
+ "vydavatel": "Město Luhačovice, Zlínský kraj (ID DS: m35bcw4, IČO: 00284165)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/m35bcw4",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška města Luhačovice o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJRZPCHOKZLM6U",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-16",
+   "platnost": "Platné",
+   "soubor": "luhacovice-ozv-koeficient-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "1/2020"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Luhačovice 1, Polichno 0,5, Řetechov 0,5, Kladná Žilín 0,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Luhačovice": 1,
+     "Polichno": 0.5,
+     "Řetechov": 0.5,
+     "Kladná Žilín": 0.5
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Luhačovice 1, Polichno 0,5, Řetechov 0,5, Kladná Žilín 0,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

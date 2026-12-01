@@ -1,0 +1,64 @@
+{
+ "ico": "00297437",
+ "datovaSchranka": "dicbu92",
+ "vydavatel": "Město Český Těšín, Moravskoslezský kraj (ID DS: dicbu92, IČO: 00297437)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/dicbu92",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2023",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4FHBYZKMM7OP2",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-26",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "5-2023-ozv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "6/2024",
+   "nazev": "kterou se zvyšuje koeficient, jímž se násobí sazba daně u skupiny stavebních pozemků a vybraných skupin staveb a jednotek a o stanovení místního koeficientu pro jednotlivé katastrální území",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5EQ6MDTKT3BUY",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-16",
+   "platnost": "Platné",
+   "soubor": "6-2024-ozv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "5/2006"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Český Těšín 2, Dolní Žukov 1,6, Horní Žukov 1,6, Mosty u Českého Těšína 1,6, Mistřovice 1,6, Stanislavice 1,6, Koňákov 1,6) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "velikostOKategorii": true,
+    "katastralniUzemi": {
+     "Český Těšín": 2,
+     "Dolní Žukov": 1.6,
+     "Horní Žukov": 1.6,
+     "Mosty u Českého Těšína": 1.6,
+     "Mistřovice": 1.6,
+     "Stanislavice": 1.6,
+     "Koňákov": 1.6
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Český Těšín 2, Dolní Žukov 1,6, Horní Žukov 1,6, Mosty u Českého Těšína 1,6, Mistřovice 1,6, Stanislavice 1,6, Koňákov 1,6) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

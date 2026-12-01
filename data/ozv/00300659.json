@@ -1,0 +1,36 @@
+{
+ "ico": "00300659",
+ "datovaSchranka": "vbabbh4",
+ "vydavatel": "Obec Skřipov, Moravskoslezský kraj (PSČ 74745, ID DS: vbabbh4, IČO: 00300659)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/vbabbh4",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "kterou se zrušuje obecně závazná vyhláška obce Skřipov č. 1/2008, o stanovení koeficientu pro výpočet daně z nemovitosti, ze dne 14.7.2008",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUSTPTLAW3VUVQ",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-26",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-skripov-kterou-se-zrusuje-obecne-zavazna-vyhlaska-obce-skripov-c.-12008-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

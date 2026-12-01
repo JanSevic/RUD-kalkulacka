@@ -1,0 +1,69 @@
+{
+ "ico": "00300691",
+ "datovaSchranka": "4d3bpzj",
+ "vydavatel": "Obec Stěbořice, Moravskoslezský kraj (ID DS: 4d3bpzj, IČO: 00300691)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4d3bpzj",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "kterou se stanoví koeficienty pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3FNFN57WBIT5K",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2023-12-19",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-dan-nemovitost.docx",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5CSUPM3FSAP42",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-30",
+   "platnost": "Platné",
+   "soubor": "steborice-ozv-koeficienty.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_c": 1,
+     "po_d": 1.4,
+     "po_e": 1.4,
+     "po_f": 1.4,
+     "po_h": 1,
+     "po_i": 1,
+     "po_j": 1,
+     "st_b": 2,
+     "st_c": 2,
+     "st_d": 2,
+     "st_e": 2,
+     "st_f": 2,
+     "st_g": 1
+    },
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Stěbořice 1, Jamnice 0,7, Nový Dvůr u Opavy 0,7) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Stěbořice": 1,
+     "Jamnice": 0.7,
+     "Nový Dvůr u Opavy": 0.7
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Stěbořice 1, Jamnice 0,7, Nový Dvůr u Opavy 0,7) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

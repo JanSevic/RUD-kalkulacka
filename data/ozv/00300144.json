@@ -1,0 +1,39 @@
+{
+ "ico": "00300144",
+ "datovaSchranka": "bybbhh4",
+ "vydavatel": "Město Hradec nad Moravicí, Moravskoslezský kraj (ID DS: bybbhh4, IČO: 00300144)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/bybbhh4",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška č. 3/2024, o stanovení koeficientů pro daň z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGI4V6NKB3CDVQ",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-18",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.6,
+     "st_c": 1.6,
+     "st_d": 1.6,
+     "st_e": 1.6,
+     "st_f": 1.6
+    },
+    "zrusuje": [
+     "1/2009"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

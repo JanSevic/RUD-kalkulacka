@@ -1,0 +1,76 @@
+{
+ "ico": "00297488",
+ "datovaSchranka": "7zhb6tn",
+ "vydavatel": "Statutární město Havířov, Moravskoslezský kraj (ID DS: 7zhb6tn, IČO: 00297488)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/7zhb6tn",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2006",
+   "nazev": "kterou se stanoví koeficienty při výpočtu daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNWIW7KXKJKBKG",
+   "ucinnostOd": "2007-01-01",
+   "zverejneno": "2024-02-14",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "2-2006.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "5/2009",
+   "nazev": "kterou se mění a doplňuje OZV č. 2/2006, kterou se stanoví koeficienty při výpočtu daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLWV3QHVMIPIQC",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2024-02-20",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "5-2009.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2008"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPH3C37DAHFDZOO",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-09",
+   "platnost": "Platné",
+   "soubor": "ozv-dzn.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.8,
+    "skupiny": {
+     "po_f": 3.5,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "2/2006"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

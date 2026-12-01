@@ -1,0 +1,79 @@
+{
+ "ico": "00297569",
+ "datovaSchranka": "u3kbfuf",
+ "vydavatel": "Město Bohumín, Moravskoslezský kraj (ID DS: u3kbfuf, IČO: 00297569)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/u3kbfuf",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "7/2011",
+   "nazev": "OZV č. 7/2011, kterou se stanoví koeficienty pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHCDGM6FYQDLCW",
+   "ucinnostOd": "2012-01-01",
+   "zverejneno": "2022-07-27",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-7-2011.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/1992"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2012",
+   "nazev": "kterou se mění obecně závazná vyhláška č. 7/2011, kterou se stanoví koeficienty pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPG7UCENRM75POW",
+   "ucinnostOd": "2013-01-01",
+   "zverejneno": "2024-02-06",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-2012-04.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška města Bohumín o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGXNFCIYEPM7DS",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-20",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistnich-koeficientu-dane-z-nemovitych-veci-1.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "7/2011"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "ico": "00297755",
+ "datovaSchranka": "y9qbxiy",
+ "vydavatel": "Město Bílovec, Moravskoslezský kraj (ID DS: y9qbxiy, IČO: 00297755)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/y9qbxiy",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška města Bílovec, kterou se zrušuje obecně závazná vyhláška města Bílovce č. 2/2008, o stanovení koeficientu pro jednotlivé místní části k základní sazbě daně z nemovitosti podle zákona č. 338/1992 Sb., v platném znění, ze dne 3. 6. 2008",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUSK5V5J3GUIBK",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-01",
+   "platnost": "Platné",
+   "soubor": "ozv-bilovec-2024-zrusovaci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

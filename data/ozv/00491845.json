@@ -1,0 +1,34 @@
+{
+ "ico": "00491845",
+ "datovaSchranka": "3h2bnp3",
+ "vydavatel": "Obec Košařiska, Moravskoslezský kraj (ID DS: 3h2bnp3, IČO: 00491845)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/3h2bnp3",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "7/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivou skupinu nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZHFYSI5QJU4K6",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-19",
+   "platnost": "Platné",
+   "soubor": "kosariska-ozv-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 3
+    },
+    "zrusuje": [
+     "1/2004"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

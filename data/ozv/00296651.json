@@ -1,0 +1,32 @@
+{
+ "ico": "00296651",
+ "datovaSchranka": "7fvbegw",
+ "vydavatel": "Město Frýdlant nad Ostravicí, Moravskoslezský kraj (ID DS: 7fvbegw, IČO: 00296651)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/7fvbegw",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "města Frýdlant nad Ostravicí o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2DR5ALJGOS6O2",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-19",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistnich-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 4.5,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2020"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

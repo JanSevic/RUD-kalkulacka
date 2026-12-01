@@ -1,0 +1,52 @@
+{
+ "ico": "00296015",
+ "datovaSchranka": "azrbd7c",
+ "vydavatel": "Obec Horní Město, Moravskoslezský kraj (ID DS: azrbd7c, IČO: 00296015)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/azrbd7c",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "7/2023",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXYZPS5ZHFDFXW",
+   "ucinnostOd": "2024-01-04",
+   "zverejneno": "2023-12-20",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [
+     "6/2003"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPILLRJQ6X7OYMI",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-05-02",
+   "platnost": "Platné",
+   "soubor": "o-mistnim-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [
+     "7/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

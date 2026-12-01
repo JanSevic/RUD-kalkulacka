@@ -1,0 +1,30 @@
+{
+ "ico": "00284572",
+ "datovaSchranka": "xgybaz2",
+ "vydavatel": "Obec Tlumačov, Zlínský kraj (PSČ 76362, ID DS: xgybaz2, IČO: 00284572)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/xgybaz2",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2011",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEYCVGVMGNYJCE",
+   "ucinnostOd": "2012-01-01",
+   "zverejneno": "2023-12-13",
+   "platnost": "Platné",
+   "soubor": "ozv-4-2011-o-dani-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

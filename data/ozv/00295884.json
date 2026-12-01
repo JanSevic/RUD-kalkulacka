@@ -1,0 +1,54 @@
+{
+ "ico": "00295884",
+ "datovaSchranka": "5igb6vk",
+ "vydavatel": "Obec Brantice, Moravskoslezský kraj (ID DS: 5igb6vk, IČO: 00295884)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5igb6vk",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2022",
+   "nazev": "Obecně závazná vyhláška obce Brantice o stanovení koeficientu pro výpočet daně z nemovitých věcí u zdanitelných staveb a zdanitelných jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3I6HLE6MRVQ6C",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-05-18",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "koeficient-ze-staveb-a-zdanitelnych-jednotek.docx",
+   "koeficienty": {
+    "koefVelikosti": 1,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška obce Brantice o stanovení koeficientu pro výpočet daně z nemovitých věcí u pozemků",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJQFWLBE3SZA4S",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-05-18",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "koeficient-z-pozemku.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/1992"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "ico": "00576921",
+ "datovaSchranka": "zevbq7d",
+ "vydavatel": "Obec Třanovice, Moravskoslezský kraj (ID DS: zevbq7d, IČO: 00576921)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/zevbq7d",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2012",
+   "nazev": "Obecně závazná vyhláška č. 1/2012, o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPB5UABVWPM3HNM",
+   "ucinnostOd": "2013-01-01",
+   "zverejneno": "2024-01-03",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "obecne-zavazna-vyhlaska-c.-1-2012-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCEAGIDRJLRFLQ",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-26",
+   "platnost": "Platné",
+   "soubor": "ozv-tranovice-mistni-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "1/2012"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

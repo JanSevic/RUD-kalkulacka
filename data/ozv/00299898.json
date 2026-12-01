@@ -1,0 +1,56 @@
+{
+ "ico": "00299898",
+ "datovaSchranka": "iksbe8t",
+ "vydavatel": "Město Budišov nad Budišovkou, Moravskoslezský kraj (ID DS: iksbe8t, IČO: 00299898)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/iksbe8t",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPIR3V2YVK7VHE",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-29",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mist.koeficientu-dane-z-nemov.veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1,
+    "skupiny": {
+     "po_c": 1,
+     "po_d": 1,
+     "po_e": 1,
+     "po_f": 1,
+     "po_g": 1,
+     "po_h": 1,
+     "po_i": 1,
+     "po_j": 1,
+     "st_b": 2,
+     "st_c": 1,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5,
+     "st_g": 1
+    },
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Staré Oldřůvky 0,8, Guntramovice 0,8, Podlesí 0,8) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Staré Oldřůvky": 0.8,
+     "Guntramovice": 0.8,
+     "Podlesí": 0.8
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Staré Oldřůvky 0,8, Guntramovice 0,8, Podlesí 0,8) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

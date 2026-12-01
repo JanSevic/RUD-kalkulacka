@@ -1,0 +1,46 @@
+{
+ "ico": "00297976",
+ "datovaSchranka": "em3br89",
+ "vydavatel": "Obec Jeseník nad Odrou, Moravskoslezský kraj (ID DS: em3br89, IČO: 00297976)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/em3br89",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4E3NH2TTXEUPC",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-09-03",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_c": 2.5,
+     "po_d": 2.5,
+     "po_e": 2.5,
+     "po_f": 2.5,
+     "po_h": 2.5,
+     "po_i": 2.5,
+     "po_j": 2.5,
+     "st_a": 2.5,
+     "st_b": 2.5,
+     "st_c": 2.5,
+     "st_d": 2.5,
+     "st_e": 2.5,
+     "st_f": 2.5,
+     "st_g": 2.5,
+     "st_h": 2.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

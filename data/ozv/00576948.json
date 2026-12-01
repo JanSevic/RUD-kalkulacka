@@ -1,0 +1,26 @@
+{
+ "ico": "00576948",
+ "datovaSchranka": "hefbskg",
+ "vydavatel": "Obec Staré Město, Moravskoslezský kraj (PSČ 73801, ID DS: hefbskg, IČO: 00576948)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hefbskg",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIL23WLJD5RZAG",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-29",
+   "platnost": "Platné",
+   "soubor": "29.08.24-ozv.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

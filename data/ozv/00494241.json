@@ -1,0 +1,32 @@
+{
+ "ico": "00494241",
+ "datovaSchranka": "rx2bwxp",
+ "vydavatel": "Obec Dolní Domaslavice, Moravskoslezský kraj (ID DS: rx2bwxp, IČO: 00494241)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/rx2bwxp",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUWGBJLBQQ3AVU",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-12",
+   "platnost": "Platné",
+   "soubor": "dolni-domaslavice-mistni-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

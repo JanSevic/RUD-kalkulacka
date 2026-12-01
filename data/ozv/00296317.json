@@ -1,0 +1,40 @@
+{
+ "ico": "00296317",
+ "datovaSchranka": "7zkbugk",
+ "vydavatel": "Město Rýmařov, Moravskoslezský kraj (ID DS: 7zkbugk, IČO: 00296317)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/7zkbugk",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "03/2008",
+   "nazev": "Obecně závazná vyhláška města Rýmařova č. 03/2008, o stanovení koeficientu daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPAHOL4I6PTFIFQ",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2024-01-08",
+   "platnost": "Platné",
+   "soubor": "03-08-ozv-koeficient-dan-z-nemovitosti.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "01/2011",
+   "nazev": "Obecně závazná vyhláška města Rýmařova č. 01/2011, o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYKAWV54BQQTWE",
+   "ucinnostOd": "2012-01-01",
+   "zverejneno": "2024-01-08",
+   "platnost": "Platné",
+   "soubor": "01-2011-ozv-koeficienty-dan-z-nemovitosti-zm.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

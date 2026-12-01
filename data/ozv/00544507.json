@@ -1,0 +1,36 @@
+{
+ "ico": "00544507",
+ "datovaSchranka": "7atbage",
+ "vydavatel": "Obec Všemina, Zlínský kraj (ID DS: 7atbage, IČO: 00544507)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/7atbage",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška obce Všemina, kterou se zrušuje obecně závazná vyhláška č.5/1992, o použití nižšího koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKAWBGPAZW6ZGY",
+   "ucinnostOd": "2023-01-03",
+   "zverejneno": "2023-01-03",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlasa-obce-vsemina-zruseni-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "5/1992"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

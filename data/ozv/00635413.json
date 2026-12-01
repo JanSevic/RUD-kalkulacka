@@ -1,0 +1,34 @@
+{
+ "ico": "00635413",
+ "datovaSchranka": "evxay7r",
+ "vydavatel": "Obec Budišovice, Moravskoslezský kraj (ID DS: evxay7r, IČO: 00635413)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/evxay7r",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "6/2024",
+   "nazev": "Obecně závazná vyhláška obce Budišovice o stanovení místního koeficientu pro jednotlivou skupinu nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPROG7EW4QUHVPE",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-26",
+   "platnost": "Platné",
+   "soubor": "budisovice-ozv-koeficienty.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [
+     "11/2000"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "ico": "00297445",
+ "datovaSchranka": "2hqbqxt",
+ "vydavatel": "Obec Dětmarovice, Moravskoslezský kraj (ID DS: 2hqbqxt, IČO: 00297445)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/2hqbqxt",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2012",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHWJVG3CPT6CCA",
+   "ucinnostOd": "2013-01-01",
+   "zverejneno": "2024-11-19",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2012.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

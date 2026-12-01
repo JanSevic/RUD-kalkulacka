@@ -1,0 +1,26 @@
+{
+ "ico": "00576115",
+ "datovaSchranka": "9xkbybu",
+ "vydavatel": "Obec Dívčí Hrad, Moravskoslezský kraj (ID DS: 9xkbybu, IČO: 00576115)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/9xkbybu",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2020",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7TA4ADRYFS25U",
+   "ucinnostOd": "2021-01-01",
+   "zverejneno": "2024-06-26",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-2-2020-dan-z-nemovitosti.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

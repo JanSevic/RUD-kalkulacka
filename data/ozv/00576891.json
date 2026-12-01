@@ -1,0 +1,35 @@
+{
+ "ico": "00576891",
+ "datovaSchranka": "ggxaxtb",
+ "vydavatel": "Obec Řeka, Moravskoslezský kraj (ID DS: ggxaxtb, IČO: 00576891)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ggxaxtb",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "Obecně závazná vyhlášky Řeka o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4ZGRIKW2UYL7O",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-05-09",
+   "platnost": "Platné",
+   "soubor": "reka-ozv-danovy-koeficient-schvaleni-verze.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_a": 1.5,
+     "st_b": 5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

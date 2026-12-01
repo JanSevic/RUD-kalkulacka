@@ -1,0 +1,86 @@
+{
+ "ico": "00635405",
+ "datovaSchranka": "hiqbn26",
+ "vydavatel": "Obec Mikolajice, Moravskoslezský kraj (ID DS: hiqbn26, IČO: 00635405)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hiqbn26",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Mikolajice o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5AUDIDBWPY7YA",
+   "ucinnostOd": "2024-09-19",
+   "zverejneno": "2024-09-04",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "mm-22-3a-vzory-ozv-koeficienty-verze-pro-obce-20240304-v2.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 2,
+     "po_d": 2,
+     "po_e": 2,
+     "po_f": 2,
+     "po_g": 2,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 2,
+     "st_a": 2.8,
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3,
+     "st_g": 2,
+     "st_h": 2.8
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška obce Mikolajice o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNK2IHN4TXJJXU",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-18",
+   "platnost": "Platné",
+   "soubor": "mm-22-3a-vzory-ozv-koeficienty-verze-pro-obce-20240304-v3-nova.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 2,
+     "po_d": 2,
+     "po_e": 2,
+     "po_f": 2,
+     "po_g": 1.5,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 2,
+     "st_a": 2.8,
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3,
+     "st_g": 2,
+     "st_h": 2.8
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "ico": "00492868",
+ "datovaSchranka": "pm3b2z5",
+ "vydavatel": "Obec Nýdek, Moravskoslezský kraj (ID DS: pm3b2z5, IČO: 00492868)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/pm3b2z5",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2025",
+   "nazev": "Obecně závazná vyhláška obce Nýdek o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQKXGPKQ3WXFIO",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-09-24",
+   "platnost": "Platné",
+   "soubor": "nydek-ozv-koeficient-dane.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 3.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

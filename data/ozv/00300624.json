@@ -1,0 +1,46 @@
+{
+ "ico": "00300624",
+ "datovaSchranka": "4bqazb7",
+ "vydavatel": "Obec Raduň, Moravskoslezský kraj (ID DS: 4bqazb7, IČO: 00300624)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4bqazb7",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2016",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP24BZWM77NZVLA",
+   "ucinnostOd": "2017-01-01",
+   "zverejneno": "2022-05-24",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "scan-25822052410390.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNV46NQ3TSHIKY",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-04-30",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficient-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2016"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

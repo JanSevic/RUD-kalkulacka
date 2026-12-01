@@ -1,0 +1,60 @@
+{
+ "ico": "00284611",
+ "datovaSchranka": "wi4brk7",
+ "vydavatel": "Město Valašské Klobouky, Zlínský kraj (ID DS: wi4brk7, IČO: 00284611)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/wi4brk7",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIHUS7Z2QQXN2I",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-27",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficient-pro-skupiny-nv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "kterým se zrušuje vyhláška o stanovení koeficientů pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVCJVOC5YKRWFC",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-23",
+   "platnost": "Platné",
+   "soubor": "narizeni-kterym-se-zrusuje-vyhlaska-o-zruseni-koeficientu-pro-vypocet-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "128/2000"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

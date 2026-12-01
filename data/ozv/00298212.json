@@ -1,0 +1,66 @@
+{
+ "ico": "00298212",
+ "datovaSchranka": "ywmb4nc",
+ "vydavatel": "Město Nový Jičín, Moravskoslezský kraj (ID DS: ywmb4nc, IČO: 00298212)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ywmb4nc",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2011",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPICRBWNDEXMIYK",
+   "ucinnostOd": "2012-01-01",
+   "zverejneno": "2022-05-12",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-4-2011.rtf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5D4WTMLPUC7QI",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-13",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dnv-sbirka-pp.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_c": 1.5,
+     "po_d": 1.5,
+     "po_e": 2.5,
+     "po_f": 1.5,
+     "po_g": 1.5,
+     "po_h": 1.5,
+     "po_i": 1.5,
+     "po_j": 1.5,
+     "st_a": 1.5,
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 2.5,
+     "st_f": 1.5,
+     "st_g": 1.5,
+     "st_h": 1.5
+    },
+    "zrusuje": [
+     "4/2011"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "ico": "00283924",
+ "datovaSchranka": "5ttb7bs",
+ "vydavatel": "Statutární město Zlín, Zlínský kraj (ID DS: 5ttb7bs, IČO: 00283924)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5ttb7bs",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2023",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYOF4JR6GLJZIC",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-06-29",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-o-stanoveni-koeficientu-dane-z-nemovitosti-2023-zmz-22.-6.-2023-final.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 3.5
+    },
+    "zrusuje": [
+     "4/2008"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+     "Koeficient 2,0 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+     "Různé koeficienty pro katastrální území (Klečůvka 2,3, Jaroslavice u Zlína 2,9) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Klečůvka": 2.3,
+     "Jaroslavice u Zlína": 2.9
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
+    "Koeficient 2,0 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+    "Různé koeficienty pro katastrální území (Klečůvka 2,3, Jaroslavice u Zlína 2,9) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  },
+  {
+   "cislo": "8/2024",
+   "nazev": "o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPL7OSVOP7YQ6Z4",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-20",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistnich-koeficientu-dane-z-nemovitych-veci-zari-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "5/2024"
+    ],
+    "varovani": [
+     "Koeficient 1,4 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+     "Koeficient 3,0 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+     "Různé koeficienty pro katastrální území (Klečůvka 1,6, Jaroslavice u Zlína 2) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Klečůvka": 1.6,
+     "Jaroslavice u Zlína": 2
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 1,4 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+    "Koeficient 3,0 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+    "Různé koeficienty pro katastrální území (Klečůvka 1,6, Jaroslavice u Zlína 2) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  },
+  {
+   "cislo": "5/2024",
+   "nazev": "o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7JU2IA2IWMPOQ",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-08",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-o-stanoveni-mistnich-koeficientu-dane-z-nemovitych-veci-5-2024-final.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "5/2023"
+    ],
+    "varovani": [
+     "Koeficient 1,7 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+     "Koeficient 3,0 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+     "Různé koeficienty pro katastrální území (Klečůvka 2, Jaroslavice u Zlína 2,6) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Klečůvka": 2,
+     "Jaroslavice u Zlína": 2.6
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 1,7 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+    "Koeficient 3,0 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+    "Různé koeficienty pro katastrální území (Klečůvka 2, Jaroslavice u Zlína 2,6) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

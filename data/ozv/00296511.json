@@ -1,0 +1,26 @@
+{
+ "ico": "00296511",
+ "datovaSchranka": "g5vbzq5",
+ "vydavatel": "Obec Baška, Moravskoslezský kraj (ID DS: g5vbzq5, IČO: 00296511)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/g5vbzq5",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2011",
+   "nazev": "kterou se stanoví koeficienty u daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3XV5QQ23ANC6A",
+   "ucinnostOd": "2012-01-01",
+   "zverejneno": "2024-01-09",
+   "platnost": "Platné",
+   "soubor": "3-2011-kterou-se-stanovi-koeficienty-u-dane-z-nemovitosti-spp.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

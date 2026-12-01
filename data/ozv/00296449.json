@@ -1,0 +1,33 @@
+{
+ "ico": "00296449",
+ "datovaSchranka": "3v7ar49",
+ "vydavatel": "Obec Václavov u Bruntálu, Moravskoslezský kraj (ID DS: 3v7ar49, IČO: 00296449)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/3v7ar49",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška obce Václavov u Bruntálu o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6TBHFFH7S44EY",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-05",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2.5,
+     "st_f": 2.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

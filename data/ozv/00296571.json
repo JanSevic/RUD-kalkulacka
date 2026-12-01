@@ -1,0 +1,30 @@
+{
+ "ico": "00296571",
+ "datovaSchranka": "2hmb3aw",
+ "vydavatel": "Obec Čeladná, Moravskoslezský kraj (ID DS: 2hmb3aw, IČO: 00296571)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/2hmb3aw",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "6/2024",
+   "nazev": "Obecně závazná vyhláška obce Čeladná o stanovení místního koeficientu pro obec Čeladná",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4LGJ7GH32XI7C",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-09",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-o-stanoveni-mistniho-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 5,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

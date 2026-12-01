@@ -1,0 +1,30 @@
+{
+ "ico": "00568694",
+ "datovaSchranka": "4fqbus3",
+ "vydavatel": "Obec Poteč, Zlínský kraj (ID DS: 4fqbus3, IČO: 00568694)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4fqbus3",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Poteč o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCR4U5WYVSK47O",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-04-23",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

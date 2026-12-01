@@ -1,0 +1,30 @@
+{
+ "ico": "00284491",
+ "datovaSchranka": "6m7b3ut",
+ "vydavatel": "Obec Spytihněv, Zlínský kraj (ID DS: 6m7b3ut, IČO: 00284491)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6m7b3ut",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška obce Spytihněv, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPEYJOITLDT2JY",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-03-21",
+   "platnost": "Platné",
+   "soubor": "spytihnev-nozv-mistni-koeficient-ke-zverejneni.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

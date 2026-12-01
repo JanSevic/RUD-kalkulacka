@@ -1,0 +1,30 @@
+{
+ "ico": "00295990",
+ "datovaSchranka": "9czbk4f",
+ "vydavatel": "Obec Holčovice, Moravskoslezský kraj (ID DS: 9czbk4f, IČO: 00295990)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/9czbk4f",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2011",
+   "nazev": "Obecně závazná vyhláška č. 1 /2011 o stanovení koeficientů pro vyměření daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCHDMUNI5K6XHQ",
+   "ucinnostOd": "2012-01-01",
+   "zverejneno": "2024-12-19",
+   "platnost": "Platné",
+   "soubor": "ozv-c.1-2011-koeficient-dane-z-nemovitosti-1-.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}
