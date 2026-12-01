@@ -359,8 +359,10 @@ export function casti() {
   return castiCache;
 }
 export function dostupneCasti(): string[] {
-  // Části s daty Monitoru (Praha) a části mimo Prahu s ručním zadáním výchozího rozpočtu.
-  return [...casti().values()].filter((c) => (c.ico && monitorSoubor(c.ico)) || c.data === 'rucne').map((c) => c.kod);
+  // Části s daty Monitoru (Praha) a části mimo Prahu s ručním zadáním výchozího rozpočtu – vždy jen při
+  // datech Monitoru města (bez hromadných dat, např. mimo main, se část přeskočí jako obec bez Monitoru).
+  const mestoMa = (kod: string) => { const ico = ciselnik().get(kod)?.ico; return !!ico && !!monitorSoubor(ico); };
+  return [...casti().values()].filter((c) => mestoMa(c.mesto) && ((c.ico && monitorSoubor(c.ico)) || c.data === 'rucne')).map((c) => c.kod);
 }
 
 /**
