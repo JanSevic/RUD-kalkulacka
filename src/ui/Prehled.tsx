@@ -25,7 +25,8 @@ interface Sloupec { rok: number; hist: boolean; b: BilanceRok }
 // ------------------------------------------------------------------ levý panel: co ví obec
 export function CoVite(props: { obec: ObecData; v: Vstupy; set: Nastav; r: Vysledek; otevriNastaveni?: () => void }) {
   const { v, set, r } = props;
-  const B = r.rud.vychoziRok;
+  const B = r.rud.vychoziRok; // rok výchozí vyhlášky (děti, domy)
+  const P = r.prvniRok; // první rok výhledu
   const uzky = useUzky();
   const obsah = (
     <>
@@ -50,11 +51,11 @@ export function CoVite(props: { obec: ObecData; v: Vstupy; set: Nastav; r: Vysle
       </div>
       <div class="blok">
         <h3>Investiční akce</h3>
-        <SeznamEditor druh="akce" polozky={v.akce} roky={range(B, v.horizont)} onChange={(a) => set('akce', a)} />
+        <SeznamEditor druh="akce" polozky={v.akce} roky={range(P, v.horizont)} onChange={(a) => set('akce', a)} />
       </div>
       <div class="blok">
         <h3>Dotace</h3>
-        <SeznamEditor druh="dotace" polozky={v.dotace} roky={range(B, v.horizont)} onChange={(a) => set('dotace', a)} />
+        <SeznamEditor druh="dotace" polozky={v.dotace} roky={range(P, v.horizont)} onChange={(a) => set('dotace', a)} />
       </div>
       {props.otevriNastaveni && (
         <button type="button" class="btn ghost nastaveni" onClick={props.otevriNastaveni}>⚙ Nastavení výpočtu</button>
@@ -108,6 +109,7 @@ export function SeznamEditor(props: { druh: 'akce' | 'dotace'; polozky: PolozkaS
         <div class="akce" key={i}>
           <input class="in" aria-label={`Název – ${d.aria}`} value={a.nazev} placeholder="název" onInput={(e) => upd(i, { nazev: (e.target as HTMLInputElement).value })} />
           <select class="in" aria-label={`Rok – ${d.aria}`} value={a.rok} onChange={(e) => upd(i, { rok: Number((e.target as HTMLSelectElement).value) })}>
+            {!props.roky.includes(a.rok) && <option value={a.rok}>{a.rok} – mimo výhled</option>}
             {props.roky.map((y) => <option key={y} value={y}>{y}</option>)}
           </select>
           <NumIn label={`Částka – ${d.aria}`} placeholder="Kč" value={a.castka} onChange={(x) => upd(i, { castka: x ?? 0 })} />
@@ -122,9 +124,10 @@ export function SeznamEditor(props: { druh: 'akce' | 'dotace'; polozky: PolozkaS
 // ------------------------------------------------------------------ výkaz
 export function Prehled(props: Props) {
   const { obec, v, set, r } = props;
-  const B = r.rud.vychoziRok;
+  const B = r.rud.vychoziRok; // rok výchozí vyhlášky
+  const P = r.prvniRok; // první rok výhledu
   const uzky = useUzky();
-  const [rokMobil, setRokMobil] = useState(B + 1);
+  const [rokMobil, setRokMobil] = useState(P + 1);
   const [otevrene, setOtevrene] = useState<Set<string>>(new Set());
   const [kontrola, setKontrola] = useState(false);
   const toggle = (k: string) => setOtevrene((s) => { const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n; });
@@ -168,7 +171,7 @@ export function Prehled(props: Props) {
         <Det label="Obyvatelé k 1. 1." f={(s) => (s.hist ? obec.vyhlasky[s.rok]?.obec.obyv : rudRok(r, s.rok)?.obyv)} />
         <Det label="Celostátní DPH + DPFO + DPPO (mld. Kč)" f={(s) => (s.hist ? null : (rudRok(r, s.rok)!.natDph + rudRok(r, s.rok)!.natDpfo + rudRok(r, s.rok)!.natDppo))} fmt={(x) => num(x, 1)} />
         <Text>
-          Celostátní výnos (predikce MF) × podíl obcí {pct(rudRok(r, B)!.podilObci, 2)} × procento obce × zpřesnění {num(r.rud.backtest.koeficient, 4)}.
+          Celostátní výnos (predikce MF) × podíl obcí {pct(rudRok(r, P)!.podilObci, 2)} × procento obce × zpřesnění {num(r.rud.backtest.koeficient, 4)}.
           Procento do budoucna: vyhláška × model(t) / model({B}); model {B} = {proc(r.rud.modelVychozi)} % proti vyhlášce {proc(obec.vyhlasky[B].obec.p9 / 100)} %.
         </Text>
       </>
@@ -181,7 +184,7 @@ export function Prehled(props: Props) {
       <>
         <Det label="zadané dotace" f={(s) => (s.hist || v.prijmyPrepis['4']?.[s.rok] != null ? null : soucetRoku(v.dotace, s.rok))} />
         <Det label="ostatní transfery" f={(s) => (s.hist || v.prijmyPrepis['4']?.[s.rok] != null ? null : s.b.trida4 - soucetRoku(v.dotace, s.rok))} />
-        <Text><b>Dotace</b><SeznamEditor druh="dotace" polozky={v.dotace} roky={range(B, v.horizont)} onChange={(a) => set('dotace', a)} /></Text>
+        <Text><b>Dotace</b><SeznamEditor druh="dotace" polozky={v.dotace} roky={range(P, v.horizont)} onChange={(a) => set('dotace', a)} /></Text>
         <Polozky {...props} trida="4" Vstup={Vstup} Text={Text} />
       </>
     ),
@@ -201,7 +204,7 @@ export function Prehled(props: Props) {
           <Det label={`očekávaná skutečnost ${r.rozpocet.letos.rok} (Monitor)`} f={(s) => (s.hist || s.rok !== r.rozpocet.letos!.rok || v.kapitalove[s.rok] != null ? null : s.b.kapitalove - soucetRoku(v.akce, s.rok))} />
         )}
         <Det label="investiční akce" f={(s) => (s.hist || v.kapitalove[s.rok] != null ? null : soucetRoku(v.akce, s.rok))} />
-        <Text><b>Investiční akce</b><SeznamEditor druh="akce" polozky={v.akce} roky={range(B, v.horizont)} onChange={(a) => set('akce', a)} /></Text>
+        <Text><b>Investiční akce</b><SeznamEditor druh="akce" polozky={v.akce} roky={range(P, v.horizont)} onChange={(a) => set('akce', a)} /></Text>
         <Vstup label="přepsat celkem" mapa={v.kapitalove} onChange={(m) => set('kapitalove', m)} />
       </>
     ),
@@ -254,18 +257,10 @@ export function Prehled(props: Props) {
     if (det && open) radky.push(<>{det()}</>);
   }
 
-  const chybi = r.bilance.filter((b) => Math.abs(b.rozdil) > 0.5);
   return (
     <div class="layout">
       <CoVite obec={obec} v={v} set={set} r={r} otevriNastaveni={props.otevriNastaveni} />
       <main class="main">
-        {chybi.map((b) => (
-          <div class="alert" key={b.rok}>
-            {b.rozdil < 0
-              ? `${b.rok}: chybí ${kc(-b.rozdil)} Kč – prostředky na účtech nestačí. Doplňte úvěr, dotaci nebo snižte výdaje.`
-              : `${b.rok}: nezařazený přebytek ${kc(b.rozdil)} Kč (ručně zadaná změna stavu účtů).`}
-          </div>
-        ))}
         {uzky && (
           <div class="rokovky" role="group" aria-label="Rok">
             {r.bilance.map((b) => (
@@ -279,7 +274,7 @@ export function Prehled(props: Props) {
               <tr>
                 <th>Rozpočtový výhled, Kč</th>
                 {sloupce.map((s) => (
-                  <th key={s.rok} class={s.hist ? 'hist' : ''}>{s.hist ? `${s.rok} skut.` : s.rok === B ? `${s.rok} odhad` : s.rok === B + 1 ? `${s.rok} rozpočet` : s.rok}</th>
+                  <th key={s.rok} class={s.hist ? 'hist' : ''}>{s.hist ? `${s.rok} skut.` : s.rok === P ? `${s.rok} odhad` : s.rok === P + 1 ? `${s.rok} rozpočet` : s.rok}</th>
                 ))}
               </tr>
             </thead>
@@ -299,7 +294,7 @@ export function Prehled(props: Props) {
         </p>
         {kontrola && <Kontrola r={r} v={v} set={set} />}
         <details style="margin-top:10px">
-          <summary class="small" style="cursor:pointer">Porovnat se schváleným rozpočtem {B + 1}</summary>
+          <summary class="small" style="cursor:pointer">Porovnat se schváleným rozpočtem {v.schvalenyRozpocetRok ?? P + 1}</summary>
           <table class="mini" style="margin-top:6px">
             <thead><tr><th>Třída</th><th>Schválený rozpočet</th><th>Výhled</th><th>Rozdíl</th></tr></thead>
             <tbody>
@@ -308,7 +303,13 @@ export function Prehled(props: Props) {
                 return (
                   <tr key={t}>
                     <td>Třída {t}</td>
-                    <td><NumIn label={`Schválený rozpočet třída ${t}`} value={v.schvalenyRozpocet[t] ?? null} onChange={(x) => set('schvalenyRozpocet', { ...v.schvalenyRozpocet, [t]: x })} /></td>
+                    <td><NumIn label={`Schválený rozpočet třída ${t}`} value={v.schvalenyRozpocet[t] ?? null} onChange={(x) => {
+                      const nove = { ...v.schvalenyRozpocet, [t]: x };
+                      set('schvalenyRozpocet', nove);
+                      // Rok se zafixuje s prvním zadaným číslem a uvolní, když jsou pole zase prázdná.
+                      if (Object.values(nove).every((y) => y == null)) set('schvalenyRozpocetRok', undefined);
+                      else if (v.schvalenyRozpocetRok == null) set('schvalenyRozpocetRok', P + 1);
+                    }} /></td>
                     <td class="n">{c ? kc(c.vyhled) : ''}</td>
                     <td class={`n ${c?.velky ? 'neg' : ''}`}>{c ? kc(c.rozdil) : ''}</td>
                   </tr>
@@ -388,7 +389,7 @@ function Polozky(props: Props & { trida: string; Vstup: any; Text: any; bezPrepi
 function DnvDetail(props: Props & { Det: any; Text: any }) {
   const { obec, v, set, r, Det, Text } = props;
   const d = r.dnv!;
-  const B = r.rud.vychoziRok;
+  const B = r.prvniRok;
   const roky = range(B, v.horizont);
   const dum = { ...obec.dnv!.dum, ...v.dnvDum };
   return (
@@ -403,7 +404,7 @@ function DnvDetail(props: Props & { Det: any; Text: any }) {
             <table class="mini" style="margin-top:6px">
               <thead><tr><th>Skupina</th><th>podíl</th><th>{d.vychoziRok}</th>{roky.map((y) => <th key={y}>{y}</th>)}</tr></thead>
               <tbody>
-                {obec.dnv!.skupiny.map((sk) => (
+                {(r.dnvVstup ?? obec.dnv!).skupiny.map((sk) => (
                   <tr key={sk.id}>
                     <td title={sk.poznamka}>{sk.druh === 'stavba' ? 'Stavby ' : 'Pozemky '}{sk.nazev}</td>
                     <td>{pct(sk.podil)}</td>
@@ -464,8 +465,9 @@ function Kontrola(props: { r: Vysledek; v: Vstupy; set: Nastav }) {
               <td key={x.rok}>
                 <input type="checkbox" aria-label={`Započítat ${x.rok}`} checked={x.zahrnout} onChange={(e) => {
                   const on = (e.target as HTMLInputElement).checked;
-                  const cur = v.kalibraceRoky ?? bt.roky.map((q) => q.rok);
-                  set('kalibraceRoky', on ? [...new Set([...cur, x.rok])].sort() : cur.filter((q) => q !== x.rok));
+                  const vyn = bt.roky.filter((q) => !q.zahrnout).map((q) => q.rok);
+                  set('kalibraceVynechane', on ? vyn.filter((q) => q !== x.rok) : [...new Set([...vyn, x.rok])].sort());
+                  if (v.kalibraceRoky) set('kalibraceRoky', null);
                 }} />
               </td>
             ))}

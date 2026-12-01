@@ -11,7 +11,8 @@ import { vytvorExcel, vyhledProZastupitelstvo } from '../src/export/xlsx';
 import { vypocet } from '../src/core/vyhled';
 import { vychoziVstupy } from '../src/core/vstupy';
 import type { Vstupy } from '../src/core/types';
-import { drinov, spolecna } from './helpers';
+import { drinov, drinovPlne, spolecna, spolecnaPlna } from './helpers';
+import { keStavu, stavZKlice } from '../src/core/stav';
 import { ciselnik, loadObec, monitorSoubor } from '../scripts/build-data';
 
 const soffice = ['/usr/bin/soffice', '/usr/bin/libreoffice', '/Applications/LibreOffice.app/Contents/MacOS/soffice'].find(existsSync);
@@ -95,7 +96,7 @@ const varianty: [string, Partial<Vstupy>][] = [
   [
     'zmeny',
     {
-      scenar: 'konzervativni', horizont: 2032, prepocetSumyZaku: true, kalibraceRoky: [2023, 2024, 2025], dnvDolniOdhad: true,
+      scenar: 'konzervativni', horizont: 2032, prepocetSumyZaku: true, kalibraceVynechane: [2022], dnvDolniOdhad: true,
       detiMSRoky: { 2027: 22 }, zaciZSRoky: { 2028: 30 }, kapitalove: { 2027: 4_000_000 }, bezneZmeny: { 2028: 250_000 },
       splatkyPrepis: { 2027: 1_800_000 }, noveUvery: { 2028: 3_000_000 }, zmenaStavuUctu: { 2027: 1_000_000 },
       akce: [{ nazev: 'Chodník', rok: 2028, castka: 9_000_000 }, { nazev: 'Hřiště', rok: 2029, castka: 500_000 }],
@@ -128,11 +129,27 @@ describe.skipIf(!soffice)('export do Excelu – přepočet v LibreOffice = výpo
     it.skipIf(!ico || !monitorSoubor(ico))(`obec ${nazev}: všechny vzorce dávají hodnoty jádra`, async () => {
       const obec = loadObec(kod);
       const v = vychoziVstupy(obec);
-      const r = vypocet(spolecna, obec, v);
-      const { buffer, ocekavane } = await vytvorExcel(spolecna, obec, v, r, { cacheHodnoty: false });
+      const r = vypocet(spolecnaPlna, obec, v);
+      const { buffer, ocekavane } = await vytvorExcel(spolecnaPlna, obec, v, r, { cacheHodnoty: false });
       const wb = await prepocti(`obec_${kod}`, buffer);
       const { chyby, n } = porovnej(wb, ocekavane);
       console.log(`obec ${nazev}: porovnáno ${n} buněk se vzorcem`);
+      expect(n).toBeGreaterThan(300);
+      expect(chyby.slice(0, 15)).toEqual([]);
+    });
+  }
+
+  // Paměť: výhled k dřívějšímu měsíci. Květen 2025 = výhled začíná rokem po vyhlášce (250/2024, staré
+  // váhy a prostý počet žáků); září 2025 = nová vyhláška 301/2025; leden–březen 2026 = model z 301/2025.
+  for (const k of ['2025-02', '2025-05', '2025-09', '2026-01', '2026-02', '2026-03']) {
+    it(`stav dat ${k}: všechny vzorce dávají hodnoty jádra`, async () => {
+      const d = keStavu(spolecnaPlna, drinovPlne, stavZKlice(k)!);
+      const v = { ...vychoziVstupy(d.obec), akce: [{ nazev: 'Chodník', rok: Number(k.slice(0, 4)) + 1, castka: 3_000_000 }] } as Vstupy;
+      const r = vypocet(d.sp, d.obec, v);
+      const { buffer, ocekavane } = await vytvorExcel(d.sp, d.obec, v, r, { cacheHodnoty: false });
+      const wb = await prepocti(`stav_${k}`, buffer);
+      const { chyby, n } = porovnej(wb, ocekavane);
+      console.log(`stav ${k}: porovnáno ${n} buněk se vzorcem`);
       expect(n).toBeGreaterThan(300);
       expect(chyby.slice(0, 15)).toEqual([]);
     });

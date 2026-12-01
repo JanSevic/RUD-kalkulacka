@@ -10,13 +10,15 @@ const EDITOVATELNE: Partial<Record<KlicRadku, 'prijmy3' | 'prijmy4' | 'kapitalov
 
 export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set: Nastav; r: Vysledek; exportuj: (j: Jednotka, odRoku: number) => void }) {
   const { obec, v, set, r, sp } = props;
-  const B = r.rud.vychoziRok;
+  const B = r.prvniRok;
   const [jednotka, setJednotka] = useState<Jednotka>('100tis');
   const [odRoku, setOdRoku] = useState(B);
   const J = JEDNOTKY[jednotka];
   const roky = r.bilance.filter((b) => b.rok >= odRoku);
-  const domy = Object.entries(v.domyDokoncene).filter(([, x]) => x).map(([y, x]) => `${x} v roce ${y}`);
-  const domyCelkem = Object.values(v.domyDokoncene).reduce<number>((s, x) => s + (x ?? 0), 0);
+  // Jen domy, které se v horizontu výhledu projeví (dokončené nejpozději rok před jeho koncem).
+  const domyVHorizontu = Object.entries(v.domyDokoncene).filter(([y, x]) => x && Number(y) < v.horizont);
+  const domy = domyVHorizontu.map(([y, x]) => `${x} v roce ${y}`);
+  const domyCelkem = domyVHorizontu.reduce<number>((s, [, x]) => s + (x ?? 0), 0);
   const bt = r.rud.backtest.roky;
   const f = r.rozpocet.financovani;
   const posl = r.bilance[r.bilance.length - 1];

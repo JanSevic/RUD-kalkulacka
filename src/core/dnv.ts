@@ -108,7 +108,8 @@ export function vypocetDnv(args: {
   const vynosVychozi = monitor.obdobi[`${dnv.vychoziRok}-12`]?.p['1511']?.[0] ?? 0;
   // Letošní leden–(poslední měsíc) proti loňskému stejnému období.
   let ytd: DnvVysledek['ytd'] = null;
-  const cur = Object.keys(monitor.obdobi).filter((k) => !k.endsWith('-12')).sort().pop();
+  const posledniCely = Math.max(...Object.keys(monitor.obdobi).filter((k) => k.endsWith('-12')).map((k) => Number(k.slice(0, 4))));
+  const cur = Object.keys(monitor.obdobi).filter((k) => !k.endsWith('-12') && Number(k.slice(0, 4)) > posledniCely).sort().pop();
   if (cur) {
     const [y, m] = cur.split('-');
     const loniKey = `${Number(y) - 1}-${m}`;

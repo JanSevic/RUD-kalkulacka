@@ -90,15 +90,22 @@ export function nasobekPP(obyv: number, z: Zakon): number {
  */
 export function prepocetZaku(ms: number, zs: number, rokVyhlasky: number, z: Zakon): number {
   const tot = ms + zs;
+  if (rokVyhlasky < (z.zaci.odVyhlasky ?? 0)) return tot; // dřívější znění: prostý počet
   const plus = rokVyhlasky <= z.zaci.posledniVyhlaskaSeZvysenim && tot > 0 && tot <= z.zaci.hraniceZvyseni ? z.zaci.zvyseni : 0;
   return ms * z.zaci.koefMS + zs * z.zaci.koefZS + plus;
 }
 
 export interface Soucty { vymera: number; obyv: number; zaci: number; pp: number }
 
-/** Procento obce podle vzorce § 4 odst. 2 (jako podíl, ne v %). */
-export function modelProcenta(vymera: number, obyv: number, zaci: number, pp: number, cpo: number, s: Soucty, z: Zakon): number {
-  const w = z.vahy;
+/** Váhy kritérií platné pro vyhlášku daného roku. */
+export function vahyPro(z: Zakon, rokVyhlasky: number): Zakon['vahy'] {
+  const d = (z.vahyDrive ?? []).filter((x) => rokVyhlasky <= x.doVyhlasky).sort((a, b) => a.doVyhlasky - b.doVyhlasky)[0];
+  return d && rokVyhlasky < z.vahy.od ? { od: 0, ...d } : z.vahy;
+}
+
+/** Procento obce podle vzorce § 4 odst. 2 (jako podíl, ne v %), s vahami platnými pro vyhlášku `rokVyhlasky`. */
+export function modelProcenta(vymera: number, obyv: number, zaci: number, pp: number, cpo: number, s: Soucty, z: Zakon, rokVyhlasky = z.vahy.od): number {
+  const w = vahyPro(z, rokVyhlasky);
   return (w.vymera * vymera) / s.vymera + (w.obyvatele * obyv) / s.obyv + (w.zaci * zaci) / s.zaci + (w.prechody * cpo * pp) / s.pp;
 }
 
@@ -146,7 +153,7 @@ export function sdileneSkutecnost(o: { p: Record<string, [number, number, number
   return SDILENE.reduce((s, k) => s + (o.p[k]?.[0] ?? 0), 0);
 }
 
-export function backtest(obec: ObecData, z: Zakon, p: MfPredikce, vstupy: Pick<Vstupy, 'kalibraceRoky'>, skutecnostPrepis?: Record<number, number>): Backtest {
+export function backtest(obec: ObecData, z: Zakon, p: MfPredikce, vstupy: Pick<Vstupy, 'kalibraceRoky' | 'kalibraceVynechane'>, skutecnostPrepis?: Record<number, number>): Backtest {
   const roky: Backtest['roky'] = [];
   for (const [key, o] of Object.entries(obec.monitor.obdobi)) {
     const [ys, ms] = key.split('-');
@@ -165,8 +172,11 @@ export function backtest(obec: ObecData, z: Zakon, p: MfPredikce, vstupy: Pick<V
     roky.push({ rok, skutecnost, model, pomer: skutecnost / model, zahrnout: true, vyhlaska: v.cislo, p9: v.obec.p9, p11: v.obec.p11, celyRok });
   }
   roky.sort((a, b) => a.rok - b.rok);
-  const sel = vstupy.kalibraceRoky;
-  for (const r of roky) r.zahrnout = sel ? sel.includes(r.rok) : true;
+  // Vynechané roky; starší odkazy ukládaly zahrnuté (rok, který ve výběru není, se vynechá jen tehdy,
+  // když výběr pokrývá aspoň jeden rok dat – jinak se neuplatní vůbec).
+  const sel = vstupy.kalibraceRoky && roky.some((r) => vstupy.kalibraceRoky!.includes(r.rok)) ? vstupy.kalibraceRoky : null;
+  const vyn = vstupy.kalibraceVynechane ?? (sel ? roky.map((r) => r.rok).filter((y) => !sel.includes(y)) : []);
+  for (const r of roky) r.zahrnout = !vyn.includes(r.rok);
   const inc = roky.filter((r) => r.zahrnout);
   const koeficient = inc.length ? inc.reduce((s, r) => s + r.pomer, 0) / inc.length : 1;
   return { roky, koeficient };
@@ -190,8 +200,11 @@ export function vypocetRud(ctx: RudVstupKontext): RudVysledek {
   const rada = narodniRada(p, E);
   const scen = scenarRada(rada, B, E, v.scenar === 'konzervativni', z.konzervativniSnizeni);
 
+  const odPrepoctu = z.zaci.odVyhlasky ?? 0;
   const soucty = (rokVyhlasky: number): Soucty => {
     let zaci = vv.uhrn.zaci;
+    // Výchozí vyhláška s prostým počtem, rok už s přepočteným: celostátní součet se přepočte poměrem.
+    if (B < odPrepoctu && rokVyhlasky >= odPrepoctu) zaci *= z.zaci.pomerPrepoctu ?? 1;
     if (v.prepocetSumyZaku && rokVyhlasky > z.zaci.posledniVyhlaskaSeZvysenim) zaci -= z.zaci.zvyseni * vv.obciSeZvysenim;
     return { vymera: vv.uhrn.vymera, obyv: vv.uhrn.obyv, zaci, pp: vv.sumPPostatni };
   };
@@ -199,7 +212,7 @@ export function vypocetRud(ctx: RudVstupKontext): RudVysledek {
   // Výchozí stav: model s údaji vyhlášky a vstupy obce o dětech (Excel Vysledek!C33:C36).
   const zaciVychozi = prepocetZaku(v.detiMS, v.zaciZS, B, z);
   const ppVychozi = nasobekPP(base.obyv, z);
-  const modelVychozi = modelProcenta(base.vymera, base.obyv, zaciVychozi, ppVychozi, vv.cpo, soucty(B), z);
+  const modelVychozi = modelProcenta(base.vymera, base.obyv, zaciVychozi, ppVychozi, vv.cpo, soucty(B), z, B);
 
   const bt = backtest(obec, z, p, v, ctx.skutecnostPrepis);
   const k = v.kalibrace ? bt.koeficient : 1;
@@ -236,7 +249,7 @@ export function vypocetRud(ctx: RudVstupKontext): RudVysledek {
       procento = base.p9 / 100;
     } else {
       const zaciProVyhlasku = prepocetZaku(msPrev, zsPrev, y, z); // = zaciPrepocteny roku y−1
-      procento = ((base.p9 / 100) * modelProcenta(base.vymera, obyv, zaciProVyhlasku, pp, vv.cpo, soucty(y), z)) / modelVychozi;
+      procento = ((base.p9 / 100) * modelProcenta(base.vymera, obyv, zaciProVyhlasku, pp, vv.cpo, soucty(y), z, y)) / modelVychozi;
     }
     const procentoZam = base.p11 / 100;
     const s = scen[y];

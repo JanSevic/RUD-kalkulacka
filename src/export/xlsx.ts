@@ -2,6 +2,7 @@
 // Každá buňka se vzorcem dostane i hodnotu spočtenou jádrem (soubor se otevře s čísly i bez
 // přepočtu). Test tests/export-libreoffice.test.ts soubor přepočte v LibreOffice a ověří,
 // že vzorce dávají totéž co jádro.
+import { vahyPro } from '../core/rud';
 import ExcelJS from 'exceljs';
 import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
 import type { Vysledek } from '../core/vyhled';
@@ -108,7 +109,10 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
   const { zakon: z, predikce: p, makro: mk } = sp;
   const B = r.rud.vychoziRok;
   const H = v.horizont;
-  const roky = range(B, H);
+  const roky = range(B, H); // sdílené daně a vstupy: od roku výchozí vyhlášky
+  // První rok výhledu: od února do srpna o rok dál než vyhláška (Monitor už má celý loňský rok).
+  const PR = r.prvniRok;
+  const rokyV = range(PR, H);
   const Y0 = 2022;
   const lastMF0 = Math.max(...Object.keys(sp.predikce.roky).map(Number));
   const lastMakro0 = Math.max(...Object.keys(sp.makro.mzdy).map(Number));
@@ -198,17 +202,17 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
       }
     }
   });
-  b.note(wsZ, `${col(3 + H - Y0 + 2)}8`, 'MF ČR, VRP Tabulka II Příjmy (8/2026), hotovostní metodika; 2022–2023 z dubna 2024. Za horizontem = tempo posledního roku.');
+  b.note(wsZ, `${col(3 + H - Y0 + 2)}8`, `${p.zdroj[0]?.nazev ?? 'Predikce MF'} (${p.zdroj[0]?.datum ?? ''}). Za horizontem = tempo posledního roku.`);
   b.put(wsZ, 'A11', 'Stav dat', { font: fNote });
   for (const y of ZY) b.put(wsZ, `${ZC(y)}11`, p.roky[y]?.stav ?? 'extrapol.', { font: fNote });
   b.put(wsZ, 'A12', 'Z toho daň z neočekávaných zisků (celá státu, odečte se)');
   b.put(wsZ, 'B12', 'mld. Kč');
   for (const y of ZY) b.dat(wsZ, `${ZC(y)}12`, p.windfall[y] ?? 0, MLD);
-  b.section(wsZ, 13, 'Rozdělení mezi obce (§ 4 odst. 2, od 2026)');
-  ([['Váha – výměra katastru', z.vahy.vymera], ['Váha – počet obyvatel', z.vahy.obyvatele], ['Váha – přepočtený počet dětí a žáků', z.vahy.zaci], ['Váha – postupné přechody', z.vahy.prechody]] as const).forEach(
-    ([t, x], i) => {
+  b.section(wsZ, 13, 'Rozdělení mezi obce (§ 4 odst. 2) – váhy podle roku vyhlášky');
+  ([['Váha – výměra katastru', 'vymera'], ['Váha – počet obyvatel', 'obyvatele'], ['Váha – počet dětí a žáků', 'zaci'], ['Váha – postupné přechody', 'prechody']] as const).forEach(
+    ([t, k], i) => {
       b.put(wsZ, `A${14 + i}`, t);
-      b.dat(wsZ, `C${14 + i}`, x, '0.0000');
+      for (const y of ZY) b.dat(wsZ, `${ZC(y)}${14 + i}`, vahyPro(z, y)[k], '0.0000');
     },
   );
   b.section(wsZ, 19, 'Postupné přechody (příloha č. 2 zákona)');
@@ -232,6 +236,9 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
   b.dat(wsZ, 'C29', z.zaci.hraniceZvyseni, '0');
   b.put(wsZ, 'A30', 'Poslední zářijová vyhláška se zvýšením');
   b.dat(wsZ, 'C30', z.zaci.posledniVyhlaskaSeZvysenim, '0', '§ 2 NV 427/2025 pozbývá platnosti 31. 12. 2026.');
+  b.put(wsZ, 'A31', 'První vyhláška s přepočteným počtem (dřív prostý počet) / poměr přepočtený : prostý');
+  b.dat(wsZ, 'C31', z.zaci.odVyhlasky ?? 0, '0');
+  b.dat(wsZ, 'D31', z.zaci.pomerPrepoctu ?? 1, '0.000000', 'Celostátní součet podle vyhlášek 511/2025 a 301/2025 – pro výhled od vyhlášky s prostým počtem.');
   b.section(wsZ, 32, `Celostátní součty kritérií (vyhláška ${obec.vychoziVyhlaska.cislo})`);
   const vvx = obec.vychoziVyhlaska;
   b.put(wsZ, 'A33', 'Σ výměra všech obcí');
@@ -422,10 +429,12 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     b.put(wsR, `A${row}`, t);
     b.put(wsR, `B${row}`, u);
   }
-  b.put(wsR, 'A31', `Struktura DPFO podle skutečnosti ${B - 1}`, { font: fBold });
+  // Struktura DPFO podle posledního celého roku v Monitoru (jako jádro).
+  const posl = r.rozpocet.posledniRok;
+  b.put(wsR, 'A31', `Struktura DPFO podle skutečnosti ${posl}`, { font: fBold });
   ['1111', '1112', '1113'].forEach((c, i) => {
     b.put(wsR, `A${32 + i}`, `  ${c}`);
-    b.dat(wsR, `C${32 + i}`, last?.p[c]?.[0] ?? 0, KC);
+    b.dat(wsR, `C${32 + i}`, obec.monitor.obdobi[`${posl}-12`]?.p[c]?.[0] ?? 0, KC);
   });
   b.section(wsR, 36, 'Výchozí stav (kontrola proti vyhlášce)', 4 + H - B + 1);
   b.put(wsR, 'A37', `Násobek postupných přechodů ${B}`);
@@ -438,15 +447,22 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     `IF(${ref}<=${Z}!$C$23,${Z}!$E$22+(${ref}-${Z}!$C$22)*${Z}!$D$22,${Z}!$E$23+(${ref}-${Z}!$C$23)*${Z}!$D$23)))`;
   const prep = (ms: string, zs: string, year: number) => {
     const tot = `(N(${ms})+N(${zs}))`;
-    return `N(${ms})*${Z}!$C$26+N(${zs})*${Z}!$C$27+IF(AND(${year}<=${Z}!$C$30,${tot}>0,${tot}<=${Z}!$C$29),${Z}!$C$28,0)`;
+    return `IF(${year}<${Z}!$C$31,${tot},N(${ms})*${Z}!$C$26+N(${zs})*${Z}!$C$27+IF(AND(${year}<=${Z}!$C$30,${tot}>0,${tot}<=${Z}!$C$29),${Z}!$C$28,0))`;
   };
-  const model = (pop: string, ppr: string, pupils: string, cpo: string, sumZ: string) =>
-    `${Z}!$C$14*${V}!$C$11/${Z}!$C$33+${Z}!$C$15*${pop}/${Z}!$C$34+${Z}!$C$16*${pupils}/${sumZ}+${Z}!$C$17*${cpo}*${ppr}/${Z}!$C$36`;
-  const sumZf = (year: number) => `IF(AND(${V}!$C$23="ANO",${year}>${Z}!$C$30),${Z}!$C$35-${Z}!$C$28*${Z}!$C$37,${Z}!$C$35)`;
+  // Váhy z listu Zakon_a_data podle roku vyhlášky.
+  const model = (pop: string, ppr: string, pupils: string, cpo: string, sumZ: string, year: number) => {
+    const w = (row: number) => `${Z}!$${ZC(year)}$${row}`;
+    return `${w(14)}*${V}!$C$11/${Z}!$C$33+${w(15)}*${pop}/${Z}!$C$34+${w(16)}*${pupils}/${sumZ}+${w(17)}*${cpo}*${ppr}/${Z}!$C$36`;
+  };
+  // Σ žáků: výchozí vyhláška s prostým počtem a rok s přepočteným → přepočet poměrem; po skončení +10 bez zvýšení.
+  const sumZf = (year: number) => {
+    const zaklad = `${Z}!$C$35*IF(AND(${B}<${Z}!$C$31,${year}>=${Z}!$C$31),${Z}!$D$31,1)`;
+    return `IF(AND(${V}!$C$23="ANO",${year}>${Z}!$C$30),${zaklad}-${Z}!$C$28*${Z}!$C$37,${zaklad})`;
+  };
 
   b.put(wsR, 'C37', { f: '=' + pp(`${V}!C10`), v: obec.vyhlasky[B] ? r.rud.roky[0].nasobekPP : 0 }, { fmt: '#,##0.00' });
   b.put(wsR, 'C38', { f: '=' + prep(`${V}!C18`, `${V}!C19`, B), v: r.rud.zaciVychoziVypocet }, { fmt: '#,##0.0' });
-  b.put(wsR, 'C39', { f: '=' + model(`${V}!C10`, 'C37', 'C38', `${Z}!${ZC(B)}7`, `${YC(B)}24`), v: r.rud.modelVychozi }, { fmt: PCT6 });
+  b.put(wsR, 'C39', { f: '=' + model(`${V}!C10`, 'C37', 'C38', `${Z}!${ZC(B)}7`, `${YC(B)}24`, B), v: r.rud.modelVychozi }, { fmt: PCT6 });
   b.put(wsR, 'C40', { f: `=C39/(${V}!C12/100)-1`, v: r.rud.odchylkaModelu }, { fmt: '0.000%' });
 
   for (const y of roky) {
@@ -474,7 +490,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
       b.put(wsR, `${c}28`, { f: `=${pc}28+N(${V}!${pc}32)`, v: x.domyKumul }, { fmt: '#,##0' });
       b.put(wsR, `${c}20`, { f: `=IF(${V}!${c}30="",${pc}20,${V}!${c}30)`, v: x.detiMS }, { fmt: '#,##0' });
       b.put(wsR, `${c}21`, { f: `=IF(${V}!${c}31="",${pc}21,${V}!${c}31)`, v: x.zaciZS }, { fmt: '#,##0' });
-      b.put(wsR, `${c}25`, { f: `=${V}!$C$12/100*(${model(`${c}19`, `${c}23`, `${pc}22`, `${Z}!${zc}7`, `${c}24`)})/$C$39`, v: x.procento }, { fmt: PCT6 });
+      b.put(wsR, `${c}25`, { f: `=${V}!$C$12/100*(${model(`${c}19`, `${c}23`, `${pc}22`, `${Z}!${zc}7`, `${c}24`, y)})/$C$39`, v: x.procento }, { fmt: PCT6 });
     }
     b.put(wsR, `${c}22`, { f: '=' + prep(`${c}20`, `${c}21`, y + 1), v: x.zaciPrepocteny }, { fmt: '#,##0.0' });
     b.put(wsR, `${c}23`, { f: '=' + pp(`${c}19`), v: x.nasobekPP }, { fmt: '#,##0.00' });
@@ -488,8 +504,13 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     b.put(wsR, `${c}8`, { f: `=${c}18*1000000000*${c}15*${c}25*${c}27`, v: x.dppo }, { fmt: KC });
     b.put(wsR, `${c}9`, { f: `=${c}16*1000000000*${c}15*${c}25*${c}27`, v: x.dph }, { fmt: KC });
     b.put(wsR, `${c}10`, { f: `=${c}9+${c}29+${c}8`, v: x.celkem }, { font: fBold, fmt: KC });
-    const dnvY = r.bilance.find((q) => q.rok === y)!.dnv;
-    b.put(wsR, `${c}11`, obec.dnv ? { f: `=${D}!${c}${dnvRowTotal(obec)}`, v: dnvY } : { f: `=${YC(B - 1)}11`, v: dnvY }, { font: fLink, fmt: KC });
+    const bl = r.bilance.find((q) => q.rok === y);
+    if (!bl) {
+      // Rok vyhlášky, který je už v Monitoru uzavřený: daň z nemovitostí = skutečnost.
+      b.dat(wsR, `${c}11`, r.rozpocet.historieTrid[y]?.['1511'] ?? 0, KC, `Monitor – skutečnost ${y}`);
+    } else {
+      b.put(wsR, `${c}11`, obec.dnv ? { f: `=${D}!${c}${dnvRowTotal(obec)}`, v: bl.dnv } : { f: `=${YC(B - 1)}11`, v: bl.dnv }, { font: fLink, fmt: KC });
+    }
     b.put(wsR, `${c}12`, { f: `=${c}10/${pc}10-1`, v: x.celkem / (y === B ? r.rozpocet.historieTrid[B - 1].sdilene : rudY(y - 1).celkem) - 1 }, { fmt: PCT });
   }
   b.note(wsR, `${col(5 + H - B + 1)}25`, 'Zářijová vyhláška: obyvatelé k 1. 1., děti k 30. 9. předchozího roku; v září se přepočte celý rok.');
@@ -541,7 +562,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
 
   // =================================================================== DNV detail
   if (obec.dnv && r.dnv) {
-    const dn = obec.dnv;
+    const dn = r.dnvVstup ?? obec.dnv; // výchozí rok = poslední celý rok v Monitoru
     const n = dn.skupiny.length;
     const g0 = 8; // první řádek skupin
     const gl = g0 + n - 1;
@@ -567,7 +588,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     b.put(wsD, `B${g0 - 1}`, `podíl ${dn.vychoziRok}`, { font: fBold, fill: FILL_HEAD });
     b.put(wsD, `C${g0 - 1}`, `koef. ${dn.vychoziRok}`, { font: fBold, fill: FILL_HEAD });
     b.put(wsD, `D${g0 - 1}`, 'zemědělský', { font: fBold, fill: FILL_HEAD });
-    for (const y of roky) b.put(wsD, `${YC(y)}${g0 - 1}`, String(y), { font: fBold, fill: FILL_HEAD });
+    for (const y of rokyV) b.put(wsD, `${YC(y)}${g0 - 1}`, String(y), { font: fBold, fill: FILL_HEAD });
     b.put(wsD, `${nc}${g0 - 1}`, 'Poznámka', { font: fBold, fill: FILL_HEAD });
     const yRow = r.dnv.roky;
     dn.skupiny.forEach((s, i) => {
@@ -576,11 +597,11 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
       b.inp(wsD, `B${row}`, s.podil, '0.0%');
       b.inp(wsD, `C${row}`, s.koefVychozi, '0.0');
       b.dat(wsD, `D${row}`, ano(s.zemedelsky));
-      for (const y of roky) {
+      for (const y of rokyV) {
         const c = YC(y);
         const k = yRow.find((q) => q.rok === y)!.skupiny.find((q) => q.id === s.id)!.koef;
         const explicit = v.dnvKoef[s.id]?.[String(y)] != null || s.koef[y] != null;
-        if (explicit || y === B) b.inp(wsD, `${c}${row}`, k, '0.0');
+        if (explicit || y === PR) b.inp(wsD, `${c}${row}`, k, '0.0');
         else b.put(wsD, `${c}${row}`, { f: `=${YC(y - 1)}${row}`, v: k }, { font: fBlue, fill: FILL_IN, fmt: '0.0' });
         // příspěvek skupiny = podíl / k₀ × k × (inflace, není-li zemědělský)
         const castka = yRow.find((q) => q.rok === y)!.skupiny.find((q) => q.id === s.id)!;
@@ -616,13 +637,13 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     b.inp(wsD, `F${pr}`, dum.cenaPudy, '0.00');
     const stRow = g0 + dn.skupiny.findIndex((s) => s.id === dum.skupinaStavby);
     const zaRow = g0 + dn.skupiny.findIndex((s) => s.id === dum.skupinaZahrady);
-    for (const y of roky) {
+    for (const y of rokyV) {
       const c = YC(y);
       const ry = yRow.find((q) => q.rok === y)!;
       const zc = ZC(y);
       b.put(wsD, `${c}${rInf}`, { f: `=IF(${V}!$C$24="ANO",${Z}!${zc}47,$C$${rInf})`, v: ry.inflacniKoef }, { fmt: '0.0' });
       b.put(wsD, `${c}${rFak}`, { f: `=SUM(${c}${pStart}:${c}${pStart + n - 1})`, v: ry.faktorSkupin }, { fmt: '0.0000' });
-      b.put(wsD, `${c}${rZakl}`, { f: `=IF(AND(${V}!$C$26="ANO",N($D$4)>0,N($C$4)/N($D$4)<1),$C$3*($C$4/$D$4),$C$3)`, v: ry.zaklad }, { fmt: KC });
+      b.put(wsD, `${c}${rZakl}`, { f: `=IF(AND(${V}!$C$26="ANO",N($D$4)>0),IF(N($C$4)<N($D$4),$C$3*N($C$4)/N($D$4),$C$3),$C$3)`, v: ry.zaklad }, { fmt: KC });
       b.put(wsD, `${c}${rStavba}`, { f: `=$B$${pr}*(${Z}!$C$50+${Z}!$C$51*$C$${pr})*$D$${pr}*${c}${stRow}*(${c}${rInf}/$C$${rInf})`, v: ry.danDomuStavba }, { fmt: KC });
       b.put(wsD, `${c}${rZahrada}`, { f: `=$E$${pr}*$F$${pr}*${Z}!$C$52*${c}${zaRow}*IF($D$${zaRow}="ANO",1,${c}${rInf}/$C$${rInf})`, v: ry.danDomuZahrada }, { fmt: KC });
       b.put(wsD, `${c}${rDum}`, { f: `=${c}${rStavba}+${c}${rZahrada}`, v: ry.danDomu }, { fmt: KC });
@@ -709,7 +730,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
   // =================================================================== Rozpočet
   const wsRZ = b.sheet(RZ, { A: 52, B: 8, C: 13, D: 13, ...Object.fromEntries(roky.map((y) => [YC(y), 13])) });
   b.put(wsRZ, 'A1', 'Rozpočtový výhled – příjmy, výdaje, financování, bilance', { font: fTitle });
-  b.header(wsRZ, 3, [[YC(B - 1), `${B - 1} skut.`], ...yearCols(YC)], 'Kč', '');
+  b.header(wsRZ, 3, [[YC(PR - 1), `${PR - 1} skut.`], ...rokyV.map((y) => [YC(y), String(y)] as [string, string])], 'Kč', '');
   // V roce výchozího bodu (letos) očekávaná skutečnost, dál základ výhledu.
   const rokZakladu = r.rozpocet.rokZakladu;
   const sl = (y: number) => (L && y === L.rok ? cOS : cZak);
@@ -751,9 +772,10 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     b.put(wsRZ, `A${row}`, { '1': 'Třída 1', '2': 'Třída 2', '3': 'Třída 3', '4': 'Třída 4', '5': 'Třída 5', '6': 'Třída 6', '8': 'Třída 8' }[t]);
     for (const y of hist) b.dat(wsRZ, `${histCols(y)}${row}`, r.rozpocet.historieTrid[y][t] ?? 0, KC);
   });
-  const c0 = YC(B - 1);
-  const hc = histCols(B - 1); // sloupec posledního roku v tabulce historie
-  const h0 = r.rozpocet.historieTrid[B - 1];
+  // Sloupec skutečnosti = poslední celý rok v Monitoru (rok před prvním rokem výhledu).
+  const c0 = YC(PR - 1);
+  const hc = histCols(PR - 1); // sloupec posledního roku v tabulce historie
+  const h0 = r.rozpocet.historieTrid[PR - 1];
   b.put(wsRZ, `${c0}${rr.t1}`, { f: `=${hc}40`, v: h0['1'] }, { fmt: KC });
   b.dat(wsRZ, `${c0}${rr.sdil}`, h0.sdilene, KC);
   b.dat(wsRZ, `${c0}${rr.dnv}`, h0['1511'], KC);
@@ -772,7 +794,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
   b.dat(wsRZ, `${c0}${rr.bu}`, fz.stavUctuPocatek, KC, 'Monitor – stav bankovních účtů k 31. 12.');
   const zakladPlatyF = (y: number) => `SUMIFS(${P}!$${sl(y)}$${p0}:$${sl(y)}$${pl},${P}!$B$${p0}:$B$${pl},"T5",${P}!$${cPla}$${p0}:$${cPla}$${pl},"ANO")`;
   const zakladOstatniF = (y: number) => `SUMIFS(${P}!$${sl(y)}$${p0}:$${sl(y)}$${pl},${P}!$B$${p0}:$B$${pl},"T5",${P}!$${cPla}$${p0}:$${cPla}$${pl},"NE")`;
-  for (const y of roky) {
+  for (const y of rokyV) {
     const c = YC(y);
     const pc = YC(y - 1);
     const bl = r.bilance.find((q) => q.rok === y)!;
@@ -786,7 +808,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     b.put(wsRZ, `${c}${rr.t4}`, { f: `=IF(${V}!${c}39="",${sumifs('4', y)}+SUMIFS(${dotaceRng('D')},${dotaceRng('C')},${y}),${V}!${c}39)`, v: bl.trida4 }, { fmt: KC });
     b.put(wsRZ, `${c}${rr.prijmy}`, { f: `=${c}${rr.t1}+${c}${rr.t2}+${c}${rr.t3}+${c}${rr.t4}`, v: bl.prijmy }, { font: fBold, fmt: KC });
     // Index růstu od roku výchozího bodu (v něm 1).
-    const idx = (radek: number, g: number) => (y <= rokZakladu ? '=1' : y === B ? `=1+${Z}!${zc}${g}` : `=${pc}${radek}*(1+${Z}!${zc}${g})`);
+    const idx = (radek: number, g: number) => (y <= rokZakladu ? '=1' : y === PR ? `=1+${Z}!${zc}${g}` : `=${pc}${radek}*(1+${Z}!${zc}${g})`);
     b.put(wsRZ, `${c}${rr.im}`, { f: idx(rr.im, 44), v: r.rozpocet.indexMzdy[y] }, { fmt: '0.0000' });
     b.put(wsRZ, `${c}${rr.ic}`, { f: idx(rr.ic, 43), v: r.rozpocet.indexCeny[y] }, { fmt: '0.0000' });
     b.put(wsRZ, `${c}${rr.platy}`, { f: `=${zakladPlatyF(y)}*${c}${rr.im}`, v: r.rozpocet.beznePlaty[y] }, { fmt: KC });
@@ -796,7 +818,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     b.put(wsRZ, `${c}${rr.kap}`, { f: `=IF(${V}!${c}33="",${kapLetos}SUMIFS(${akceRng('D')},${akceRng('C')},${y}),${V}!${c}33)`, v: bl.kapitalove }, { fmt: KC });
     b.put(wsRZ, `${c}${rr.vydaje}`, { f: `=${c}${rr.bezne}+${c}${rr.kap}`, v: bl.vydaje }, { font: fBold, fmt: KC });
     b.put(wsRZ, `${c}${rr.saldo}`, { f: `=${c}${rr.prijmy}-${c}${rr.vydaje}`, v: bl.saldo }, { font: fBold, fmt: KC });
-    const dz = y === B ? fz.dluhPocatek : fz.dluhKonec[y - 1];
+    const dz = y === PR ? fz.dluhPocatek : fz.dluhKonec[y - 1];
     b.put(wsRZ, `${c}${rr.dluhZ}`, { f: `=${pc}${rr.dluhK}`, v: dz }, { fmt: KC });
     const rule = `MIN(${c}${rr.dluhZ},MAX($C$34,$C$36*${c}${rr.dluhZ}))`;
     const withLetos = L && y === L.rok ? `MAX(${rule},N($C$35))` : rule;
@@ -835,7 +857,7 @@ export interface VolbyVyhledu {
   zdroje: boolean;
 }
 
-export const vychoziVolby = (r: Vysledek): VolbyVyhledu => ({ jednotka: '100tis', odRoku: r.rud.vychoziRok, historie: false, komentar: true, zdroje: true });
+export const vychoziVolby = (r: Vysledek): VolbyVyhledu => ({ jednotka: '100tis', odRoku: r.prvniRok, historie: false, komentar: true, zdroje: true });
 
 /** Řádky listu Rozpocet, na které výkaz odkazuje (sloupec roku = YC). */
 const RZ_RADEK: Partial<Record<KlicRadku, number>> = {
@@ -850,7 +872,7 @@ const AKCE_HLAVICKA = 46;
  * S `ref` jsou buňky vzorce odkazující na list Rozpocet, jinak hodnoty.
  */
 function vyhledList(b: Builder, ws: ExcelJS.Worksheet, obec: ObecData, v: Vstupy, r: Vysledek, vol: VolbyVyhledu, ref?: { RZ: string; YC: (y: number) => string }) {
-  const B = r.rud.vychoziRok;
+  const B = r.prvniRok; // první rok výhledu (odhad), B + 1 = rozpočet
   const j = JEDNOTKY[vol.jednotka];
   const hist = vol.historie ? r.skutecnost : [];
   const proj = r.bilance.filter((x) => x.rok >= vol.odRoku);
@@ -924,7 +946,10 @@ function vyhledList(b: Builder, ws: ExcelJS.Worksheet, obec: ObecData, v: Vstupy
   ws.views = [{ state: 'frozen', xSplit: 2, ySplit: 4 }];
 }
 
-const sp_datum = (_r: Vysledek) => 'srpen 2026';
+const sp_datum = (r: Vysledek) => {
+  const d = r.predikceDatum;
+  return d ? new Date(d).toLocaleDateString('cs-CZ', { month: 'long', year: 'numeric' }) : 'MF';
+};
 
 /** Celý sešit se vzorci (pro web). */
 export async function excelSeVzorci(sp: SpolecnaData, obec: ObecData, v: Vstupy, r: Vysledek): Promise<ArrayBuffer> {

@@ -7,5 +7,9 @@
     { "cislo": "301/2025", "eli": "/sb/2025/301/2025-09-01", "rokPrijmu": 2025 },
     { "cislo": "511/2025", "eli": "/sb/2025/511/2026-01-01", "rokPrijmu": null, "poznamka": "Platila 1. 1.–31. 8. 2026, nahrazena zářijovou 145/2026 (zpětně od 1. 1.). Jen pro informaci." },
     { "cislo": "145/2026", "eli": "/sb/2026/145", "rokPrijmu": 2026 }
-  ]
+  ],
+  "prohledano": {
+    "2025": 586,
+    "2026": 234
+  }
 }

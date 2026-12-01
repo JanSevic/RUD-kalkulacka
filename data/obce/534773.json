@@ -1,7 +1,9 @@
 {
   "kod": "534773",
   "ico": "00236802",
+  "ucjed": "1000001352",
   "poznamka": "Dřínov (okres Mělník). Výchozí vstupy a podíly skupin daně z nemovitých věcí převzaty z referenčního modelu kalkulacka_RUD.xlsx (v0.5). Koeficienty se načítají automaticky z vyhlášek obce (data/ozv/00236802.json).",
+  "vychoziVstupyVyhlaska": "145/2026",
   "vychoziVstupy": {
     "detiMS": 15,
     "zaciZS": 0,

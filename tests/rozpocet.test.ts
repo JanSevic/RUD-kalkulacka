@@ -108,7 +108,7 @@ describe('rozpočtový výhled Dřínova', () => {
     expect(b27.stavUctu).toBeCloseTo(0, 6);
     expect(b27.rozdil).toBeLessThan(0);
     expect(b27.rozdil).toBeCloseTo(b27.saldo - b27.splatky + b27.zmenaStavuUctu, 6);
-    expect(s.upozorneni.some((u) => u.text.includes('V roce 2027 chybí'))).toBe(true);
+    expect(s.upozorneni.some((u) => u.text.startsWith('Zůstatek na účtech nestačí') && u.text.includes('2027: '))).toBe(true);
     // Úvěr 5 mil. schodek pokryje
     const u = vypocet(spolecna, drinov, { ...v, akce: [{ nazev: 'Chodník', rok: 2027, castka: 12_000_000 }], dotace: [{ nazev: 'Chodník', rok: 2027, castka: 1_000_000 }], noveUvery: { 2027: 5_000_000 } });
     expect(u.bilance.find((b) => b.rok === 2027)!.rozdil).toBeCloseTo(0, 6);

@@ -24,6 +24,11 @@
    "nazev": "Zákon č. 128/2000 Sb., o obcích, § 4 odst. 1 – statutární města (znění k 1. 1. 2026)",
    "url": "https://e-sbirka.gov.cz/sb/2000/128",
    "datum": "2026-01-01"
+  },
+  {
+   "nazev": "Váhy kritérií pro vyhlášky 2022–2025 (zákon č. 243/2000 Sb., znění do 31. 12. 2025): výměra 3 %, obyvatelé 10 %, děti a žáci 9 %, postupné přechody 78 %; počet dětí a žáků bez přepočtu. Ověřeno regresí na vyhláškách 249/2022, 264/2023, 250/2024 a 301/2025 (medián odchylky 0,007 %).",
+   "url": "https://e-sbirka.gov.cz/sb/2000/243",
+   "datum": "2025-12-31"
   }
  ],
  "podilObci": {
@@ -41,6 +46,15 @@
   "zaci": 0.1515,
   "prechody": 0.7273
  },
+ "vahyDrive": [
+  {
+   "doVyhlasky": 2025,
+   "vymera": 0.03,
+   "obyvatele": 0.1,
+   "zaci": 0.09,
+   "prechody": 0.78
+  }
+ ],
  "prechody": [
   {
    "nad": 0,
@@ -68,7 +82,9 @@
   "koefZS": 1.0,
   "zvyseni": 10,
   "hraniceZvyseni": 500,
-  "posledniVyhlaskaSeZvysenim": 2026
+  "posledniVyhlaskaSeZvysenim": 2026,
+  "odVyhlasky": 2026,
+  "pomerPrepoctu": 1.104306
  },
  "podilZavisleCinnosti": 0.85,
  "konzervativniSnizeni": 0.015,
@@ -297,5 +313,12 @@
     "duvod": "§ 11 odst. 4 písm. g) zákona č. 338/1992 Sb."
    }
   ]
- }
+ },
+ "zmenyZakona": [
+  {
+   "odRoku": 2026,
+   "znamaOd": "2025-12-09",
+   "popis": "Novela zákona č. 243/2000 Sb. a NV č. 427/2025 Sb. (vyhlášeno 24. 10. 2025): nové váhy kritérií, přepočtený počet dětí a žáků, podíl obcí 25,93 %. V paměti od vyhlášení vyhlášky MF č. 511/2025 Sb. (9. 12. 2025), první podle nového zákona – z ní je i celostátní poměr přepočteného počtu žáků."
+  }
+ ]
 }

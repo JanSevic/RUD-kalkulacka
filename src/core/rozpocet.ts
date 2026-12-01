@@ -84,8 +84,11 @@ export function vypocetRozpoctu(args: {
 }): RozpocetVysledek {
   const { monitor, makro, vstupy: v } = args;
   const keys = Object.keys(monitor.obdobi).sort();
-  const full = keys.filter((k) => k.endsWith('-12')).map((k) => Number(k.slice(0, 4)));
-  const posledniRok = Math.max(...full);
+  const celeRoky = keys.filter((k) => k.endsWith('-12')).map((k) => Number(k.slice(0, 4)));
+  if (!celeRoky.length) throw new Error('Monitor nemá žádný celý rok – výhled nelze spočítat.');
+  const posledniRok = Math.max(...celeRoky);
+  // Metodika pracuje s posledními 4 celými roky (medián, zbytek roku); starší data slouží jen výhledu k dřívějšímu datu.
+  const full = celeRoky.filter((y) => y > posledniRok - 4);
   const curKey = keys.filter((k) => !k.endsWith('-12') && Number(k.slice(0, 4)) > posledniRok).pop();
   const letos = curKey ? { rok: Number(curKey.slice(0, 4)), mesic: Number(curKey.slice(5)) } : null;
   const prvniRokVyhledu = posledniRok + 1;

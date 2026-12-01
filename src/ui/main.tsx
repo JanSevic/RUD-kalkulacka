@@ -15,14 +15,14 @@ import '@fontsource/source-serif-4/latin-600.css';
 import '@fontsource/source-serif-4/latin-ext-600.css';
 import './styles.css';
 
-// Bez obce v odkazu se ukáže úvodní výběr obce. Stav (obec, vstupy, pohled) je v části URL za #.
+// Bez obce v odkazu se ukáže úvodní výběr obce. Stav (obec, stav dat, vstupy, pohled) je v části URL za #.
 function Root(props: { sp: SpolecnaData; index: IndexObci }) {
   const prvni = useMemo(() => ctiZUrl(), []);
   const platny = (k: string | null) => (k && props.index.some((o) => o[0] === k) ? k : null);
   const [kod, setKod] = useState<string | null>(platny(prvni.kod));
-  const [stav, setStav] = useState<{ obec: ObecData; zmeny: Partial<Vstupy>; pohled: Pohled } | null>(null);
+  const [stav, setStav] = useState<{ obec: ObecData; zmeny: Partial<Vstupy>; pohled: Pohled; stavDat: string | null } | null>(null);
   const [chyba, setChyba] = useState<string | null>(null);
-  const [zmeny, setZmeny] = useState<{ zmeny: Partial<Vstupy>; pohled: Pohled }>({ zmeny: prvni.zmeny, pohled: prvni.pohled });
+  const [zmeny, setZmeny] = useState<{ zmeny: Partial<Vstupy>; pohled: Pohled; stavDat: string | null }>({ zmeny: prvni.zmeny, pohled: prvni.pohled, stavDat: prvni.stav });
 
   useEffect(() => {
     if (!kod) { setStav(null); return; }
@@ -40,7 +40,7 @@ function Root(props: { sp: SpolecnaData; index: IndexObci }) {
     const h = () => {
       const u = ctiZUrl();
       const k = platny(u.kod);
-      if (k !== kod) { setZmeny({ zmeny: u.zmeny, pohled: u.pohled }); setKod(k); }
+      if (k !== kod) { setZmeny({ zmeny: u.zmeny, pohled: u.pohled, stavDat: u.stav }); setKod(k); }
     };
     addEventListener('hashchange', h);
     return () => removeEventListener('hashchange', h);
@@ -48,7 +48,7 @@ function Root(props: { sp: SpolecnaData; index: IndexObci }) {
 
   const zmenitObec = (k: string) => {
     // Vstupy patří k obci – u jiné obce se začíná od výchozích hodnot.
-    setZmeny({ zmeny: {}, pohled: stav?.pohled ?? 'prehled' });
+    setZmeny({ zmeny: {}, pohled: stav?.pohled ?? 'prehled', stavDat: null });
     history.pushState(null, '', `#obec=${k}`);
     setKod(k);
   };
@@ -56,7 +56,7 @@ function Root(props: { sp: SpolecnaData; index: IndexObci }) {
   if (!kod) return <Uvod index={props.index} onVyber={zmenitObec} />;
   if (chyba) return <p style="padding:16px">Data obce se nepodařilo načíst: {chyba}</p>;
   if (!stav || stav.obec.kod !== kod) return <p style="padding:16px">Načítám data obce…</p>;
-  return <App key={kod} sp={props.sp} obec={stav.obec} zmeny={stav.zmeny} pohled={stav.pohled} index={props.index} zmenitObec={zmenitObec} />;
+  return <App key={kod} sp={props.sp} obec={stav.obec} zmeny={stav.zmeny} pohled={stav.pohled} stav={stav.stavDat} index={props.index} zmenitObec={zmenitObec} />;
 }
 
 function Uvod(props: { index: IndexObci; onVyber: (kod: string) => void }) {

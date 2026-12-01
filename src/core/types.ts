@@ -47,6 +47,10 @@ export interface Zakon {
   podilZamestnanci: number;
   /** Váhy kritérií rozdělení (§ 4 odst. 2), platné od roku. */
   vahy: { od: number; vymera: number; obyvatele: number; zaci: number; prechody: number };
+  /** Váhy dřívějších znění pro vyhlášky do roku `doVyhlasky` (výpočet ke staršímu datu). */
+  vahyDrive?: { doVyhlasky: number; vymera: number; obyvatele: number; zaci: number; prechody: number }[];
+  /** Změny zákona (váhy, přepočet žáků, podíl obcí) od roku `odRoku`, známé od data `znamaOd` – pro paměť. */
+  zmenyZakona?: { odRoku: number; znamaOd: string; popis: string }[];
   /** Příloha č. 2 zákona – postupné přechody: hranice (nad), koeficient, násobek na hranici. */
   prechody: { nad: number; koef: number; zaklad: number }[];
   /** NV č. 427/2025 Sb. */
@@ -56,6 +60,10 @@ export interface Zakon {
     zvyseni: number;
     hraniceZvyseni: number;
     posledniVyhlaskaSeZvysenim: number; // poslední rok příjmu, jehož vyhláška zvýšení +10 počítá
+    /** První rok vyhlášky s přepočteným počtem (koeficienty, +10); dřív prostý počet dětí a žáků. */
+    odVyhlasky?: number;
+    /** Celostátní přepočtený / prostý počet (vyhlášky 511/2025 a 301/2025) – pro výhled od starší vyhlášky. */
+    pomerPrepoctu?: number;
   };
   /** Podíl DPFO ze závislé činnosti na DPFO celkem (odhad; jen pro složku 1,5 %). */
   podilZavisleCinnosti: number;
@@ -83,6 +91,8 @@ export interface MfPredikce {
   roky: Record<string, { dph: number; dpfo: number; dppo: number; stav: string }>;
   /** Daň z neočekávaných zisků obsažená v DPPO (celá státu), mld. Kč. */
   windfall: Record<string, number>;
+  /** Poslední rok, za který se daň z neočekávaných zisků platila (pozdější hodnoty jsou doplatky). */
+  windfallDanDo?: number;
   windfallZdroj: Zdroj;
 }
 
@@ -157,6 +167,8 @@ export interface ObecData {
   kraj: string;
   /** Vyhlášky (řádek obce) podle roku příjmu. */
   vyhlasky: Record<string, { cislo: string; url: string; ucinnostOd: string; obec: VyhlaskaObec }>;
+  /** Lednové vyhlášky (platné do zářijové) podle roku – jen pro výhled k dřívějšímu datu. */
+  vyhlaskyPrechodne?: Record<string, { cislo: string; url: string; ucinnostOd: string; obec: VyhlaskaObec }>;
   /** Celostátní údaje výchozí vyhlášky. */
   vychoziVyhlaska: {
     rok: number;
@@ -173,6 +185,8 @@ export interface ObecData {
   dnv: DnvObec | null;
   /** Výchozí vstupy, které obec dříve zadala (např. z Excelu). */
   vychoziVstupy?: Partial<Vstupy>;
+  /** Vyhláška MF, ke které patří děti a žáci ve výchozích vstupech (k 30. 9. před jejím rokem). */
+  vychoziVstupyVyhlaska?: string;
 }
 
 /** Rozpočtová skladba (vyhláška č. 412/2021 Sb., příloha č. 2): názvy a upřesnění položek a skupin. */
@@ -182,10 +196,24 @@ export interface RozpoctovaSkladba {
   polozky: Record<string, { nazev: string; pozn: string[] }>;
 }
 
+/** Celostátní údaje vyhlášky MF potřebné k výpočtu procenta obce. */
+export type KonstantyVyhlasky = ObecData['vychoziVyhlaska'] & {
+  ucinnostOd: string;
+  /** Lednová vyhláška platná do zářijové (např. 511/2025 při změně zákona od 2026). */
+  prechodna: boolean;
+};
+
+export interface VerzePredikce { datum: string; url: string; roky: Record<string, { dph: number; dpfo: number; dppo: number }> }
+export interface VerzeMakro { datum: string; url: string; nazev?: string; cpi: Record<string, number>; mzdy: Record<string, number> }
+
 export interface SpolecnaData {
   zakon: Zakon;
   predikce: MfPredikce;
   makro: MfMakro;
+  /** Pro výhled k dřívějšímu datu (paměť): všechny vyhlášky a verze predikcí MF. */
+  vyhlasky?: KonstantyVyhlasky[];
+  predikceVerze?: VerzePredikce[];
+  makroVerze?: VerzeMakro[];
   polozky?: RozpoctovaSkladba;
 }
 
@@ -205,7 +233,10 @@ export interface Vstupy {
   scenar: 'MF' | 'konzervativni';
   kalibrace: boolean;
   /** Roky zahrnuté do kalibrace (výchozí všechny celé roky s daty). */
+  /** Starší odkazy: roky zahrnuté do zpřesnění (nové roky by vypadly) – nahrazeno kalibraceVynechane. */
   kalibraceRoky: number[] | null;
+  /** Roky vynechané ze zpřesnění sdílených daní (nové roky se zahrnou samy). */
+  kalibraceVynechane?: number[];
   /** Přepočítat celostátní ΣŽ po skončení zvýšení +10 (výchozí od etapy 2 ANO). */
   prepocetSumyZaku: boolean;
   /** Děti v MŠ a žáci ZŠ obce k 30. 9. roku předcházejícího výchozí vyhlášce. */
@@ -240,5 +271,7 @@ export interface Vstupy {
   /** Přepis 8115 (změna stavu prostředků na účtech): + zapojení zůstatku, − uložení. Prázdné = dopočítá se. */
   zmenaStavuUctu: RokMapa;
   komentar: string;
-  schvalenyRozpocet: Record<string, number | null>; // třída → Kč (první rok výhledu)
+  schvalenyRozpocet: Record<string, number | null>; // třída → Kč
+  /** Rok, pro který byl schválený rozpočet zadán (bez něj rozpočtový rok výhledu). */
+  schvalenyRozpocetRok?: number;
 }

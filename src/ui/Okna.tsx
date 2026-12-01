@@ -2,7 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
 import { vypocet, type Vysledek } from '../core/vyhled';
-import { HORIZONT_MAX, HORIZONT_MIN } from '../core/vstupy';
+import { rozsahHorizontu } from '../core/roky';
 import { JEDNOTKY, type Jednotka } from '../core/vykaz';
 import { range } from '../core/util';
 import { RokyVstup, SeznamEditor, type Nastav } from './Prehled';
@@ -49,7 +49,7 @@ export function Nastaveni(props: { v: Vstupy; set: Nastav; r: Vysledek; zavrit: 
         </Pole>
         <Pole label="Výhled do roku" id="n-hz">
           <select id="n-hz" class="in" value={v.horizont} onChange={(e) => set('horizont', Number((e.target as HTMLSelectElement).value))}>
-            {range(HORIZONT_MIN, HORIZONT_MAX).map((y) => <option key={y} value={y}>{y}</option>)}
+            {range(rozsahHorizontu(r.prvniRok).min, rozsahHorizontu(r.prvniRok).max).map((y) => <option key={y} value={y}>{y}</option>)}
           </select>
         </Pole>
         <p class="pozn" style="margin-top:-8px">Zákon č. 250/2000 Sb., § 3: zpravidla 2 až 5 let po rozpočtovém roce.</p>
@@ -72,7 +72,8 @@ export function Pruvodce(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; s
   const [krok, setKrok] = useState(0);
   const r = useMemo(() => vypocet(props.sp, props.obec, v), [v]);
   const set: Nastav = (k, val) => setV({ ...v, [k]: val });
-  const B = r.rud.vychoziRok;
+  const B = r.rud.vychoziRok; // rok výchozí vyhlášky (děti, domy)
+  const P = r.prvniRok; // první rok výhledu
   const H = v.horizont;
   const posl = r.bilance[r.bilance.length - 1];
   const zmeny = popisZmen(pocatek, v);
@@ -125,16 +126,16 @@ export function Pruvodce(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; s
               <h3>Jaké investice plánujete?</h3>
               <p class="muted" style="margin:0">Kalkulačka investice sama neodhaduje. Zadejte akce v roce výdaje a dotace v roce, kdy přijdou na účet – často to bývá až rok po akci.</p>
               <h4 class="mezinadpis">Investiční akce</h4>
-              <SeznamEditor druh="akce" polozky={v.akce} roky={range(B, H)} onChange={(a) => set('akce', a)} />
+              <SeznamEditor druh="akce" polozky={v.akce} roky={range(P, H)} onChange={(a) => set('akce', a)} />
               <h4 class="mezinadpis">Dotace</h4>
-              <SeznamEditor druh="dotace" polozky={v.dotace} roky={range(B, H)} onChange={(a) => set('dotace', a)} />
+              <SeznamEditor druh="dotace" polozky={v.dotace} roky={range(P, H)} onChange={(a) => set('dotace', a)} />
             </>
           )}
           {krok === 3 && (
             <>
               <h3>Plánujete nový úvěr?</h3>
               <p class="muted" style="margin:0">Dluh k 31. 12. {r.rozpocet.posledniRok}: {kc(r.rozpocet.financovani.dluhPocatek)} Kč. Stávající úvěry se splácejí podle pravidla (vyšší z mediánu splátek a 5 % dluhu); vlastní splátkový kalendář lze zadat v Přehledu.</p>
-              <RokyVstup label="Čerpání nového úvěru" roky={range(B, H)} mapa={v.noveUvery} onChange={(m) => set('noveUvery', m)} placeholder="0" />
+              <RokyVstup label="Čerpání nového úvěru" roky={range(P, H)} mapa={v.noveUvery} onChange={(m) => set('noveUvery', m)} placeholder="0" />
             </>
           )}
           {krok === 4 && (
@@ -152,7 +153,7 @@ export function Pruvodce(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; s
           <b>Dopad na výsledek</b>
           <div class="radek-dopad"><span>Obyvatelé {H}</span><span class="n">{kc(r.rud.roky.at(-1)!.obyv)}</span></div>
           <div class="radek-dopad"><span>Sdílené daně {H}</span><span class="n">{kc(r.rud.roky.at(-1)!.celkem)} Kč</span></div>
-          <div class="radek-dopad"><span>Investice {B}–{H}</span><span class="n">{kc(r.bilance.reduce((s, b) => s + b.kapitalove, 0))} Kč</span></div>
+          <div class="radek-dopad"><span>Investice {P}–{H}</span><span class="n">{kc(r.bilance.reduce((s, b) => s + b.kapitalove, 0))} Kč</span></div>
           <div class="radek-dopad"><span>Stav účtů k 31. 12. {H}</span><span class="n">{posl.stavUctu == null ? '–' : `${kc(posl.stavUctu)} Kč`}</span></div>
           {r.bilance.some((b) => b.rozdil < -0.5) && (
             <div class="radek-dopad" style="color:var(--neg);font-weight:700"><span>Chybí zdroje</span><span>{r.bilance.filter((b) => b.rozdil < -0.5).map((b) => b.rok).join(', ')}</span></div>
@@ -182,7 +183,7 @@ function popisZmen(a: Vstupy, b: Vstupy): string[] {
 // ------------------------------------------------------------------ export
 export function ExportDialog(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; r: Vysledek; zavrit: () => void; vychozi?: { jednotka?: Jednotka; odRoku?: number } }) {
   const { r } = props;
-  const B = r.rud.vychoziRok;
+  const B = r.prvniRok;
   const [co, setCo] = useState<'vyhled' | 'sesit'>('vyhled');
   const [jednotka, setJednotka] = useState<Jednotka>(props.vychozi?.jednotka ?? '100tis');
   const [odRoku, setOdRoku] = useState(props.vychozi?.odRoku ?? B);

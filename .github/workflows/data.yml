@@ -1,30 +1,30 @@
-# Pravidelná aktualizace dat, která jsou v repozitáři (data/). Výsledek jde jako pull request ke kontrole.
-# Monitor (skutečnost rozpočtů) se v repozitáři nedrží – stahuje se při každém nasazení (ci-deploy.yml).
-#
-# Měsíčně: číselník obcí (IČO) a vyhlášky obcí o koeficientech DNV (sbirkapp.gov.cz; obce starší
-#          než 30 dní, šetrně ~1 dotaz/0,7 s, nejvýš 5 h na běh – další běh naváže).
-# Čtvrtletně (leden, duben, červenec, říjen): odhad podílů skupin DNV z RÚIAN (~1,5 GB, ~4 h).
-# V lednu: ceny zemědělské půdy podle k. ú. (vyhláška č. 298/2014 Sb.) a názvy rozpočtových položek
-#          (vyhláška č. 412/2021 Sb.).
-# Vyhlášky MF o podílu obcí (září) a predikce MF se aktualizují ručně podle README.
-#
-# Vyžaduje v nastavení repozitáře: Settings → Actions → General → Workflow permissions →
-# „Allow GitHub Actions to create and approve pull requests“.
+# Automatická aktualizace dat, která jsou v repozitáři (data/). Každé pondělí:
+#  - Monitor státní pokladny Dřínova z API (nové měsíce; chybějící z otevřených extraktů) – orákulum,
+#    Monitor ostatních obcí se zpracuje z extraktů při každém nasazení (ci-deploy.yml),
+#  - nová vyhláška MF o podílu obcí na daních (e-Sbírka; hledá nová čísla předpisů a rovnou je zpracuje),
+#  - nové verze predikce MF (podklady pro Výbor pro rozpočtové prognózy, PDF),
+#  - index spotřebitelských cen za květen (ČSÚ).
+# První pondělí v měsíci navíc číselník obcí a vyhlášky obcí o koeficientech DNV (sbirkapp.gov.cz; obce
+# starší než 30 dní, nejvýš ~5 h na běh – další běh naváže); v lednu, dubnu, červenci a říjnu odhad podílů
+# skupin DNV z RÚIAN; v lednu ceny zemědělské půdy a názvy rozpočtových položek.
+# Když se data změní a testy projdou, změna se uloží do main a web se znovu nasadí. Výpadek jednoho zdroje
+# nezastaví ostatní: uloží se, co se podařilo, a běh pak skončí chybou (upozornění e-mailem z GitHubu).
+# Testy s konkrétními čísly počítají nad zmrazeným stavem dat (tests/data), takže je nová data nerozbijí.
 name: Aktualizace dat
 
 on:
   schedule:
-    - cron: '41 2 3 * *' # 3. den v měsíci 2:41 UTC
+    - cron: '23 4 * * 1' # pondělí 4:23 UTC
   workflow_dispatch:
     inputs:
       ulohy:
-        description: 'Úlohy oddělené čárkou: ciselnik, ozv, ruian, ceny'
+        description: 'Navíc úlohy oddělené čárkou: ciselnik, ozv, ruian, ceny'
         required: false
-        default: 'ciselnik,ozv'
+        default: ''
 
 permissions:
   contents: write
-  pull-requests: write
+  actions: write
 
 concurrency:
   group: aktualizace-dat
@@ -32,54 +32,83 @@ concurrency:
 
 jobs:
   data:
+    # Jen nad main: spuštění z jiné větve by do main poslalo i její neschválené změny.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Nástroje (pdftotext pro vyhlášky v PDF)
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
-      - name: Výběr úloh
+      - name: Nástroje (pdftotext pro vyhlášky a predikce, LibreOffice pro test exportu)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils libreoffice-calc
+      - name: Výběr měsíčních úloh
         id: ulohy
         run: |
-          if [ -n "${{ github.event.inputs.ulohy }}" ]; then U="${{ github.event.inputs.ulohy }}"; else
-            U="ciselnik,ozv"; M=$(date -u +%m)
+          U="${{ github.event.inputs.ulohy }}"; D=$(date -u +%-d); M=$(date -u +%m)
+          if [ "$D" -le 7 ]; then
+            U="$U,ciselnik,ozv"
             case "$M" in 01|04|07|10) U="$U,ruian";; esac
             [ "$M" = "01" ] && U="$U,ceny"
           fi
-          echo "ulohy=$U" >> "$GITHUB_OUTPUT"; echo "Úlohy: $U"
-      - name: Ceny zemědělské půdy (vyhláška 298/2014)
+          echo "ulohy=$U" >> "$GITHUB_OUTPUT"; echo "Úlohy navíc: $U"
+      - name: Monitor státní pokladny (Dřínov z API)
+        id: monitor
+        continue-on-error: true
+        run: npm run data:monitor -- 00236802 --force
+      - name: Vyhláška MF o podílu obcí na daních (nová čísla v e-Sbírce)
+        id: vyhlasky
+        continue-on-error: true
+        run: npm run data:vyhlasky-nove
+      - name: Predikce MF (daně, makro)
+        id: predikce
+        continue-on-error: true
+        run: npm run data:predikce
+      - name: Index cen za květen (ČSÚ)
+        id: cpi
+        continue-on-error: true
+        run: npm run data:cpi
+      - name: Ceny zemědělské půdy a názvy rozpočtových položek
+        id: ceny
         if: contains(steps.ulohy.outputs.ulohy, 'ceny')
-        run: npm run data:ceny-pudy
-      - name: Rozpočtová skladba – názvy položek (vyhláška 412/2021)
-        if: contains(steps.ulohy.outputs.ulohy, 'ceny')
-        run: npm run data:polozky
+        continue-on-error: true
+        run: npm run data:ceny-pudy && npm run data:polozky
       - name: Číselník obcí (Monitor)
+        id: ciselnik
         if: contains(steps.ulohy.outputs.ulohy, 'ciselnik')
+        continue-on-error: true
         run: npm run data:ciselnik
       - name: Odhad podílů skupin DNV (RÚIAN)
+        id: ruian
         if: contains(steps.ulohy.outputs.ulohy, 'ruian')
-        run: timeout 240m npx tsx scripts/ruian-dnv.ts || [ $? -eq 124 ]
+        continue-on-error: true
+        run: timeout 120m npx tsx scripts/ruian-dnv.ts || [ $? -eq 124 ]
       - name: Vyhlášky obcí o koeficientech DNV (sbirkapp)
+        id: ozv
         if: contains(steps.ulohy.outputs.ulohy, 'ozv')
-        run: timeout 280m npx tsx scripts/fetch-ozv.ts --all || [ $? -eq 124 ]
-      - name: Testy
-        run: npm test
-      - name: Pull request se změnami dat
+        continue-on-error: true
+        run: timeout 150m npx tsx scripts/fetch-ozv.ts --all || [ $? -eq 124 ]
+      - name: Testy a sestavení
+        run: npm test && npm run build
+      - name: Uložit změny a nasadit
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$(git status --porcelain data/)" ]; then echo "Beze změn."; exit 0; fi
-          B="data/aktualizace-$(date -u +%Y-%m-%d)-${{ github.run_id }}"
+          if [ -z "$(git status --porcelain data/)" ]; then echo "Data beze změn."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$B"
           git add data/
-          git commit -m "Aktualizace dat: ${{ steps.ulohy.outputs.ulohy }}"
-          git push origin "$B"
-          gh pr create --base main --head "$B" --title "Aktualizace dat ($(date -u +%Y-%m-%d))" \
-            --body "Automatická aktualizace dat: ${{ steps.ulohy.outputs.ulohy }}. Zkontrolujte rozdíly v data/ (git diff) a výsledek testů."
+          git commit -m "Aktualizace dat ($(date -u +%Y-%m-%d))"
+          git push origin HEAD:main
+          # Push tokenem akce nespouští další workflow – nasazení se spustí ručně.
+          gh workflow run ci-deploy.yml --ref main
+      - name: Některý zdroj se nepodařilo stáhnout
+        if: steps.monitor.outcome == 'failure' || steps.vyhlasky.outcome == 'failure' || steps.predikce.outcome == 'failure' || steps.cpi.outcome == 'failure' || steps.ceny.outcome == 'failure' || steps.ciselnik.outcome == 'failure' || steps.ruian.outcome == 'failure' || steps.ozv.outcome == 'failure'
+        run: |
+          echo "monitor=${{ steps.monitor.outcome }} vyhlasky=${{ steps.vyhlasky.outcome }} predikce=${{ steps.predikce.outcome }} cpi=${{ steps.cpi.outcome }} ceny=${{ steps.ceny.outcome }} ciselnik=${{ steps.ciselnik.outcome }} ruian=${{ steps.ruian.outcome }} ozv=${{ steps.ozv.outcome }}"
+          exit 1

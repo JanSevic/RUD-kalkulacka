@@ -2,16 +2,62 @@
 // Stejné funkce používají testy, takže web i testy počítají ze stejných dat.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { DnvObec, MonitorObec, ObecData, SpolecnaData, Vyhlaska } from '../src/core/types.ts';
+import type { DnvObec, KonstantyVyhlasky, MonitorObec, ObecData, SpolecnaData, Vyhlaska, Zakon } from '../src/core/types.ts';
+import { nasobekPP } from '../src/core/rud.ts';
+import { makroKDatu } from '../src/core/stav.ts';
 import { koeficientSkupiny, koeficientVelikosti, type OzvPredpis } from '../src/core/ozv.ts';
 import { zakonnyKoefVelikosti } from '../src/core/dnv.ts';
 
 const DATA = join(import.meta.dirname, '..', 'data');
 const read = (p: string) => JSON.parse(readFileSync(join(DATA, p), 'utf8'));
 
+let spolecnaCache: SpolecnaData | null = null;
 export function loadSpolecna(): SpolecnaData {
+  if (spolecnaCache) return spolecnaCache;
   const polozky = existsSync(join(DATA, 'polozky.json')) ? read('polozky.json') : undefined;
-  return { zakon: read('zakon.json'), predikce: read('mf-predikce.json'), makro: read('mf-makro.json'), polozky };
+  const zakon: Zakon = read('zakon.json');
+  const verze = (f: string) => (existsSync(join(DATA, f)) ? read(f).verze : undefined);
+  spolecnaCache = {
+    zakon,
+    predikce: read('mf-predikce.json'),
+    // Nejnovější makro predikce: ručně opsaná plná, nebo novější verze z podkladů pro výbor.
+    makro: makroKDatu(read('mf-makro.json'), verze('mf-makro-verze.json'), new Date().toISOString().slice(0, 10)),
+    polozky,
+    vyhlasky: loadVyhlasky()
+      .filter((v) => v.rokPrijmu != null || /-01-01$/.test(v.ucinnostOd))
+      .map((v) => konstantyVyhlasky(v, zakon))
+      .sort((a, b) => a.ucinnostOd.localeCompare(b.ucinnostOd)),
+    predikceVerze: verze('mf-predikce-verze.json'),
+    makroVerze: verze('mf-makro-verze.json'),
+  };
+  return spolecnaCache;
+}
+
+/** Praha, Brno, Ostrava, Plzeň – procento pevně podle zákona, mimo celkové procento ostatních obcí. */
+const VELKA_MESTA = new Set(['554782', '582786', '554821', '554791']);
+
+const konstantyCache = new Map<string, KonstantyVyhlasky>();
+/** Celostátní údaje vyhlášky. ΣPP ostatních obcí, není-li v textu vyhlášky, se sečte z tabulky. */
+export function konstantyVyhlasky(v: Vyhlaska, zakon: Zakon): KonstantyVyhlasky {
+  const c = konstantyCache.get(v.cislo);
+  if (c) return c;
+  if (v.cpo == null) throw new Error(`Vyhláška ${v.cislo} nemá celkové procento ostatních obcí`);
+  const zv = obceSeZvysenim(v);
+  const sumPP = v.sumPPostatni ?? v.obce.filter((o) => !VELKA_MESTA.has(o.kod)).reduce((s, o) => s + nasobekPP(o.obyv, zakon), 0);
+  const k: KonstantyVyhlasky = {
+    rok: v.rokPrijmu ?? Number(v.ucinnostOd.slice(0, 4)),
+    cislo: v.cislo,
+    url: v.url,
+    ucinnostOd: v.ucinnostOd,
+    prechodna: v.rokPrijmu == null,
+    cpo: v.cpo,
+    sumPPostatni: sumPP,
+    uhrn: v.uhrn,
+    obciSeZvysenim: zv.jiste + zv.nejiste / 2,
+    obciSeZvysenimNejiste: zv.nejiste,
+  };
+  konstantyCache.set(v.cislo, k);
+  return k;
 }
 
 /** Hromadně zpracovaný Monitor (monitor-extrakty.ts); přednost mají data z API v data/monitor. */
@@ -42,7 +88,6 @@ export function loadVyhlasky(): Vyhlaska[] {
   return vyhlaskyCache;
 }
 
-let obceSeZvysenimCache: { jiste: number; nejiste: number } | null = null;
 
 /** Počet obcí, jejichž přepočtený počet žáků obsahuje zvýšení +10 (NV 427/2025 § 2). */
 export function obceSeZvysenim(v: Vyhlaska): { jiste: number; nejiste: number } {
@@ -83,14 +128,16 @@ export function loadObec(kod: string): ObecData {
     const o = obce.get(kod);
     if (o) vyhlasky[v.rokPrijmu!] = { cislo: v.cislo, url: v.url, ucinnostOd: v.ucinnostOd, obec: o };
   }
-  const base = idx[idx.length - 1].v;
-  const row = vyhlasky[base.rokPrijmu!]?.obec;
-  if (!row) throw new Error(`Obec ${kod} chybí ve vyhlášce ${base.cislo}`);
-  if (base.cpo == null || base.sumPPostatni == null) throw new Error(`Vyhláška ${base.cislo} nemá CPO nebo ΣPP`);
-  const zv = obceSeZvysenimCache ??= obceSeZvysenim(base);
   const monitorFile = monitorSoubor(cfg.ico);
   if (!monitorFile) throw new Error(`Chybí data Monitoru pro IČO ${cfg.ico} – spusťte npm run data:monitor-hromadne (nebo data:monitor -- ${cfg.ico})`);
   const monitor: MonitorObec = JSON.parse(readFileSync(monitorFile, 'utf8'));
+  // Výchozí vyhláška nejvýš pro rok navazující na Monitor (když se Monitor opozdí za novou vyhláškou).
+  const posledniCely = Math.max(...Object.keys(monitor.obdobi).filter((k) => k.endsWith('-12')).map((k) => Number(k.slice(0, 4))));
+  const base = ([...idx].reverse().find((x) => x.v.rokPrijmu! <= posledniCely + 1) ?? idx[idx.length - 1]).v;
+  for (const y of Object.keys(vyhlasky)) if (Number(y) > base.rokPrijmu!) delete vyhlasky[y];
+  const row = vyhlasky[base.rokPrijmu!]?.obec;
+  if (!row) throw new Error(`Obec ${kod} chybí ve vyhlášce ${base.cislo}`);
+  const { ucinnostOd: _u, prechodna: _p, ...vychoziVyhlaska } = konstantyVyhlasky(base, loadSpolecna().zakon);
   return {
     kod,
     ico: cfg.ico,
@@ -98,19 +145,11 @@ export function loadObec(kod: string): ObecData {
     okres: row.okres,
     kraj: row.kraj,
     vyhlasky,
-    vychoziVyhlaska: {
-      rok: base.rokPrijmu!,
-      cislo: base.cislo,
-      url: base.url,
-      cpo: base.cpo,
-      sumPPostatni: base.sumPPostatni,
-      uhrn: base.uhrn,
-      obciSeZvysenim: zv.jiste + zv.nejiste / 2,
-      obciSeZvysenimNejiste: zv.nejiste,
-    },
+    vychoziVyhlaska,
     monitor,
-    dnv: cfg.dnv ? dnvSKoeficienty(cfg.dnv, cfg.ico, row.obyv, kod) : dnvZOdhadu(kod, cfg.ico, row.obyv, monitor),
+    dnv: cfg.dnv ? dnvSKoeficienty(cfg.dnv, cfg.ico, row.obyv, kod, row.nazev) : dnvZOdhadu(kod, cfg.ico, row.obyv, monitor),
     vychoziVstupy: cfg.vychoziVstupy,
+    vychoziVstupyVyhlaska: cfg.vychoziVstupyVyhlaska,
   };
 }
 
@@ -119,8 +158,8 @@ export function loadObec(kod: string): ObecData {
  * (data/ozv/<IČO>.json ze Sbírky právních předpisů ÚSC). Bez vyhlášky platí zákon: místní koeficient 1,0
  * a koeficient velikosti podle počtu obyvatel (§ 11 odst. 4).
  */
-export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string): DnvObec {
-  const nazevObce = ciselnik().get(kod)?.nazev;
+export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string, nazev?: string): DnvObec {
+  const nazevObce = nazev ?? ciselnik().get(kod)?.nazev;
   const zakon = loadSpolecna().zakon;
   const file = join(DATA, 'ozv', `${ico}.json`);
   const ozv = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
@@ -131,7 +170,9 @@ export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string
     const koef: Record<string, number> = {};
     // Pojistka: koeficient mimo zákonný rozsah 0,5–5,0 (chyba čtení vyhlášky) se nahradí 1,0.
     const k = (y: number) => { const x = koeficientSkupiny(pred, y, s.id, nazevObce); return x >= 0.5 && x <= 5 ? x : 1; };
-    for (let y = y0 + 1; y <= posledni; y++) koef[y] = k(y);
+    // Všechny roky od 2021 včetně výchozího: výhled k dřívějšímu datu posouvá výchozí rok zpět a filtruje
+    // koeficienty podle toho, kdy byly vyhlášené.
+    for (let y = Math.min(2021, y0); y <= posledni; y++) koef[y] = k(y);
     return { ...s, koefVychozi: k(y0), koef };
   });
   const zakonny = zakonnyKoefVelikosti(zakon, kod, obyv);
@@ -146,7 +187,7 @@ export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string
   ];
   // Jen platné nebo budoucí vyhlášky – u zrušených varování nevadí.
   const varovani = pred
-    .filter((p: any) => !/zrušeno/i.test(p.platnost ?? '') && (p.varovani?.length ?? 0) > 0)
+    .filter((p: any) => !/^zrušeno/i.test(p.platnost ?? '') && (p.varovani?.length ?? 0) > 0) // „Bude zrušeno…“ ještě platí
     .map((p: any) => ({ vyhlaska: `č. ${p.cislo}`, url: p.url, text: p.varovani.join(' ') }));
   return { ...cfg, zdroj, skupiny, dum: { ...cfg.dum, koefVelikosti }, ...(varovani.length ? { varovani } : {}) };
 }
