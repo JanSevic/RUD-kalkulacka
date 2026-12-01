@@ -194,5 +194,7 @@ describe('příznaky úprav – platy u zdroje bez platů (Plzeň)', () => {
     expect(priznakyUprav(z, { '4137': 100, '5o': 40, '50': 60 })).toEqual({ doplneno: true });
     expect(priznakyUprav(z, { '4137': 100, '5o': 0, '50': 150 })).toEqual({ upraveno: true, doplneno: true });
     expect(priznakyUprav(z, { '4137': 100, '5o': 100 })).toEqual({});
+    // Platy navíc k nezměněným ostatním výdajím zdroje (dvojí započtení) = upraveno.
+    expect(priznakyUprav(z, { '4137': 100, '5o': 100, '50': 30 })).toEqual({ upraveno: true, doplneno: true });
   });
 });

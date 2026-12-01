@@ -48,7 +48,10 @@ export function RucniRozpocetForm(props: { obec: ObecData; puvodni: RucniRozpoce
     // platy vrátí ostatní běžné výdaje na hodnotu zdroje.
     if (zeZdroje && chybi.includes('50')) {
       const zdroj5o = predv!.hodnoty['5o'] ?? 0;
-      const nedotceno = Math.abs((hodnoty['5o'] ?? 0) - (h0['5o'] ?? 0)) <= 0.5 && Math.abs((h0['5o'] ?? 0) - Math.max(0, zdroj5o - (h0['50'] ?? 0))) <= 0.5;
+      // Ostatní běžné výdaje rovné hodnotě zdroje obsahují platy vždy (zdroj je zvlášť neuvádí).
+      const nedotceno =
+        Math.abs((hodnoty['5o'] ?? 0) - zdroj5o) <= 0.5 ||
+        (Math.abs((hodnoty['5o'] ?? 0) - (h0['5o'] ?? 0)) <= 0.5 && Math.abs((h0['5o'] ?? 0) - Math.max(0, zdroj5o - (h0['50'] ?? 0))) <= 0.5);
       if (nedotceno) hodnoty['5o'] = Math.max(0, zdroj5o - (hodnoty['50'] ?? 0));
     }
     const rr: RucniRozpocet = {
@@ -87,7 +90,7 @@ export function RucniRozpocetForm(props: { obec: ObecData; puvodni: RucniRozpoce
                       <td>
                         <label for={`rr-${r.id}`}>{r.nazev}</label>
                         <div class="pozn">{r.napoveda}</div>
-                        {zeZdroje && r.id === '50' && chybi.includes('50') && <div class="pozn">Zdroj má platy v ostatních běžných výdajích – zadané platy se od nich odečtou.</div>}
+                        {zeZdroje && r.id === '50' && chybi.includes('50') && <div class="pozn">Zdroj má platy v ostatních běžných výdajích – zadané platy se od nich odečtou (pokud je neměníte ručně).</div>}
                       </td>
                       <td><NumIn id={`rr-${r.id}`} label={r.nazev} value={h[r.id]} placeholder={chybi.includes(r.id) ? 'zdroj neuvádí' : undefined} onChange={(x) => setH((s) => ({ ...s, [r.id]: x ?? (undefined as unknown as number) }))} /></td>
                     </tr>
