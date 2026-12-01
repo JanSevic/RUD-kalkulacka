@@ -3,7 +3,7 @@
 // přepočtu). Test tests/export-libreoffice.test.ts soubor přepočte v LibreOffice a ověří,
 // že vzorce dávají totéž co jádro.
 import { sdileneSkutecnost, vahyPro } from '../core/rud';
-import { popisZdroje } from '../core/mc';
+import { druhCasti, dluhNezadan, mestaGen, popisZdroje } from '../core/mc';
 import { kvDomuPomer, parametryDomu, velikostPomer } from '../core/dnv';
 import ExcelJS from 'exceljs';
 import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
@@ -873,8 +873,8 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     b.put(wsRZ, `${c}${rr.zbyva}`, { f: `=${c}${rr.saldo}+${c}${rr.fin}`, v: bl.rozdil }, { font: fBold, fmt: KC });
   }
   if (mc && r.prevodyMesta) {
-    b.put(wsRZ, `A${MC_R.nadpis}`, `Převody od města ${mc.mestoNazev} (položka 4137)`, { font: fBold });
-    b.put(wsRZ, `A${MC_R.index}`, `  index sdílených daní města${r.pravidloMesta?.prevody.zpozdeni ? ` (roku t − ${r.pravidloMesta.prevody.zpozdeni})` : ''}`);
+    b.put(wsRZ, `A${MC_R.nadpis}`, `Převody od ${mestaGen(mc.mesto, mc.mestoNazev)} (položka 4137)`, { font: fBold });
+    b.put(wsRZ, `A${MC_R.index}`, `  index sdílených daní města${r.pravidloMesta?.prevody.zpozdeni === 2 ? ' (předloňský rok)' : ''}`);
     b.put(wsRZ, `A${MC_R.prepis}`, '  zadané převody (návrh rozpočtu města)');
     b.put(wsRZ, `A${MC_R.prevody}`, '  převody od města ve výhledu');
     // Sdílené daně města roku t − zpoždění: z listu Vysledek (od skutečnosti roku před vyhláškou), starší
@@ -963,9 +963,10 @@ function vyhledList(b: Builder, ws: ExcelJS.Worksheet, obec: ObecData, v: Vstupy
   ws.getColumn('B').width = 16;
   sloupce.forEach((_, i) => (ws.getColumn(C(i)).width = 13));
   const prvni = proj[0]?.rok ?? B;
-  b.put(ws, 'A1', `Střednědobý výhled rozpočtu – obec ${obec.nazev}`, { font: fTitle });
-  b.put(ws, 'A2', `Rozpočet ${B + 1}, výhled ${B + 2}–${v.horizont}${prvni <= B ? `, očekávaná skutečnost ${B}` : ''}${hist.length ? `, skutečnost ${hist[0].rok}–${hist[hist.length - 1].rok}` : ''} · v ${j.popis}`, { font: fNote });
-  b.header(ws, 4, sloupce.map((s2, i) => [C(i), s2.hist ? `${s2.b.rok} skut.` : s2.b.rok === B ? `${s2.b.rok} oček.` : s2.b.rok === B + 1 ? `${s2.b.rok} rozpočet` : String(s2.b.rok)] as [string, string]), 'Ukazatel', 'Rozpočtová skladba');
+  const oznB = r.rozpocet.letos ? 'oček.' : 'odhad';
+  b.put(ws, 'A1', `Střednědobý výhled rozpočtu – ${obec.mc ? druhCasti(obec.mc.mesto) : 'obec'} ${obec.nazev}`, { font: fTitle });
+  b.put(ws, 'A2', `Rozpočet ${B + 1}, výhled ${v.horizont > B + 2 ? `${B + 2}–${v.horizont}` : v.horizont}${prvni <= B ? `, ${r.rozpocet.letos ? 'očekávaná skutečnost' : 'odhad'} ${B}` : ''}${hist.length ? `, skutečnost ${hist[0].rok}–${hist[hist.length - 1].rok}` : ''} · v ${j.popis}`, { font: fNote });
+  b.header(ws, 4, sloupce.map((s2, i) => [C(i), s2.hist ? `${s2.b.rok} skut.` : s2.b.rok === B ? `${s2.b.rok} ${oznB}` : s2.b.rok === B + 1 ? `${s2.b.rok} rozpočet` : String(s2.b.rok)] as [string, string]), 'Ukazatel', 'Rozpočtová skladba');
   const fmt = vol.jednotka === 'Kc' ? KC : '#,##0;-#,##0;"0"';
   const radekKlice: Partial<Record<KlicRadku, number>> = {};
   let row = 5;
@@ -990,6 +991,8 @@ function vyhledList(b: Builder, ws: ExcelJS.Worksheet, obec: ObecData, v: Vstupy
       const cell = `${c}${R_[k]}`;
       const val = z[k];
       const st = { font: rd.soucet ? fBold : rd.uroven ? fNote : font, fmt };
+      // Dluh, který výchozí rozpočet části neuvádí, zůstane prázdný (ne 0).
+      if (k === 'dluh' && dluhNezadan(obec)) continue;
       if (!ref || s2.hist) {
         b.put(ws, cell, val, st);
         continue;
@@ -1022,7 +1025,7 @@ function vyhledList(b: Builder, ws: ExcelJS.Worksheet, obec: ObecData, v: Vstupy
   b.put(ws, `A${n++}`, POZNAMKA_SKLADBA, { font: fNote });
   if (vol.jednotka !== 'Kc') b.put(ws, `A${n++}`, `Každý řádek je zaokrouhlen samostatně; součty jsou součty zaokrouhlených řádků a změna stavu na účtech (8115) je dopočtena tak, aby rozdíl byl 0.`, { font: fNote });
   if (vol.zdroje) {
-    b.put(ws, `A${n++}`, `Zdroje: sdílené daně podle predikce MF (${sp_datum(r)}) a vyhlášky MF č. ${obec.vychoziVyhlaska.cislo} Sb.; ${obec.mc?.rucni ? `výchozí rozpočet ${obec.mc.rucni.rok}: ${popisZdroje(obec.mc.rucni)}` : `skutečnost a stav účtů z Monitoru státní pokladny – zdroj dat MF ČR (${datumCz(obec.monitor.zdroj.datum)})`}; daň z nemovitých věcí podle vyhlášek obce.`, { font: fNote });
+    b.put(ws, `A${n++}`, `Zdroje: sdílené daně podle predikce MF (${sp_datum(r)}) a vyhlášky MF č. ${obec.vychoziVyhlaska.cislo} Sb.; ${obec.mc?.rucni ? `výchozí rozpočet ${obec.mc.rucni.rok}: ${popisZdroje(obec.mc.rucni)}` : `skutečnost a stav účtů z Monitoru státní pokladny – zdroj dat MF ČR (${datumCz(obec.monitor.zdroj.datum)})`}; daň z nemovitých věcí podle vyhlášek ${obec.mc ? mestaGen(obec.mc.mesto, obec.mc.mestoNazev) : 'obce'}.`, { font: fNote });
     b.put(ws, `A${n++}`, 'Zpracováno kalkulačkou RUD; MF ji nevydává ani nepodporuje.', { font: fNote });
   }
   ws.pageSetup = { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 1 } as any;

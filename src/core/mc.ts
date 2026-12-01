@@ -193,7 +193,7 @@ export type RucniRozpocet = RucniZadani;
 
 /** Popis zdroje výchozího rozpočtu (s příznakem úprav uživatele). */
 export function popisZdroje(rr: RucniZadani): string {
-  if (!rr.zdroj) return 'zadaný městskou částí';
+  if (!rr.zdroj) return 'zadaný ručně';
   return `${rr.zdroj.nazev}${rr.zdroj.upraveno ? ', upraveno' : rr.zdroj.doplneno ? ', doplněno' : ''}`;
 }
 
@@ -301,7 +301,7 @@ export function obecSRucnimRozpoctem(obec: ObecData, rr: RucniRozpocet): ObecDat
       ...obec.monitor,
       zdroj: rr.zdroj
         ? { nazev: `${popisZdroje(rr)} – skutečnost ${rr.rok}`, url: rr.zdroj.url, datum: obec.mc!.predvyplneni?.zdroj.datum ?? '' }
-        : { nazev: `Rozpočet zadaný městskou částí (skutečnost ${rr.rok})`, url: '', datum: '' },
+        : { nazev: `Rozpočet zadaný ručně (skutečnost ${rr.rok})`, url: '', datum: '' },
       obdobi: { [`${rr.rok}-12`]: o },
     },
     mc: { ...obec.mc!, rucni: rr },

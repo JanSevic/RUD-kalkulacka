@@ -213,7 +213,7 @@ export function Prehled(props: Props) {
         <Det label="Celostátní DPH + DPFO + DPPO (mld. Kč)" f={(s) => (s.hist ? null : (rudRok(r, s.rok)!.natDph + rudRok(r, s.rok)!.natDpfo + rudRok(r, s.rok)!.natDppo))} fmt={(x) => num(x, 1)} />
         <Text>
           Výpočet: celostátní výnos (predikce MF) × podíl obcí {pct(rudRok(r, P)!.podilObci, 2)} × procento obce × zpřesnění {num(r.rud.backtest.koeficient, 4)}. Procento obce se mění s počtem obyvatel a dětí.
-          {B <= props.sp.zakon.zaci.posledniVyhlaskaSeZvysenim && (obec.vyhlasky[B]?.obec.zaci ?? 999) <= props.sp.zakon.zaci.hraniceZvyseni + props.sp.zakon.zaci.zvyseni && ` Od roku ${props.sp.zakon.zaci.posledniVyhlaskaSeZvysenim + 1} končí zvýšení +10 dětí pro malé obce (NV 427/2025 Sb.).`}
+          {B <= props.sp.zakon.zaci.posledniVyhlaskaSeZvysenim && props.sp.zakon.zaci.posledniVyhlaskaSeZvysenim < v.horizont && (obec.vyhlasky[B]?.obec.zaci ?? 999) <= props.sp.zakon.zaci.hraniceZvyseni + props.sp.zakon.zaci.zvyseni && ` Od roku ${props.sp.zakon.zaci.posledniVyhlaskaSeZvysenim + 1} končí zvýšení +10 dětí pro malé obce (NV 427/2025 Sb.).`}
         </Text>
       </>
     ),
@@ -267,7 +267,7 @@ export function Prehled(props: Props) {
           <Det label="podle pravidla" f={(s) => (s.hist ? null : -f.splatkyPravidlo[s.rok])} />
           <Vstup label="vlastní splátkový kalendář" mapa={v.splatkyPrepis} onChange={(m) => set('splatkyPrepis', m)} />
           <Text>
-            Pravidlo: vyšší z {rokySplatek.length > 1 ? `mediánu splátek ${rokySplatek[0]}–${rokySplatek.at(-1)}` : `splátek ${rokySplatek[0]}`} ({kc(f.medianSplatek)} Kč) a 5 % úvěrů na začátku roku.
+            Pravidlo: vyšší {rokySplatek.length > 1 ? `z mediánu splátek ${rokySplatek[0]}–${rokySplatek.at(-1)}` : `ze splátek ${rokySplatek[0]}`} ({kc(f.medianSplatek)} Kč) a 5 % úvěrů na začátku roku.
             {f.ostatniZavazky > 0.5 && ` Dluh z rozvahy (${kc(f.ostatniZavazky)} Kč) nejsou úvěry – nesplácí se.`}
             {f.letosSplaceno != null && r.rozpocet.letos && ` Letos splaceno (${odLedna(r.rozpocet.letos.mesic)}): ${kc(f.letosSplaceno)} Kč.`}
             {f.poHorizontu.zbyva > 0.5 && ` Po roce ${v.horizont} zbývá ${kc(f.poHorizontu.zbyva)} Kč úvěrů, při splátce ${kc(f.poHorizontu.splatka)} Kč ročně splaceno v roce ${f.poHorizontu.splacenoVRoce} (§ 3 odst. 2 zákona 250/2000 Sb.).`}

@@ -55,7 +55,7 @@ export function Nastaveni(props: { sp: SpolecnaData; v: Vstupy; set: Nastav; r: 
         </Pole>
         <p class="pozn" style="margin-top:-8px">Zákon č. 250/2000 Sb., § 3: zpravidla 2 až 5 let po rozpočtovém roce.</p>
         {!r.prevodyMesta && <Check checked={v.kalibrace} onChange={(x) => set('kalibrace', x)}>Zpřesnit sdílené daně podle skutečnosti minulých let (koeficient {num(r.rud.backtest.koeficient, 4)})</Check>}
-        {!r.prevodyMesta && r.rud.vychoziRok <= props.sp.zakon.zaci.posledniVyhlaskaSeZvysenim && <Check checked={v.prepocetSumyZaku} onChange={(x) => set('prepocetSumyZaku', x)}>Konec zvýšení +10 dětí promítnout i do celostátního součtu (od {props.sp.zakon.zaci.posledniVyhlaskaSeZvysenim + 1})</Check>}
+        {!r.prevodyMesta && r.rud.vychoziRok <= props.sp.zakon.zaci.posledniVyhlaskaSeZvysenim && props.sp.zakon.zaci.posledniVyhlaskaSeZvysenim < v.horizont && <Check checked={v.prepocetSumyZaku} onChange={(x) => set('prepocetSumyZaku', x)}>Konec zvýšení +10 dětí promítnout i do celostátního součtu (od {props.sp.zakon.zaci.posledniVyhlaskaSeZvysenim + 1})</Check>}
         <Check checked={v.bezJednorazovych} onChange={(x) => set('bezJednorazovych', x)}>Mimořádné položky počítat mediánem</Check>
         <Check checked={v.dnvInflacniKoef} onChange={(x) => set('dnvInflacniKoef', x)}>Daň z nemovitých věcí: inflační koeficient podle predikce cen (§ 11f)</Check>
         <p class="pozn">Další přepisy (splátky, změna stavu účtů, třídy příjmů a výdajů, koeficienty daně z nemovitých věcí) jsou v rozbalených řádcích výkazu.</p>

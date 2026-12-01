@@ -103,7 +103,7 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
     if (!ixPrevodu || y <= rokZakladuMc) return null; // rok výchozího bodu: očekávaná skutečnost
     let ref = p?.zaklad ?? 0; // bez převodů v historii jen zadané částky (a jejich přenos)
     let t0 = rokZakladuMc;
-    for (let t = y - 1; t >= rokZakladuMc; t--) {
+    for (let t = y - 1; t >= Math.max(rokZakladuMc, P); t--) {
       const q = input(v.prevodyPrepis, t);
       if (q != null) { ref = q; t0 = t; break; }
     }
@@ -195,17 +195,14 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
   } else if (P > B + 1) {
     upozorneni.push({
       uroven: 'varovani',
-      text: `Chybí vyhláška MF o podílu obcí na daních pro ${P - 1 > B + 1 ? `roky ${B + 1}–${P - 1}` : `rok ${B + 1}`} (poslední v datech je ${obec.vychoziVyhlaska.cislo}). Sdílené daně se odhadují modelem; data je potřeba aktualizovat.`,
+      text: `Chybí vyhláška MF o podílu obcí na daních pro ${P - 1 > B + 1 ? `roky ${B + 1}–${P - 1}` : `rok ${B + 1}`} (poslední v datech je č. ${obec.vychoziVyhlaska.cislo} Sb.). Sdílené daně se odhadují modelem; data je potřeba aktualizovat.`,
     });
   }
   if (!rozpocet.letos) {
     upozorneni.push({
       uroven: 'info',
-      text: `Rok ${P} vychází ze skutečnosti ${rozpocet.posledniRok}${mc?.rucni ? '' : ` (Monitor za rok ${P} zatím data nemá)`}; kapitálové výdaje jen ze zadaných investičních akcí.`,
+      text: `Rok ${P} vychází ze skutečnosti ${rozpocet.posledniRok}${mc?.rucni ? '' : mc ? ' (Monitor má u městských částí jen celé roky)' : ` (Monitor zatím nemá data za rok ${P})`}; kapitálové výdaje jen ze zadaných investičních akcí.`,
     });
-  }
-  if (rozpocet.posledniRok + 1 < B) {
-    upozorneni.push({ uroven: 'varovani', text: `Monitor ještě nemá celý rok ${B - 1}; výhled od roku ${B} vychází ze skutečnosti ${rozpocet.posledniRok}.` });
   }
 
   const bilance: BilanceRok[] = [];

@@ -25,7 +25,8 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
   const domuText = (n: number) => (n === 1 ? 'rodinný dům' : n >= 2 && n <= 4 ? 'rodinné domy' : 'rodinných domů');
   const kdo = obec.mc ? druhCasti(obec.mc.mesto) : 'obec';
   const oznaceniB = r.rozpocet.letos ? `očekávané skutečnosti ${B}` : `odhadu ${B}`;
-  const vyhlaskyDnv = obec.mc ? `vyhlášek ${mestaGen(obec.mc.mesto, obec.mc.mestoNazev)}` : 'vyhlášek obce';
+  const koho = obec.mc ? mestaGen(obec.mc.mesto, obec.mc.mestoNazev) : 'obce';
+  const vyhlaskyDnv = `vyhlášek ${koho}`;
   const f = r.rozpocet.financovani;
   const posl = r.bilance[r.bilance.length - 1];
 
@@ -91,7 +92,7 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
               {bt.length > 0 && ` Model se za roky ${bt[0].rok}–${bt[bt.length - 1].rok} od skutečnosti liší nejvýš o ${num(Math.max(...bt.map((x) => Math.abs(1 - x.pomer))) * 100, 1)} %.`}</>}
           {' '}Ostatní příjmy a výdaje vycházejí {r.rozpocet.letos ? `z očekávané skutečnosti ${r.rozpocet.letos.rok} (${odLedna(r.rozpocet.letos.mesic)} podle Monitoru a obvyklý zbytek roku)` : `ze skutečnosti ${r.rozpocet.posledniRok}`}, u mimořádných položek z mediánu předchozích let; běžné výdaje dál rostou s inflací a mzdami podle predikce MF.
           {r.dnv && (obec.dnv?.bezVyhlasek
-            ? ` Daň z nemovitých věcí: ${vyhlaskyDnv} o koeficientech nejsou načtené – ${obec.dnv.koefFs ? 'koeficienty podle registru Finanční správy' : 'počítá se s místním koeficientem 1,0'}.`
+            ? ` Daň z nemovitých věcí: vyhlášky ${koho} o koeficientech nejsou načtené – ${obec.dnv.koefFs ? 'koeficienty podle registru Finanční správy' : 'počítá se s místním koeficientem 1,0'}.`
             : obec.dnv?.varovani?.length
               ? ` Daň z nemovitých věcí: koeficienty podle ${vyhlaskyDnv}; ${obec.dnv.varovani.length > 1 ? 'vyhlášky' : 'vyhlášku'} ${obec.dnv.varovani.map((x) => x.vyhlaska).join(', ')} je třeba ověřit.`
               : ` Daň z nemovitých věcí odpovídá platným ${obec.mc ? `vyhláškám ${mestaGen(obec.mc.mesto, obec.mc.mestoNazev)}` : 'vyhláškám obce'} o koeficientech.`)}
@@ -146,7 +147,7 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
 
         <p class="pozn" style="margin-top:28px;border-top:1px solid var(--line);padding-top:10px">
           Zdroje: vyhláška MF č. {obec.vychoziVyhlaska.cislo} Sb.; predikce MF ({datum(sp.predikce.zdroj[0].datum)}, makro {datum(sp.makro.zdroj[0].datum)});
-          Monitor státní pokladny – zdroj dat MF ČR ({datum((obec.mc?.mestoMonitor ?? obec.monitor).zdroj.datum)}){obec.mc?.rucni ? `; výchozí rozpočet ${obec.mc.rucni.rok}: ${popisZdroje(obec.mc.rucni)}` : ''}; vyhlášky obce o dani z nemovitých věcí. Zpracováno kalkulačkou RUD; MF ji nevydává ani nepodporuje.
+          Monitor státní pokladny – zdroj dat MF ČR ({datum((obec.mc?.mestoMonitor ?? obec.monitor).zdroj.datum)}){obec.mc?.rucni ? `; výchozí rozpočet ${obec.mc.rucni.rok}: ${popisZdroje(obec.mc.rucni)}` : ''}; vyhlášky {koho} o dani z nemovitých věcí. Zpracováno kalkulačkou RUD; MF ji nevydává ani nepodporuje.
         </p>
       </article>
     </div>

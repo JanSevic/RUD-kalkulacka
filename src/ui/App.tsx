@@ -106,7 +106,7 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
           { nazev: 'predikce MF', url: sp.predikce.zdroj[0].url, datum: sp.predikce.zdroj[0].datum },
           { nazev: 'makro MF', url: sp.makro.zdroj[0].url, datum: sp.makro.zdroj[0].datum },
           obec.mc?.rucni
-            ? { nazev: obec.mc.rucni.zdroj ? popisZdroje(obec.mc.rucni) : 'rozpočet zadaný městskou částí', url: obec.mc.rucni.zdroj?.url, datum: obec.mc.predvyplneni && obec.mc.rucni.zdroj ? obec.mc.predvyplneni.zdroj.datum : '' }
+            ? { nazev: obec.mc.rucni.zdroj ? popisZdroje(obec.mc.rucni) : 'rozpočet zadaný ručně', url: obec.mc.rucni.zdroj?.url, datum: obec.mc.predvyplneni && obec.mc.rucni.zdroj ? obec.mc.predvyplneni.zdroj.datum : '' }
             : { nazev: 'Monitor státní pokladny', url: obec.monitor.zdroj.url, datum: obec.monitor.zdroj.datum },
           ...(obec.dnv && !obec.dnv.bezVyhlasek ? [{ nazev: 'vyhlášky obce o dani z nemovitých věcí', url: obec.dnv.zdroj.find((z) => z.url?.includes('sbirkapp'))?.url, datum: '' }] : []),
         ]} />
