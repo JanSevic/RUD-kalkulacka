@@ -1,5 +1,6 @@
 const nf0 = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 0 });
-export const kc = (x: number | null | undefined) => (x == null || !Number.isFinite(x) ? '–' : nf0.format(Math.round(x)));
+// Bez „-0“: zaokrouhlená nula se zobrazí jako 0.
+export const kc = (x: number | null | undefined) => (x == null || !Number.isFinite(x) ? '–' : nf0.format(Math.round(x) || 0));
 export const num = (x: number | null | undefined, d = 2) =>
   x == null || !Number.isFinite(x) ? '–' : new Intl.NumberFormat('cs-CZ', { minimumFractionDigits: d, maximumFractionDigits: d }).format(x);
 export const pct = (x: number | null | undefined, d = 1) => (x == null || !Number.isFinite(x) ? '–' : num(x * 100, d) + ' %');
