@@ -105,7 +105,7 @@ Monitor ani e-Sbírka nepovolují čtení z cizí domény (CORS). Prohlížeč p
 
 | Co | Skript |
 |---|---|
-| Monitor (skutečnost obce, nové měsíce; znovu se stahují jen poslední 4 měsíce a do dubna loňský prosinec; co API nevrátí, doplní otevřený extrakt) | `npm run data:monitor -- <IČO>` |
+| Monitor (skutečnost obce, nové měsíce; znovu se stahují jen poslední 4 měsíce a do dubna loňský prosinec, s `--force` i prosince posledních 3 let; co API nevrátí, doplní otevřený extrakt) | `npm run data:monitor -- <IČO>` |
 | nová vyhláška MF o podílu obcí (e-Sbírka: projde nová čísla předpisů, pozná vyhlášku podle názvu, zářijovou od lednové podle účinnosti, a rovnou ji zpracuje; kontroluje součty sloupců 9 a 11 i obyvatel) | `npm run data:vyhlasky-nove` |
 | predikce MF – daňová (Tabulka II Příjmy) i makroekonomická (Tabulka I Makro) z podkladů pro Výbor pro rozpočtové prognózy (PDF, `pdftotext`); nová daňová verze se propíše do `mf-predikce.json` | `npm run data:predikce` |
 | index cen za květen (inflační koeficient DNV) | `npm run data:cpi` |
@@ -113,6 +113,8 @@ Monitor ani e-Sbírka nepovolují čtení z cizí domény (CORS). Prohlížeč p
 | první pondělí v měsíci: číselník obcí, vyhlášky obcí o DNV | `npm run data:ciselnik`, `npm run data:ozv -- --all` (navazuje, obce starší než 30 dní, rozloženo do více běhů) |
 | leden, duben, červenec, říjen: podíly skupin DNV | `npm run data:ruian-dnv` – RÚIAN po obcích (~1,5 GB, soubory se průběžně mažou) |
 | leden: ceny zemědělské půdy, názvy položek | `npm run data:ceny-pudy` (vyhláška č. 298/2014 Sb.), `npm run data:polozky` |
+| kontrola aktuálnosti: predikce MF nejvýš 7 měsíců stará, zářijová vyhláška MF od 15. 10., Monitor nejvýš 4 měsíce (hromadné extrakty od července s uzavřeným loňským rokem); jinak úloha selže | `npm run data:kontrola` |
+| rozpočty městských částí mimo Prahu (Cityvizor, rozpočet Plzně) | `npm run data:mc-predvyplneni` (výpadek části úlohu shodí jen poprvé) |
 
 **Ručně:**
 
