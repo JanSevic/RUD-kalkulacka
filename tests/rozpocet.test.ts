@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { vypocet } from '../src/core/vyhled';
-import { vypocetRozpoctu } from '../src/core/rozpocet';
+import { DOBIHAJICI, vypocetRozpoctu } from '../src/core/rozpocet';
 import { vychoziVstupy } from '../src/core/vstupy';
 import { zaokrouhlenyVykaz } from '../src/core/vykaz';
 import { drinov, drinovPlne, spolecna, spolecnaPlna } from './helpers';
@@ -55,7 +55,8 @@ describe('rozpočtový výhled Dřínova', () => {
     expect(rust('5', 2022)).toBeGreaterThan(1); // běžné výdaje od roku 2022 rostly
     for (const q of P) {
       const z = [2022, 2023, 2024, 2025].map((y) => (q.historie[y] - q.obdobneLoni[y]) * rust(q.trida, y)).sort((a, b) => a - b);
-      expect(q.zbytekRoku).toBeCloseTo((z[1] + z[2]) / 2, 6);
+      // Dobíhající položky (zrušené daně, daň z hazardu za období do 2023): zbytek roku 0.
+      expect(q.zbytekRoku).toBeCloseTo(DOBIHAJICI.has(q.kod) ? 0 : (z[1] + z[2]) / 2, 6);
       expect(q.ocekavano).toBeCloseTo((q.letosSkutecnost ?? 0) + q.zbytekRoku!, 6);
     }
   });
@@ -94,11 +95,12 @@ describe('rozpočtový výhled Dřínova', () => {
       bu -= b.zmenaStavuUctu;
       expect(b.stavUctu).toBeCloseTo(bu, 6);
     }
-    // 2026: saldo očekávané skutečnosti 5 189 412 − splátka 1 069 340 se uloží (Monitor 1–10/2026: saldo 4,49 mil.).
-    expect(r.bilance[0].zmenaStavuUctu).toBeCloseTo(-4120072, 0);
+    // 2026: saldo očekávané skutečnosti − splátka 1 069 340 se uloží (Monitor 1–10/2026: saldo 4,49 mil.); bez
+    // fiktivního zbytku roku dobíhající daně z hazardu 1381 (6 923 Kč).
+    expect(r.bilance[0].zmenaStavuUctu).toBeCloseTo(-4113149, 0);
     // Stav účtů obce bez příspěvkových organizací: k 31. 12. 2025 = 1 242 517,93 Kč (231 + 261 z rozvahy).
     expect(f.stavUctuPocatek).toBeCloseTo(1242517.93, 2);
-    expect(r.bilance.at(-1)!.stavUctu).toBeCloseTo(13689597, 0);
+    expect(r.bilance.at(-1)!.stavUctu).toBeCloseTo(13654980, 0); // bez dobíhající daně z hazardu 1381 (5 × 6,9 tis.)
   });
 
   it('schodek se kryje ze zůstatku jen do jeho výše, zbytek ukáže rozdíl (chybí)', () => {
@@ -111,7 +113,7 @@ describe('rozpočtový výhled Dřínova', () => {
     expect(b27.stavUctu).toBeCloseTo(0, 6);
     expect(b27.rozdil).toBeLessThan(0);
     expect(b27.rozdil).toBeCloseTo(b27.saldo - b27.splatky + b27.zmenaStavuUctu, 6);
-    expect(s.upozorneni.some((u) => u.text.startsWith('Zůstatek na účtech nestačí') && u.text.includes('2027: '))).toBe(true);
+    expect(s.upozorneni.some((u) => u.text.startsWith('Prostředky na účtech nestačí') && u.text.includes('2027: '))).toBe(true);
     // Úvěr 5 mil. schodek pokryje
     const u = vypocet(spolecna, drinov, { ...v, akce: [{ nazev: 'Chodník', rok: 2027, castka: 12_000_000 }], dotace: [{ nazev: 'Chodník', rok: 2027, castka: 1_000_000 }], noveUvery: { 2027: 5_000_000 } });
     expect(u.bilance.find((b) => b.rok === 2027)!.rozdil).toBeCloseTo(0, 6);
@@ -125,7 +127,12 @@ describe('rozpočtový výhled Dřínova', () => {
       expect(z.financovani).toBe(z.noveUvery! + z.splatky! + z.zmenaStavuUctu!);
       for (const k of ['trida1', 'bezne', 'splatky'] as const) expect(Math.abs(z[k]! % 100)).toBe(0);
     }
-    expect(zaokrouhlenyVykaz(r.bilance[1], '100tis').zmenaStavuUctu).toBe(-1200); // 2027: 2 200 saldo − 1 000 splátky
+    // 2027: saldo ze zaokrouhlených řádků (daňové příjmy = součet podřádků) 2 300 − 1 000 splátky
+    expect(zaokrouhlenyVykaz(r.bilance[1], '100tis').zmenaStavuUctu).toBe(-1300);
+    for (const b of r.bilance) {
+      const z = zaokrouhlenyVykaz(b, '100tis');
+      expect(z.trida1).toBe(z.sdilene! + z.dnv! + z.ostatniDanove!);
+    }
   });
 
   it('běžné výdaje: platy × růst mezd, ostatní × CPI od výchozího bodu 2026 (predikce MF listopad 2026)', () => {

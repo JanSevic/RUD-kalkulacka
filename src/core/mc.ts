@@ -49,7 +49,7 @@ export const PRAVIDLA_MEST: PravidloMesta[] = [
       zpozdeni: 2,
       neklesa: true,
       rozhodnuti: false,
-      popis: 'Neúčelový příspěvek městským částem se odvozuje od daňových příjmů města z RUD roku t − 2 a neklesá pod úroveň předchozího roku (statut, čl. 76).',
+      popis: 'Neúčelový příspěvek městským částem se odvozuje od daňových příjmů města z RUD předloňského roku a neklesá pod úroveň předchozího roku (statut, čl. 76).',
     },
     dnv: { druh: 'zadna', popis: 'Daň z nemovitých věcí je příjmem města, městské části ji nedostávají.' },
   },
@@ -118,7 +118,7 @@ export const PRAVIDLA_MEST: PravidloMesta[] = [
     prevody: {
       zpozdeni: 2,
       rozhodnuti: false,
-      popis: 'Městské části dostávají 0,45 × podíl obyvatel × velikostní koeficient (1,55 / 1,35 / 1,09 / 0,91) ze sdílených daní města roku t − 2 (statut, příloha č. 3).',
+      popis: 'Městské části dostávají 0,45 × podíl obyvatel × velikostní koeficient (1,55 / 1,35 / 1,09 / 0,91) ze sdílených daní města předloňského roku (statut, příloha č. 3).',
     },
     dnv: { druh: 'zadna', popis: 'Daň z nemovitých věcí je příjmem města, městské části ji nedostávají.' },
   },
@@ -188,7 +188,8 @@ export function priznakyUprav(zdroj: Record<string, number>, hodnoty: Record<str
 
 /** Řádky, které převzatý zdroj neobsahuje a uživatel je nedoplnil. */
 export function chybejiciRadky(obec: ObecData, rr: RucniZadani): RucniRadek[] {
-  const chybi = rr.zdroj ? obec.mc?.predvyplneni?.roky[rr.rok]?.chybi ?? [] : [];
+  // Převzaté zadání: řádky, které zdroj neuvádí; vlastní zadání: prostředky na účtech (a úvěry, jsou-li splátky).
+  const chybi = rr.zdroj ? obec.mc?.predvyplneni?.roky[rr.rok]?.chybi ?? [] : ['stav_bu', ...((rr.hodnoty['8124'] ?? 0) > 0 ? ['dluh'] : [])];
   return rucniRadky(obec.mc!.mesto).filter((r) => chybi.includes(r.id) && rr.hodnoty[r.id] == null);
 }
 

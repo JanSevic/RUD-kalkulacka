@@ -4,7 +4,7 @@ import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
 import type { Vysledek } from '../core/vyhled';
 import { JEDNOTKY, POZNAMKA_SKLADBA, RADKY_VYKAZU, zaokrouhlenyVykaz, type Jednotka, type KlicRadku } from '../core/vykaz';
 import { NumIn } from './components';
-import { datum, kc, num } from './format';
+import { datum, kc, num, odLedna } from './format';
 import type { Nastav } from './Prehled';
 
 const EDITOVATELNE: Partial<Record<KlicRadku, 'prijmy3' | 'prijmy4' | 'kapitalove'>> = { trida3: 'prijmy3', trida4: 'prijmy4', kapitalove: 'kapitalove' };
@@ -73,8 +73,9 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
               <NumIn label="Žáci ZŠ" value={v.zaciZS} onChange={(x) => set('zaciZS', x ?? 0)} /> žáků.{' '}
             </>
           )}
-          {domyCelkem > 0 ? `Dokončí se ${domyCelkem} rodinných domů (${domy.join(', ')}), ` : 'Nepočítá se s novými rodinnými domy, '}
-          v každém bydlí v průměru <NumIn label="Obyvatel na dům" decimals={1} value={v.obyvatelNaDum} onChange={(x) => set('obyvatelNaDum', x ?? 0)} /> obyvatelé.{' '}
+          {domyCelkem > 0
+            ? <>Dokončí se {domyCelkem} rodinných domů ({domy.join(', ')}), v každém bydlí v průměru <NumIn label="Obyvatel na dům" decimals={1} value={v.obyvatelNaDum} onChange={(x) => set('obyvatelNaDum', x ?? 0)} /> obyvatele.{' '}</>
+            : 'Nepočítá se s novými rodinnými domy. '}
           {v.akce.length ? `Plánované investice: ${v.akce.map((a) => `${a.nazev || 'akce'} (${a.rok}, ${kc(a.castka)} Kč)`).join('; ')}.` : 'Investiční akce zatím nejsou zadané.'}{' '}
           {v.dotace.length ? `Očekávané dotace: ${v.dotace.map((a) => `${a.nazev || 'dotace'} (${a.rok}, ${kc(a.castka)} Kč)`).join('; ')}.` : ''}
         </p>
@@ -83,7 +84,7 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
             ? `Městská část sdílené daně nedostává přímo (dostává je město, zákon č. 243/2000 Sb., § 4). Převody od města ${obec.mc.mestoNazev} (položka 4137) se odvozují od sdílených daní města${r.pravidloMesta?.prevody.zpozdeni ? ` roku t − ${r.pravidloMesta.prevody.zpozdeni}` : ''} podle predikce Ministerstva financí (${datum(sp.predikce.zdroj[0].datum)}) a vyhlášky MF č. ${obec.vychoziVyhlaska.cislo} Sb.${r.pravidloMesta ? ` ${r.pravidloMesta.prevody.popis}` : ''}${r.prevodyMesta?.some((x) => x.prepsano) ? ` Převody v letech ${r.prevodyMesta.filter((x) => x.prepsano).map((x) => x.rok).join(', ')} jsou zadané ručně.` : ''}`
             : <>Sdílené daně vycházejí z predikce Ministerstva financí ({datum(sp.predikce.zdroj[0].datum)}) a z procenta obce podle vyhlášky MF č. {obec.vychoziVyhlaska.cislo} Sb.
               {bt.length > 0 && ` Model se za roky ${bt[0].rok}–${bt[bt.length - 1].rok} od skutečnosti liší nejvýš o ${num(Math.max(...bt.map((x) => Math.abs(1 - x.pomer))) * 100, 1)} %.`}</>}
-          {' '}Ostatní příjmy a výdaje vycházejí {r.rozpocet.letos ? `z očekávané skutečnosti ${r.rozpocet.letos.rok} (leden–${r.rozpocet.letos.mesic}. měsíc podle Monitoru a obvyklý zbytek roku)` : `ze skutečnosti ${r.rozpocet.posledniRok}`}, u mimořádných položek z mediánu předchozích let; běžné výdaje dál rostou s inflací a mzdami podle predikce MF.
+          {' '}Ostatní příjmy a výdaje vycházejí {r.rozpocet.letos ? `z očekávané skutečnosti ${r.rozpocet.letos.rok} (${odLedna(r.rozpocet.letos.mesic)} podle Monitoru a obvyklý zbytek roku)` : `ze skutečnosti ${r.rozpocet.posledniRok}`}, u mimořádných položek z mediánu předchozích let; běžné výdaje dál rostou s inflací a mzdami podle predikce MF.
           {r.dnv && (obec.mc ? ` Daň z nemovitých věcí odpovídá koeficientům podle registru Finanční správy a vyhlášek města ${obec.mc.mestoNazev}.` : ' Daň z nemovitých věcí odpovídá platným vyhláškám obce o koeficientech.')}
         </p>
 
@@ -116,19 +117,19 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
             </tbody>
           </table>
         </div>
-        <p class="pozn">{POZNAMKA_SKLADBA} {jednotka !== 'Kc' && 'Každý řádek je zaokrouhlen samostatně; součty jsou součty zaokrouhlených řádků a změna stavu na účtech je dopočtena tak, aby rozdíl byl 0.'} Rámeček = lze přepsat (projeví se i v Přehledu).</p>
+        <p class="pozn">{POZNAMKA_SKLADBA} {jednotka !== 'Kc' && 'Každý řádek je zaokrouhlen samostatně; součty jsou součty zaokrouhlených řádků a změna stavu na účtech je dopočtena tak, aby rozdíl byl 0.'} <span class="noprint">Rámeček = lze přepsat (projeví se i v Přehledu).</span></p>
 
         <h2>3. Dlouhodobé závazky</h2>
         <p>
           Zůstatek úvěrů k 31. 12. {r.rozpocet.posledniRok} činil {kc(Math.max(0, f.dluhPocatek - f.ostatniZavazky))} Kč{f.ostatniZavazky > 0.5 && ` (jiné dlouhodobé závazky ${kc(f.ostatniZavazky)} Kč se nesplácejí)`}. Do konce roku {v.horizont} obec splatí {kc(r.bilance.reduce((s, b) => s + b.splatky, 0))} Kč
-          {r.bilance.some((b) => b.noveUvery) && ` a načerpá nové úvěry ${kc(r.bilance.reduce((s, b) => s + b.noveUvery, 0))} Kč`}; zůstatek k 31. 12. {v.horizont} bude {kc(posl.dluh)} Kč.
+          {r.bilance.some((b) => b.noveUvery) && ` a načerpá nové úvěry ${kc(r.bilance.reduce((s, b) => s + b.noveUvery, 0))} Kč`}; zůstatek k 31. 12. {v.horizont} bude {kc(Math.max(0, posl.dluh - f.ostatniZavazky))} Kč.
           {f.poHorizontu.zbyva > 0.5 && ` Při splátce ${kc(f.poHorizontu.splatka)} Kč ročně budou úvěry splaceny v roce ${f.poHorizontu.splacenoVRoce} (§ 3 odst. 2 zákona č. 250/2000 Sb.).`}
           {posl.stavUctu != null && ` Prostředky na účtech k 31. 12. ${v.horizont}: ${kc(posl.stavUctu)} Kč.`}
         </p>
 
         <h2>4. Komentář</h2>
         <label for="z-kom" class="sr">Komentář pro zastupitele</label>
-        <textarea id="z-kom" class="in" rows={4} placeholder="Volný text obce: priority, rizika, plánované akce…" value={v.komentar} onInput={(e) => set('komentar', (e.target as HTMLTextAreaElement).value)} />
+        <textarea id="z-kom" class={`in${v.komentar.trim() ? '' : ' noprint'}`} rows={4} placeholder="Volný text obce: priority, rizika, plánované akce…" value={v.komentar} onInput={(e) => set('komentar', (e.target as HTMLTextAreaElement).value)} />
 
         <p class="pozn" style="margin-top:28px;border-top:1px solid var(--line);padding-top:10px">
           Zdroje: vyhláška MF č. {obec.vychoziVyhlaska.cislo} Sb.; predikce MF ({datum(sp.predikce.zdroj[0].datum)}, makro {datum(sp.makro.zdroj[0].datum)});

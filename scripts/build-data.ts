@@ -421,15 +421,17 @@ if (process.argv[1]?.endsWith('build-data.ts')) {
   const sp = loadSpolecna();
   let vynechano = 0;
   for (const kod of [...dostupneObce(), ...dostupneCasti()]) {
-    const o = casti().has(kod) ? loadMc(kod) : loadObec(kod);
-    // Obec, pro kterou výpočet neproběhne (např. Monitor bez celého roku), se na web nedá – stránka by spadla.
-    // Městská část s ručně zadávaným rozpočtem nemá data Monitoru – výpočet proběhne až po zadání.
+    // Obec, pro kterou výpočet neproběhne (např. Monitor bez celého roku, obec chybí v nové vyhlášce MF, část
+    // bez Monitoru města), se na web nedá – stránka by spadla. Městská část s ručně zadávaným rozpočtem nemá
+    // data Monitoru – výpočet proběhne až po zadání.
+    let o: ObecData | undefined;
     try {
+      o = casti().has(kod) ? loadMc(kod) : loadObec(kod);
       // Část s ručním zadáním: zkušební výpočet se vzorovým rozpočtem (ověří data města).
       const t = o.mc?.data === 'rucne' ? obecSRucnimRozpoctem(o, { rok: rokRucnihoZadani(o), hodnoty: { '4137': 50e6, '1511': 5e6, '1o': 2e6, '2': 5e6, '50': 30e6, '5o': 30e6, stav_bu: 10e6 } }) : o;
       vypocet(sp, t, vychoziVstupy(t));
     } catch (e) {
-      console.log(`Vynechána obec ${kod} ${o.nazev}: ${(e as Error).message}`);
+      console.log(`Vynechána obec ${kod} ${o?.nazev ?? ''}: ${(e as Error).message}`);
       // Výpadek dat u mnoha obcí nesmí potichu zmenšit web – sestavení selže.
       if (++vynechano > 20) throw new Error('Vynecháno víc než 20 obcí – zkontrolujte data Monitoru.');
       continue;

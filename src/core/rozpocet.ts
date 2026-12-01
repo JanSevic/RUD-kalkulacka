@@ -8,6 +8,13 @@ import type { MfMakro, MonitorHodnota, MonitorObec, MonitorObdobi, PolozkaSeznam
 import { input, median, range, sum } from './util';
 import { SDILENE } from './rud';
 
+/**
+ * Dobíhající položky (zrušené daně a poplatky, daň z hazardních her za období do roku 2023): do výhledu se
+ * nepromítají a letos se počítá jen s tím, co už přišlo (jinak by „obvyklý zbytek roku“ z dřívějších let
+ * přidal příjem, který už nepřijde).
+ */
+export const DOBIHAJICI = new Set(['1337', '1349', '1381', '1382', '1383', '1385', '1409', '1521', '1522', '1523', '1706']);
+
 /** Splátky jistin dlouhodobých úvěrů a dluhopisů (−) a jejich čerpání (+). */
 export const SPLATKY_DLOUHODOBE = ['8122', '8124', '8222', '8224'];
 export const SPLATKY_VSE = ['8112', '8114', '8122', '8124', '8212', '8214', '8222', '8224'];
@@ -174,8 +181,9 @@ export function vypocetRozpoctu(args: {
     // medián nepřenese mimořádnost jednoho roku, růst přepočte starší roky na dnešní úroveň
     // (bez něj by zbytek roku u rostoucích výdajů systematicky chyběl – ověřeno zpětným testem 2017–2025).
     // Bez měsíčních dat předchozích let poměrem podle uplynulých měsíců.
+    const dobiha = DOBIHAJICI.has(kod);
     const zbytekRoku = letos
-      ? obdobneRoky.length
+      ? dobiha ? 0 : obdobneRoky.length
         ? median(obdobneRoky.map((y) => (historie[y] - obdobneLoni[y]) * rust(trida, y)))
         : ((letosSkutecnost ?? 0) * (12 - letos.mesic)) / letos.mesic
       : null;
@@ -200,7 +208,7 @@ export function vypocetRozpoctu(args: {
     const vyrazena = jednorazovaAuto && v.jednorazoveVypnute.includes(kod);
     const oznacena = !jednorazovaAuto && hodnoty.length > 0 && (v.jednorazovePridane ?? []).includes(kod);
     const jednorazova = (jednorazovaAuto && !vyrazena) || oznacena;
-    const zaklad = jednorazova && v.bezJednorazovych ? med : vychozi;
+    const zaklad = dobiha ? 0 : jednorazova && v.bezJednorazovych ? med : vychozi;
     polozky.push({
       kod, trida, historie, letosSkutecnost, letosSchvaleno, obdobneLoni, zbytekRoku, ocekavano,
       medianPredchozich: med, jednorazovaAuto, jednorazova, vyrazena, oznacena, zaklad,

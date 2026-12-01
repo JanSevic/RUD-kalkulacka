@@ -69,8 +69,7 @@ export function RucniRozpocetForm(props: { obec: ObecData; puvodni: RucniRozpoce
       <main class="uvod rucni">
         <h1 class="uvod-popis">{obec.nazev}</h1>
         <p class="small">
-          Městská část / obvod statutárního města {mc.mestoNazev}. Monitor státní pokladny vykazuje části společně s městem, proto zadejte
-          skutečnost roku <b>{rok}</b> ze svého výkazu FIN 2-12 M za prosinec nebo ze závěrečného účtu (v Kč, bez konsolidace s městem).
+          Monitor státní pokladny vykazuje městské části společně s městem. Zadejte skutečnost roku <b>{rok}</b> v Kč (výkaz FIN 2-12 M za prosinec nebo závěrečný účet).
         </p>
         {zeZdroje && predv?.zdroj && (
           <p class="small">

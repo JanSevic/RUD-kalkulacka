@@ -9,7 +9,7 @@ import ExcelJS from 'exceljs';
 import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
 import type { Vysledek } from '../core/vyhled';
 import { carry, input, range } from '../core/util';
-import { SPLATKY_DLOUHODOBE } from '../core/rozpocet';
+import { DOBIHAJICI, SPLATKY_DLOUHODOBE } from '../core/rozpocet';
 import { JEDNOTKY, POZNAMKA_SKLADBA, RADKY_VYKAZU, zaokrouhlenyVykaz, type Jednotka, type KlicRadku } from '../core/vykaz';
 
 type Val = number | string | null | undefined;
@@ -727,7 +727,9 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     });
     b.dat(wsP, `${cLet}${row}`, q.letosSkutecnost, KC);
     const dr = `${DC(0)}${row}:${DC(nh - 1)}${row}`;
-    b.put(wsP, `${cZbyt}${row}`, { f: `=IF(N($C$4)=0,"",IF(COUNT(${dr})=0,N(${cLet}${row})*(12-$C$4)/$C$4,MEDIAN(${dr})))`, v: q.zbytekRoku ?? '' }, { fmt: KC });
+    // Dobíhající položka (zrušená daň apod.): letos jen to, co přišlo; do výhledu 0.
+    const dobiha = DOBIHAJICI.has(q.kod);
+    b.put(wsP, `${cZbyt}${row}`, { f: dobiha ? `=IF(N($C$4)=0,"",0)` : `=IF(N($C$4)=0,"",IF(COUNT(${dr})=0,N(${cLet}${row})*(12-$C$4)/$C$4,MEDIAN(${dr})))`, v: q.zbytekRoku ?? '' }, { fmt: KC });
     b.put(wsP, `${cOS}${row}`, { f: `=IF(N($C$4)=0,${lastCol}${row},N(${cLet}${row})+${cZbyt}${row})`, v: q.ocekavano ?? q.historie[r.rozpocet.posledniRok] ?? 0 }, { fmt: KC });
     b.dat(wsP, `${cSch}${row}`, q.letosSchvaleno, KC);
     // Jediný celý rok bez letošních dat (ručně zadaný rozpočet městské části): není s čím srovnat.
@@ -740,7 +742,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     b.inp(wsP, `${cRuc}${row}`, q.oznacena ? 'ANO' : q.vyrazena ? 'NE' : null);
     b.list(wsP, `${cRuc}${row}`, 'ANO,NE');
     b.put(wsP, `${cJed}${row}`, { f: `=IF(${cRuc}${row}="ANO","ANO",IF(${cRuc}${row}="NE","NE",${cAuto}${row}))`, v: ano(q.jednorazova) });
-    b.put(wsP, `${cZak}${row}`, { f: `=IF(AND(${cJed}${row}="ANO",${V}!$C$25="ANO"),${cMed}${row},${cOS}${row})`, v: q.zaklad }, { fmt: KC });
+    b.put(wsP, `${cZak}${row}`, { f: dobiha ? '=0' : `=IF(AND(${cJed}${row}="ANO",${V}!$C$25="ANO"),${cMed}${row},${cOS}${row})`, v: q.zaklad }, { fmt: KC });
     b.put(wsP, `${cPla}${row}`, { f: `=IF(LEFT(A${row},2)="50","ANO","NE")`, v: ano(q.kod.startsWith('50')) });
   });
 
@@ -784,10 +786,10 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
   b.dat(wsRZ, 'C35', fz.letosSplaceno, KC);
   b.put(wsRZ, 'A37', L ? `Letos načerpané úvěry (leden–${L.mesic}) – výchozí čerpání letoška` : 'Letos načerpané úvěry – výchozí čerpání letoška');
   b.dat(wsRZ, 'C37', fz.letosNacerpano, KC);
-  b.put(wsRZ, 'A36', 'Minimální roční splátka v % dluhu');
+  b.put(wsRZ, 'A36', 'Minimální roční splátka v % úvěrů');
   b.inp(wsRZ, 'C36', fz.podilSplatky, PCT);
   b.put(wsRZ, 'A33', 'Jiné dlouhodobé závazky (ne úvěry) – nesplácejí se');
-  b.inp(wsRZ, 'C33', fz.ostatniZavazky, KC, 'Obec v datech úvěry nečerpala ani nesplácela – dluh z rozvahy jsou jiné závazky (např. přijaté zálohy na transfery).');
+  b.inp(wsRZ, 'C33', fz.ostatniZavazky, KC, fz.ostatniZavazky > 0.5 ? 'Obec v datech úvěry nečerpala ani nesplácela – dluh z rozvahy jsou jiné závazky (např. přijaté zálohy na transfery).' : undefined);
   b.put(wsRZ, 'A38', 'Historie po třídách (Monitor, konsolidováno)', { font: fBold });
   b.header(wsRZ, 39, hist.map((y, i) => [col(4 + i), String(y)] as [string, string]), 'Třída', '');
   // historie tříd: D.. = roky hist (pozor: sloupec D zde = první rok historie)
@@ -995,6 +997,8 @@ function vyhledList(b: Builder, ws: ExcelJS.Worksheet, obec: ObecData, v: Vstupy
       const RZr = (kk: KlicRadku) => `${ref.RZ}!${rc}${RZ_RADEK[kk]}`;
       let f: string;
       switch (k) {
+        // Daňové příjmy = součet zaokrouhlených podřádků (jako ve Zprávě).
+        case 'trida1': f = `=${c}${R_.sdilene}+${c}${R_.dnv}+${c}${R_.ostatniDanove}`; break;
         case 'prijmy': f = `=${c}${R_.trida1}+${c}${R_.trida2}+${c}${R_.trida3}+${c}${R_.trida4}`; break;
         case 'vydaje': f = `=${c}${R_.bezne}+${c}${R_.kapitalove}`; break;
         case 'saldo': f = `=${c}${R_.prijmy}-${c}${R_.vydaje}`; break;

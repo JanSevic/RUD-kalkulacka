@@ -18,3 +18,7 @@ export function parseCz(s: string): number | null {
   const n = Number(t);
   return Number.isFinite(n) ? n : null;
 }
+
+const MESICE_1 = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
+/** „leden–říjen“ (data Monitoru od začátku roku do měsíce m). */
+export const odLedna = (m: number) => (m === 1 ? 'leden' : `leden–${MESICE_1[m - 1]}`);

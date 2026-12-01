@@ -17,7 +17,8 @@ import { Zprava } from './Zprava';
 const AUTOR_WEB = 'https://jansevic.cz/';
 
 const MESICE = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
-const nazevStavu = (s: StavDat) => `${MESICE[s.mesic - 1]} ${s.rok}`;
+const MESICE_6 = ['lednu', 'únoru', 'březnu', 'dubnu', 'květnu', 'červnu', 'červenci', 'srpnu', 'září', 'říjnu', 'listopadu', 'prosinci'];
+const nazevStavu = (s: StavDat, sestyPad = false) => `${(sestyPad ? MESICE_6 : MESICE)[s.mesic - 1]} ${s.rok}`;
 
 export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vstupy>; pohled: Pohled; stav?: string | null; index: IndexObci; zmenitObec: (kod: string) => void; upravitRucni?: () => void }) {
   const nejnovejsi = useMemo(() => nejnovejsiStav(props.obec), [props.obec]);
@@ -111,7 +112,7 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
         ]} />
         {stavy.length > 1 && (
           <label class="stav-dat">
-            {' · '}Stav dat:{' '}
+            {' · '}Data k:{' '}
             <select value={stav ? klicStavu(stav) : ''} onChange={(e) => zmenStav((e.target as HTMLSelectElement).value)} aria-label="Stav dat ke konci měsíce">
               <option value="">{nazevStavu(nejnovejsi)} (nejnovější)</option>
               {stavy.filter((s) => klicStavu(s) !== klicStavu(nejnovejsi)).map((s) => <option key={klicStavu(s)} value={klicStavu(s)}>{nazevStavu(s)}</option>)}
@@ -124,12 +125,12 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
         <div class="upozorneni">
           {stav && (
             <div class="alert">
-              <b>Výhled tak, jak by vyšel v měsíci {nazevStavu(stav)}</b> – jen z údajů, které tehdy byly k dispozici (Monitor za předchozí měsíc, vyhlášky a predikce MF).
+              <b>Výhled podle dat známých v {nazevStavu(stav, true)}.</b>
               {skutecnostDnes && <SkutecnostOdTe skutecnost={skutecnostDnes} r={r} />}
               {' '}<button type="button" class="btn link" onClick={() => zmenStav('')}>Zpět na nejnovější data</button>
             </div>
           )}
-          {r.upozorneni.map((u, i) => <div key={i} class={`alert${u.uroven === 'info' ? ' info' : ''}`}>{u.text}</div>)}
+          <Upozorneni seznam={r.upozorneni} upravitRucni={props.upravitRucni} />
         </div>
       )}
 
@@ -142,7 +143,7 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
           <b>Kalkulačka RUD</b> · vytvořil <a href={AUTOR_WEB} target="_blank" rel="noopener">Ing. Jan Ševic</a>
         </p>
         Data: vyhlášky MF (e-Sbírka), predikce MF, Monitor státní pokladny – zdroj dat MF ČR (<a href="https://monitor.statnipokladna.gov.cz/datovy-katalog/licence" target="_blank" rel="noopener">podmínky užití</a>, staženo {datum((obec.mc?.mestoMonitor ?? obec.monitor).zdroj.datum)}), ČSÚ, Sbírka právních předpisů ÚSC{obec.mc?.rucni?.zdroj ? `, ${popisZdroje(obec.mc.rucni)}` : ''}.
-        Ministerstvo financí kalkulačku nevydává ani nepodporuje. Výpočet je odhad, nenahrazuje rozpočtovou odpovědnost obce. Členění výkazu podle vyhlášky č. 412/2021 Sb., o rozpočtové skladbě.
+        Ministerstvo financí kalkulačku nevydává ani nepodporuje. Výpočet je odhad, nenahrazuje rozpočtovou odpovědnost obce.
         {' '}<button type="button" class="btn link" onClick={obnovit}>Obnovit výchozí hodnoty</button>
       </footer>
 
@@ -165,5 +166,27 @@ function SkutecnostOdTe(props: { skutecnost: Vysledek['skutecnost']; r: Vysledek
         <span key={b.rok}>{i > 0 && '; '}{b.rok} příjmy {kc(b.prijmy)} → {kc(s!.prijmy)}, výdaje {kc(b.vydaje)} → {kc(s!.vydaje)}, saldo {kc(b.saldo)} → {kc(s!.saldo)}</span>
       ))}.
     </span>
+  );
+}
+
+/** Upozornění: nejdřív varování, nejvýš dvě viditelná, ostatní sbalená. */
+function Upozorneni(props: { seznam: Vysledek['upozorneni']; upravitRucni?: () => void }) {
+  const serazene = [...props.seznam].sort((a, b) => (a.uroven === b.uroven ? 0 : a.uroven === 'varovani' ? -1 : 1));
+  const radek = (u: Vysledek['upozorneni'][number], i: number) => (
+    <div key={i} class={`alert${u.uroven === 'info' ? ' info' : ''}`}>
+      {u.text}
+      {u.akce === 'upravitRucni' && props.upravitRucni && <>{' '}<button type="button" class="btn link" onClick={props.upravitRucni}>Upravit zadání</button></>}
+    </div>
+  );
+  return (
+    <>
+      {serazene.slice(0, 2).map(radek)}
+      {serazene.length > 2 && (
+        <details class="dalsi-upozorneni">
+          <summary>Další poznámky ({serazene.length - 2})</summary>
+          {serazene.slice(2).map((u, i) => radek(u, i + 2))}
+        </details>
+      )}
+    </>
   );
 }

@@ -69,10 +69,15 @@ export async function sady(): Promise<Sada[]> {
     if (m) out.push({ druh: 'Rozvaha', rok: +m[1], mesic: +m[2], iri });
   }
   if (out.some((s) => s.druh === 'FinM')) return out;
+  // 404 = soubor není; jiná chyba se zkusí znovu a nakonec ukončí běh (jinak by chybělo období).
   const existuje = async (url: string) => {
-    await new Promise((ok) => setTimeout(ok, 200));
-    const r = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(60_000) }).catch(() => null);
-    return !!r?.ok;
+    for (let pokus = 1; ; pokus++) {
+      await new Promise((ok) => setTimeout(ok, 200 * pokus * pokus));
+      const r = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(60_000) }).catch(() => null);
+      if (r?.ok) return true;
+      if (r && (r.status === 404 || r.status === 410)) return false;
+      if (pokus >= 5) throw new Error(`Nelze ověřit ${url}: ${r ? r.status : 'bez odpovědi'}`);
+    }
   };
   const letos = new Date().getFullYear();
   for (let rok = PRVNI_ROK; rok <= letos; rok++) {

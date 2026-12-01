@@ -18,7 +18,7 @@ function zkontroluj(r: Vysledek, popis: string) {
     if (Math.abs(b.rozdil) > 1e-6) {
       expect(b.rozdil, `${popis} ${b.rok} rozdíl`).toBeLessThan(0);
       expect(b.stavUctu ?? 0, `${popis} ${b.rok} zůstatek při schodku`).toBeLessThan(1);
-      expect(r.upozorneni.some((u) => u.text.startsWith("Zůstatek na účtech nestačí") && u.text.includes(`${b.rok}: `)), popis).toBe(true);
+      expect(r.upozorneni.some((u) => u.text.startsWith("Prostředky na účtech nestačí") && u.text.includes(`${b.rok}: `)), popis).toBe(true);
     }
   }
 }

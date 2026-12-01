@@ -7,7 +7,7 @@ export type Jednotka = 'Kc' | 'tis' | '100tis';
 export const JEDNOTKY: Record<Jednotka, { popis: string; krok: number; delitel: number; zkratka: string }> = {
   Kc: { popis: 'Kč', krok: 1, delitel: 1, zkratka: 'Kč' },
   tis: { popis: 'tis. Kč', krok: 1000, delitel: 1000, zkratka: 'tis. Kč' },
-  '100tis': { popis: 'tis. Kč, zaokrouhleno na 100 tis.', krok: 100000, delitel: 1000, zkratka: 'tis. Kč' },
+  '100tis': { popis: 'tis. Kč (po 100 tis.)', krok: 100000, delitel: 1000, zkratka: 'tis. Kč' },
 };
 
 /** Zaokrouhlení jako Excel ROUND: polovina od nuly. */
@@ -44,8 +44,8 @@ export const RADKY_VYKAZU: RadekVykazu[] = [
   { klic: 'splatky', nazev: 'Splátky úvěrů', kod: '8124', oddil: 'financovani', uroven: 0 },
   { klic: 'zmenaStavuUctu', nazev: 'Změna stavu prostředků na účtech', kod: '8115', oddil: 'financovani', uroven: 0 },
   { klic: 'financovani', nazev: 'Financování celkem', kod: 'třída 8', oddil: 'financovani', uroven: 0, soucet: true },
-  { klic: 'rozdil', nazev: 'Rozdíl (příjmy − výdaje + financování)', oddil: 'rozdil', uroven: 0, soucet: true },
-  { klic: 'stavUctu', nazev: 'Stav prostředků na účtech k 31. 12.', oddil: 'stav', uroven: 0 },
+  { klic: 'rozdil', nazev: 'Nekryto (má být 0)', oddil: 'rozdil', uroven: 0, soucet: true },
+  { klic: 'stavUctu', nazev: 'Prostředky na účtech k 31. 12.', oddil: 'stav', uroven: 0 },
   { klic: 'dluh', nazev: 'Dluh k 31. 12.', oddil: 'stav', uroven: 0 },
 ];
 
@@ -73,7 +73,9 @@ export function zaokrouhlenyVykaz(b: BilanceRok, j: Jednotka): HodnotyVykazu {
   for (const k of ['trida1', 'sdilene', 'dnv', 'ostatniDanove', 'trida2', 'trida3', 'trida4', 'bezne', 'kapitalove', 'noveUvery', 'splatky', 'stavUctu', 'dluh'] as KlicRadku[]) {
     o[k] = r(h[k]);
   }
-  o.prijmy = o.trida1! + o.trida2! + o.trida3! + o.trida4!;
+  // Součty ze zaokrouhlených řádků (zastupitel je sečte sám): daňové příjmy z jejich tří podřádků.
+  o.trida1 = o.sdilene! + o.dnv! + o.ostatniDanove!;
+  o.prijmy = o.trida1 + o.trida2! + o.trida3! + o.trida4!;
   o.vydaje = o.bezne! + o.kapitalove!;
   o.saldo = o.prijmy - o.vydaje;
   o.zmenaStavuUctu = Math.abs(b.rozdil) < 0.5 ? -(o.saldo + o.noveUvery! + o.splatky!) : r(h.zmenaStavuUctu);

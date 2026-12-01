@@ -9,6 +9,9 @@ import { vychoziVstupy } from './vstupy';
 import type { DnvObec, ObecData, SpolecnaData, Vstupy } from './types';
 import { input, range } from './util';
 
+const MESICE_PO = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
+const MESICE_LEDNA = (m: number) => (m === 1 ? 'leden' : `leden–${MESICE_PO[m - 1]}`);
+
 export interface BilanceRok {
   rok: number;
   sdilene: number;
@@ -35,7 +38,7 @@ export interface BilanceRok {
   dluh: number; // úvěry k 31. 12.
 }
 
-export interface Upozorneni { uroven: 'info' | 'varovani'; text: string }
+export interface Upozorneni { uroven: 'info' | 'varovani'; text: string; /** Tlačítko u upozornění. */ akce?: 'upravitRucni' }
 
 export interface Vysledek {
   rud: RudVysledek;
@@ -122,24 +125,27 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
   // zpřesňující koeficient. Výpočet ho nevyřazuje sám (průměr jako v Excelu), jen upozorní.
   if (v.kalibrace && !mc) {
     const bt = rud.backtest.roky.filter((x) => x.zahrnout);
-    const s = bt.map((x) => x.pomer).sort((a, b) => a - b);
-    const med = s.length % 2 ? s[s.length >> 1] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
-    for (const x of bt) {
-      if (s.length >= 3 && Math.abs(x.pomer / med - 1) > 0.05) {
-        upozorneni.push({
-          uroven: 'info',
-          text: `Sdílené daně ${x.rok}: skutečnost je ${(x.pomer * 100).toFixed(1).replace('.', ',')} % modelu, ostatní roky kolem ${(med * 100).toFixed(1).replace('.', ',')} %. Pokud jde o mimořádnost, vynechte rok ze zpřesnění (rozbalte Sdílené daně).`,
-        });
-      }
+    const medianOstatnich = (rok: number) => {
+      const s = bt.filter((x) => x.rok !== rok).map((x) => x.pomer).sort((a, b) => a - b);
+      return s.length % 2 ? s[s.length >> 1] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
+    };
+    const proc = (x: number) => (x * 100).toFixed(1).replace('.', ',') + ' %';
+    const odlisne = bt.length >= 3 ? bt.filter((x) => Math.abs(x.pomer / medianOstatnich(x.rok) - 1) > 0.05) : [];
+    if (odlisne.length) {
+      upozorneni.push({
+        uroven: 'info',
+        text: `Sdílené daně: skutečnost se od modelu liší v ${odlisne.length > 1 ? 'letech' : 'roce'} ${odlisne.map((x) => `${x.rok} (${proc(x.pomer)}, ostatní roky ${proc(medianOstatnich(x.rok))})`).join(', ')}. Mimořádný rok vynechte ze zpřesnění v „rozpis“ pod výkazem.`,
+      });
     }
   }
 
+  const vyhlaskyKoho = mc ? 'města' : 'obce';
   if (obec.dnv?.bezVyhlasek) {
     upozorneni.push({
       uroven: 'info',
       text: obec.dnv.koefFs
-        ? `Daň z nemovitých věcí: vyhlášky obce ze Sbírky právních předpisů ÚSC zatím nejsou načtené – koeficienty do roku ${obec.dnv.koefFs.do} podle registru Finanční správy a dál beze změny. Případné novější vyhlášky zkontrolujte ve Sbírce (nebo zadejte koeficienty v rozbalené dani z nemovitých věcí).`
-        : 'Daň z nemovitých věcí: vyhlášky obce o koeficientech zatím nejsou načtené – počítá se s místním koeficientem 1,0 a koeficientem velikosti podle zákona. Zkontrolujte ve Sbírce právních předpisů ÚSC (případně zadejte koeficienty v rozbalené dani z nemovitých věcí).',
+        ? `Daň z nemovitých věcí: vyhlášky ${vyhlaskyKoho} ze Sbírky právních předpisů ÚSC zatím nejsou načtené – koeficienty do roku ${obec.dnv.koefFs.do} podle registru Finanční správy a dál beze změny. Případné novější vyhlášky zkontrolujte ve Sbírce (nebo zadejte koeficienty v rozbalené dani z nemovitých věcí).`
+        : `Daň z nemovitých věcí: vyhlášky ${vyhlaskyKoho} o koeficientech zatím nejsou načtené – počítá se s místním koeficientem 1,0 a koeficientem velikosti podle zákona. Zkontrolujte ve Sbírce právních předpisů ÚSC (případně zadejte koeficienty v rozbalené dani z nemovitých věcí).`,
     });
   }
   // Kontrola koeficientů podle letošní skutečnosti: daň se platí v květnu a listopadu, leden–M proti loňsku
@@ -157,25 +163,25 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
     if (Math.abs(rozdil) > 0.3 && Math.abs(dnvLetos.celkem - podleSkutecnosti) > (zmenaKoef ? 50000 : 100000)) {
       upozorneni.push({
         uroven: zmenaKoef ? 'varovani' : 'info',
-        text: `Daň z nemovitých věcí ${L0!.rok}: výpočet podle koeficientů (${Math.round(dnvLetos.celkem).toLocaleString('cs-CZ')} Kč) se o ${Math.round(Math.abs(rozdil) * 100)} % liší od letošní skutečnosti (leden–${dnv.ytd.mesic}. měsíc ${dnv.ytd.pomer >= 1 ? '+' : ''}${Math.round((dnv.ytd.pomer - 1) * 100)} % proti loňsku). Zkontrolujte koeficienty (rozbalte Daň z nemovitých věcí)${zmenaKoef ? '' : '; rozdíl může být i v termínech plateb'}.`,
+        text: `Daň z nemovitých věcí ${L0!.rok}: výpočet podle koeficientů (${Math.round(dnvLetos.celkem).toLocaleString('cs-CZ')} Kč) se o ${Math.round(Math.abs(rozdil) * 100)} % liší od letošní skutečnosti (${MESICE_LEDNA(dnv.ytd.mesic)} ${dnv.ytd.pomer >= 1 ? '+' : ''}${Math.round((dnv.ytd.pomer - 1) * 100)} % proti loňsku). Zkontrolujte koeficienty (rozbalte Daň z nemovitých věcí)${zmenaKoef ? '' : '; rozdíl může být i v termínech plateb'}.`,
       });
     }
   }
   // Výrazně vyšší běžný výdaj, než bývá (např. jednorázová oprava): ve výhledu se drží i v dalších letech.
   const T5 = rozpocet.polozky.filter((p) => p.trida === '5');
   const zaklad5 = T5.reduce((a, p) => a + p.zaklad, 0);
-  const skoky = T5.filter((p) => !p.jednorazova && p.medianPredchozich >= 0 && p.zaklad > 3 * p.medianPredchozich && p.zaklad - p.medianPredchozich > 0.1 * zaklad5);
+  const skoky = T5.filter((p) => Object.keys(p.historie).length >= 2 && (p.historie[rozpocet.posledniRok] ?? 0) < 0.5 * p.zaklad && !p.jednorazova && p.medianPredchozich >= 0 && p.zaklad > 3 * p.medianPredchozich && p.zaklad - p.medianPredchozich > 0.1 * zaklad5);
   if (skoky.length) {
     const nazev = (k: string) => sp.polozky?.polozky[k]?.nazev ?? k;
     upozorneni.push({
       uroven: 'info',
-      text: `Běžné výdaje: ${skoky.map((p) => `${p.kod} ${nazev(p.kod)} ${Math.round(p.zaklad).toLocaleString('cs-CZ')} Kč (obvykle ${Math.round(p.medianPredchozich).toLocaleString('cs-CZ')} Kč)`).join('; ')} – ve výhledu se drží i v dalších letech. Je-li výdaj jednorázový, označte ho v rozbalených běžných výdajích.`,
+      text: `Běžné výdaje: ${skoky.map((p) => `${p.kod} ${nazev(p.kod)} ${Math.round(p.zaklad).toLocaleString('cs-CZ')} Kč (obvykle ${Math.round(p.medianPredchozich).toLocaleString('cs-CZ')} Kč)`).join('; ')} – ve výhledu se drží i v dalších letech. Je-li výdaj mimořádný, zaškrtněte ho v rozbalených běžných výdajích (sloupec „mimořádná“).`,
     });
   }
   if (obec.dnv?.varovani?.length) {
     upozorneni.push({
       uroven: 'info',
-      text: `Daň z nemovitých věcí: koeficienty z vyhlášky obce ${obec.dnv.varovani.map((x) => x.vyhlaska).join(', ')} se nepodařilo spolehlivě přečíst – zkontrolujte je (rozbalte Daň z nemovitých věcí).`,
+      text: `Daň z nemovitých věcí: koeficienty z vyhlášky ${vyhlaskyKoho} ${obec.dnv.varovani.map((x) => x.vyhlaska).join(', ')} se nepodařilo spolehlivě přečíst – zkontrolujte je (rozbalte Daň z nemovitých věcí).`,
     });
   }
 
@@ -237,7 +243,7 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
     const mil = (x: number) => (x / 1e6).toLocaleString('cs-CZ', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     upozorneni.push({
       uroven: 'varovani',
-      text: `Zůstatek na účtech nestačí – chybí ${chybi.map((b) => `${b.rok}: ${mil(-b.rozdil)} mil. Kč`).join(', ')}. Doplňte úvěr (8123), dotaci nebo snižte výdaje.`,
+      text: `Prostředky na účtech nestačí – chybí ${chybi.map((b) => `${b.rok}: ${mil(-b.rozdil)} mil. Kč`).join(', ')}. Doplňte úvěr (8123), dotaci nebo snižte výdaje.`,
     });
   }
   for (const b of bilance) {
@@ -299,23 +305,22 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
         return { rok: y, castka, index, prepsano: input(v.prevodyPrepis, y) != null };
       })
     : null;
-  // Převzatý výchozí rozpočet bez některých řádků (stav účtů, dluh, platy): upozornit, co doplnit.
-  if (mc?.rucni?.zdroj) {
+  // Výchozí rozpočet části bez některých řádků (stav účtů, dluh, platy): co doplnit a proč.
+  if (mc?.rucni) {
     const chybi = chybejiciRadky(obec, mc.rucni);
     if (chybi.length) {
-      const nazvy = chybi.map((r) => (r.id === '50' ? 'platy (jsou v ostatních běžných výdajích a rostou s inflací)' : r.nazev.toLowerCase()));
-      upozorneni.push({ uroven: 'info', text: `Výchozí rozpočet (${mc.rucni.zdroj.nazev}) neobsahuje: ${nazvy.join(', ').replace(/\.$/, '')}. Doplňte v „Upravit zadání“.` });
+      const nazvy = chybi.map((r) => (r.id === '50' ? 'platy (jsou v ostatních běžných výdajích, rostou s inflací)' : r.nazev.toLowerCase().replace(/ k 31\. 12\.$/, '')));
+      const spl = mc.rucni.hodnoty['8124'] ?? 0;
+      const proc = [
+        chybi.some((r) => r.id === 'stav_bu') && 'bez prostředků na účtech se nespočítá jejich zůstatek',
+        spl > 0 && chybi.some((r) => r.id === 'dluh') && `bez úvěrů se nepromítnou splátky (${Math.round(spl).toLocaleString('cs-CZ')} Kč v roce ${mc.rucni.rok})`,
+      ].filter(Boolean);
+      upozorneni.push({
+        uroven: proc.length ? 'varovani' : 'info',
+        text: `Výchozí rozpočet${mc.rucni.zdroj ? ` (${mc.rucni.zdroj.nazev})` : ''} neobsahuje ${nazvy.join(', ')}${proc.length ? ` – ${proc.join(', ')}` : ''}. Doplňte v „Upravit zadání“.`,
+        akce: 'upravitRucni',
+      });
     }
-    const spl = mc.rucni.hodnoty['8124'] ?? 0;
-    if (spl > 0 && chybi.some((r) => r.id === 'dluh')) {
-      upozorneni.push({ uroven: 'varovani', text: `Splátky úvěrů (${Math.round(spl).toLocaleString('cs-CZ')} Kč v roce ${mc.rucni.rok}) se bez dluhu k 31. 12. do výhledu nepromítnou – doplňte dluh v „Upravit zadání“.` });
-    }
-  }
-  if (mc && pravidlo?.prevody.rozhodnuti && !range(P + 1, v.horizont).every((y) => input(v.prevodyPrepis, y) != null)) {
-    upozorneni.push({
-      uroven: 'info',
-      text: `Převody od města (4137): ${pravidlo.prevody.popis} Známé částky (např. z návrhu rozpočtu nebo střednědobého výhledu města) zadejte v rozbalených přijatých transferech.`,
-    });
   }
   return { rud, dnv, rozpocet, bilance, skutecnost, prubezna, srovnaniSchvaleny, upozorneni, prvniRok: P, rokRozpoctu: P + 1, dnvVstup: dnvObec, predikceDatum: sp.predikce.zdroj[0]?.datum ?? null, prevodyMesta, pravidloMesta: pravidlo };
 }

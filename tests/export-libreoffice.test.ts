@@ -142,7 +142,8 @@ describe.skipIf(!soffice)('export do Excelu – přepočet v LibreOffice = výpo
   }
 
   // Městské části: Praha 1 (Monitor, převody od města s ručním přepisem) a Brno-střed (ručně zadaný rozpočet).
-  it('městské části: všechny vzorce dávají hodnoty jádra', async () => {
+  // Potřebuje Monitor měst z hromadného zpracování (Praha, Brno, Ostrava, Plzeň).
+  it.skipIf(!['00064581', '44992785', '00845451', '00075370'].every((ico) => monitorSoubor(ico)))('městské části: všechny vzorce dávají hodnoty jádra', async () => {
     const p1 = loadMc('500054');
     const brno = [...casti().values()].find((c) => c.nazev === 'Brno-Střed')!;
     const bs0 = loadMc(brno.kod);
@@ -231,9 +232,10 @@ describe.skipIf(!soffice)('export do Excelu – přepočet v LibreOffice = výpo
     expect(wb.worksheets.length).toBe(1);
     const ws = wb.worksheets[0];
     const radek = (nazev: string) => { let n = 0; ws.eachRow((row, i) => { if (String(row.getCell(1).value).trim().startsWith(nazev)) n = i; }); return n; };
-    const rozdil = ws.getRow(radek('Rozdíl'));
+    const rozdil = ws.getRow(radek('Nekryto'));
     for (let c = 3; c <= 7; c++) expect(rozdil.getCell(c).value).toBe(0);
-    expect(ws.getRow(radek('Příjmy celkem')).getCell(4).value).toBe(13800); // 2027 (výchozí bod = očekávaná skutečnost 2026)
+    // 2027 (výchozí bod = očekávaná skutečnost 2026); součet zaokrouhlených řádků (daňové = sdílené + DNV + ostatní)
+    expect(ws.getRow(radek('Příjmy celkem')).getCell(4).value).toBe(13900);
     let komentar = false;
     ws.eachRow((row) => { if (row.getCell(1).value === 'Priorita: chodník k MŠ.') komentar = true; });
     expect(komentar).toBe(true);
@@ -242,6 +244,6 @@ describe.skipIf(!soffice)('export do Excelu – přepočet v LibreOffice = výpo
     const ws2 = wb2.worksheets[0];
     expect(ws2.getRow(4).getCell(3).value).toBe('2022 skut.');
     let n = 0; ws2.eachRow((row, i) => { if (String(row.getCell(1).value).startsWith('Příjmy celkem')) n = i; });
-    expect(ws2.getRow(n).getCell(6).value).toBe(34054698); // 2025 skutečnost
+    expect(ws2.getRow(n).getCell(6).value).toBe(34054697); // 2025 skutečnost (součet řádků zaokrouhlených na Kč)
   });
 });

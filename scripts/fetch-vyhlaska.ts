@@ -72,6 +72,7 @@ async function one(item: { cislo: string; eli: string; rokPrijmu: number | null;
   const cpo = cpoText ? czNum(cpoText.match(/činí\s+([\d\s,]+)\s*%/)?.[1]) : null;
   const ppText = texts.find((t) => /Součet násobků postupných přechodů/i.test(t));
   const sumPP = ppText ? czNum(ppText.match(/činí\s+([\d\s ,]+?)\.(\s|$)/)?.[1]) : null;
+  if (cpo == null) throw new Error(`${item.cislo}: celkové procento ostatních obcí nenalezeno`);
 
   // Kontroly konzistence – chyba parseru se nesmí projevit tichou chybou výpočtu.
   const sum = (k: 'obyv' | 'p9' | 'p11') => obce.reduce((s, o) => s + o[k], 0);
@@ -88,7 +89,7 @@ async function one(item: { cislo: string; eli: string; rokPrijmu: number | null;
     rokPrijmu: item.rokPrijmu,
     poznamka: item.poznamka ?? null,
     stazeno: new Date().toISOString().slice(0, 10),
-    cpo: cpo != null ? cpo / 100 : null,
+    cpo: cpo / 100,
     sumPPostatni: sumPP,
     uhrn,
     pocetObci: obce.length,

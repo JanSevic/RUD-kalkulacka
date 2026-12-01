@@ -10,7 +10,7 @@ import { fetchText } from './http.ts';
 
 type Hodnoty = Record<string, number>;
 interface Rok { hodnoty: Hodnoty; chybi: string[] }
-interface Predvyplneni { zdroj: { nazev: string; url: string; datum: string }; roky: Record<string, Rok> }
+interface Predvyplneni { zdroj: { nazev: string; url: string; datum: string }; roky: Record<string, Rok>; nevraceno?: string }
 
 const mc = JSON.parse(readFileSync('data/obce/mc.json', 'utf8')) as { casti: { kod: string; nazev: string; mesto: string; data: string }[] };
 const rucne = mc.casti.filter((c) => c.data === 'rucne');
@@ -151,7 +151,11 @@ async function plzen(): Promise<Record<string, Predvyplneni>> {
 
 const SOUBOR = 'data/obce/mc-predvyplneni.json';
 const predchozi: Record<string, Predvyplneni> = existsSync(SOUBOR) ? JSON.parse(readFileSync(SOUBOR, 'utf8')).casti : {};
-const nove: Record<string, Predvyplneni> = { ...(await cityvizor()), ...(await plzen()) };
+// Každý zdroj zvlášť: výpadek jednoho nezastaví druhý.
+const selhalo: string[] = [];
+const zeZdroje = async (nazev: string, f: () => Promise<Record<string, Predvyplneni>>) =>
+  f().catch((e) => (selhalo.push(nazev), console.error(`${nazev}: ${(e as Error).message}`), {} as Record<string, Predvyplneni>));
+const nove: Record<string, Predvyplneni> = { ...(await zeZdroje('Cityvizor', cityvizor)), ...(await zeZdroje('Rozpočet města Plzně', plzen)) };
 const vysledek: Record<string, Predvyplneni> = {};
 for (const [kod, x] of Object.entries(nove)) {
   const p = predchozi[kod];
@@ -160,16 +164,18 @@ for (const [kod, x] of Object.entries(nove)) {
   const stejne = p && p.zdroj.nazev === x.zdroj.nazev && p.zdroj.url === x.zdroj.url && JSON.stringify(p.roky) === JSON.stringify(roky);
   vysledek[kod] = { zdroj: stejne ? p.zdroj : x.zdroj, roky };
 }
-// Část, kterou zdroj tentokrát nevrátil (výpadek, změna webu), si ponechá předchozí data – a úloha selže,
-// aby se to prověřilo.
+// Část, kterou zdroj tentokrát nevrátil (výpadek, změna webu), si ponechá předchozí data. Úloha selže při
+// prvním výpadku části (a pokaždé, když selže celý zdroj); trvale chybějící část už další běhy neshodí.
 const chybejici = Object.keys(predchozi).filter((k) => !nove[k]);
-for (const k of chybejici) vysledek[k] = predchozi[k];
+const noveChybi = chybejici.filter((k) => !predchozi[k].nevraceno);
+for (const k of chybejici) vysledek[k] = { ...predchozi[k], nevraceno: predchozi[k].nevraceno ?? dnes };
 const zmena = JSON.stringify(vysledek) !== JSON.stringify(predchozi);
 const datum = zmena || !existsSync(SOUBOR) ? dnes : JSON.parse(readFileSync(SOUBOR, 'utf8')).datum;
 writeFileSync(SOUBOR, JSON.stringify({ datum, casti: Object.fromEntries(Object.entries(vysledek).sort()) }, null, 1) + '\n');
 const podle = Object.values(vysledek).reduce((a: Record<string, number>, x) => ((a[x.zdroj.nazev] = (a[x.zdroj.nazev] ?? 0) + 1), a), {});
 console.log(`Předvyplněno ${Object.keys(vysledek).length} z ${rucne.length} částí`, podle);
-if (chybejici.length) {
-  console.error(`Zdroj nevrátil data částí ${chybejici.join(', ')} – ponechána předchozí. Prověřte zdroj.`);
+if (chybejici.length) console.error(`Zdroj nevrátil data částí ${chybejici.join(', ')} – ponechána předchozí.`);
+if (selhalo.length || noveChybi.length) {
+  console.error(`Prověřte zdroj: ${[...selhalo, ...noveChybi].join(', ')}`);
   process.exit(1);
 }

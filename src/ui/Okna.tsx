@@ -7,7 +7,7 @@ import { JEDNOTKY, type Jednotka } from '../core/vykaz';
 import { range } from '../core/util';
 import { RokyVstup, SeznamEditor, type Nastav } from './Prehled';
 import { Check, Krokovac, NumIn, Pole } from './components';
-import { kc, num } from './format';
+import { kc, num, odLedna } from './format';
 
 function useEsc(zavrit: () => void) {
   useEffect(() => {
@@ -54,8 +54,8 @@ export function Nastaveni(props: { v: Vstupy; set: Nastav; r: Vysledek; zavrit: 
         </Pole>
         <p class="pozn" style="margin-top:-8px">Zákon č. 250/2000 Sb., § 3: zpravidla 2 až 5 let po rozpočtovém roce.</p>
         {!r.prevodyMesta && <Check checked={v.kalibrace} onChange={(x) => set('kalibrace', x)}>Zpřesnit sdílené daně podle skutečnosti minulých let (koeficient {num(r.rud.backtest.koeficient, 4)})</Check>}
-        {!r.prevodyMesta && <Check checked={v.prepocetSumyZaku} onChange={(x) => set('prepocetSumyZaku', x)}>Přepočítat celostátní počet žáků po skončení zvýšení +10 (od vyhlášky 2027)</Check>}
-        <Check checked={v.bezJednorazovych} onChange={(x) => set('bezJednorazovych', x)}>U zaškrtnutých položek použít medián místo posledního roku</Check>
+        {!r.prevodyMesta && <Check checked={v.prepocetSumyZaku} onChange={(x) => set('prepocetSumyZaku', x)}>Konec zvýšení +10 dětí promítnout i do celostátního součtu (od 2027)</Check>}
+        <Check checked={v.bezJednorazovych} onChange={(x) => set('bezJednorazovych', x)}>Mimořádné položky počítat mediánem</Check>
         <Check checked={v.dnvInflacniKoef} onChange={(x) => set('dnvInflacniKoef', x)}>Daň z nemovitých věcí: inflační koeficient podle predikce cen (§ 11f)</Check>
         <p class="pozn">Další přepisy (splátky, změna stavu účtů, třídy příjmů a výdajů, koeficienty daně z nemovitostí) jsou v rozbalených řádcích výkazu.</p>
       </div>
@@ -91,7 +91,6 @@ export function Pruvodce(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; s
         <>
           <button type="button" class="btn" disabled={predchozi == null} onClick={() => predchozi != null && setKrok(predchozi)}>← Zpět</button>
           <div style="display:flex;gap:8px">
-            {dalsi != null && <button type="button" class="btn" onClick={() => setKrok(dalsi)}>Přeskočit</button>}
             {dalsi != null
               ? <button type="button" class="btn primary" onClick={() => setKrok(dalsi)}>Další →</button>
               : <button type="button" class="btn primary" onClick={props.zavrit}>Hotovo</button>}
@@ -101,7 +100,7 @@ export function Pruvodce(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; s
     >
       <ol class="kroky" aria-label="Kroky">
         {viditelne.map((i, n) => (
-          <li key={KROKY[i]}><button type="button" aria-current={i === krok ? 'step' : undefined} onClick={() => setKrok(i)}>{i < krok ? '✓ ' : ''}{n + 1} {KROKY[i]}</button></li>
+          <li key={KROKY[i]}><button type="button" aria-current={i === krok ? 'step' : undefined} onClick={() => setKrok(i)}>{n + 1} {KROKY[i]}</button></li>
         ))}
       </ol>
       <div class="telo pruvodce-telo">
@@ -120,7 +119,7 @@ export function Pruvodce(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; s
           {krok === 1 && (
             <>
               <h3>Kolik rodinných domů se v obci dokončí?</h3>
-              <p class="muted" style="margin:0">Dům dokončený v roce t přinese daň z nemovitosti a nové obyvatele od 1. ledna t+1.</p>
+              <p class="muted" style="margin:0">Dům se daní a jeho obyvatelé se počítají od 1. ledna po roce dokončení.</p>
               {range(B - 1, H - 1).map((y) => (
                 <Pole key={y} label={String(y)} id={`p-d${y}`}><Krokovac id={`p-d${y}`} label={`Domy ${y}`} value={v.domyDokoncene[y] ?? 0} onChange={(x) => set('domyDokoncene', { ...v.domyDokoncene, [y]: x })} /></Pole>
               ))}
@@ -140,10 +139,10 @@ export function Pruvodce(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; s
           {krok === 3 && (
             <>
               <h3>Plánujete nový úvěr?</h3>
-              <p class="muted" style="margin:0">Dluh k 31. 12. {r.rozpocet.posledniRok}: {kc(r.rozpocet.financovani.dluhPocatek)} Kč. Stávající úvěry se splácejí podle pravidla (vyšší z mediánu splátek a 5 % úvěrů){r.rozpocet.financovani.ostatniZavazky > 0.5 ? ', jiné dlouhodobé závazky se nesplácejí' : ''}; vlastní splátkový kalendář lze zadat v Přehledu.</p>
+              <p class="muted" style="margin:0">Dluh k 31. 12. {r.rozpocet.posledniRok}: {kc(r.rozpocet.financovani.dluhPocatek)} Kč. Stávající úvěry se splácejí jako v posledních letech; vlastní splátky zadáte v Přehledu.</p>
               <RokyVstup label="Čerpání nového úvěru" roky={range(P, H)} mapa={v.noveUvery} onChange={(m) => set('noveUvery', m)} placeholder="0" />
               {(r.rozpocet.financovani.letosNacerpano ?? 0) > 0 && r.rozpocet.letos && (
-                <p class="pozn">V roce {r.rozpocet.letos.rok} obec už načerpala {kc(r.rozpocet.financovani.letosNacerpano)} Kč (Monitor, leden–{r.rozpocet.letos.mesic}. měsíc) – s tím se počítá. Zadáte-li částku, je to čerpání za celý rok.</p>
+                <p class="pozn">V roce {r.rozpocet.letos.rok} obec už načerpala {kc(r.rozpocet.financovani.letosNacerpano)} Kč (Monitor, {odLedna(r.rozpocet.letos.mesic)}) – s tím se počítá. Zadáte-li částku, je to čerpání za celý rok.</p>
               )}
             </>
           )}
@@ -169,7 +168,7 @@ export function Pruvodce(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; s
             </>
           )}
           <div class="radek-dopad"><span>Investice {P}–{H}</span><span class="n">{kc(r.bilance.reduce((s, b) => s + b.kapitalove, 0))} Kč</span></div>
-          <div class="radek-dopad"><span>Stav účtů k 31. 12. {H}</span><span class="n">{posl.stavUctu == null ? '–' : `${kc(posl.stavUctu)} Kč`}</span></div>
+          <div class="radek-dopad"><span>Prostředky na účtech k 31. 12. {H}</span><span class="n">{posl.stavUctu == null ? '–' : `${kc(posl.stavUctu)} Kč`}</span></div>
           {r.bilance.some((b) => b.rozdil < -0.5) && (
             <div class="radek-dopad" style="color:var(--neg);font-weight:700"><span>Chybí zdroje</span><span>{r.bilance.filter((b) => b.rozdil < -0.5).map((b) => b.rok).join(', ')}</span></div>
           )}
@@ -234,8 +233,8 @@ export function ExportDialog(props: { sp: SpolecnaData; obec: ObecData; v: Vstup
       <div class="telo" style="display:flex;flex-direction:column;gap:16px">
         <fieldset style="border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">
           <legend style="font-weight:700;margin-bottom:8px">Co chcete stáhnout</legend>
-          {([['vyhled', 'Výhled pro zastupitelstvo', 'Jeden list: rozpočtový výkaz po třídách, zaokrouhlený, připravený k tisku. Stejný obsah jako Zpráva.'],
-            ['sesit', 'Pracovní sešit se vzorci', 'Celý výpočet; vyplněná pole (Vstupy) jde měnit a vše se přepočítá. Pro účetní a kontrolu.']] as const).map(([k, t, p]) => (
+          {([['vyhled', 'Výhled pro zastupitelstvo', 'Jeden list k tisku, stejný obsah jako Zpráva.'],
+            ['sesit', 'Pracovní sešit se vzorci', 'Celý výpočet se vzorci; po změně vstupů se přepočítá.']] as const).map(([k, t, p]) => (
             <label key={k} style={`display:flex;gap:10px;border:${co === k ? '2px' : '1px'} solid var(--line-strong);border-radius:var(--radius);padding:12px;cursor:pointer`}>
               <input type="radio" name="exp-co" checked={co === k} onChange={() => setCo(k)} />
               <span><b>{t}</b><br /><span class="small muted">{p}</span></span>
@@ -249,9 +248,9 @@ export function ExportDialog(props: { sp: SpolecnaData; obec: ObecData; v: Vstup
               {(Object.keys(JEDNOTKY) as Jednotka[]).map((j) => <option key={j} value={j}>{JEDNOTKY[j].popis}</option>)}
             </select>
           </Pole>
-          <Pole label="Roky" id="e-r">
+          <Pole label="Období" id="e-r">
             <select id="e-r" class="in" value={odRoku} onChange={(e) => setOdRoku(Number((e.target as HTMLSelectElement).value))}>
-              <option value={B}>{B} (očekávaná skutečnost) – {props.v.horizont}</option>
+              <option value={B}>{B} (oček.) – {props.v.horizont}</option>
               <option value={B + 1}>{B + 1} (rozpočet) – {props.v.horizont}</option>
             </select>
           </Pole>

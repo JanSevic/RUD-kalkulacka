@@ -237,7 +237,10 @@ footer.paticka .autor b { font-family: var(--font-head); font-weight: 600; font-
 }
 @media (max-width: 720px) {
   .aside { grid-template-columns: minmax(0, 1fr); }
-  .top { padding: 8px 12px; }
+  .top { padding: 8px 12px; position: static; }
+  .zdroje { padding: 6px 12px; font-size: 12px; }
+  .obec-popover { position: fixed; top: 56px; left: 12px; right: 12px; width: auto; }
+  .dokument .vykaz td:first-child { min-width: 140px; }
   .layout { grid-template-columns: minmax(0, 1fr); padding: 12px; gap: 12px; }
   table.vykaz { min-width: 0; }
   .vykaz th:first-child, .vykaz td:first-child { min-width: 0; }
@@ -252,3 +255,5 @@ footer.paticka .autor b { font-family: var(--font-head); font-weight: 600; font-
   .dokument { border: 0; margin: 0; max-width: none; padding: 0; }
   .dokument input.in, .dokument textarea.in { border: 0; background: none; }
 }
+
+.dalsi-upozorneni summary { cursor: pointer; font-size: 14px; color: var(--muted); padding: 4px 0; }
