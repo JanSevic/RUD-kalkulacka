@@ -1,0 +1,81 @@
+{
+ "ico": "00283509",
+ "datovaSchranka": "5vjbzr8",
+ "vydavatel": "Město Pohořelice, Jihomoravský kraj (PSČ 69123, ID DS: 5vjbzr8, IČO: 00283509)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5vjbzr8",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2006",
+   "nazev": "Obecně závazná vyhláška města Pohořelice č. 5/2006 o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTGZIWAJMTGEEC",
+   "ucinnostOd": "2006-03-02",
+   "zverejneno": "2023-11-09",
+   "platnost": "Platné",
+   "soubor": "5-2006-a.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2000"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2019",
+   "nazev": "Obecně závazná vyhláška č. 3/2019 o stanovení koeficientu pro výpočet daně z nemovitých věcí u zdanitelných staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVORYY7DPP46GG",
+   "ucinnostOd": "2020-01-01",
+   "zverejneno": "2023-11-09",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "3-2019-a.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "7/2024",
+   "nazev": "Obecně závazná vyhláška města Pohořelice o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFEA3TZ4N4SHIW",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-16",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistniho-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "03/2019"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

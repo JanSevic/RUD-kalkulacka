@@ -1,0 +1,30 @@
+{
+ "ico": "00282855",
+ "datovaSchranka": "xnzazv8",
+ "vydavatel": "Obec Vranov, Jihomoravský kraj (PSČ 66432, ID DS: xnzazv8, IČO: 00282855)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/xnzazv8",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška obce Vranov o stanovení místního koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPD2TF7YPWKC5RA",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-26",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-vranov-o-stanoveni-mistniho-koeficientu-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "ico": "00488399",
+ "datovaSchranka": "38baz47",
+ "vydavatel": "Obec Zastávka, Jihomoravský kraj (ID DS: 38baz47, IČO: 00488399)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/38baz47",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu při výpočtu sazby daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXFLN2Y363HC5G",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2024-12-04",
+   "platnost": "Platné",
+   "soubor": "1-2008.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

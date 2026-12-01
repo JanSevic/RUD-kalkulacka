@@ -1,0 +1,56 @@
+{
+ "ico": "00488097",
+ "datovaSchranka": "encas7z",
+ "vydavatel": "Obec Nebovidy, Jihomoravský kraj (PSČ 66448, ID DS: encas7z, IČO: 00488097)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/encas7z",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "01/2010",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZ7REKFIYHFQXA",
+   "ucinnostOd": "2011-01-01",
+   "zverejneno": "2024-05-28",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhl1-2010dne.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Nebovidy o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMTNXQ4QWQ7L4O",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-05-28",
+   "platnost": "Platné",
+   "soubor": "ozv-stanoveni-mistniho-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 3,
+     "st_c": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5,
+     "st_g": 1.5
+    },
+    "zrusuje": [
+     "1/2010"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

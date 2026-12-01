@@ -1,0 +1,30 @@
+{
+ "ico": "00282120",
+ "datovaSchranka": "bsjatks",
+ "vydavatel": "Obec Moravany, Jihomoravský kraj (PSČ 66448, ID DS: bsjatks, IČO: 00282120)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/bsjatks",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2015",
+   "nazev": "OZV koeficient pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5U4HCIYXSETWO",
+   "ucinnostOd": "2016-01-01",
+   "zverejneno": "2023-03-13",
+   "platnost": "Platné",
+   "soubor": "ozv-3-2015-koeficient-pro-dan-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

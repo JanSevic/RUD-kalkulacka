@@ -1,0 +1,62 @@
+{
+ "ico": "00282651",
+ "datovaSchranka": "2xfbbgj",
+ "vydavatel": "Město Šlapanice, Jihomoravský kraj (PSČ 66451, ID DS: 2xfbbgj, IČO: 00282651)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/2xfbbgj",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2017",
+   "nazev": "Koeficienty pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPU6BZWD4JEJJOK",
+   "ucinnostOd": "2019-01-01",
+   "zverejneno": "2023-12-07",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "koeficienty-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "O stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKJTBVFJMXC4GQ",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-05",
+   "platnost": "Platné",
+   "soubor": "o-stanoveni-mistnich-koeficientu-dane-z-nemovitych-veci-vr.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "1/2017"
+    ],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Bedřichovice": 1.7
+    }
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

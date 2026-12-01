@@ -1,0 +1,54 @@
+{
+ "ico": "00488381",
+ "datovaSchranka": "z9xb7ma",
+ "vydavatel": "Obec Vojkovice, Jihomoravský kraj (PSČ 66701, ID DS: z9xb7ma, IČO: 00488381)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/z9xb7ma",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "Obecně závazná vyhláška obce Vojkovice č. 1/2008, kterou se stanoví místní koeficient pro výpočet daně z nemovitostí na území obce Vojkovice",
+   "url": "https://sbirkapp.gov.cz/detail/SPPK4ZM5P4QRJBDE",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2024-12-30",
+   "platnost": "Zrušeno k 11.07.2025",
+   "soubor": "ozv-c.1-2008.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2025",
+   "nazev": "kterou se zrušuje obecně závazná vyhláška č. 1/2008,kterou se stanoví místní koeficient pro výpočet daně z nemovitostí na území obce Vojkovice, ze dne 23. 6. 2008",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4MY2EGPW35J2G",
+   "ucinnostOd": "2025-07-11",
+   "zverejneno": "2025-06-26",
+   "platnost": "Platné",
+   "soubor": "zrusovaci-ozv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

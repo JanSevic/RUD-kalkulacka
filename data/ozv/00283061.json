@@ -1,0 +1,66 @@
+{
+ "ico": "00283061",
+ "datovaSchranka": "fesbhyp",
+ "vydavatel": "Město Břeclav, Jihomoravský kraj (ID DS: fesbhyp, IČO: 00283061)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/fesbhyp",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "8/2013",
+   "nazev": "Obecně závazná vyhláška města Břeclavi c. 8/2013 o stanovení koeficientů pro výpočet daně z nemovitostí na území města Břeclavi",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBD5LAQ4DODEJ4",
+   "ucinnostOd": "2014-01-01",
+   "zverejneno": "2023-12-14",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-c.-8-2013-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti-na-uzemi-mesta-breclavi.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.5,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "26/1997"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "9/2024",
+   "nazev": "Obecně závazná vyhláška města Břeclavi o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDDIM2R6RVD7J2",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-19",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti-na-uzemi-mesta-breclavi.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_c": 1.2,
+     "po_d": 1.2,
+     "po_e": 1.5,
+     "po_h": 1.2,
+     "po_i": 1.2,
+     "po_j": 1.2,
+     "st_b": 1.8,
+     "st_c": 1.8,
+     "st_d": 2.2,
+     "st_e": 2.2,
+     "st_f": 2.2,
+     "st_g": 1.2
+    },
+    "zrusuje": [
+     "8/2013"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

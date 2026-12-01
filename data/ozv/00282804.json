@@ -1,0 +1,33 @@
+{
+ "ico": "00282804",
+ "datovaSchranka": "gr7bakj",
+ "vydavatel": "Město Veverská Bítýška, Jihomoravský kraj (ID DS: gr7bakj, IČO: 00282804)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/gr7bakj",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRXVRPJ7G23IHQ",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-25",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_e": 2.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

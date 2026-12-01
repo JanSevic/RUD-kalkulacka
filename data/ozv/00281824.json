@@ -1,0 +1,67 @@
+{
+ "ico": "00281824",
+ "datovaSchranka": "f6fby7k",
+ "vydavatel": "Obec Hrušovany u Brna, Jihomoravský kraj (ID DS: f6fby7k, IČO: 00281824)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/f6fby7k",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2009",
+   "nazev": "kterou se zrušuje obecně závazná vyhláška Obce Hrušovany u Brna č. 1/2008 a stanovuje se koeficient pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPYTK6EQK2OUBK",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2022-03-16",
+   "platnost": "Zrušeno k 03.09.2024",
+   "soubor": "2-2009.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2012",
+   "nazev": "kterou se stanovuje koeficient pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHLBFNPJAYTC4W",
+   "ucinnostOd": "2013-01-01",
+   "zverejneno": "2022-03-16",
+   "platnost": "Platné",
+   "soubor": "1-2012.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMW224U2T7ANMS",
+   "ucinnostOd": "2024-09-03",
+   "zverejneno": "2024-08-19",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "2/2009",
+     "1/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

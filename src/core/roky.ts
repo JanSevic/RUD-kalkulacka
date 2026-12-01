@@ -1,6 +1,6 @@
 // Roky výhledu odvozené z dat, ne z kalendáře: web funguje stejně v listopadu 2026, v únoru 2027
 // i v roce 2028, a stejně tak při výpočtu k dřívějšímu datu (paměť).
-import { koefSkupiny } from './dnv';
+import { koefSkupiny, velikostPomer } from './dnv';
 import type { DnvObec, MonitorObec, ObecData } from './types';
 
 /** Poslední rok, za který má Monitor celoroční data (prosinec). */
@@ -37,7 +37,8 @@ export function posunDnv(dnv: DnvObec, rok: number): DnvObec {
   };
   // Mapa koeficientů obsahuje i výchozí rok (build-data), takže po posunu zpět koefSkupiny najde
   // koeficienty pozdějších let; v paměti z ní jsou vyřazené ty, které ještě nebyly vyhlášené.
-  const nove = dnv.skupiny.map((s) => ({ s, k: koefV(s), w: (s.podil / s.koefVychozi) * koefV(s) }));
+  // Váha skupiny = podíl × změna místního koeficientu × změna koeficientu velikosti obce (registr).
+  const nove = dnv.skupiny.map((s) => ({ s, k: koefV(s), w: (s.podil / s.koefVychozi) * koefV(s) * velikostPomer(dnv, s.id, rok) }));
   const soucet = nove.reduce((a, x) => a + x.w, 0) || 1;
   const podilCelkem = dnv.skupiny.reduce((a, s) => a + s.podil, 0);
   return {

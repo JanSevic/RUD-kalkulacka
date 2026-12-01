@@ -1,0 +1,78 @@
+{
+ "ico": "00637505",
+ "datovaSchranka": "3yqat4g",
+ "vydavatel": "Obec Nesvačilka, Jihomoravský kraj (ID DS: 3yqat4g, IČO: 00637505)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/3yqat4g",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/1994",
+   "nazev": "o použití vyššího koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPR32HCMDIC5ZOQ",
+   "ucinnostOd": "1994-01-18",
+   "zverejneno": "2024-12-22",
+   "platnost": "Platné",
+   "soubor": "ozv-1-94.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/1995",
+   "nazev": "o použití vyššího koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSJ4KQDVG43X3K",
+   "ucinnostOd": "1996-01-01",
+   "zverejneno": "2024-12-22",
+   "platnost": "Platné",
+   "soubor": "ozv-2-95.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2011",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2I6EDVDJ2XV34",
+   "ucinnostOd": "2012-01-01",
+   "zverejneno": "2024-12-22",
+   "platnost": "Platné",
+   "soubor": "ozv-2-2011.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "ico": "00282979",
+ "datovaSchranka": "hxdby2c",
+ "vydavatel": "Město Židlochovice, Jihomoravský kraj (ID DS: hxdby2c, IČO: 00282979)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hxdby2c",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2017",
+   "nazev": "Obecně závazná vyhláška města Židlochovice č. 1/ 2017, o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCGUT4WZPEVXVU",
+   "ucinnostOd": "2018-01-01",
+   "zverejneno": "2022-05-13",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-01-2017-mesto-zidlochovice-anon.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/1994"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška města Židlochovice o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6MJF6Z4Y5GCOY",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-03",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficienty.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_d": 3,
+     "po_e": 3,
+     "po_g": 1.5,
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "1/2017"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

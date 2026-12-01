@@ -1,0 +1,30 @@
+{
+ "ico": "00600211",
+ "datovaSchranka": "raqb6e7",
+ "vydavatel": "Obec Přibice, Jihomoravský kraj (ID DS: raqb6e7, IČO: 00600211)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/raqb6e7",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNIPSZZWVDGH5E",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2022-06-30",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-1.2021-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "ico": "00283029",
+ "datovaSchranka": "qe3atqe",
+ "vydavatel": "Obec Borkovany, Jihomoravský kraj (ID DS: qe3atqe, IČO: 00283029)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/qe3atqe",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2012",
+   "nazev": "Obecně závazná vyhláška č. 1/2012 o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2DLN2NA73TAXW",
+   "ucinnostOd": "2013-01-01",
+   "zverejneno": "2023-08-25",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "mistni-koeficient.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška obce Borkovany o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWXATBKBZU4G3A",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-25",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3
+    },
+    "zrusuje": [
+     "1/2012"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

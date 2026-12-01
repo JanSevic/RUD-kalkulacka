@@ -1,0 +1,99 @@
+{
+ "ico": "00283193",
+ "datovaSchranka": "z34bt3y",
+ "vydavatel": "Město Hustopeče, Jihomoravský kraj (ID DS: z34bt3y, IČO: 00283193)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/z34bt3y",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "7/2019",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQ2IG3NWPQ3W5E",
+   "ucinnostOd": "2020-01-01",
+   "zverejneno": "2022-09-05",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "ozv-7-2019-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": 1.4,
+    "obec": null,
+    "skupiny": {
+     "po_f": 1.6
+    },
+    "zrusuje": [
+     "4/2001"
+    ],
+    "varovani": [
+     "Koeficient 1,4 pro k. ú. Hustopeče u Brna násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 1,4 pro k. ú. Hustopeče u Brna násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+   ]
+  },
+  {
+   "cislo": "6/2023",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPL4BLIWFBTTLK",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-08",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-koeficient-pro-vypocet-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": 1.6,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "7/2019"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "7/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZCAIBFVN5NWTC",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-16",
+   "platnost": "Zrušeno k 01.01.2026",
+   "soubor": "ozv-koeficient-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [
+     "6/2023"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "4/2025",
+   "nazev": "Obecně závazná vyhláška města Hustopeče o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZNGOBKWZC43HM",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-05-12",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-koeficient-dane-z-nemovitych-veci-na-rok-2026.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [
+     "7/2024"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

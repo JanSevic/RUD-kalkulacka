@@ -401,10 +401,14 @@ const bezKoeficientuObce = (rok: number) => (rok <= 2024 ? ['po_a', 'po_b', 'po_
  */
 export function kuHlavni(ku: Record<string, number> | undefined, nazevObce?: string): number | undefined {
   if (!ku || !nazevObce) return undefined;
-  const n = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s*-\s*/g, '-').trim();
-  const o = n(nazevObce);
-  const hit = Object.entries(ku).find(([k]) => { const x = n(k); return x === o || x === o + '-mesto' || new RegExp(`^${o.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} (?:u|nad|pod|v|ve|na|pri) `).test(x); });
-  return hit?.[1];
+  const n = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s*-\s*/g, '-').trim();
+  const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // Jméno obce i jeho části se spojovníkem („Frýdek-Místek“ → Frýdek, Místek).
+  const jmena = [n(nazevObce), ...n(nazevObce).split('-').filter((x) => x.length > 2)];
+  const hlavni = (x: string) =>
+    jmena.some((o) => x === o || x === o + '-mesto' || new RegExp(`^${esc(o)} (?:i|ii|iii|iv)$`).test(x) || new RegExp(`^${esc(o)} (?:u|nad|pod|v|ve|na|pri) `).test(x));
+  const hodnoty = Object.entries(ku).filter(([k]) => hlavni(n(k))).map(([, v]) => v).sort((a, b) => a - b);
+  return hodnoty.length ? hodnoty[hodnoty.length >> 1] : undefined;
 }
 
 /** Koeficient skupiny podle registru Finanční správy v roce (mimo jeho roky nejbližší rok). */

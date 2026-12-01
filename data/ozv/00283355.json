@@ -1,0 +1,104 @@
+{
+ "ico": "00283355",
+ "datovaSchranka": "zraaz65",
+ "vydavatel": "Obec Milovice, Jihomoravský kraj (PSČ 69188, ID DS: zraaz65, IČO: 00283355)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/zraaz65",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2022",
+   "nazev": "Obecně závazná vyhláška, kterou se zrušuje obecně závazná vyhláška, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHY2COCLXAGUOU",
+   "ucinnostOd": "2022-11-17",
+   "zverejneno": "2022-11-02",
+   "platnost": "Platné",
+   "soubor": "ozv-kterou-se-zrusuje-ozv-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "128/2000"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2022",
+   "nazev": "Obecně závazná vyhláška obce Milovice, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP26T3HSUS562CW",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-09-14",
+   "platnost": "Zrušeno k 17.11.2022",
+   "soubor": "ozv-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Milovice u Mikulova": 5
+    }
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška obce Milovice, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEBZFYZISCKCNG",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-05",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "katastralniUzemi": {
+     "Milovice u Mikulova": 5
+    }
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška obce Milovice o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGHSAHFNVT5VRU",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-03",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-milovice-o-stanoveni-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_e": 5,
+     "st_b": 5,
+     "st_d": 5,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "1/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

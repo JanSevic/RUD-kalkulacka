@@ -1,0 +1,30 @@
+{
+ "ico": "00377155",
+ "datovaSchranka": "4jzbq8s",
+ "vydavatel": "Městys Ostrovačice, Jihomoravský kraj (ID DS: 4jzbq8s, IČO: 00377155)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4jzbq8s",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2009",
+   "nazev": "O stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP232LTN2XD6TN2",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2022-08-09",
+   "platnost": "Platné",
+   "soubor": "v-2-2009.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

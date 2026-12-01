@@ -1,0 +1,48 @@
+{
+ "ico": "00283401",
+ "datovaSchranka": "4ynb28y",
+ "vydavatel": "Obec Němčičky, Jihomoravský kraj (PSČ 69107, ID DS: 4ynb28y, IČO: 00283401)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4ynb28y",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2022",
+   "nazev": "Obecně závazná vyhláška č. 2/2022, o stanovení koeficientu pro výpočet daně z nemovitých věcí u zdanitelných staveb a zdanitelných jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7Z7KPIOOAY7D2",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-08-08",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "ozv-2022-02.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška č. 1/2022, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6OWIPZN2J6PES",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-08-08",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "ozv-2022-01.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

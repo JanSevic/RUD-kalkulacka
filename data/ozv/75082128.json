@@ -1,0 +1,60 @@
+{
+ "ico": "75082128",
+ "datovaSchranka": "dpeby9i",
+ "vydavatel": "Obec Ladná, Jihomoravský kraj (ID DS: dpeby9i, IČO: 75082128)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/dpeby9i",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2006",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitosti na území Obce Ladná",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6JAH5OR553LE2",
+   "ucinnostOd": "2006-12-30",
+   "zverejneno": "2022-03-18",
+   "platnost": "Bude zrušeno k 01.01.2027",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2026",
+   "nazev": "o stanovení koeficientu daně z nemovitých věci",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4YF5SWIHSUX2K",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-06-18",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci-koef-15.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "3/2006"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

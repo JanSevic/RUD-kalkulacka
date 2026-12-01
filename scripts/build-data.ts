@@ -210,8 +210,8 @@ export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string
   const druhVelikosti = (id: string) => (id === 'st_a' || id === 'st_h' ? 'kv' : id === 'po_f' ? 'pz' : null);
   const skupiny = cfg.skupiny.map((s: any) => {
     const koef: Record<string, number> = {};
-    // Pojistka: koeficient mimo zákonný rozsah 0,5–5,0 (chyba čtení vyhlášky) se nahradí 1,0.
-    const k = (y: number) => { const x = koeficientSkupiny(pred, y, s.id, nazevObce, fs); return x >= 0.5 && x <= 5 ? x : 1; };
+    // Pojistka proti chybě čtení vyhlášky (mimo 0,5–5,0 → 1,0); registr do 2024 může mít místní × 1,5 (až 7,5).
+    const k = (y: number) => { const x = koeficientSkupiny(pred, y, s.id, nazevObce, fs); return x >= 0.5 && x <= (fs && y <= Math.min(fs.do, 2024) ? 7.5 : 5) ? x : 1; };
     // Všechny roky od 2021 včetně výchozího: výhled k dřívějšímu datu posouvá výchozí rok zpět a filtruje
     // koeficienty podle toho, kdy byly vyhlášené.
     for (let y = Math.min(2021, y0); y <= posledni; y++) koef[y] = k(y);

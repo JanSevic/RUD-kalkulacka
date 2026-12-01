@@ -1,0 +1,51 @@
+{
+ "ico": "00281964",
+ "datovaSchranka": "5dhbqi2",
+ "vydavatel": "Město Kuřim, Jihomoravský kraj (ID DS: 5dhbqi2, IČO: 00281964)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5dhbqi2",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2024",
+   "nazev": "O stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMYR5U63D2HFV6",
+   "ucinnostOd": "2024-10-01",
+   "zverejneno": "2024-09-26",
+   "platnost": "Platné",
+   "soubor": "ozv-2024-3-o-stanoveni-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 2,
+     "po_d": 2,
+     "po_e": 3,
+     "po_f": 2,
+     "po_g": 1,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 2,
+     "st_a": 1,
+     "st_b": 2.5,
+     "st_c": 2,
+     "st_d": 2,
+     "st_e": 3,
+     "st_f": 3,
+     "st_g": 2,
+     "st_h": 1
+    },
+    "zrusuje": [
+     "4/2009"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

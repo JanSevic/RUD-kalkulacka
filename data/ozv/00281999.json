@@ -1,0 +1,30 @@
+{
+ "ico": "00281999",
+ "datovaSchranka": "jwia235",
+ "vydavatel": "Obec Lelekovice, Jihomoravský kraj (ID DS: jwia235, IČO: 00281999)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/jwia235",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2023",
+   "nazev": "Obecně závazná vyhláška obce Lelekovice, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWJZM6R2DSIR54",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-04",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-z-dnv-lelekovice.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

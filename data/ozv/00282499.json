@@ -1,0 +1,32 @@
+{
+ "ico": "00282499",
+ "datovaSchranka": "s2aa2f7",
+ "vydavatel": "Obec Rozdrojovice, Jihomoravský kraj (ID DS: s2aa2f7, IČO: 00282499)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/s2aa2f7",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6A7KKKKLTROHQ",
+   "ucinnostOd": "2026-08-27",
+   "zverejneno": "2026-08-12",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

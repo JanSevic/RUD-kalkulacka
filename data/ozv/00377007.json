@@ -1,0 +1,38 @@
+{
+ "ico": "00377007",
+ "datovaSchranka": "qbgbg7h",
+ "vydavatel": "Obec Javůrek, Jihomoravský kraj (ID DS: qbgbg7h, IČO: 00377007)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/qbgbg7h",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "Obecně závazná vyhláška obce Javůrek o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHJGN2562Y4T5U",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-08-15",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 3,
+     "st_d": 3,
+     "st_e": 3
+    },
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

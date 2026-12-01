@@ -67,9 +67,16 @@ function castiMest(y: number): Map<string, string[]> {
 // Poslední úplný rok registru: počet obcí s místním koeficientem (bez výčtu parcel) platným k 1. 1.
 // aspoň 80 % předchozího roku – rozpracovaný rok (registr se plní postupně) se ještě nepoužije.
 const obciVRoce = (y: number) => new Set(mistni.filter((r) => r.typ_cobce !== 'V' && platiVRoce(r, y)).map((r) => r.c_obce)).size;
+// Totéž pro koeficient velikosti (číselník 39 má záznam pro každou obec) – rok, kde chybí, se nepoužije.
+const obciVelikost = (y: number) => new Set(sta.filter((r) => r.typ_cobce === 'O' && platiVRoce(r, y)).map((r) => r.c_obce)).size;
 let DO = 2024;
-for (let y = 2025; y <= new Date().getFullYear() + 1; y++) if (obciVRoce(y) >= 0.8 * obciVRoce(y - 1)) DO = y; else break;
-if (mistni.length < 10000 || obciVRoce(DO) < 500) throw new Error(`Registr koeficientů vypadá neúplně (${mistni.length} záznamů, ${obciVRoce(DO)} obcí v roce ${DO}) – data se neuloží.`);
+for (let y = 2025; y <= new Date().getFullYear() + 1; y++) {
+  if (obciVRoce(y) >= 0.95 * obciVRoce(y - 1) && obciVelikost(y) >= 0.95 * obciVelikost(y - 1)) DO = y;
+  else break;
+}
+if (mistni.length < 10000 || obciVRoce(DO) < 500 || obciVelikost(DO) < 5000 || katuz.length < 10000 || obceCis.length < 5000) {
+  throw new Error(`Registr koeficientů vypadá neúplně (${mistni.length} záznamů, ${obciVRoce(DO)} obcí v roce ${DO}, velikost ${obciVelikost(DO)}, k. ú. ${katuz.length}) – data se neuloží.`);
+}
 const nazevKu = new Map(katuz.filter((r) => !r.d_ukopl).map((r) => [r.c_katuz, titulek(r.n_katuz)]));
 const kuObce = new Map<string, string[]>();
 for (const r of katuz) if (!r.d_ukopl && r.c_obce) (kuObce.get(r.c_obce) ?? kuObce.set(r.c_obce, []).get(r.c_obce)!).push(titulek(r.n_katuz));
@@ -126,6 +133,17 @@ for (let y = OD; y <= DO; y++) {
     const vsechna = kuObce.get(kod) ?? [];
     const h = new Set(Object.values(o.ku));
     if (vsechna.length && h.size === 1 && vsechna.every((n) => n in o.ku!)) o.o = [...h][0];
+  }
+  // Totéž pro koeficient velikosti: od 2025 registr často uvádí za obec zákonnou hodnotu a zvýšenou pro
+  // každé k. ú. – stejná hodnota všech k. ú. obce přebije hodnotu za obec.
+  for (const [kod, o] of Object.entries(out)) {
+    const vsechna = kuObce.get(kod) ?? [];
+    for (const [ku, cel] of [['kvKu', 'kv'], ['pzKu', 'pz']] as const) {
+      const m = o[ku];
+      if (!m || !vsechna.length || !vsechna.every((n) => n in m)) continue;
+      const h = new Set(vsechna.map((n) => m[n]));
+      if (h.size === 1) o[cel] = [...h][0];
+    }
   }
   for (const o of Object.values(out)) delete o.mc;
   // Statutární města s městskými částmi / obvody: registr je vede jen po částech. Za město se pro každou

@@ -1,0 +1,26 @@
+{
+ "ico": "00488267",
+ "datovaSchranka": "9phajq5",
+ "vydavatel": "Obec Popovice, Jihomoravský kraj (PSČ 66461, ID DS: 9phajq5, IČO: 00488267)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/9phajq5",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "o osvobození některých pozemků zemědělského půdního fondu od daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFNQSYTK74B7XI",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2024-07-08",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-1-2008.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

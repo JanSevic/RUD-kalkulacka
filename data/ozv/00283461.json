@@ -1,0 +1,54 @@
+{
+ "ico": "00283461",
+ "datovaSchranka": "hdnbi2n",
+ "vydavatel": "Obec Pasohlávky, Jihomoravský kraj (ID DS: hdnbi2n, IČO: 00283461)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hdnbi2n",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/1996",
+   "nazev": "Vyhláška č. 1/96 obce Pasohlávky a koeficientech pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPV7SBYNJS6DD7O",
+   "ucinnostOd": "1996-07-31",
+   "zverejneno": "2024-01-15",
+   "platnost": "Platné",
+   "soubor": "ozv-1-1996-o-koeficientech-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "5/2024",
+   "nazev": "Obecně závazná vyhláška obce Pasohlávky o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6QI7FETXWMKKE",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-30",
+   "platnost": "Platné",
+   "soubor": "2024-05-ozv-stanoveni-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 5
+    },
+    "zrusuje": [],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Obec Pasohlávky touto vyhláškou stanovuje 2, Mušov 2) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Obec Pasohlávky touto vyhláškou stanovuje": 2,
+     "Mušov": 2
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Obec Pasohlávky touto vyhláškou stanovuje 2, Mušov 2) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

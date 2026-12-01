@@ -96,11 +96,18 @@ export function koefSkupiny(dnv: DnvObec, id: string, y: number, v: Pick<Vstupy,
 
 /** Poměr koeficientu velikosti obce v roce k výchozímu roku (chybějící rok = předchozí). */
 export function velikostPomer(dnv: DnvObec, id: string, y: number): number {
+  const v = velikostVRoce(dnv, id, y);
+  return v == null ? 1 : v / velikostVRoce(dnv, id, dnv.vychoziRok)!;
+}
+
+/** Koeficient velikosti obce skupiny v roce (řada z registru; chybějící rok = předchozí, před první = první). */
+export function velikostVRoce(dnv: DnvObec, id: string, y: number): number | undefined {
   const v = dnv.skupiny.find((x) => x.id === id)?.velikost;
-  if (!v) return 1;
+  if (!v) return undefined;
   const roky = Object.keys(v).map(Number).sort((a, b) => a - b);
-  const k = (r: number) => { let x = v[roky[0]]; for (const t of roky) if (t <= r) x = v[t]; return x; };
-  return k(y) / k(dnv.vychoziRok);
+  let x = v[roky[0]];
+  for (const t of roky) if (t <= y) x = v[t];
+  return x;
 }
 
 export function vypocetDnv(args: {
@@ -131,6 +138,12 @@ export function vypocetDnv(args: {
   const inflace = inflacniKoeficienty(makro, zakon, dnv.vychoziRok, E);
   const inf0 = inflace[dnv.vychoziRok]?.koef ?? 1;
   const dum = { ...dnv.dum, ...v.dnvDum };
+  // Koeficient velikosti domu (dum.koefVelikosti = poslední známá hodnota) po letech podle řady obytných
+  // budov; zadá-li ho uživatel, platí jeho hodnota.
+  const kvDomu = (y: number) => {
+    const k = velikostVRoce(dnv, dum.skupinaStavby, y);
+    return k == null || v.dnvDum?.koefVelikosti != null || !dum.koefVelikosti ? 1 : k / dum.koefVelikosti;
+  };
   const roky: DnvRok[] = [];
   for (const y of range(od, E)) {
     const infY = v.dnvInflacniKoef ? inflace[y].koef : inf0;
@@ -147,7 +160,7 @@ export function vypocetDnv(args: {
     const kZa = koefSkupiny(dnv, dum.skupinaZahrady, y, v);
     const zahradaZemedelska = dnv.skupiny.find((x) => x.id === dum.skupinaZahrady)?.zemedelsky ?? true;
     const danDomuStavba =
-      dum.zastavenaPlocha * (zakon.dnv.sazbaObytnyDum + zakon.dnv.sazbaDalsiPodlazi * dum.dalsichPodlazi) * dum.koefVelikosti * kSt * (infY / inf0);
+      dum.zastavenaPlocha * (zakon.dnv.sazbaObytnyDum + zakon.dnv.sazbaDalsiPodlazi * dum.dalsichPodlazi) * dum.koefVelikosti * kvDomu(y) * kSt * (infY / inf0);
     const danDomuZahrada = dum.zahrada * dum.cenaPudy * zakon.dnv.sazbaVybraneZemedelske * kZa * (zahradaZemedelska ? 1 : infY / inf0);
     const danDomu = danDomuStavba + danDomuZahrada;
     const domy = domyKumul(y);

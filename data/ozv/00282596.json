@@ -1,0 +1,83 @@
+{
+ "ico": "00282596",
+ "datovaSchranka": "a2mbbe3",
+ "vydavatel": "Obec Sokolnice, Jihomoravský kraj (ID DS: a2mbbe3, IČO: 00282596)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/a2mbbe3",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBY2CZJAAGSTSM",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2022-08-18",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "01-2008-dan-z-nemovosti.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2011",
+   "nazev": "stanovení místního koeficientu pro výpočet daně z nemovitostí.",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7OZ5XHV6SW7CU",
+   "ucinnostOd": "2012-01-01",
+   "zverejneno": "2022-08-18",
+   "platnost": "Platné",
+   "soubor": "01-2011-dan-z-nemovitosti.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "kterou se zvyšuje koeficient, jímž se násobí sazba daně u vybraných skupin staveb a jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMVLCCSGJLSIBG",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-14",
+   "platnost": "Platné",
+   "soubor": "dan-z-nemovitych-veci-vybranych-skupin-a-jednotek.doc.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "kterou se zvyšuje koeficient, jímž se násobí sazba daně u skupiny stavebních pozemků",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXYMWYZXLIZW4Y",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-14",
+   "platnost": "Platné",
+   "soubor": "dan-z-nemovitych-veci-stavebni-pozemky.doc.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "01/2008"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

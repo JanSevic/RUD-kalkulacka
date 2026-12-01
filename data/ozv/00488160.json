@@ -1,0 +1,26 @@
+{
+ "ico": "00488160",
+ "datovaSchranka": "tpbbrzw",
+ "vydavatel": "Obec Kobylnice, Jihomoravský kraj (PSČ 66451, ID DS: tpbbrzw, IČO: 00488160)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/tpbbrzw",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2021",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPONSTEFHIV6XCE",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2023-09-19",
+   "platnost": "Platné",
+   "soubor": "2021-2-koeficient-pro-dan-z-nemovitosti.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "ico": "00362956",
+ "datovaSchranka": "wnhbqt4",
+ "vydavatel": "Obec Chudčice, Jihomoravský kraj (ID DS: wnhbqt4, IČO: 00362956)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/wnhbqt4",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2023",
+   "nazev": "kterou se zrušuje obecně závazná vyhláška obce Chudčice č. 5/1996, o použití koeficientu pro výpočet daně z nemovitostí na rok 1997",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBU2LNMXKLWTWS",
+   "ucinnostOd": "2023-11-21",
+   "zverejneno": "2023-11-06",
+   "platnost": "Platné",
+   "soubor": "ozv-chudcice-zrusovaci-dan-1996.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "5/1996"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}
