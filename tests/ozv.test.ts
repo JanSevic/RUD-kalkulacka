@@ -181,4 +181,16 @@ describe('kontrola etapy 2, 6. kolo: k. ú., výjimky, „pro město“, zrušen
     const nova = [v('1/2024', '2025-01-01', '2024-09-09', { obec: 4 })]; // nic neruší → dřív zákonný koeficient 1
     expect([2024, 2025].map((y) => koeficientSkupiny(nova, y, 'st_a'))).toEqual([1, 4]);
   });
+  it('nezacyklí se: neznámá předchozí + nečitelná náhrada v prvním roce', () => {
+    const pred = [
+      v('1/2025', '2025-04-29', '2025-04-14', { obec: 2, zrusuje: ['1/2010'] }, 'Zrušeno k 07.07.2025'),
+      v('5/2025', '2025-07-07', '2025-06-22', null),
+    ];
+    expect([2024, 2025, 2026, 2027].map((y) => koeficientSkupiny(pred, y, 'st_a'))).toEqual([1, 1, 1, 1]);
+    expect(() => koeficientVelikosti(pred, 2026, 1)).not.toThrow();
+  });
+  it('„Bude zrušeno k …“ platí do data zrušení', () => {
+    const pred = [v('1/2008', '2009-01-01', undefined, { obec: 2 }, 'Bude zrušeno k 01.01.2027'), v('1/2026', '2027-01-01', '2026-06-01', { skupiny: { st_a: 2 } })];
+    expect([2026, 2027].map((y) => koeficientSkupiny(pred, y, 'st_b'))).toEqual([2, 1]);
+  });
 });

@@ -59,7 +59,9 @@
     "koefVelikosti": null,
     "obec": null,
     "skupiny": {},
-    "zrusuje": [],
+    "zrusuje": [
+     "2/2021"
+    ],
     "varovani": [
      "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
     ]

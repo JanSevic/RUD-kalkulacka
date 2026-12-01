@@ -189,7 +189,7 @@ export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string
   // Varování u vyhlášek, které platí v některém roce modelu (od 2024 – výchozí rok i paměť); vyhláška
   // zrušená dřív nevadí. „Bude zrušeno…“ ještě platí.
   const zrusenoDo = (p: any) => {
-    const m = /^zrušeno k (\d{2})\.(\d{2})\.(\d{4})/i.exec(p.platnost ?? '');
+    const m = /^(?:bude\s+)?zrušeno k (\d{2})\.(\d{2})\.(\d{4})/i.exec(p.platnost ?? '');
     return m ? `${m[3]}-${m[2]}-${m[1]}` : null;
   };
   const varovani = pred

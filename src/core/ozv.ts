@@ -87,7 +87,7 @@ export function parseOzv(text: string): OzvKoeficienty {
   const res: OzvKoeficienty = { koefVelikosti: null, obec: null, skupiny: {}, zrusuje: [], varovani: [] };
 
   // Zrušované vyhlášky
-  for (const m of t.matchAll(/\bz?ruš\S*[\s\S]{0,250}?č\.\s*(\d+)\s*\/\s*(\d{4}|\d{2})\b/gi)) {
+  for (const m of t.matchAll(/\bz?ruš\S*[\s\S]{0,250}?č\.\s*(\d+)\s*\/\s*(\d{4}|\d{2})(?!\d)/gi)) {
     const r = m[2].length === 2 ? (Number(m[2]) > 30 ? '19' : '20') + m[2] : m[2];
     res.zrusuje.push(`${m[1]}/${r}`);
   }
@@ -281,7 +281,7 @@ export function odRoku(p: Pick<OzvPredpis, 'ucinnostOd' | 'zverejneno'>): number
 
 /** Datum ze stavu ve Sbírce „Zrušeno k DD.MM.RRRR“ (ISO), jinak null. */
 function datumZruseni(p: OzvPredpis): string | null {
-  const m = /^zrušeno k (\d{2})\.(\d{2})\.(\d{4})/i.exec(p.platnost ?? '');
+  const m = /^(?:bude\s+)?zrušeno k (\d{2})\.(\d{2})\.(\d{4})/i.exec(p.platnost ?? '');
   return m ? `${m[3]}-${m[2]}-${m[1]}` : null;
 }
 
@@ -344,7 +344,7 @@ function nahrazujeNeznamou(predpisy: OzvPredpis[], rok: number): OzvPredpis | un
   if (platneKRoku(predpisy, rok).length) return undefined;
   const znama = (c: string) => predpisy.some((p) => p.cislo === c && !necitelna(p));
   return predpisy
-    .filter((q) => odRoku(q) > rok && q.koeficienty && !necitelna(q) && !nikdyNeplatila(q) && !jenRusi(q))
+    .filter((q) => odRoku(q) > rok && q.koeficienty && !necitelna(q) && !nikdyNeplatila(q) && !jenRusi(q) && platneKRoku(predpisy, odRoku(q)).includes(q))
     .filter((q) => q.koeficienty!.zrusuje.some((c) => !znama(c)) || predpisy.some((p) => necitelna(p) && odRoku(p) < odRoku(q)))
     .sort((a, b) => odRoku(a) - odRoku(b))[0];
 }
@@ -357,14 +357,28 @@ export function platneKRoku(predpisy: OzvPredpis[], rok: number): OzvPredpis[] {
   return ucinne.filter((p) => !zrusene.has(p.cislo));
 }
 
+/**
+ * Rok, jehož platné vyhlášky určují koeficienty roku `rok`: platí-li nečitelná vyhláška, rok před ní
+ * (drží se dosavadní koeficienty); je-li předchozí stav neznámý, rok vyhlášky, která ho nahradila.
+ * Každý rok se navštíví nejvýš jednou (pojistka proti zacyklení).
+ */
+function rokKoeficientu(predpisy: OzvPredpis[], rok: number): number {
+  const navstiveno = new Set<number>();
+  let y = rok;
+  while (!navstiveno.has(y)) {
+    navstiveno.add(y);
+    const nec = posledniNecitelna(predpisy, y);
+    if (nec) { y = odRoku(nec) - 1; continue; }
+    const nahr = nahrazujeNeznamou(predpisy, y);
+    if (nahr) { y = odRoku(nahr); continue; }
+    return y;
+  }
+  return y;
+}
+
 /** Místní koeficient skupiny v roce podle platných vyhlášek (výchozí 1,0). */
 export function koeficientSkupiny(predpisy: OzvPredpis[], rok: number, id: string, nazevObce?: string): number {
-  // Platí-li nečitelná vyhláška, drží se koeficienty z roku před ní (jako bez vyhlášek).
-  const nec = posledniNecitelna(predpisy, rok);
-  if (nec) return koeficientSkupiny(predpisy, odRoku(nec) - 1, id, nazevObce);
-  const nahr = nahrazujeNeznamou(predpisy, rok);
-  if (nahr) return koeficientSkupiny(predpisy, odRoku(nahr), id, nazevObce);
-  const platne = platneKRoku(predpisy, rok).sort((a, b) => odRoku(a) - odRoku(b) || a.ucinnostOd.localeCompare(b.ucinnostOd));
+  const platne = platneKRoku(predpisy, rokKoeficientu(predpisy, rok)).sort((a, b) => odRoku(a) - odRoku(b) || a.ucinnostOd.localeCompare(b.ucinnostOd));
   let skupina: number | null = null;
   let obec: number | null = null;
   for (const p of platne) {
@@ -382,12 +396,8 @@ export function koeficientSkupiny(predpisy: OzvPredpis[], rok: number, id: strin
 const KATEGORIE_VELIKOSTI = [1.0, 1.4, 1.6, 2.0, 2.5, 3.5, 4.5, 5.0];
 
 export function koeficientVelikosti(predpisy: OzvPredpis[], rok: number, zakonny?: number): number | null {
-  const nec = posledniNecitelna(predpisy, rok);
-  if (nec) return koeficientVelikosti(predpisy, odRoku(nec) - 1, zakonny);
-  const nahr = nahrazujeNeznamou(predpisy, rok);
-  if (nahr) return koeficientVelikosti(predpisy, odRoku(nahr), zakonny);
   let k: number | null = null;
-  for (const p of platneKRoku(predpisy, rok).sort((a, b) => odRoku(a) - odRoku(b) || a.ucinnostOd.localeCompare(b.ucinnostOd))) {
+  for (const p of platneKRoku(predpisy, rokKoeficientu(predpisy, rok)).sort((a, b) => odRoku(a) - odRoku(b) || a.ucinnostOd.localeCompare(b.ucinnostOd))) {
     // Jen platné kategorie (§ 11 odst. 4); jiná hodnota je chyba čtení (např. 1,5 z § 11 odst. 1 písm. b–d).
     const kv = p.koeficienty!.koefVelikosti;
     if (kv != null && KATEGORIE_VELIKOSTI.includes(kv) && (zakonny == null || kv >= zakonny)) k = kv;

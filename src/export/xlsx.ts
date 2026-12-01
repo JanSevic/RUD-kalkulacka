@@ -759,7 +759,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     b.dat(wsRZ, `${col(4 + i)}34`, val, KC, `Splátky ${y} (8122+8124+8222+8224)`);
   });
   b.put(wsRZ, 'C34', { f: `=MEDIAN(D34:${col(3 + posl3.length)}34)`, v: fz.medianSplatek }, { fmt: KC });
-  b.put(wsRZ, 'A35', `Letos splaceno (leden–${L?.mesic ?? '?'})`);
+  b.put(wsRZ, 'A35', L ? `Letos splaceno (leden–${L.mesic})` : 'Letos splaceno');
   b.dat(wsRZ, 'C35', fz.letosSplaceno, KC);
   b.put(wsRZ, 'A37', L ? `Letos načerpané úvěry (leden–${L.mesic}) – výchozí čerpání letoška` : 'Letos načerpané úvěry – výchozí čerpání letoška');
   b.dat(wsRZ, 'C37', fz.letosNacerpano, KC);
