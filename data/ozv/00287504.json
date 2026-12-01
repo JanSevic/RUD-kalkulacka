@@ -1,0 +1,30 @@
+{
+ "ico": "00287504",
+ "datovaSchranka": "kgxb2yq",
+ "vydavatel": "Město Morkovice-Slížany, Zlínský kraj (ID DS: kgxb2yq, IČO: 00287504)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/kgxb2yq",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2021",
+   "nazev": "Obecně závazná vyhláška č.3/2021, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXSO2B6DWN7WLG",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2022-01-24",
+   "platnost": "Platné",
+   "soubor": "ozv-c.03-2021-mistni-koeficient-dane-z-nemovitosti-6.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

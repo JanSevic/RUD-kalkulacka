@@ -1,0 +1,30 @@
+{
+ "ico": "00600041",
+ "datovaSchranka": "ad4bsfe",
+ "vydavatel": "Obec Ochoz, Olomoucký kraj (ID DS: ad4bsfe, IČO: 00600041)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ad4bsfe",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2023",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6XQLPAOWVRNCM",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-29",
+   "platnost": "Platné",
+   "soubor": "ozv-2023-01-dan-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

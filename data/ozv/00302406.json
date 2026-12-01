@@ -1,0 +1,65 @@
+{
+ "ico": "00302406",
+ "datovaSchranka": "4vfbfbt",
+ "vydavatel": "Obec Branná, Olomoucký kraj (ID DS: 4vfbfbt, IČO: 00302406)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4vfbfbt",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2019",
+   "nazev": "Obecně závazná vyhláška č.2/2019 o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSAC6VURMKKB7S",
+   "ucinnostOd": "2020-01-01",
+   "zverejneno": "2022-04-25",
+   "platnost": "Bude zrušeno k 01.01.2027",
+   "soubor": "ozv-c.2-2019-o-stanoveni-mistniho-koeficientu-dane-z-nemovitych-veci.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2026",
+   "nazev": "Obecně závazná vyhláška obce Branná o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7CJZ2SOGPTNB4",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-09-30",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_c": 1.5,
+     "po_d": 1.5,
+     "po_e": 2,
+     "po_f": 2,
+     "po_g": 1.5,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 2,
+     "st_a": 4,
+     "st_b": 4,
+     "st_c": 4,
+     "st_d": 4,
+     "st_e": 4,
+     "st_f": 4,
+     "st_g": 4,
+     "st_h": 4
+    },
+    "zrusuje": [
+     "2/2019"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

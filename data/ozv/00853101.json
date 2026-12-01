@@ -1,0 +1,48 @@
+{
+ "ico": "00853101",
+ "datovaSchranka": "2x5bvdh",
+ "vydavatel": "Obec Vyšehoří, Olomoucký kraj (ID DS: 2x5bvdh, IČO: 00853101)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/2x5bvdh",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2023",
+   "nazev": "Obecně závazná vyhláška obce Vyšehoří o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPM2WRRIDKP62SQ",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-25",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-o-mistnim-koeficientu-dzn.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Vyšehoří o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3LPUODWIHKJME",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-12",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistniho-koeficientu-pro-obec-vr.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

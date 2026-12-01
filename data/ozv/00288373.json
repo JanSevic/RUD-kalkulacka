@@ -1,0 +1,89 @@
+{
+ "ico": "00288373",
+ "datovaSchranka": "564bdh9",
+ "vydavatel": "Město Kostelec na Hané, Olomoucký kraj (ID DS: 564bdh9, IČO: 00288373)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/564bdh9",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/1994",
+   "nazev": "Vyhláška č. 4/1994, o stanovení koeficientů, kterými se násobí sazba daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2J5GOHQWPVW74",
+   "ucinnostOd": "1995-01-01",
+   "zverejneno": "2023-04-27",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "4-1994.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 1
+    },
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ],
+    "katastralniUzemi": {
+     "Kostelce n.H. - u garáží vystavěných odděleně od obytných domů": 1.5
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "6/2024",
+   "nazev": "Nařízení města Kostelec na Hané, kterým se ruší obecně závazná vyhláška č. 4/1994, o stanovení koeficientů, kterými se násobí sazba daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFF2H2FHC4A6WE",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-10-30",
+   "platnost": "Platné",
+   "soubor": "narizeni-rusici.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "4/1994"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "5/2024",
+   "nazev": "Obecně závazná vyhláška města Kostelec na Hané o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5EUQAKMMQJIYI",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-26",
+   "platnost": "Platné",
+   "soubor": "ozv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 0.8,
+     "st_b": 1.5,
+     "st_c": 1.5
+    },
+    "zrusuje": [
+     "4/1994"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

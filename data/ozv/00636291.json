@@ -1,0 +1,30 @@
+{
+ "ico": "00636291",
+ "datovaSchranka": "atqbpb8",
+ "vydavatel": "Obec Kladníky, Olomoucký kraj (ID DS: atqbpb8, IČO: 00636291)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/atqbpb8",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "Obecně závazná vyhláška obce Kladníky o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5OMCUQFJEALT2",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-09-12",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci-sbirka-zakonu.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

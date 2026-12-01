@@ -1,0 +1,32 @@
+{
+ "ico": "00287482",
+ "datovaSchranka": "wdfarcq",
+ "vydavatel": "Obec Martinice, Zlínský kraj (PSČ 76901, ID DS: wdfarcq, IČO: 00287482)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/wdfarcq",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška obce Martinice o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP47S6SFX6JLGV6",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-02",
+   "platnost": "Platné",
+   "soubor": "martinice-nozv-mistni-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_d": 5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

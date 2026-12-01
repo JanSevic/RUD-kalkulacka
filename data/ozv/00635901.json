@@ -1,0 +1,30 @@
+{
+ "ico": "00635901",
+ "datovaSchranka": "nk3bjc2",
+ "vydavatel": "Obec Rapotín, Olomoucký kraj (ID DS: nk3bjc2, IČO: 00635901)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/nk3bjc2",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCKSCAO464VFLK",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-06-19",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

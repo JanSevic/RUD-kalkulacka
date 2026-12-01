@@ -1,0 +1,46 @@
+{
+ "ico": "00303984",
+ "datovaSchranka": "q5nb2ep",
+ "vydavatel": "Obec Leskovec, Zlínský kraj (ID DS: q5nb2ep, IČO: 00303984)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/q5nb2ep",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2014",
+   "nazev": "OZV 1/2014 o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6C7JWL5MDC5K6",
+   "ucinnostOd": "2015-01-01",
+   "zverejneno": "2022-06-07",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-1-2014.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Leskovec o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGLD64SHLM7YL2",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-24",
+   "platnost": "Platné",
+   "soubor": "vv-koeficient-dane-z-nemovitosti.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2014"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

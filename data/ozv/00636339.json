@@ -1,0 +1,54 @@
+{
+ "ico": "00636339",
+ "datovaSchranka": "r99bukm",
+ "vydavatel": "Obec Lhotka, Olomoucký kraj (PSČ 75124, ID DS: r99bukm, IČO: 00636339)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/r99bukm",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2023",
+   "nazev": "Obecně závazná vyhláška obce č.1/2023 o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVLTZGGRBZ2J6C",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-27",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2023-lhotka.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2023",
+   "nazev": "Nařízení obce Lhotka, kterým se ruší Obecně závazná vyhláška obce Lhotka o použití koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKVAZOCLWXNVUC",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-27",
+   "platnost": "Platné",
+   "soubor": "narizeni-2023-lhotka.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "128/2000"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

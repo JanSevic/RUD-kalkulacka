@@ -1,0 +1,36 @@
+{
+ "ico": "00303348",
+ "datovaSchranka": "difbiwx",
+ "vydavatel": "Obec Sobotín, Olomoucký kraj (ID DS: difbiwx, IČO: 00303348)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/difbiwx",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "7/2023",
+   "nazev": "Nařízení obce Sobotín, kterým se zrušuje vyhláška č. 19 o použití koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPP47JIAQJD25RM",
+   "ucinnostOd": "2023-06-29",
+   "zverejneno": "2023-06-14",
+   "platnost": "Platné",
+   "soubor": "narizeni-zrusovaci-pouziti-koeficientu-pro-vypocet-dane-z-nemovitosti-sbirka-pravnich-predpisu.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "128/2000"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

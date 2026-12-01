@@ -1,0 +1,36 @@
+{
+ "ico": "00362476",
+ "datovaSchranka": "w3iarf2",
+ "vydavatel": "OBEC STARÉ HUTĚ, Zlínský kraj (ID DS: w3iarf2, IČO: 00362476)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/w3iarf2",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška obce Staré Hutě, kterou se zrušuje obecně závazná vyhláška Obce Staré Hutě č. 2/2004 O stanovení koeficientu pro výpočet daně.",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPMWBJDRHV3DVI",
+   "ucinnostOd": "2023-01-18",
+   "zverejneno": "2023-01-03",
+   "platnost": "Platné",
+   "soubor": "vyhl..docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2004"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

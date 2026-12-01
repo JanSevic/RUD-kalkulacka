@@ -1,0 +1,30 @@
+{
+ "ico": "00303151",
+ "datovaSchranka": "es8bjvm",
+ "vydavatel": "Obec Písařov, Olomoucký kraj (ID DS: es8bjvm, IČO: 00303151)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/es8bjvm",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJ4CLGFHS7KFKW",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-15",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2023.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

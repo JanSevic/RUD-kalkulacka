@@ -1,0 +1,46 @@
+{
+ "ico": "00542377",
+ "datovaSchranka": "3zkarb7",
+ "vydavatel": "Obec Košíky, Zlínský kraj (ID DS: 3zkarb7, IČO: 00542377)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/3zkarb7",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2021",
+   "nazev": "Obecně závazná vyhláška obce Košíky č. 1/2021 o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMSDKJ6GNP7ZXO",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2023-11-15",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "obecne-zavazna-vyhlaska-obce-kosiky-c.-1-2021-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Košíky o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLM53JODNEZKWQ",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-19",
+   "platnost": "Platné",
+   "soubor": "ozv-obce-kosiky-o-stanoveni-mistniho-koeficientu-pro-obec.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2021"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

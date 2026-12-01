@@ -152,7 +152,18 @@ export function loadObec(kod: string): ObecData {
     dnv: cfg.dnv ? dnvSKoeficienty(cfg.dnv, cfg.ico, row.obyv, kod, row.nazev) : dnvZOdhadu(kod, cfg.ico, row.obyv, monitor),
     vychoziVstupy: cfg.vychoziVstupy,
     vychoziVstupyVyhlaska: cfg.vychoziVstupyVyhlaska,
+    ...(skoly(cfg.ico) ? { skoly: skoly(cfg.ico) } : {}),
   };
+}
+
+let skolyCache: { obce: Record<string, NonNullable<ObecData['skoly']>> } | null | undefined;
+/** Děti a žáci MŠ a ZŠ zřizovaných obcí (data/obce/skoly.json, scripts/fetch-skoly.ts). */
+function skoly(ico: string): ObecData['skoly'] {
+  if (skolyCache === undefined) {
+    const f = join(DATA, 'obce', 'skoly.json');
+    skolyCache = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null;
+  }
+  return skolyCache?.obce[ico];
 }
 
 /**
@@ -335,7 +346,8 @@ export function casti() {
   return castiCache;
 }
 export function dostupneCasti(): string[] {
-  return [...casti().values()].filter((c) => c.data === 'rucne' || (c.ico && monitorSoubor(c.ico))).map((c) => c.kod);
+  // Části s ručním zadáním rozpočtu přibudou s formulářem pro zadání (zatím jen části s daty Monitoru).
+  return [...casti().values()].filter((c) => c.ico && monitorSoubor(c.ico)).map((c) => c.kod);
 }
 
 /**

@@ -1,0 +1,166 @@
+{
+ "ico": "00303038",
+ "datovaSchranka": "6qtbthy",
+ "vydavatel": "Město Mohelnice, Olomoucký kraj (PSČ 78985, ID DS: 6qtbthy, IČO: 00303038)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6qtbthy",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2020",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNPRCXAJWFFTZU",
+   "ucinnostOd": "2021-01-01",
+   "zverejneno": "2022-03-07",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "ozv-1-2020-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.6,
+    "obec": null,
+    "skupiny": {
+     "po_f": 1.6
+    },
+    "zrusuje": [
+     "2/2013"
+    ],
+    "varovani": [
+     "Skupiny po_f rozpoznány jen podle názvu – zkontrolujte.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Skupiny po_f rozpoznány jen podle názvu – zkontrolujte.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2023",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJEXBH3KBJLBZM",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-18",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-o-stanoveni-koeficientu-dane-z-nemovitych-veci-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.6,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2020"
+    ],
+    "varovani": [
+     "Koeficient 1,6 pro k. ú. Mohelnice násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Újezd u Mohelnice, Mohelnice dle přílohy č. 1 této obecně závazné vyhlášky násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Mohelnice dle přílohy č. 2 této obecně závazné vyhlášky násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Studená Loučka, Buková u Studené Loučky, Bušín u Studené Loučky násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Květín násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Řepová násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Křemačov násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Podolí u Mohelnice násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Libivá násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Újezd u Mohelnice násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Újezd u Mohelnice, Mohelnice dle přílohy č. 1 této obecně závazné vyhlášky násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Mohelnice dle přílohy č. 2 této obecně závazné vyhlášky násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Studená Loučka, Buková u Studené Loučky, Bušín u Studené Loučky násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Květín násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Řepová násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Křemačov násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Podolí u Mohelnice násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,0 pro k. ú. Libivá násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 1,6 pro k. ú. Mohelnice násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Újezd u Mohelnice, Mohelnice dle přílohy č. 1 této obecně závazné vyhlášky násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Mohelnice dle přílohy č. 2 této obecně závazné vyhlášky násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Studená Loučka, Buková u Studené Loučky, Bušín u Studené Loučky násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Květín násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Řepová násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Křemačov násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Podolí u Mohelnice násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Libivá násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Újezd u Mohelnice násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Újezd u Mohelnice, Mohelnice dle přílohy č. 1 této obecně závazné vyhlášky násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Mohelnice dle přílohy č. 2 této obecně závazné vyhlášky násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Studená Loučka, Buková u Studené Loučky, Bušín u Studené Loučky násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Květín násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Řepová násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Křemačov násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Podolí u Mohelnice násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,0 pro k. ú. Libivá násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSFGIQTMYKJWYA",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-20",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficient-01-01-2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2023"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Město Mohelnice stanovuje 1,3, Buková u Studené Loučky 1,3, Bušín u Studené Loučky 1,3, Křemačov 1,3, Květín 1,3, Libivá 1,3, Podolí u Mohelnice 1,3, Řepová 1,3, Studená Loučka 1,3, Újezd u Mohelnice 1,3) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Město Mohelnice stanovuje": 1.3,
+     "Buková u Studené Loučky": 1.3,
+     "Bušín u Studené Loučky": 1.3,
+     "Křemačov": 1.3,
+     "Květín": 1.3,
+     "Libivá": 1.3,
+     "Podolí u Mohelnice": 1.3,
+     "Řepová": 1.3,
+     "Studená Loučka": 1.3,
+     "Újezd u Mohelnice": 1.3
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Město Mohelnice stanovuje 1,3, Buková u Studené Loučky 1,3, Bušín u Studené Loučky 1,3, Křemačov 1,3, Květín 1,3, Libivá 1,3, Podolí u Mohelnice 1,3, Řepová 1,3, Studená Loučka 1,3, Újezd u Mohelnice 1,3) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

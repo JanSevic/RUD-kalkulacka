@@ -1,0 +1,34 @@
+{
+ "ico": "00303739",
+ "datovaSchranka": "hribmg4",
+ "vydavatel": "Obec Bystřička, Zlínský kraj (ID DS: hribmg4, IČO: 00303739)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hribmg4",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Bystřička o stanovení koeficientu pro jednotlivé skupiny nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP75H232WXYNEFE",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-27",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-rekreacni-objekty.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [
+     "3/2021"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

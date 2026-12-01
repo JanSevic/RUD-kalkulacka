@@ -1,0 +1,54 @@
+{
+ "ico": "00850641",
+ "datovaSchranka": "77ibvpt",
+ "vydavatel": "Obec Týn nad Bečvou, Olomoucký kraj (ID DS: 77ibvpt, IČO: 00850641)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/77ibvpt",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2009",
+   "nazev": "Nařízení Obce Týn nad Bečvou, kterým se ruší obecně závazná vyhláška č. 2/2000, o použití koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOSNLW7OJM2JZ2",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2023-09-05",
+   "platnost": "Platné",
+   "soubor": "narizeni-c.-2-2009-dan-z-nemovitosti-1-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2000"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2023",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5VDQO5FSBJIJ2",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-27",
+   "platnost": "Platné",
+   "soubor": "ozv-tyn-nad-becvou-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.4,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

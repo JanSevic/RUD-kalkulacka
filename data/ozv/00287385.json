@@ -1,0 +1,48 @@
+{
+ "ico": "00287385",
+ "datovaSchranka": "quhbdab",
+ "vydavatel": "Obec Kvasice, Zlínský kraj (ID DS: quhbdab, IČO: 00287385)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/quhbdab",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2018",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3VKTU4R6Y7BSC",
+   "ucinnostOd": "2019-01-01",
+   "zverejneno": "2024-10-16",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2018-koeficient-dane-3-.docx",
+   "koeficienty": {
+    "koefVelikosti": 1,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2020",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIKGTWKMRQOAHI",
+   "ucinnostOd": "2021-01-01",
+   "zverejneno": "2024-10-16",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2020-o-dani-z-nemovitych-veci-2021.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "ico": "00636223",
+ "datovaSchranka": "vtcbkqa",
+ "vydavatel": "Obec Dolní Újezd, Olomoucký kraj (PSČ 75123, ID DS: vtcbkqa, IČO: 00636223)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/vtcbkqa",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "01/2005",
+   "nazev": "o použití koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPAPTHZ2FKQWIZO",
+   "ucinnostOd": "2005-06-25",
+   "zverejneno": "2023-11-24",
+   "platnost": "Zrušeno k 31.12.2024",
+   "soubor": "ozv-1-2005-o-pouziti-koeficientu-dn.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 1
+    },
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 0,6 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 0,6 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 0,6 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 0,6 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

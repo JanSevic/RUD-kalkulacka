@@ -1,0 +1,26 @@
+{
+ "ico": "00304085",
+ "datovaSchranka": "aznbqif",
+ "vydavatel": "Obec Malá Bystřice, Zlínský kraj (ID DS: aznbqif, IČO: 00304085)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/aznbqif",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/1998",
+   "nazev": "Obecně závazná vyhláška č.4/1998 o úpravě koeficientů pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUGHBCLA2FVHJ6",
+   "ucinnostOd": "1999-01-01",
+   "zverejneno": "2022-12-28",
+   "platnost": "Platné",
+   "soubor": "skm-c3350221228115000.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

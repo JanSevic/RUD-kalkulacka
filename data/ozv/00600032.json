@@ -1,0 +1,30 @@
+{
+ "ico": "00600032",
+ "datovaSchranka": "giebrax",
+ "vydavatel": "Obec Mostkovice, Olomoucký kraj (ID DS: giebrax, IČO: 00600032)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/giebrax",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "Obecně závazná vyhláška obce o stanovení místního koeficientu pro obec Mostkovice",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZNKQVAESQCPF6",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-19",
+   "platnost": "Platné",
+   "soubor": "ozv-2-2024-obec-mostkovice.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

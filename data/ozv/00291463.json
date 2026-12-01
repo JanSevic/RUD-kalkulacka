@@ -1,0 +1,67 @@
+{
+ "ico": "00291463",
+ "datovaSchranka": "e3kbzf6",
+ "vydavatel": "Město Uherský Brod, Zlínský kraj (ID DS: e3kbzf6, IČO: 00291463)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/e3kbzf6",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "9/2011",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYQNCZHPW5V24M",
+   "ucinnostOd": "2012-01-01",
+   "zverejneno": "2022-02-14",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2005"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPL4HYQBSG5YEGU",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-25",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nem.veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_d": 1.3,
+     "st_e": 1.3,
+     "st_f": 1.3
+    },
+    "zrusuje": [
+     "09/2011"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Havřice 1, Maršov u Uherského Brodu 0,5, Těšov 1, Uherský Brod 1, Újezdec u Luhačovic 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Havřice": 1,
+     "Maršov u Uherského Brodu": 0.5,
+     "Těšov": 1,
+     "Uherský Brod": 1,
+     "Újezdec u Luhačovic": 1
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Havřice 1, Maršov u Uherského Brodu 0,5, Těšov 1, Uherský Brod 1, Újezdec u Luhačovic 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

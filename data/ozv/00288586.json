@@ -1,0 +1,58 @@
+{
+ "ico": "00288586",
+ "datovaSchranka": "rcnbb6f",
+ "vydavatel": "Obec Otaslavice, Olomoucký kraj (ID DS: rcnbb6f, IČO: 00288586)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/rcnbb6f",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/1997",
+   "nazev": "O stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLJOO32YSLSPPG",
+   "ucinnostOd": "1998-01-01",
+   "zverejneno": "2022-12-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-1-1997-koef-dane-z-nemovitosti.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "kterým se zrušuje Vyhláška č. 1/1997 o stanovení koeficientu pro výpočet daně z nemovitostí.",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2FL6GJT3KWZPO",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-10-10",
+   "platnost": "Platné",
+   "soubor": "narizeni-1-2024-zrusovaci-koeficient-dane-z-nemovitosti.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/1997"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "ico": "00287865",
+ "datovaSchranka": "e4jbkbs",
+ "vydavatel": "Obec Věžky, Zlínský kraj (PSČ 76833, ID DS: e4jbkbs, IČO: 00287865)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/e4jbkbs",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška obce Věžky o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEDBAZ5EX6G2AG",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-07-18",
+   "platnost": "Platné",
+   "soubor": "ve-ozv-2022-1-koeficient-mm-22-3.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "ico": "00304271",
+ "datovaSchranka": "epqbwzr",
+ "vydavatel": "Město Rožnov pod Radhoštěm, Zlínský kraj (ID DS: epqbwzr, IČO: 00304271)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/epqbwzr",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2023",
+   "nazev": "kterou se mění obecně závazná vyhláška o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5TYUTYLH7ZB7G",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-12-14",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "rpr-ozv-mistni-koeficeint-zmena-prilohy-01-01-2024-schvaleno-ke-zverejneni.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2023",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHQJ4VOQ7DRYNG",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-20",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-rpr-mistni-koeficient-dane-z-nemovitosti-schvaleno-ke-zverejneni.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2011"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 4 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 4 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "4/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXFBCYTET6WL7K",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-20",
+   "platnost": "Platné",
+   "soubor": "rpr-ozv-mistni-koeficienty-2025-schv.zm-zverejneni.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "po_e": 2.5,
+     "po_h": 2.5,
+     "po_i": 2.5,
+     "po_j": 2.5,
+     "st_b": 3,
+     "st_d": 2.5,
+     "st_e": 2.5,
+     "st_f": 2.5,
+     "st_g": 2.5,
+     "st_h": 2.5
+    },
+    "zrusuje": [
+     "2/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

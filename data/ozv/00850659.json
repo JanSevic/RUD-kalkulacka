@@ -1,0 +1,58 @@
+{
+ "ico": "00850659",
+ "datovaSchranka": "qzraukq",
+ "vydavatel": "Obec Výkleky, Olomoucký kraj (ID DS: qzraukq, IČO: 00850659)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/qzraukq",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2023",
+   "nazev": "kterým se ruší obecně závazná vyhláška o použití koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPAWYEQRYVHVCQE",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-06-29",
+   "platnost": "Platné",
+   "soubor": "narizeni-obce-vykleky.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/1999"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Výkleky o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPN3J2ZIHFEQVJM",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-10",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci-vykleky.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2,
+     "st_d": 2,
+     "st_e": 2
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

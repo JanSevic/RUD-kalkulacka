@@ -1,0 +1,40 @@
+{
+ "ico": "00303852",
+ "datovaSchranka": "8xgbdvf",
+ "vydavatel": "Obec Jablůnka, Zlínský kraj (ID DS: 8xgbdvf, IČO: 00303852)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/8xgbdvf",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2006",
+   "nazev": "OBECNĚ ZÁVAZNÁ VYHLÁŠKA Č. 3/2006 o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPB5VP24VGXY5MY",
+   "ucinnostOd": "2006-09-01",
+   "zverejneno": "2023-03-09",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "3-2006-koeficient.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2023",
+   "nazev": "Obecně závazná vyhláška obce Jablůnka č. 2/2022, kterou se zrušuje obecně závazná vyhláška č.3/2006 O stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKV7EL6XD7USLE",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-03-08",
+   "platnost": "Platné",
+   "soubor": "2-2022-zrusovaci-koeficient.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

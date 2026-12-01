@@ -1,0 +1,58 @@
+{
+ "ico": "00287172",
+ "datovaSchranka": "x8qbfvu",
+ "vydavatel": "Město Holešov, Zlínský kraj (ID DS: x8qbfvu, IČO: 00287172)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/x8qbfvu",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/1992",
+   "nazev": "O stanovení koeficientu, kterým se násobí sazba daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP66J2SFSQRKYHU",
+   "ucinnostOd": "1993-01-01",
+   "zverejneno": "2022-03-01",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-1992-2-koeficient-dan-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška města Holešov o stanovení místního koeficientu pro jednotlivá katastrální území",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7P5NGPA4YJ2B4",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-04-25",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficient.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/1992"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Holešov 2, Všetuly 2, Dobrotice 1, Količín 1, Tučapy u Holešova 1, Žopy 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Holešov": 2,
+     "Všetuly": 2,
+     "Dobrotice": 1,
+     "Količín": 1,
+     "Tučapy u Holešova": 1,
+     "Žopy": 1
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Holešov 2, Všetuly 2, Dobrotice 1, Količín 1, Tučapy u Holešova 1, Žopy 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

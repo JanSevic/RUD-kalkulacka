@@ -1,0 +1,52 @@
+{
+ "ico": "00636126",
+ "datovaSchranka": "isib456",
+ "vydavatel": "Obec Beňov, Olomoucký kraj (ID DS: isib456, IČO: 00636126)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/isib456",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2023",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZ5K6BMFH3GLAG",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-08-16",
+   "platnost": "Platné",
+   "soubor": "obec-benov-ozv-koeficient-sbirka.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2023",
+   "nazev": "Ruší se Obecně závazná vyhláška obce Beňov č. 8 o použití koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMKMNSAGCI2ON2",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-08-16",
+   "platnost": "Platné",
+   "soubor": "narizeni-zruseni-ozv-koeficient-dane-z-nemovitosti-sbirka.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

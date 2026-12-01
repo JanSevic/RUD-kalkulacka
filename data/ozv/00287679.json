@@ -1,0 +1,36 @@
+{
+ "ico": "00287679",
+ "datovaSchranka": "x54bp8q",
+ "vydavatel": "OBEC RATAJE, Zlínský kraj (PSČ 76812, ID DS: x54bp8q, IČO: 00287679)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/x54bp8q",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "kterou se zrušuje obecně závazná vyhláška č. 1/2013, o stanovení koeficientů pro výpočet daně z nemovitostí ze dne 16.5.2013",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMAWPAEZ5R5FHO",
+   "ucinnostOd": "2024-07-11",
+   "zverejneno": "2024-06-26",
+   "platnost": "Platné",
+   "soubor": "zrusovaci-ozv-o-stanoveni-koeficientu-z-r.-2013.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2013"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

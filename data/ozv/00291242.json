@@ -1,0 +1,26 @@
+{
+ "ico": "00291242",
+ "datovaSchranka": "usfasq6",
+ "vydavatel": "Obec Podolí, Zlínský kraj (PSČ 68604, ID DS: usfasq6, IČO: 00291242)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/usfasq6",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2019",
+   "nazev": "O stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDUONR7OBMSCC2",
+   "ucinnostOd": "2020-01-01",
+   "zverejneno": "2023-05-23",
+   "platnost": "Platné",
+   "soubor": "doc02380320230522091039.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

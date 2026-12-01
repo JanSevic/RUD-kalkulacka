@@ -1,0 +1,30 @@
+{
+ "ico": "00301361",
+ "datovaSchranka": "b8sbkqk",
+ "vydavatel": "Obec Klokočí, Olomoucký kraj (PSČ 75361, ID DS: b8sbkqk, IČO: 00301361)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/b8sbkqk",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místních koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDBB37MHZU2HHM",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-02",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistnich-koeficientu-pro-vypocet-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.1,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

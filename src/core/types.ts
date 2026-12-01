@@ -201,6 +201,11 @@ export interface ObecData {
    * `mestoMonitor` jsou sdílené daně města z Monitoru (pro model města).
    */
   mc?: { mesto: string; mestoNazev: string; data: 'monitor' | 'rucne'; mestoMonitor: MonitorObec };
+  /**
+   * Děti v MŠ a žáci ZŠ obce: skutečné počty z tabulky MF k 30. 9. („mf“), jinak kapacity škol podle
+   * rejstříku MŠMT („kapacity“) – rozdělení přepočteného počtu z vyhlášky MF na MŠ a ZŠ.
+   */
+  skoly?: { ms: number; zs: number; stavK: string; zdroj?: 'mf' | 'kapacity' };
 }
 
 /** Rozpočtová skladba (vyhláška č. 412/2021 Sb., příloha č. 2): názvy a upřesnění položek a skupin. */

@@ -1,0 +1,102 @@
+{
+ "ico": "00291471",
+ "datovaSchranka": "ef2b3c5",
+ "vydavatel": "Město Uherské Hradiště, Zlínský kraj (ID DS: ef2b3c5, IČO: 00291471)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ef2b3c5",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2011",
+   "nazev": "O STANOVENÍ KOEFICIENTŮ PRO VÝPOČET DANĚ Z NEMOVITOSTÍ",
+   "url": "https://sbirkapp.gov.cz/detail/SPP45WEHH67HMX6G",
+   "ucinnostOd": "2012-01-01",
+   "zverejneno": "2022-06-29",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "03-2011.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2002"
+    ],
+    "varovani": [
+     "Koeficient 3,5 pro k. ú. Uherské Hradiště násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 3,5 pro k. ú. Uherské Hradiště násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "11/2022",
+   "nazev": "kterou se mění obecně závazná vyhláška č. 3/2011 o stanovení koeficientů pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOYJVBZH4BWVUQ",
+   "ucinnostOd": "2023-01-05",
+   "zverejneno": "2022-12-21",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "ozv-zmena-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2023",
+   "nazev": "kterou se stanovuje místní koeficient pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBVF46LSDWF7SO",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-06",
+   "platnost": "Platné",
+   "soubor": "koeficient-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2.2,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2011"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "kterou se mění obecně závazná vyhláška č. 3/2023, kterou se stanovuje místní koeficient pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7COFDNOHKJX3A",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-12",
+   "platnost": "Platné",
+   "soubor": "zmena-dan-z-nv.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

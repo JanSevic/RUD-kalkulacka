@@ -1,0 +1,34 @@
+{
+ "ico": "00287709",
+ "datovaSchranka": "qjubwr4",
+ "vydavatel": "Obec Rusava, Zlínský kraj (ID DS: qjubwr4, IČO: 00287709)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/qjubwr4",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPU27S7LGNUH4OE",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-04-24",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {
+     "st_b": 4.5
+    },
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

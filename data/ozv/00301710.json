@@ -1,0 +1,78 @@
+{
+ "ico": "00301710",
+ "datovaSchranka": "wyqbngz",
+ "vydavatel": "Obec Pavlovice u Přerova, Olomoucký kraj (ID DS: wyqbngz, IČO: 00301710)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/wyqbngz",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2023",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCAUKIIHVCNYFG",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-05-18",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-1-2023-poplatek-za-nemovitosti-pavlovice-u-prerova-ke-schvaleni.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2023",
+   "nazev": "Nařízení obce Pavlovice u Přerova, kterým se ruší obecně závazná vyhláška č. III/1994 o použití koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJXRUMCVJHVGPY",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-04-27",
+   "platnost": "Platné",
+   "soubor": "zruseni-iii-1994-o-pouziti-koeficientu-pro-vypocet-dane-z-nemovitosti-21-4-2023.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "128/2000"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJQQRLK5DBT2XM",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-11-28",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti-2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2023"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

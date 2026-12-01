@@ -1,0 +1,65 @@
+{
+ "ico": "00301311",
+ "datovaSchranka": "q8abr3t",
+ "vydavatel": "Město Hranice, Olomoucký kraj (PSČ 75301, ID DS: q8abr3t, IČO: 00301311)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/q8abr3t",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRCGBFX7DKDRV4",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-24",
+   "platnost": "Platné",
+   "soubor": "ozv-2025-dan-z-nemovity-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 1,
+     "po_d": 1,
+     "po_e": 1,
+     "po_f": 1,
+     "po_g": 1,
+     "po_h": 1,
+     "po_i": 1,
+     "po_j": 1,
+     "st_a": 1,
+     "st_b": 1,
+     "st_c": 1.5,
+     "st_d": 1,
+     "st_e": 2,
+     "st_f": 2,
+     "st_g": 1,
+     "st_h": 1
+    },
+    "zrusuje": [
+     "2/2008"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 0,7 – zkontrolujte ručně.",
+     "Různé koeficienty pro katastrální území (Lhotka u Hranic kód k.ú. 778176 0,5, Slavíč kód k.ú. 750042 0,5, Středolesí kód k.ú. 757390 0,5, Uhřínov kód k.ú. 773450 0,5, Valšovice kód k.ú. 776645 0,5, Velká u Hranic kód k.ú. 778184 0,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Lhotka u Hranic kód k.ú. 778176": 0.5,
+     "Slavíč kód k.ú. 750042": 0.5,
+     "Středolesí kód k.ú. 757390": 0.5,
+     "Uhřínov kód k.ú. 773450": 0.5,
+     "Valšovice kód k.ú. 776645": 0.5,
+     "Velká u Hranic kód k.ú. 778184": 0.5
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 0,7 – zkontrolujte ručně.",
+    "Různé koeficienty pro katastrální území (Lhotka u Hranic kód k.ú. 778176 0,5, Slavíč kód k.ú. 750042 0,5, Středolesí kód k.ú. 757390 0,5, Uhřínov kód k.ú. 773450 0,5, Valšovice kód k.ú. 776645 0,5, Velká u Hranic kód k.ú. 778184 0,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "ico": "00287962",
+ "datovaSchranka": "6epbjhy",
+ "vydavatel": "Obec Žalkovice, Zlínský kraj (ID DS: 6epbjhy, IČO: 00287962)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6epbjhy",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJQ5PVSFOUDB5A",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-26",
+   "platnost": "Platné",
+   "soubor": "ozv-2023-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-obec-zalkovice.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

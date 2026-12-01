@@ -1,0 +1,52 @@
+{
+ "ico": "00301019",
+ "datovaSchranka": "unrbsif",
+ "vydavatel": "Obec Bělotín, Olomoucký kraj (ID DS: unrbsif, IČO: 00301019)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/unrbsif",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Bělotín o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPV3T2DLT2BMQAI",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-12",
+   "platnost": "Platné",
+   "soubor": "20240808-ozv-koeficienty-dane-z-nemovitych-veci-final-schvalena-ozv.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1.2,
+     "po_c": 1.2,
+     "po_d": 1.2,
+     "po_e": 1.2,
+     "po_f": 1.2,
+     "po_g": 1.2,
+     "po_h": 1.2,
+     "po_i": 1.2,
+     "po_j": 1.2,
+     "st_a": 1.2,
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5,
+     "st_g": 1.5,
+     "st_h": 1.2
+    },
+    "zrusuje": [
+     "2/2009"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

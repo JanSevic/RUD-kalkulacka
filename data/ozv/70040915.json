@@ -1,0 +1,36 @@
+{
+ "ico": "70040915",
+ "datovaSchranka": "i6kbive",
+ "vydavatel": "Obec Jezernice, Olomoucký kraj (ID DS: i6kbive, IČO: 70040915)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/i6kbive",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2023",
+   "nazev": "Nařízení obce Jezernice, kterým se ruší obecně závazná vyhláška obce Jezernice č. 2/2000 o použití koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPRZIQGKS2327ZS",
+   "ucinnostOd": "2023-05-03",
+   "zverejneno": "2023-04-18",
+   "platnost": "Platné",
+   "soubor": "2023-jezernice-zrusovaci-narizeni.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2000"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

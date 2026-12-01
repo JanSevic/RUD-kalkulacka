@@ -1,0 +1,76 @@
+{
+ "ico": "00287113",
+ "datovaSchranka": "vqqbu36",
+ "vydavatel": "Město Bystřice pod Hostýnem, Zlínský kraj (ID DS: vqqbu36, IČO: 00287113)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/vqqbu36",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2006",
+   "nazev": "2006/3 O koeficientu pro výpočet daně z nemovitosti Vyhláška o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXAH2AXWLVZLXS",
+   "ucinnostOd": "2007-01-01",
+   "zverejneno": "2022-07-07",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-o-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": 2,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "21/1996"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUFK6FCAJ5B5PI",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-17",
+   "platnost": "Platné",
+   "soubor": "bystrice-pod-hostynem-nozv-koeficient-dane.docx",
+   "koeficienty": {
+    "koefVelikosti": 2,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [],
+    "varovani": [
+     "Koeficient 2,0 pro k. ú. Rychlov u Bystřice pod Hostýnem násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 2,0 pro k. ú. Hlinsko pod Hostýnem násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 2,0 pro k. ú. Bílavsko násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 2,0 pro k. ú. Sovadina násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 2,0 pro k. ú. Bystřice pod Hostýnem násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 2,0 pro k. ú. Rychlov u Bystřice pod Hostýnem násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 2,0 pro k. ú. Hlinsko pod Hostýnem násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 2,0 pro k. ú. Bílavsko násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 2,0 pro k. ú. Sovadina násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 2,0 pro k. ú. Rychlov u Bystřice pod Hostýnem násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 2,0 pro k. ú. Hlinsko pod Hostýnem násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 2,0 pro k. ú. Bílavsko násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 2,0 pro k. ú. Sovadina násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 2,0 pro k. ú. Bystřice pod Hostýnem násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 2,0 pro k. ú. Rychlov u Bystřice pod Hostýnem násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 2,0 pro k. ú. Hlinsko pod Hostýnem násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 2,0 pro k. ú. Bílavsko násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 2,0 pro k. ú. Sovadina násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+   ]
+  }
+ ]
+}

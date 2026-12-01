@@ -56,7 +56,7 @@ jobs:
           # Vyhlášky obcí každý plánovaný běh; ostatní jen první pondělí v měsíci (ruční spuštění dělá jen vybrané úlohy).
           if [ "${{ github.event_name }}" = "schedule" ]; then U="$U,ozv"; fi
           if [ "${{ github.event_name }}" = "schedule" ] && [ "$D" -le 7 ]; then
-            U="$U,ciselnik"
+            U="$U,ciselnik,skoly"
             case "$M" in 01|04|07|10) U="$U,ruian";; esac
             [ "$M" = "01" ] && U="$U,ceny"
           fi
@@ -86,6 +86,11 @@ jobs:
         if: contains(steps.ulohy.outputs.ulohy, 'ceny')
         continue-on-error: true
         run: npm run data:ceny-pudy && npm run data:polozky
+      - name: Kapacity MŠ a ZŠ obcí (rejstřík škol MŠMT)
+        id: skoly
+        if: contains(steps.ulohy.outputs.ulohy, 'skoly')
+        continue-on-error: true
+        run: npm run data:skoly
       - name: Číselník obcí (Monitor)
         id: ciselnik
         if: contains(steps.ulohy.outputs.ulohy, 'ciselnik')
@@ -130,7 +135,7 @@ jobs:
           # Push tokenem akce nespouští další workflow – nasazení se spustí ručně.
           gh workflow run ci-deploy.yml --ref main
       - name: Některý zdroj se nepodařilo stáhnout
-        if: steps.hromadne.outcome == 'failure' || steps.monitor.outcome == 'failure' || steps.vyhlasky.outcome == 'failure' || steps.predikce.outcome == 'failure' || steps.fskoef.outcome == 'failure' || steps.cpi.outcome == 'failure' || steps.ceny.outcome == 'failure' || steps.ciselnik.outcome == 'failure' || steps.ruian.outcome == 'failure' || steps.ozv.outcome == 'failure'
+        if: steps.hromadne.outcome == 'failure' || steps.monitor.outcome == 'failure' || steps.vyhlasky.outcome == 'failure' || steps.predikce.outcome == 'failure' || steps.fskoef.outcome == 'failure' || steps.cpi.outcome == 'failure' || steps.ceny.outcome == 'failure' || steps.ciselnik.outcome == 'failure' || steps.skoly.outcome == 'failure' || steps.ruian.outcome == 'failure' || steps.ozv.outcome == 'failure'
         run: |
-          echo "hromadne=${{ steps.hromadne.outcome }} monitor=${{ steps.monitor.outcome }} vyhlasky=${{ steps.vyhlasky.outcome }} predikce=${{ steps.predikce.outcome }} fskoef=${{ steps.fskoef.outcome }} cpi=${{ steps.cpi.outcome }} ceny=${{ steps.ceny.outcome }} ciselnik=${{ steps.ciselnik.outcome }} ruian=${{ steps.ruian.outcome }} ozv=${{ steps.ozv.outcome }}"
+          echo "hromadne=${{ steps.hromadne.outcome }} monitor=${{ steps.monitor.outcome }} vyhlasky=${{ steps.vyhlasky.outcome }} predikce=${{ steps.predikce.outcome }} fskoef=${{ steps.fskoef.outcome }} cpi=${{ steps.cpi.outcome }} ceny=${{ steps.ceny.outcome }} ciselnik=${{ steps.ciselnik.outcome }} skoly=${{ steps.skoly.outcome }} ruian=${{ steps.ruian.outcome }} ozv=${{ steps.ozv.outcome }}"
           exit 1

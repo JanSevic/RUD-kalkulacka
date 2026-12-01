@@ -1,0 +1,58 @@
+{
+ "ico": "00636215",
+ "datovaSchranka": "kfjaw6y",
+ "vydavatel": "Obec Dolní Těšice, Olomoucký kraj (ID DS: kfjaw6y, IČO: 00636215)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/kfjaw6y",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/1999",
+   "nazev": "o použití koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXVEW2MCSGGUB6",
+   "ucinnostOd": "2000-01-01",
+   "zverejneno": "2024-01-29",
+   "platnost": "Zrušeno k 21.02.2024",
+   "soubor": "20240129-081723-ocr.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "kterým se zrušuje nařízení č. 1/1999, o použití koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOF4HOK3EYWPLG",
+   "ucinnostOd": "2024-02-21",
+   "zverejneno": "2024-02-06",
+   "platnost": "Platné",
+   "soubor": "zruseni-narizeni-1-2024.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/1999"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

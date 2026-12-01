@@ -1,0 +1,32 @@
+{
+ "ico": "00288632",
+ "datovaSchranka": "s5kbbz7",
+ "vydavatel": "Město Plumlov, Olomoucký kraj (ID DS: s5kbbz7, IČO: 00288632)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/s5kbbz7",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2024",
+   "nazev": "Obecně závazná vyhláška Města Plumlov, o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGFWJCXCMRUDIQ",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-28",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-dne-2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

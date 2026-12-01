@@ -1,0 +1,26 @@
+{
+ "ico": "00301051",
+ "datovaSchranka": "tyjb4s6",
+ "vydavatel": "Obec Bochoř, Olomoucký kraj (ID DS: tyjb4s6, IČO: 00301051)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/tyjb4s6",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/1995",
+   "nazev": "OZV o zrušení vyhlášky o použití koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXT6BGKSEFREO4",
+   "ucinnostOd": "1995-12-20",
+   "zverejneno": "2023-07-18",
+   "platnost": "Platné",
+   "soubor": "1995-zruseni-vyhl.-o-pouziti-koeficientu.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

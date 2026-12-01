@@ -1,0 +1,30 @@
+{
+ "ico": "00600881",
+ "datovaSchranka": "td9asik",
+ "vydavatel": "Obec Zámrsky, Olomoucký kraj (ID DS: td9asik, IČO: 00600881)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/td9asik",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška obce Zámrsky o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUH2SYFVEW4U4A",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-08",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti-1-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

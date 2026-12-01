@@ -1,0 +1,75 @@
+{
+ "ico": "00301825",
+ "datovaSchranka": "etwb5sh",
+ "vydavatel": "Statutární město Přerov, Olomoucký kraj (ID DS: etwb5sh, IČO: 00301825)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/etwb5sh",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/2012",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPAVM7JQSPONKSI",
+   "ucinnostOd": "2013-01-01",
+   "zverejneno": "2024-01-10",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "obecne-zavazna-vyhlaska-c.-4-2012-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "7/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPUCUWC6VGK3E5U",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-03",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-c.-7-2024-o-stanoveni-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "4/2012"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Čekyně 0,8, Dluhonice 0,8, Henčlov 0,8, Penčice 0,8, Penčičky 0,8, Kozlovice u Přerova 0,8, Lověšice u Přerova 0,8, Újezdec u Přerova 0,8, Lýsky 0,8, Popovice u Přerova 0,8, Vinary u Přerova 0,8, Žeravice 0,8) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Čekyně": 0.8,
+     "Dluhonice": 0.8,
+     "Henčlov": 0.8,
+     "Penčice": 0.8,
+     "Penčičky": 0.8,
+     "Kozlovice u Přerova": 0.8,
+     "Lověšice u Přerova": 0.8,
+     "Újezdec u Přerova": 0.8,
+     "Lýsky": 0.8,
+     "Popovice u Přerova": 0.8,
+     "Vinary u Přerova": 0.8,
+     "Žeravice": 0.8
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Čekyně 0,8, Dluhonice 0,8, Henčlov 0,8, Penčice 0,8, Penčičky 0,8, Kozlovice u Přerova 0,8, Lověšice u Přerova 0,8, Újezdec u Přerova 0,8, Lýsky 0,8, Popovice u Přerova 0,8, Vinary u Přerova 0,8, Žeravice 0,8) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

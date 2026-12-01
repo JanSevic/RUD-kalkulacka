@@ -5,6 +5,26 @@ import type { ObecData, Vstupy } from './types';
  * Výchozí počet dětí v MŠ odvozený z přepočteného počtu ve vyhlášce (obec s MŠ a bez ZŠ):
  * (Ž − 10) / 1,2 při zvýšení +10, jinak Ž / 1,2. Obec ho může přepsat.
  */
+/**
+ * Děti v MŠ a žáci ZŠ odhadem z přepočteného počtu ve vyhlášce MF (MŠ × 1,2 + ZŠ, do vyhlášky 2026 +10
+ * u obcí do 500 dětí a žáků) rozdělením v poměru kapacit MŠ a ZŠ zřizovaných obcí (rejstřík škol MŠMT).
+ * Bez kapacit (obec školu nezřizuje, nebo data nejsou) všichni jako děti v MŠ.
+ */
+export function odhadDetiAZaku(zaci: number, rokVyhlasky: number, kapacity?: { ms: number; zs: number; stavK?: string; zdroj?: string }): { ms: number; zs: number } {
+  if (zaci <= 0) return { ms: 0, zs: 0 };
+  // Skutečné počty MF ke stejnému 30. 9., ze kterého počítá vyhláška – přímo.
+  if (kapacity?.zdroj === 'mf' && kapacity.stavK && Number(kapacity.stavK.slice(0, 4)) === rokVyhlasky - 1) return { ms: kapacity.ms, zs: kapacity.zs };
+  if (!kapacity || kapacity.ms + kapacity.zs <= 0) return { ms: odhadDetiMS(zaci, rokVyhlasky), zs: 0 };
+  if (rokVyhlasky < 2026) {
+    const c = zaci / (kapacity.ms + kapacity.zs);
+    const ms = Math.round(c * kapacity.ms);
+    return { ms, zs: Math.round(zaci) - ms };
+  }
+  const bez = zaci > 10 && zaci <= 610 ? zaci - 10 : zaci;
+  const c = bez / (1.2 * kapacity.ms + kapacity.zs);
+  return { ms: Math.round(c * kapacity.ms), zs: Math.round(c * kapacity.zs) };
+}
+
 export function odhadDetiMS(zaci: number, rokVyhlasky = 2026): number {
   if (zaci <= 0) return 0;
   if (rokVyhlasky < 2026) return Math.round(zaci); // dřívější znění: prostý počet dětí a žáků
@@ -27,8 +47,7 @@ export function vychoziVstupy(obec: ObecData): Vstupy {
     kalibrace: true,
     kalibraceRoky: null,
     prepocetSumyZaku: true,
-    detiMS: odhadDetiMS(base.zaci, obec.vychoziVyhlaska.rok),
-    zaciZS: 0,
+    ...(() => { const o = odhadDetiAZaku(base.zaci, obec.vychoziVyhlaska.rok, obec.skoly); return { detiMS: o.ms, zaciZS: o.zs }; })(),
     detiMSRoky: {},
     zaciZSRoky: {},
     domyDokoncene: {},

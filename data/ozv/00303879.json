@@ -1,0 +1,48 @@
+{
+ "ico": "00303879",
+ "datovaSchranka": "yanamm7",
+ "vydavatel": "Obec Jarcová, Zlínský kraj (ID DS: yanamm7, IČO: 00303879)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/yanamm7",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "5/2012",
+   "nazev": "Obecně závazná vyhláška Obce Jarcová č. 5/2012 o stanovení koeficientů pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTVH252BEZSHRO",
+   "ucinnostOd": "2013-01-01",
+   "zverejneno": "2023-06-28",
+   "platnost": "Platné",
+   "soubor": "1607-0001.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Jarcová o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFXVDDDSJFHSBG",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-03",
+   "platnost": "Platné",
+   "soubor": "ozv-jarcova-6-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3
+    },
+    "zrusuje": [
+     "5/2012"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

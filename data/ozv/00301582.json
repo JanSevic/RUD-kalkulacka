@@ -1,0 +1,30 @@
+{
+ "ico": "00301582",
+ "datovaSchranka": "4zmbm4k",
+ "vydavatel": "Obec Milenov, Olomoucký kraj (ID DS: 4zmbm4k, IČO: 00301582)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/4zmbm4k",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Milenov o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPD7XO6YCFM3V64",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-28",
+   "platnost": "Platné",
+   "soubor": "ozv-o-stanoveni-mistniho-koeficientu-pro-obec.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

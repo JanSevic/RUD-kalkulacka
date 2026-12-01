@@ -1,0 +1,30 @@
+{
+ "ico": "00636061",
+ "datovaSchranka": "dvfbp5m",
+ "vydavatel": "Obec Hrabová, Olomoucký kraj (ID DS: dvfbp5m, IČO: 00636061)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/dvfbp5m",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2026",
+   "nazev": "Obecně závazná vyhláška obce Hrabová o stanovení místního koeficientu pro obec Hrabová",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTDDQOBQ76BM72",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-06-08",
+   "platnost": "Platné",
+   "soubor": "ozv-o-mistnim-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.7,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

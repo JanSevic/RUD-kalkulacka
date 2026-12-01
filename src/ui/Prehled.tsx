@@ -41,8 +41,14 @@ export function CoVite(props: { obec: ObecData; v: Vstupy; set: Nastav; r: Vysle
         <h3>Školka a škola</h3>
         <Pole label={`Děti v MŠ k 30. 9. ${B - 1}`} id="ms"><NumIn id="ms" label="Děti v MŠ" value={v.detiMS} onChange={(x) => set('detiMS', x ?? 0)} /></Pole>
         <Pole label={`Žáci ZŠ k 30. 9. ${B - 1}`} id="zs"><NumIn id="zs" label="Žáci ZŠ" value={v.zaciZS} onChange={(x) => set('zaciZS', x ?? 0)} /></Pole>
-        {obec.vychoziVstupy?.detiMS == null && v.zaciZS === 0 && v.detiMS === vychoziVstupy(obec).detiMS && v.detiMS > 0 && (
-          <p class="pozn">Odhad z vyhlášky MF: všechny děti a žáci jsou započtení jako děti v MŠ. Zadejte skutečné počty v MŠ i v ZŠ.</p>
+        {obec.vychoziVstupy?.detiMS == null && v.detiMS === vychoziVstupy(obec).detiMS && v.zaciZS === vychoziVstupy(obec).zaciZS && v.detiMS + v.zaciZS > 0 && (
+          <p class="pozn">
+            {obec.skoly && obec.skoly.ms + obec.skoly.zs > 0
+              ? obec.skoly.zdroj === 'mf' && Number(obec.skoly.stavK.slice(0, 4)) === obec.vychoziVyhlaska.rok - 1
+                ? `Počty dětí a žáků podle MF k ${obec.skoly.stavK.split('-').reverse().map(Number).join('. ')} (podklad vyhlášky MF). Změňte je, pokud se liší.`
+                : `Odhad: počet dětí a žáků z vyhlášky MF rozdělený v poměru ${obec.skoly.zdroj === 'mf' ? 'skutečných počtů MŠ a ZŠ podle MF' : 'kapacit MŠ a ZŠ v rejstříku škol MŠMT'} (k ${obec.skoly.stavK.split('-').reverse().map(Number).join('. ')}). Zadejte skutečné počty.`
+              : 'Odhad z vyhlášky MF: všechny děti a žáci jsou započtení jako děti v MŠ (obec v rejstříku škol žádnou školu nezřizuje). Zadejte skutečné počty v MŠ i v ZŠ.'}
+          </p>
         )}
         <details>
           <summary class="small muted" style="cursor:pointer">Výhled po letech (prázdné = jako předchozí rok)</summary>

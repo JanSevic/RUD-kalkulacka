@@ -1,0 +1,54 @@
+{
+ "ico": "00600873",
+ "datovaSchranka": "gfsbzmt",
+ "vydavatel": "Obec Zábeštní Lhota, Olomoucký kraj (ID DS: gfsbzmt, IČO: 00600873)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/gfsbzmt",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2023",
+   "nazev": "Nařízení obce Zábeštní Lhota, kterým se ruší Obecně závazná vyhláška obce Zábeštní Lhota č. x/1995, o použití koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPI4LUM7AWEQUEK",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-05-26",
+   "platnost": "Platné",
+   "soubor": "narizeni-zl.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Zábeštní Lhota o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKSS5VN6JEDHOK",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-02",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2024-zl-mistni-koefient-rekreacni-budovy.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

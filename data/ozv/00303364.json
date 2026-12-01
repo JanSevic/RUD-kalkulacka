@@ -1,0 +1,90 @@
+{
+ "ico": "00303364",
+ "datovaSchranka": "tw4bbbh",
+ "vydavatel": "Město Staré Město, Olomoucký kraj (PSČ 78832, ID DS: tw4bbbh, IČO: 00303364)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/tw4bbbh",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "4/1993",
+   "nazev": "Obecně závazná vyhláška č. 4/1993 o použití nižšího koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGIFU4TGWRP5MO",
+   "ucinnostOd": "1994-01-01",
+   "zverejneno": "2023-09-21",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "56-vyhlaska-c.-4-1993-2-.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2023",
+   "nazev": "Obecně závazná vyhláška města Staré Město o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7OTFPFQWHDE5Q",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-21",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "dan-z-nemovitosti-2024-stare-mesto.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška města Staré Město o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPDEYZECKVA2BK",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-30",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-dane-z-nemovitych-veci-final.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 5
+    },
+    "zrusuje": [
+     "3/2023"
+    ],
+    "varovani": [
+     "Koeficient 2 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 2 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,5 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

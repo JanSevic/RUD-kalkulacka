@@ -1,0 +1,60 @@
+{
+ "ico": "00288659",
+ "datovaSchranka": "mrtbrkb",
+ "vydavatel": "Statutární město Prostějov, Olomoucký kraj (ID DS: mrtbrkb, IČO: 00288659)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/mrtbrkb",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "6/2020",
+   "nazev": "Obecně závazná vyhláška č. 6/2020, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLTCMGMWJAYVBI",
+   "ucinnostOd": "2021-01-01",
+   "zverejneno": "2022-03-17",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-6-2020-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2012"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "7/2024",
+   "nazev": "Obecně závazná vyhláška, kterou se zrušuje obecně závazná vyhláška č. 6/2020, o stanovení koeficientu pro výpočet daně z nemovitých věcí ze dne 8. 9. 2020",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKOUKAZRUCJBZ6",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-09",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-c.-7-2024-kterou-se-zrusuje-obecne-zavazna-vyhlaska-c.-6-2020.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "6/2020"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

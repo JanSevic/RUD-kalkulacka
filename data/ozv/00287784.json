@@ -1,0 +1,32 @@
+{
+ "ico": "00287784",
+ "datovaSchranka": "hp3atzg",
+ "vydavatel": "Obec Střížovice, Zlínský kraj (PSČ 76821, ID DS: hp3atzg, IČO: 00287784)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hp3atzg",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška obce Střížovice č. 1/2023, o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEGQQ73QB7WQBM",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-21",
+   "platnost": "Platné",
+   "soubor": "mistni-koeficient2023.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.2,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2021"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

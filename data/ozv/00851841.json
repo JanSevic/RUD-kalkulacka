@@ -1,0 +1,30 @@
+{
+ "ico": "00851841",
+ "datovaSchranka": "wh5b6qj",
+ "vydavatel": "Obec Janová, Zlínský kraj (ID DS: wh5b6qj, IČO: 00851841)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/wh5b6qj",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2016",
+   "nazev": "OZV o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDFAX6JFJMZNIU",
+   "ucinnostOd": "2017-01-01",
+   "zverejneno": "2023-04-12",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-janova-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

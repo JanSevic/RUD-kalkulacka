@@ -1,0 +1,36 @@
+{
+ "ico": "00304263",
+ "datovaSchranka": "24bb368",
+ "vydavatel": "Obec Ratiboř, Zlínský kraj (PSČ 75621, ID DS: 24bb368, IČO: 00304263)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/24bb368",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška obce Ratiboř, kterou se zrušuje obecně závazná vyhláška obce Ratiboř č. 3/1993 o použití nižšího koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPV5QWJ54R27V4I",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-04-03",
+   "platnost": "Platné",
+   "soubor": "zrusovaci-dan-z-nemovitosti-ratibor.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/1993"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

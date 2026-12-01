@@ -1,0 +1,32 @@
+{
+ "ico": "00288438",
+ "datovaSchranka": "5edbmrr",
+ "vydavatel": "Obec Lipová, Olomoucký kraj (PSČ 79845, ID DS: 5edbmrr, IČO: 00288438)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/5edbmrr",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2025",
+   "nazev": "Obecně závazná vyhláška obce Lipová o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPWA5IPOIX2WC6",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-09-30",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 2
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

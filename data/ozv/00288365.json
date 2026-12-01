@@ -1,0 +1,91 @@
+{
+ "ico": "00288365",
+ "datovaSchranka": "3m8bvgu",
+ "vydavatel": "Město Konice, Olomoucký kraj (ID DS: 3m8bvgu, IČO: 00288365)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/3m8bvgu",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "8/2023",
+   "nazev": "Obecně závazná vyhláška města Konice o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJS7Y4DNDGTARE",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-08",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-o-stanoveni-koeficientu.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.6,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Koeficient 1,6 pro k. ú. Konice násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,4 pro k. ú. Čunín násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+     "Koeficient 1,4 pro k. ú. Čunín násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 1,6 pro k. ú. Konice násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,4 pro k. ú. Čunín násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije.",
+    "Koeficient 1,4 pro k. ú. Čunín násobí sazbu daně (koeficient velikosti / § 6 po k. ú.) – pro výhled se nepoužije."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJB5TT2WQGF7OM",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-03",
+   "platnost": "Zrušeno k 01.01.2026",
+   "soubor": "obecne-zavazna-vyhlaska-mesta-konice-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "8/2023"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2025",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSX53BP7WUWUM2",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-09-02",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 3,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5
+    },
+    "zrusuje": [
+     "2/2024"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}
