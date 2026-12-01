@@ -164,8 +164,12 @@ describe('zdroj a chybějící řádky převzatého rozpočtu', () => {
   const p = predvyplneniCasti(o)!;
 
   it('zdroj z odkazu se nepřebírá – platí jen zdroj z dat kalkulačky', () => {
+    const zdroj = { nazev: o.mc!.predvyplneni!.zdroj.nazev, url: o.mc!.predvyplneni!.zdroj.url };
+    // Podvržený název i příznak: platí zdroj z dat, příznaky podle porovnání částek.
     const podvrh = overenyZdroj(o, { ...p, zdroj: { nazev: 'Ministerstvo financí – ověřená data', url: 'https://example.org/', upraveno: true } });
-    expect(podvrh.zdroj).toEqual({ nazev: o.mc!.predvyplneni!.zdroj.nazev, url: o.mc!.predvyplneni!.zdroj.url, upraveno: true });
+    expect(podvrh.zdroj).toEqual(zdroj);
+    const jine = overenyZdroj(o, { ...p, hodnoty: { ...p.hodnoty, '4137': 1e8, dluh: 5e6 }, zdroj: { nazev: 'x', url: 'https://example.org/' } });
+    expect(jine.zdroj).toEqual({ ...zdroj, upraveno: true, doplneno: true });
     const bezDat = overenyZdroj(loadMc('500054'), { rok: p.rok, hodnoty: {}, zdroj: { nazev: 'x', url: 'https://example.org/' } });
     expect(bezDat.zdroj).toBeUndefined();
   });
