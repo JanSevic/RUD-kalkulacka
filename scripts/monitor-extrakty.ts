@@ -284,7 +284,14 @@ if (process.argv[1]?.endsWith('monitor-extrakty.ts')) {
   if (args.includes('--overit')) {
     let chyb = 0;
     for (const f of ciselnik.obce.map((o) => o.ico).filter((i) => existsSync(`data/monitor/${i}.json`))) {
-      const rozdily = porovnej(data.get(f)!, JSON.parse(readFileSync(`data/monitor/${f}.json`, 'utf8')), args.includes('--jen-uzavrene'));
+      const vse = porovnej(data.get(f)!, JSON.parse(readFileSync(`data/monitor/${f}.json`, 'utf8')), args.includes('--jen-uzavrene'));
+      // Prosinec novější, než mají extrakty (API zveřejní rozvahu dřív než extrakt), jen ohlásit – nasazení
+      // nesmí zastavit rozdílné tempo zveřejňování; rozdíl v hodnotách nebo starší chybějící rok ano.
+      const rokyExt = Object.keys(data.get(f)!.obdobi).filter((k) => k.endsWith('-12')).map((k) => Number(k.slice(0, 4)));
+      const maxExt = rokyExt.length ? Math.max(...rokyExt) : 0;
+      const novejsi = (r: string) => /^(\d{4})-12: chybí v extraktu$/.exec(r) && Number(r.slice(0, 4)) > maxExt;
+      const rozdily = vse.filter((r) => !novejsi(r));
+      for (const r of vse.filter(novejsi)) console.log(`Upozornění ${f}: ${r} (extrakt ještě není zveřejněný)`);
       chyb += rozdily.length;
       console.log(`Ověření ${f} proti API: ${rozdily.length ? rozdily.slice(0, 20).join('\n  ') : 'shoda'}`);
     }

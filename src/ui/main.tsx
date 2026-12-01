@@ -1,4 +1,4 @@
-import { render } from 'preact';
+import { Component, render, type ComponentChildren } from 'preact';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
 import { App } from './App';
@@ -59,7 +59,27 @@ function Root(props: { sp: SpolecnaData; index: IndexObci }) {
   if (!kod) return <Uvod index={props.index} onVyber={zmenitObec} />;
   if (chyba) return <p style="padding:16px">Data obce se nepodařilo načíst: {chyba}</p>;
   if (!stav || stav.obec.kod !== kod) return <p style="padding:16px">Načítám data obce…</p>;
-  return <App key={`${kod}|${verze}`} sp={props.sp} obec={stav.obec} zmeny={stav.zmeny} pohled={stav.pohled} stav={stav.stavDat} index={props.index} zmenitObec={zmenitObec} />;
+  return (
+    <Pojistka key={`${kod}|${verze}`} fallback={(chyba) => (
+      <>
+        <Uvod index={props.index} onVyber={zmenitObec} />
+        <p class="uvod small" role="alert">Výhled pro obec {stav.obec.nazev} se nepodařilo spočítat ({chyba}). Zvolte jinou obec.</p>
+      </>
+    )}>
+      <App sp={props.sp} obec={stav.obec} zmeny={stav.zmeny} pohled={stav.pohled} stav={stav.stavDat} index={props.index} zmenitObec={zmenitObec} />
+    </Pojistka>
+  );
+}
+
+/** Chyba výpočtu u jedné obce nesmí nechat prázdnou stránku – ukáže se výběr obce se zprávou. */
+class Pojistka extends Component<{ fallback: (chyba: string) => ComponentChildren; children: ComponentChildren }, { chyba: string | null }> {
+  state = { chyba: null as string | null };
+  componentDidCatch(e: unknown) {
+    this.setState({ chyba: e instanceof Error ? e.message : String(e) });
+  }
+  render() {
+    return this.state.chyba ? this.props.fallback(this.state.chyba) : this.props.children;
+  }
 }
 
 function Uvod(props: { index: IndexObci; onVyber: (kod: string) => void }) {

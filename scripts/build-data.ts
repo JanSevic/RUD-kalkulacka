@@ -7,6 +7,8 @@ import { nasobekPP } from '../src/core/rud.ts';
 import { makroKDatu } from '../src/core/stav.ts';
 import { koeficientSkupiny, koeficientVelikosti, odRoku, type OzvPredpis } from '../src/core/ozv.ts';
 import { zakonnyKoefVelikosti } from '../src/core/dnv.ts';
+import { vypocet } from '../src/core/vyhled.ts';
+import { vychoziVstupy } from '../src/core/vstupy.ts';
 
 const DATA = join(import.meta.dirname, '..', 'data');
 const read = (p: string) => JSON.parse(readFileSync(join(DATA, p), 'utf8'));
@@ -285,8 +287,16 @@ if (process.argv[1]?.endsWith('build-data.ts')) {
   writeFileSync(join(out, 'spolecna.json'), JSON.stringify(loadSpolecna()));
   // Index pro vyhledávání: [kód, název, okres] – kompaktní, načítá se při startu webu.
   const index: [string, string, string][] = [];
+  const sp = loadSpolecna();
   for (const kod of dostupneObce()) {
     const o = loadObec(kod);
+    // Obec, pro kterou výpočet neproběhne (např. Monitor bez celého roku), se na web nedá – stránka by spadla.
+    try {
+      vypocet(sp, o, vychoziVstupy(o));
+    } catch (e) {
+      console.log(`Vynechána obec ${kod} ${o.nazev}: ${(e as Error).message}`);
+      continue;
+    }
     writeFileSync(join(out, 'obce', `${kod}.json`), JSON.stringify(o));
     index.push([kod, o.nazev, o.okres]);
   }

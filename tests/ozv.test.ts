@@ -193,4 +193,11 @@ describe('kontrola etapy 2, 6. kolo: k. ú., výjimky, „pro město“, zrušen
     const pred = [v('1/2008', '2009-01-01', undefined, { obec: 2 }, 'Bude zrušeno k 01.01.2027'), v('1/2026', '2027-01-01', '2026-06-01', { skupiny: { st_a: 2 } })];
     expect([2026, 2027].map((y) => koeficientSkupiny(pred, y, 'st_b'))).toEqual([2, 1]);
   });
+  it('neznámá předchozí se nedoplňuje přes jinou platnou vyhlášku (Částkov)', () => {
+    const pred = [v('1/2024', '2025-01-01', '2024-09-01', { obec: 1.5 }), v('1/2025', '2026-01-01', '2025-09-01', { obec: 0.5, zrusuje: ['1/2024', '1/2010'] })];
+    expect([2024, 2025, 2026].map((y) => koeficientSkupiny(pred, y, 'st_a'))).toEqual([1, 1.5, 0.5]);
+  });
+  it('číslo usnesení není číslo rušené vyhlášky', () => {
+    expect(parseOzv('Zrušuje se obecně závazná vyhláška obce ze dne 30.5.2024, usnesení č.19/16VZ. Místní koeficient pro obec ve výši 2.').zrusuje).toEqual([]);
+  });
 });

@@ -87,7 +87,7 @@ export function parseOzv(text: string): OzvKoeficienty {
   const res: OzvKoeficienty = { koefVelikosti: null, obec: null, skupiny: {}, zrusuje: [], varovani: [] };
 
   // Zrušované vyhlášky
-  for (const m of t.matchAll(/\bz?ruš\S*[\s\S]{0,250}?č\.\s*(\d+)\s*\/\s*(\d{4}|\d{2})(?!\d)/gi)) {
+  for (const m of t.matchAll(/\bz?ruš\S*[\s\S]{0,250}?(?<!usn\S*\s*)č\.\s*(\d+)\s*\/\s*(\d{4}|\d{2})(?!\d)/gi)) {
     const r = m[2].length === 2 ? (Number(m[2]) > 30 ? '19' : '20') + m[2] : m[2];
     res.zrusuje.push(`${m[1]}/${r}`);
   }
@@ -343,10 +343,13 @@ function posledniNecitelna(predpisy: OzvPredpis[], rok: number): OzvPredpis | un
 function nahrazujeNeznamou(predpisy: OzvPredpis[], rok: number): OzvPredpis | undefined {
   if (platneKRoku(predpisy, rok).length) return undefined;
   const znama = (c: string) => predpisy.some((p) => p.cislo === c && !necitelna(p));
-  return predpisy
+  const nahr = predpisy
     .filter((q) => odRoku(q) > rok && q.koeficienty && !necitelna(q) && !nikdyNeplatila(q) && !jenRusi(q) && platneKRoku(predpisy, odRoku(q)).includes(q))
     .filter((q) => q.koeficienty!.zrusuje.some((c) => !znama(c)) || predpisy.some((p) => necitelna(p) && odRoku(p) < odRoku(q)))
     .sort((a, b) => odRoku(a) - odRoku(b))[0];
+  // Mezi rokem a tou vyhláškou platí jiná (čitelná) vyhláška – stav před ní je známý, nic se nedoplňuje.
+  if (nahr && predpisy.some((p) => p !== nahr && odRoku(p) > rok && odRoku(p) < odRoku(nahr) && p.koeficienty && !necitelna(p) && !nikdyNeplatila(p))) return undefined;
+  return nahr;
 }
 
 export function platneKRoku(predpisy: OzvPredpis[], rok: number): OzvPredpis[] {

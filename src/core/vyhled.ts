@@ -99,7 +99,9 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
   const L0 = rozpocet.letos;
   const dnvLetos = L0 && dnv?.ytd && dnv.ytd.mesic >= 6 ? dnv.roky.find((x) => x.rok === L0.rok) : undefined;
   // Jen když model letos počítá se změnou koeficientů – jinak je rozdíl nejspíš v termínech plateb.
-  const zmenaKoef = !!L0 && (obec.dnv?.skupiny ?? []).some((s) => s.koef && (s.koef[L0.rok] ?? 1) !== (s.koef[L0.rok - 1] ?? 1));
+  // Koeficienty zadané uživatelem se nekontrolují (upozornění se týká vyhlášek obce).
+  const zadane = !!L0 && Object.values(v0.dnvKoef ?? {}).some((m) => m && (m[String(L0.rok)] != null || m[String(L0.rok - 1)] != null));
+  const zmenaKoef = !!L0 && !zadane && (obec.dnv?.skupiny ?? []).some((s) => s.koef && (s.koef[L0.rok] ?? 1) !== (s.koef[L0.rok - 1] ?? 1));
   if (dnv?.ytd && dnvLetos && dnv.vynosVychozi > 0 && zmenaKoef) {
     const podleSkutecnosti = dnv.vynosVychozi * dnv.ytd.pomer;
     const rozdil = dnvLetos.celkem / podleSkutecnosti - 1;

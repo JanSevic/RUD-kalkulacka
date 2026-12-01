@@ -88,12 +88,13 @@ jobs:
         id: ruian
         if: contains(steps.ulohy.outputs.ulohy, 'ruian')
         continue-on-error: true
-        run: timeout 120m npx tsx scripts/ruian-dnv.ts || [ $? -eq 124 ]
+        # node --import tsx: jediný proces, timeout ho opravdu ukončí (npx by signál nemusel předat dál).
+        run: timeout 120m node --import tsx scripts/ruian-dnv.ts || [ $? -eq 124 ]
       - name: Vyhlášky obcí o koeficientech DNV (sbirkapp)
         id: ozv
         if: contains(steps.ulohy.outputs.ulohy, 'ozv')
         continue-on-error: true
-        run: timeout 150m npx tsx scripts/fetch-ozv.ts --all || [ $? -eq 124 ]
+        run: timeout 150m node --import tsx scripts/fetch-ozv.ts --all || [ $? -eq 124 ]
       # Monitor všech obcí z extraktů (necommituje se): testy a sestavení tak ověří nová data u všech obcí.
       - name: Mezipaměť extraktů Monitoru
         uses: actions/cache/restore@v4
@@ -116,6 +117,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
           git commit -m "Aktualizace dat ($(date -u +%Y-%m-%d))"
+          # Běh trvá i hodiny – mezitím mohl do main přibýt jiný commit (data se mění jen v data/).
+          git pull --rebase origin main
           git push origin HEAD:main
           # Push tokenem akce nespouští další workflow – nasazení se spustí ručně.
           gh workflow run ci-deploy.yml --ref main
