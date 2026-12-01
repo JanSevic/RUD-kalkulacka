@@ -1,0 +1,32 @@
+{
+ "ico": "00248398",
+ "datovaSchranka": "dk6ax85",
+ "vydavatel": "Obec Kejžlice, Kraj Vysočina (ID DS: dk6ax85, IČO: 00248398)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/dk6ax85",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHE5ESIUT6FJG4",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2024-12-03",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2002"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "ico": "00247901",
+ "datovaSchranka": "dnmbrpr",
+ "vydavatel": "Obec Budíkov, Kraj Vysočina (ID DS: dnmbrpr, IČO: 00247901)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/dnmbrpr",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVSLGHJWOVRQI4",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-19",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-o-stanoveni-mistniho-koeficientu-pro-obce.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

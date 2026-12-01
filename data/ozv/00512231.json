@@ -1,0 +1,26 @@
+{
+ "ico": "00512231",
+ "datovaSchranka": "ejtaq7s",
+ "vydavatel": "Obec Bácovice, Kraj Vysočina (ID DS: ejtaq7s, IČO: 00512231)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ejtaq7s",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "OZV o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVXA4XBY44PEQE",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-20",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-dan-nemovitost.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

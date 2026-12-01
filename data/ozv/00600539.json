@@ -1,0 +1,32 @@
+{
+ "ico": "00600539",
+ "datovaSchranka": "dbqa95z",
+ "vydavatel": "Obec Březí nad Oslavou, Kraj Vysočina (ID DS: dbqa95z, IČO: 00600539)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/dbqa95z",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Březí nad Oslavou o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOACKAGJYPOMKI",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-08-29",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-3-.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

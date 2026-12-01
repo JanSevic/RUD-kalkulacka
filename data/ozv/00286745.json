@@ -1,0 +1,95 @@
+{
+ "ico": "00286745",
+ "datovaSchranka": "c26bg9k",
+ "vydavatel": "Město Telč, Kraj Vysočina (ID DS: c26bg9k, IČO: 00286745)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/c26bg9k",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2023",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZ3VW26CVNFZXQ",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-06-20",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-3-2023-stanoveni-koeficientu-15.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "2/2023",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTQNIH46RPOJ4O",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-06-20",
+   "platnost": "Platné",
+   "soubor": "upravena-telc-ozv-2-2023-stanoveni-mistniho-koeficientu-k-dani-z-nemovitosti-003-.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPKUYHVQPZL7SPC",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-06-20",
+   "platnost": "Platné",
+   "soubor": "upravena-studnice-ozv-1-2023-stanoveni-koeficientu-k-dani-z-nemovitosti-studnice-003-003-.docx",
+   "koeficienty": {
+    "koefVelikosti": 1,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/1992"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška města Telče o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP25CZ4CSKHO2HO",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-10",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-o-stanoveni-mistniho-koeficientu-k-dani-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 3,
+     "st_c": 3
+    },
+    "zrusuje": [
+     "3/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

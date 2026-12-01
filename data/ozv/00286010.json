@@ -1,0 +1,60 @@
+{
+ "ico": "00286010",
+ "datovaSchranka": "jw5bxb4",
+ "vydavatel": "Statutární město Jihlava, Kraj Vysočina (ID DS: jw5bxb4, IČO: 00286010)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/jw5bxb4",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "10/2023",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDJHJAQSC2VXP4",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-20",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "10-2023-koeficienty-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [
+     "8/2009"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "10/2024",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEXDCCCDZ52PTY",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-27",
+   "platnost": "Platné",
+   "soubor": "10-2024-koeficienty-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {
+     "po_f": 1.8,
+     "st_a": 1.8,
+     "st_b": 2.3,
+     "st_c": 2.3,
+     "st_e": 2.3,
+     "st_f": 2.3,
+     "st_h": 1.8
+    },
+    "zrusuje": [
+     "10/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

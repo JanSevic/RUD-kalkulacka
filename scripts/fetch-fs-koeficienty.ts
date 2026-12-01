@@ -11,7 +11,7 @@
 //   roky["2026"]["<kód obce>"] = { o?, ku?: {název k. ú.: k}, sk?: {st_b: k, …}, k15?: [st_b, …], kv?, kvKu?, pz?, pzKu?, parcely? }
 // Rok bez záznamu obce = bez místního koeficientu (1,0).
 //   npm run data:fs-koeficienty
-import { writeFileSync } from 'node:fs';
+import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { readFileSync } from 'node:fs';
@@ -44,10 +44,12 @@ const titulek = (s: string) =>
 type Obec = { o?: number; ku?: Record<string, number>; mc?: number[]; sk?: Record<string, number>; k15?: string[]; kv?: number; kvKu?: Record<string, number>; pz?: number; pzKu?: Record<string, number>; parcely?: boolean };
 
 const [mistni, k15, sta, poz, katuz] = await Promise.all([ciselnik('koef_mistni'), ciselnik('koef_k15'), ciselnik('koef_sta'), ciselnik('koef_poz'), ciselnik('katuz')]);
-// Poslední úplný rok registru: rok, od kterého začíná víc než 5 000 záznamů (obce každý rok potvrzují).
-const pocty = new Map<number, number>();
-for (const r of mistni) { const y = Number(r.d_pocpl.slice(0, 4)); pocty.set(y, (pocty.get(y) ?? 0) + 1); }
-const DO = Math.max(...[...pocty].filter(([, n]) => n > 5000).map(([y]) => y));
+// Poslední úplný rok registru: počet obcí s místním koeficientem (bez výčtu parcel) platným k 1. 1.
+// aspoň 80 % předchozího roku – rozpracovaný rok (registr se plní postupně) se ještě nepoužije.
+const obciVRoce = (y: number) => new Set(mistni.filter((r) => r.typ_cobce !== 'V' && platiVRoce(r, y)).map((r) => r.c_obce)).size;
+let DO = 2024;
+for (let y = 2025; y <= new Date().getFullYear() + 1; y++) if (obciVRoce(y) >= 0.8 * obciVRoce(y - 1)) DO = y; else break;
+if (mistni.length < 10000 || obciVRoce(DO) < 500) throw new Error(`Registr koeficientů vypadá neúplně (${mistni.length} záznamů, ${obciVRoce(DO)} obcí v roce ${DO}) – data se neuloží.`);
 const nazevKu = new Map(katuz.filter((r) => !r.d_ukopl).map((r) => [r.c_katuz, titulek(r.n_katuz)]));
 const kuObce = new Map<string, string[]>();
 for (const r of katuz) if (!r.d_ukopl && r.c_obce) (kuObce.get(r.c_obce) ?? kuObce.set(r.c_obce, []).get(r.c_obce)!).push(titulek(r.n_katuz));
@@ -97,15 +99,6 @@ for (let y = OD; y <= DO; y++) {
     if (r.typ_cobce === 'O') o.pz ??= v;
     else (o.pzKu ??= {})[nazevKu.get(r.c_katuz) ?? r.c_katuz] = v;
   }
-  // Městské části statutárních měst: hodnota pro město, když ji mají všechny jeho části stejnou.
-  const casti = new Map<string, Obec[]>();
-  for (const [kod, o] of Object.entries(out)) { const m = mestoCasti.get(kod); if (m) (casti.get(m) ?? casti.set(m, []).get(m)!).push(o); }
-  for (const [mesto, cs] of casti) {
-    const vsech = [...mestoCasti.values()].filter((m) => m === mesto).length;
-    const hodnoty = new Set(cs.map((c) => c.o));
-    if (cs.length === vsech && hodnoty.size === 1 && [...hodnoty][0] && !out[mesto]?.o) obec(mesto).o = [...hodnoty][0];
-    for (const c of cs) delete out[Object.keys(out).find((kk) => out[kk] === c)!];
-  }
   // Koeficient pro všechna k. ú. obce stejný → koeficient pro celou obec (Loučná nad Desnou nemá k. ú.
   // se jménem obce).
   for (const [kod, o] of Object.entries(out)) {
@@ -114,21 +107,23 @@ for (let y = OD; y <= DO; y++) {
     const h = new Set(Object.values(o.ku));
     if (vsechna.length && h.size === 1 && vsechna.every((n) => n in o.ku!)) o.o = [...h][0];
   }
-  // Koeficient pro městské obvody / části (od 2025): pro celé město, když je ve všech stejný.
-  for (const o of Object.values(out)) {
-    if (o.mc && new Set(o.mc).size === 1 && !o.o) o.o = o.mc[0];
-    delete o.mc;
-  }
+  // Statutární města s městskými částmi / obvody se z registru nepočítají (build je přeskočí) – záznamy
+  // M a části s vlastním kódem zůstávají, jak jsou.
+  for (const o of Object.values(out)) delete o.mc;
   // Jen obce, které mají nějaký koeficient (velikost bez místního koeficientu stačí).
   for (const [kod, o] of Object.entries(out)) if (!Object.keys(o).length) delete out[kod];
   roky[y] = out;
   console.log(`${y}: ${Object.values(out).filter((o) => o.o || o.ku || o.sk).length} obcí s místním koeficientem`);
 }
 
+// Datum zdroje se změní jen se změnou dat (jinak by každý týdenní běh vytvořil commit a nasazení).
+const soubor = join('data', 'dnv', 'fs-koeficienty.json');
+const stary = existsSync(soubor) ? JSON.parse(readFileSync(soubor, 'utf8')) : null;
+const beze_zmeny = stary && stary.od === OD && stary.do === DO && JSON.stringify(stary.roky) === JSON.stringify(roky);
 writeFileSync(
-  join('data', 'dnv', 'fs-koeficienty.json'),
+  soubor,
   JSON.stringify({
-    zdroj: { nazev: 'Finanční správa, portál MOJE daně: registr koeficientů daně z nemovitých věcí (číselníky č. 17, 39 a 41)', url: 'https://adisspr.mfcr.cz/pmd/dokumentace/ciselniky', datum: new Date().toISOString().slice(0, 10) },
+    zdroj: { nazev: 'Finanční správa, portál MOJE daně: registr koeficientů daně z nemovitých věcí (číselníky č. 17, 38, 39 a 41)', url: 'https://adisspr.mfcr.cz/pmd/dokumentace/ciselniky', datum: beze_zmeny ? stary.zdroj.datum : new Date().toISOString().slice(0, 10) },
     od: OD,
     do: DO,
     roky,

@@ -1,0 +1,85 @@
+{
+ "ico": "00268321",
+ "datovaSchranka": "yptb58f",
+ "vydavatel": "Město Světlá nad Sázavou, Kraj Vysočina (ID DS: yptb58f, IČO: 00268321)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/yptb58f",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "Obecně závazná vyhláška č. 1/2008 o použití koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNP35SAUXJXHSM",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2022-12-09",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "1.2008-o-pouziti-koeficientu-pro-vypocet-dane-z-nem..pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "4/2002"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,6 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "7/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYOL7G5MPKIANG",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-03",
+   "platnost": "Platné",
+   "soubor": "ozv-kterou-se-stanovi-mistni-koeficient-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "6/2024",
+   "nazev": "kterou se zvyšuje koeficient, jímž se násobí sazba daně u skupiny stavebních pozemků a u vybraných skupin staveb a jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZZVDAEGJORI6O",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-03",
+   "platnost": "Platné",
+   "soubor": "ozv-kterou-se-zvysuje-koeficient-stavebni-pozemky-stavby.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

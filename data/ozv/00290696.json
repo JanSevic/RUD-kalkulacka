@@ -1,0 +1,38 @@
+{
+ "ico": "00290696",
+ "datovaSchranka": "s8wbmja",
+ "vydavatel": "Obec Výčapy, Kraj Vysočina (ID DS: s8wbmja, IČO: 00290696)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/s8wbmja",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPY7J44KV3W267M",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-07-04",
+   "platnost": "Platné",
+   "soubor": "ozv-stanoveni-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.4,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "ico": "00286265",
+ "datovaSchranka": "cnebhkf",
+ "vydavatel": "MĚSTYS MRÁKOTÍN, Kraj Vysočina (PSČ 58854, ID DS: cnebhkf, IČO: 00286265)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/cnebhkf",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "kterou se zrušuje obecně závazná vyhláška městyse Mrákotín č. 1/1999, o použití koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPYGI3UWDAKYJFC",
+   "ucinnostOd": "2024-06-21",
+   "zverejneno": "2024-06-06",
+   "platnost": "Platné",
+   "soubor": "ozv-1-24.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/1999"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

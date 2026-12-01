@@ -1,0 +1,32 @@
+{
+ "ico": "00295167",
+ "datovaSchranka": "bpnb2yu",
+ "vydavatel": "Obec Prosetín, Kraj Vysočina (PSČ 59264, ID DS: bpnb2yu, IČO: 00295167)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/bpnb2yu",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Prosetín a stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEIYRIJTLSOHOM",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-05",
+   "platnost": "Platné",
+   "soubor": "navrh-ozv-o-stanoveni-mistniho-koeficientu-pro-jednotlivou-skupinu-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

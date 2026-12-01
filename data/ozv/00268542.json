@@ -1,0 +1,112 @@
+{
+ "ico": "00268542",
+ "datovaSchranka": "kg2bqmn",
+ "vydavatel": "Město Ždírec nad Doubravou, Kraj Vysočina (ID DS: kg2bqmn, IČO: 00268542)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/kg2bqmn",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2009",
+   "nazev": "OZV o stanovení koeficientu pro výpočet daně z nemovitostí u staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6H223SGF3IUYO",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2023-12-12",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "2009-03-dan-z-nemovitosti.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3AILFFH2FYGPM",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-11",
+   "platnost": "Zrušeno k 01.01.2026",
+   "soubor": "ozv-koeficient-dane-od-1.1.2025.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.6,
+     "st_c": 1.6,
+     "st_d": 1.6,
+     "st_e": 1.6,
+     "po_e": 1.6
+    },
+    "zrusuje": [
+     "3/2009"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "3/2025",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP222EEYVOPXCNE",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-09-10",
+   "platnost": "Bude zrušeno k 01.01.2027",
+   "soubor": "ozv-2026-dan-z-nemovitosti-mesto-zdirec-n.d..odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.7,
+     "st_c": 1.7,
+     "st_d": 1.7,
+     "st_e": 1.7,
+     "po_e": 1.7
+    },
+    "zrusuje": [
+     "1/2024"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,7 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,7 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2026",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEIA5DNKK3L3OI",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-09-04",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti-2027.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.8,
+     "st_c": 1.8,
+     "st_d": 1.8,
+     "st_e": 1.8,
+     "po_e": 1.8
+    },
+    "zrusuje": [
+     "3/2025"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,8 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,8 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "ico": "00531677",
+ "datovaSchranka": "uzubme2",
+ "vydavatel": "Obec Křižánky, Kraj Vysočina (ID DS: uzubme2, IČO: 00531677)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/uzubme2",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2016",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPDWXS6T2FCWHYG",
+   "ucinnostOd": "2017-01-01",
+   "zverejneno": "2023-09-22",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "2016-ozv-o-mistnim-koeficientu-dane-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2023",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPFGW3J7NFAEARA",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-29",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "2023-ozv-o-mistnim-koeficientu-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2016"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3S26OJETXI5WM",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-10",
+   "platnost": "Zrušeno k 01.01.2026",
+   "soubor": "2024-ozv-o-mistnim-koeficientu-dane-z-nemovitosti.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "1/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "3/2025",
+   "nazev": "o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLKY4GRFX6XOM6",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-09-18",
+   "platnost": "Platné",
+   "soubor": "ozv-2026-koeficienty-dane-z-nemovitych-veci.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 3.7,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3
+    },
+    "zrusuje": [
+     "1/2024"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

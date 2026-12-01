@@ -1,0 +1,97 @@
+{
+ "ico": "00289931",
+ "datovaSchranka": "25dbcps",
+ "vydavatel": "Město Moravské Budějovice, Kraj Vysočina (ID DS: 25dbcps, IČO: 00289931)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/25dbcps",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "11/1994",
+   "nazev": "kterou se ruší vyhláška o výši nájemného z nebytových prostor a vyhláška o použití koeficientu pro výpočet daně ze staveb. pozemků a daně u obytných domů",
+   "url": "https://sbirkapp.gov.cz/detail/SPPBGDFQY7JFFFM6",
+   "ucinnostOd": "1994-12-31",
+   "zverejneno": "2023-05-24",
+   "platnost": "Platné",
+   "soubor": "11-94.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2011",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4MGBQEG6CKICA",
+   "ucinnostOd": "2012-01-01",
+   "zverejneno": "2023-05-29",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "1-11.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2023",
+   "nazev": "o zrušení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGMCWBQBT37G4U",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-13",
+   "platnost": "Platné",
+   "soubor": "02-2023.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "128/2000",
+     "1/2011"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPT4URSIALTCSWK",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-09",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [
+     "3/2005"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Jackov 1, Lažínky 1, Vesce u Moravských Budějovic 1, Vranín 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Jackov": 1,
+     "Lažínky": 1,
+     "Vesce u Moravských Budějovic": 1,
+     "Vranín": 1
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Jackov 1, Lažínky 1, Vesce u Moravských Budějovic 1, Vranín 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

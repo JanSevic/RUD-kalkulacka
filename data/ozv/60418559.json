@@ -1,0 +1,30 @@
+{
+ "ico": "60418559",
+ "datovaSchranka": "558bgai",
+ "vydavatel": "Obec Střítež, Kraj Vysočina (PSČ 67401, ID DS: 558bgai, IČO: 60418559)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/558bgai",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2023",
+   "nazev": "OZV č.1 2023 o zvýšení koeficientu, kterým se násobí základní sazba daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPA35OEWTQ255PQ",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-10-05",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2023.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "ico": "00268453",
+ "datovaSchranka": "2n3avw5",
+ "vydavatel": "Obec Věž, Kraj Vysočina (ID DS: 2n3avw5, IČO: 00268453)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/2n3avw5",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Věž o stanovení místního koeficientu pro obec Věž",
+   "url": "https://sbirkapp.gov.cz/detail/SPPI2HAVTHPQ6WPU",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-20",
+   "platnost": "Platné",
+   "soubor": "obec-vez-ozv-nemovitosti-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "9/2011"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

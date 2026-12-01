@@ -1,0 +1,30 @@
+{
+ "ico": "00373621",
+ "datovaSchranka": "ihdbfzt",
+ "vydavatel": "Obec Bílý Kámen, Kraj Vysočina (ID DS: ihdbfzt, IČO: 00373621)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ihdbfzt",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2023",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNABB7XSMMYW6S",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-12-15",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-bily-kamen-c.3-2023-dan-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

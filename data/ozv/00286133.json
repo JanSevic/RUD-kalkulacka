@@ -1,0 +1,97 @@
+{
+ "ico": "00286133",
+ "datovaSchranka": "prnbdiw",
+ "vydavatel": "Obec Kostelec, Kraj Vysočina (PSČ 58861, ID DS: prnbdiw, IČO: 00286133)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/prnbdiw",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2023",
+   "nazev": "Obecně závazná vyhláška obce Kostelec č.2/2023, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP5JRCBBKAHVW3Y",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-22",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-c2-2023-vypocet-dane-masna-chaty.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 5,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2000"
+    ],
+    "varovani": [
+     "Koeficient 5 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec.",
+     "Koeficient 4 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 5 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec.",
+    "Koeficient 4 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
+   ]
+  },
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška obce Kostelec č.1/2023, o stanovení koeficientu pro výpočet daně z nemovitých věcí.",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3FCUN3DYZGZQU",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-22",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhlaska-c1-2023-vypocet-dane.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.4,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "3/2000"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Kostelec o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPURCAZUWDUS4KG",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-30",
+   "platnost": "Platné",
+   "soubor": "ozv-obce-kostelec-o-stanoveni-mistniho-koeficientu-pro-jednotlive-skupiny-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_c": 1.5,
+     "po_d": 1.5,
+     "po_e": 1.5,
+     "po_f": 1.5,
+     "po_g": 1.5,
+     "po_h": 1.5,
+     "po_i": 1.5,
+     "po_j": 1.5,
+     "st_a": 1.5,
+     "st_b": 5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 4,
+     "st_f": 1.5,
+     "st_g": 1.5,
+     "st_h": 1.5
+    },
+    "zrusuje": [
+     "1/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

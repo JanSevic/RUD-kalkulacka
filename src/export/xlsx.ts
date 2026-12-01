@@ -3,6 +3,7 @@
 // přepočtu). Test tests/export-libreoffice.test.ts soubor přepočte v LibreOffice a ověří,
 // že vzorce dávají totéž co jádro.
 import { vahyPro } from '../core/rud';
+import { velikostPomer } from '../core/dnv';
 import ExcelJS from 'exceljs';
 import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
 import type { Vysledek } from '../core/vyhled';
@@ -605,7 +606,10 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
         else b.put(wsD, `${c}${row}`, { f: `=${YC(y - 1)}${row}`, v: k }, { font: fBlue, fill: FILL_IN, fmt: '0.0' });
         // příspěvek skupiny = podíl / k₀ × k × (inflace, není-li zemědělský)
         const castka = yRow.find((q) => q.rok === y)!.skupiny.find((q) => q.id === s.id)!;
-        b.put(wsD, `${c}${pStart + i}`, { f: `=$B${row}/$C${row}*${c}${row}*IF($D${row}="ANO",1,${c}$${rInf}/$C$${rInf})`, v: (s.podil / s.koefVychozi) * castka.koef * castka.inf }, { fmt: '0.0000' });
+        // × změna koeficientu velikosti obce proti výchozímu roku (jen když se mění – registr Finanční správy)
+        const vp = velikostPomer(dn, s.id, y);
+        const vf = Math.abs(vp - 1) > 1e-12 ? `*${vp}` : '';
+        b.put(wsD, `${c}${pStart + i}`, { f: `=$B${row}/$C${row}*${c}${row}*IF($D${row}="ANO",1,${c}$${rInf}/$C$${rInf})${vf}`, v: (s.podil / s.koefVychozi) * castka.koef * castka.inf * vp }, { fmt: '0.0000' });
       }
       b.put(wsD, `A${pStart + i}`, `  příspěvek: ${s.nazev}`, { font: fNote });
       b.put(wsD, `${nc}${row}`, s.poznamka ?? '', { font: fNote });

@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import type { DnvObec, KonstantyVyhlasky, MonitorObec, ObecData, SpolecnaData, Vyhlaska, Zakon } from '../src/core/types.ts';
 import { nasobekPP } from '../src/core/rud.ts';
 import { makroKDatu } from '../src/core/stav.ts';
-import { koeficientKu, koeficientSkupiny, koeficientVelikosti, odRoku, type FsKoeficienty, type OzvPredpis } from '../src/core/ozv.ts';
+import { koeficientSkupiny, koeficientVelikosti, kuHlavni, odRoku, type FsKoeficienty, type OzvPredpis } from '../src/core/ozv.ts';
 import { zakonnyKoefVelikosti } from '../src/core/dnv.ts';
 import { vypocet } from '../src/core/vyhled.ts';
 import { vychoziVstupy } from '../src/core/vstupy.ts';
@@ -179,7 +179,8 @@ export function fsKoeficienty(kod: string): (FsKoeficienty & { zdroj: any; kv?: 
   for (let y = fsCache.od; y <= fsCache.do; y++) roky[y] = fsCache.roky[y]?.[kod];
   const hodnoty = (x: any) => x && (x.o || x.ku || x.sk);
   if (Object.values(roky).some((x) => x?.parcely && !hodnoty(x))) return undefined;
-  if (MESTA_S_CASTMI.has(kod) && !Object.values(roky).some(hodnoty)) return undefined;
+  // Města s částmi: registr je po částech (každá s vlastními skupinami) – počítá se z vyhlášek ve Sbírce.
+  if (MESTA_S_CASTMI.has(kod)) return undefined;
   const posl = fsCache.roky[fsCache.do]?.[kod];
   return { od: fsCache.od, do: fsCache.do, roky, zdroj: fsCache.zdroj, kv: posl?.kv, kvKu: posl?.kvKu };
 }
@@ -193,41 +194,43 @@ export function dnvSKoeficienty(cfg: any, ico: string, obyv: number, kod: string
   const y0: number = cfg.vychoziRok;
   const fs = fsKoeficienty(kod);
   // Poslední rok, od kterého se mění koeficienty (vyhláška účinná v roce R platí až od R+1, příp. R+2).
-  const posledni = Math.max(y0 + 1, ...pred.map((p) => odRoku(p)).filter(Number.isFinite));
+  const posledni = Math.max(y0 + 1, fs?.do ?? 0, ...pred.map((p) => odRoku(p)).filter(Number.isFinite));
   // Koeficient velikosti obce po letech z registru (obytné budovy a byty § 11 odst. 4, stavební pozemky
   // § 6 odst. 3): obce ho v roce 2025 často zvýšily a místní koeficient snížily (Mladá Boleslav 2 × 3 →
-  // 3,5 × 1,7). Do koeficientu skupiny se promítne poměrem k poslednímu roku, takže v posledním roce je
-  // koeficient skupiny čistě místní.
+  // 3,5 × 1,7). Samostatná řada `velikost` skupiny (výpočet ji násobí poměrem k výchozímu roku); místní
+  // koeficient `koef` zůstává čistě místní.
   const zakonnyKv = zakonnyKoefVelikosti(zakon, kod, obyv);
   const velikost = (druh: 'kv' | 'pz', y: number): number => {
     if (!fs) return 1;
     const yy = Math.max(fs.od, Math.min(fs.do, y));
     const x: any = fs.roky[yy];
-    const v = (x?.[druh + 'Ku'] ? koeficientKu(x[druh + 'Ku'], nazevObce) : null) ?? x?.[druh] ?? zakonnyKv;
+    const v = kuHlavni(x?.[druh + 'Ku'], nazevObce) ?? x?.[druh] ?? zakonnyKv;
     // Po posledním roce registru: koeficient velikosti z vyhlášky, která začne platit později (jen stavby).
     if (druh === 'kv' && y > fs.do && pred.some((p) => odRoku(p) > fs.do && odRoku(p) <= y && (p.koeficienty?.koefVelikosti != null || p.koeficienty?.velikostOKategorii))) {
       return koeficientVelikosti(pred, y, zakonnyKv) ?? v;
     }
     return v;
   };
-  const velikostPomer = (id: string, y: number): number => {
-    const druh = id === 'st_a' || id === 'st_h' ? 'kv' : id === 'po_f' ? 'pz' : null;
-    return druh ? velikost(druh, y) / velikost(druh, posledni) : 1;
-  };
+  const druhVelikosti = (id: string) => (id === 'st_a' || id === 'st_h' ? 'kv' : id === 'po_f' ? 'pz' : null);
   const skupiny = cfg.skupiny.map((s: any) => {
     const koef: Record<string, number> = {};
     // Pojistka: koeficient mimo zákonný rozsah 0,5–5,0 (chyba čtení vyhlášky) se nahradí 1,0.
-    const k = (y: number) => { const x = koeficientSkupiny(pred, y, s.id, nazevObce, fs); return (x >= 0.5 && x <= 5 ? x : 1) * velikostPomer(s.id, y); };
+    const k = (y: number) => { const x = koeficientSkupiny(pred, y, s.id, nazevObce, fs); return x >= 0.5 && x <= 5 ? x : 1; };
     // Všechny roky od 2021 včetně výchozího: výhled k dřívějšímu datu posouvá výchozí rok zpět a filtruje
     // koeficienty podle toho, kdy byly vyhlášené.
     for (let y = Math.min(2021, y0); y <= posledni; y++) koef[y] = k(y);
-    return { ...s, koefVychozi: k(y0), koef };
+    // Koeficient velikosti po letech – jen když se mění (jinak se nic nemění a data zůstanou stejná).
+    const druh = druhVelikosti(s.id);
+    const vel: Record<string, number> = {};
+    if (druh) for (const y of Object.keys(koef)) vel[y] = velikost(druh, Number(y));
+    const meniSe = new Set(Object.values(vel)).size > 1;
+    return { ...s, koefVychozi: k(y0), koef, ...(meniSe ? { velikost: vel } : {}) };
   });
   const zakonny = zakonnyKoefVelikosti(zakon, kod, obyv);
   // Koeficient velikosti: z vyhlášky platné po posledním roce registru, jinak z registru (k. ú. se jménem
   // obce, jinak obec), jinak ze zákona.
   const kvVyhlaska = fs && !pred.some((p) => odRoku(p) > fs.do && (p.koeficienty?.koefVelikosti != null || p.koeficienty?.velikostOKategorii)) ? null : koeficientVelikosti(pred, posledni, zakonny);
-  const kvFs = fs ? (fs.kvKu ? koeficientKu(fs.kvKu, nazevObce) : null) ?? fs.kv ?? null : null;
+  const kvFs = fs ? kuHlavni(fs.kvKu, nazevObce) ?? fs.kv ?? null : null;
   const koefVelikosti = kvVyhlaska ?? (kvFs != null && kvFs >= zakonny ? kvFs : null) ?? zakonny;
   const zdroj = [
     ...cfg.zdroj,

@@ -37,6 +37,8 @@ const OUT = process.env.MONITOR_OUT ?? join('.tmp', 'monitor');
  * uzavřených období), nebo se změní číselník obcí. V CI se ukládá do mezipaměti jen tato složka.
  */
 const ZPRACOVANO = join('.tmp', 'monitor-obdobi');
+/** Verze zpracování – zvýšit při každé změně finmZip / rozvahaZip / konsolidace / účtů (zahodí mezipaměť). */
+const VERZE_ZPRACOVANI = 1;
 
 type Druh = 'FinM' | 'Rozvaha';
 export interface Sada { druh: Druh; rok: number; mesic: number; iri: string; /** přímá adresa zipu */ url?: string }
@@ -120,7 +122,7 @@ async function zpracovane<T>(s: Sada, ico: Map<string, string>, zpracuj: (zipFil
   const nazev = `${s.druh}-${s.rok}-${String(s.mesic).padStart(2, '0')}.json`;
   pouzite.add(nazev);
   const f = join(ZPRACOVANO, nazev);
-  const cis = createHash('sha1').update(JSON.stringify([...ico].sort())).digest('hex');
+  const cis = createHash('sha1').update(JSON.stringify([VERZE_ZPRACOVANI, [...ico].sort(), [...KONSOLIDACE], UCTY_DLUH, UCTY_STAV_BU])).digest('hex');
   const verze = await verzeSouboru(url);
   if (existsSync(f)) {
     try {

@@ -1,0 +1,50 @@
+{
+ "ico": "00378551",
+ "datovaSchranka": "96ka93n",
+ "vydavatel": "Obec Radošov, Kraj Vysočina (ID DS: 96ka93n, IČO: 00378551)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/96ka93n",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška obce Radošov, o stanovení koeficientu pro výpočet daně z nemovitých věcí u zdanitelných staveb a jednotek",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQEJQSMBRTTWCU",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-05-11",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "radosov-ozv-koeficinet-15.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Stanovení místního koeficientu daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLBRJIKT3AHCJI",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-05-16",
+   "platnost": "Platné",
+   "soubor": "koeficient-dane-obec-radosov.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

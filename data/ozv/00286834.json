@@ -1,0 +1,78 @@
+{
+ "ico": "00286834",
+ "datovaSchranka": "aasbgvb",
+ "vydavatel": "Obec Velký Beranov, Kraj Vysočina (ID DS: aasbgvb, IČO: 00286834)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/aasbgvb",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2009",
+   "nazev": "OBECNĚ ZÁVAZNÁ VYHLÁŠKA C. 2/09 o stanovení koeficientů pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLQSOSTATF4VUE",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2022-01-06",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "ozv-22009-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemov.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška obce Velký Beranov, o stanovení koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6OI6TR3YDC4AS",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-06-15",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": 1.6,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/2009"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Velký Beranov o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPP63VQIZHXVCXI6",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-04-12",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficient-2025.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.6,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2023"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

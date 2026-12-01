@@ -1,0 +1,30 @@
+{
+ "ico": "00842231",
+ "datovaSchranka": "ssebtgn",
+ "vydavatel": "Obec Nové Dvory, Kraj Vysočina (PSČ 59212, ID DS: ssebtgn, IČO: 00842231)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ssebtgn",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Nové Dvory č. 1/2024, o stanovení místního koeficientu pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPWQUE6VHM7OXU2",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-25",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-kterou-se-stanovi-mistni-koeficient-pro-obec-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "ico": "00289507",
+ "datovaSchranka": "rzsbrd5",
+ "vydavatel": "Město Jaroměřice Nad Rokytnou, Kraj Vysočina (ID DS: rzsbrd5, IČO: 00289507)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/rzsbrd5",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2009",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPR6QQF6MTQKGIC",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2022-04-26",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-3-2009-dan-z-nemovitosti-podepsana.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "3/2024",
+   "nazev": "Obecně závazná vyhláška města Jaroměřice nad Rokytnou o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQ2ILEUB4D6YQ4",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-16",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-mesta-jaromerice-nad-rokytnou-o-stanoveni-koeficientu-dane-z-nemovitych-veci.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "ico": "00286192",
+ "datovaSchranka": "8ckbzpb",
+ "vydavatel": "Městys Luka nad Jihlavou, Kraj Vysočina (ID DS: 8ckbzpb, IČO: 00286192)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/8ckbzpb",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2004",
+   "nazev": "o stanovení koeficientu daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLD5AISWCUJKEQ",
+   "ucinnostOd": "2004-08-28",
+   "zverejneno": "2023-09-27",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-2004-1-o-stanoveni-koeficientu-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "2/1992"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

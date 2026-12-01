@@ -1,0 +1,30 @@
+{
+ "ico": "15060900",
+ "datovaSchranka": "v25a52x",
+ "vydavatel": "Obec Vysoká, Kraj Vysočina (PSČ 58001, ID DS: v25a52x, IČO: 15060900)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/v25a52x",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "Obecně závazná vyhláška obce Vysoká o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPXH6DUM6APSZPK",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-07-29",
+   "platnost": "Platné",
+   "soubor": "vysoka-navrh-ozv-koeficienty-dane-z-nemovitych-veci-00d-.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

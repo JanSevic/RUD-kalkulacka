@@ -150,7 +150,11 @@ export function keStavu(sp: SpolecnaData, obec: ObecData, s: StavDat): { sp: Spo
   // (§ 12 zákona č. 338/1992 Sb.) – koeficient roku Y je znám od 1. 10. Y−1.
   const dnv = obec.dnv && {
     ...obec.dnv,
-    skupiny: obec.dnv.skupiny.map((x) => ({ ...x, koef: Object.fromEntries(Object.entries(x.koef).filter(([y]) => `${Number(y) - 1}-10-01` <= D)) })),
+    skupiny: obec.dnv.skupiny.map((x) => ({
+      ...x,
+      koef: Object.fromEntries(Object.entries(x.koef).filter(([y]) => `${Number(y) - 1}-10-01` <= D)),
+      ...(x.velikost ? { velikost: Object.fromEntries(Object.entries(x.velikost).filter(([y]) => `${Number(y) - 1}-10-01` <= D)) } : {}),
+    })),
   };
 
   return {

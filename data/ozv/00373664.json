@@ -1,0 +1,32 @@
+{
+ "ico": "00373664",
+ "datovaSchranka": "7wda8jh",
+ "vydavatel": "Obec Dlouhá Brtnice, Kraj Vysočina (ID DS: 7wda8jh, IČO: 00373664)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/7wda8jh",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2026",
+   "nazev": "O stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4LZTGWHLTPNMS",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-09-07",
+   "platnost": "Platné",
+   "soubor": "2026-vyhlaska-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2.4,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2021"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

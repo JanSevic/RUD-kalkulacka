@@ -1,0 +1,74 @@
+{
+ "ico": "00248355",
+ "datovaSchranka": "uw8bvrw",
+ "vydavatel": "Obec Jiřice, Kraj Vysočina (PSČ 39601, ID DS: uw8bvrw, IČO: 00248355)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/uw8bvrw",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2011",
+   "nazev": "OZV o stanovení místního koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPF6IPFGSGMG3K2",
+   "ucinnostOd": "2012-01-01",
+   "zverejneno": "2022-08-18",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-mistni-koeficient.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHCJR4XIWWTG7O",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-10",
+   "platnost": "Platné",
+   "soubor": "ozv-2024.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 2,
+     "po_d": 2,
+     "po_e": 3,
+     "po_f": 2,
+     "po_g": 1,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 2,
+     "st_a": 2,
+     "st_b": 3,
+     "st_c": 2,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3,
+     "st_g": 2,
+     "st_h": 2
+    },
+    "zrusuje": [
+     "9/2009",
+     "1/2011"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "ico": "00376817",
+ "datovaSchranka": "mzpayjt",
+ "vydavatel": "Obec Číměř, Kraj Vysočina (PSČ 67501, ID DS: mzpayjt, IČO: 00376817)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/mzpayjt",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2008",
+   "nazev": "stanovení koeficientu daně z nemovitosti u staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOIRF6J36FX5E2",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2024-12-10",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-stanoveni-koeficientu-dane-z-nemovitosti-u-staveb.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2012",
+   "nazev": "o stanovení koeficientů daně z nemovitosti a staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPPJVBAOAQIHKQKQ",
+   "ucinnostOd": "2013-01-01",
+   "zverejneno": "2024-11-28",
+   "platnost": "Platné",
+   "soubor": "stanovenin-koeficientu-dane-z-nemovitosti-staveb.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

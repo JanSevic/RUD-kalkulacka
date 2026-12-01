@@ -1,0 +1,49 @@
+{
+ "ico": "42634491",
+ "datovaSchranka": "wfsbf24",
+ "vydavatel": "Obec Čížov, Kraj Vysočina (ID DS: wfsbf24, IČO: 42634491)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/wfsbf24",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Čížov u Jihlavy o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPMHTOCLGUD2NG6",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-10-31",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficien-dane-z-nemovitosti-2025.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 1,
+     "po_d": 1,
+     "po_e": 1,
+     "po_f": 1,
+     "po_g": 1,
+     "po_h": 1,
+     "po_i": 1,
+     "po_j": 1,
+     "st_a": 1,
+     "st_b": 1.5,
+     "st_c": 1,
+     "st_d": 1,
+     "st_e": 1,
+     "st_f": 1,
+     "st_g": 1,
+     "st_h": 1
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

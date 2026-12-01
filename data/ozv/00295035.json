@@ -1,0 +1,36 @@
+{
+ "ico": "00295035",
+ "datovaSchranka": "ba7a4ai",
+ "vydavatel": "Městys Ostrov nad Oslavou, Kraj Vysočina (ID DS: ba7a4ai, IČO: 00295035)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ba7a4ai",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška městyse Ostrov nad Oslavou, kterou se zrušuje obecně závazná vyhláška č.1/1994, o použití vyššího koeficientu pro výpočet daně z nemovitosti.",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOORPJHDKWCB2S",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-07-31",
+   "platnost": "Platné",
+   "soubor": "zrusovaci-vyhlaska-1-2024.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/1994"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

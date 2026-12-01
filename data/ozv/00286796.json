@@ -1,0 +1,36 @@
+{
+ "ico": "00286796",
+ "datovaSchranka": "d3dbrcu",
+ "vydavatel": "Obec Ústí, Kraj Vysočina (PSČ 58842, ID DS: d3dbrcu, IČO: 00286796)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/d3dbrcu",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPHWDGQJGBK7KOS",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-09-22",
+   "platnost": "Platné",
+   "soubor": "ozv-obce-usti-o-stanoveni-koeficientu-dane-z-nemovitych-veci-1-.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 3,0 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "ico": "00289329",
+ "datovaSchranka": "u6tb3rm",
+ "vydavatel": "Obec Dukovany, Kraj Vysočina (ID DS: u6tb3rm, IČO: 00289329)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/u6tb3rm",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška Obce Dukovany o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPEU3AMN73FGXY",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-27",
+   "platnost": "Platné",
+   "soubor": "ozv-obce-dukovany-o-stanoveni-mistnich-koeficientu-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "1/2021"
+    ],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Dukovany 1, Skryje nad Jihlavou 5, Lipňany u Skryjí 5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Dukovany": 1,
+     "Skryje nad Jihlavou": 5,
+     "Lipňany u Skryjí": 5
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Dukovany 1, Skryje nad Jihlavou 5, Lipňany u Skryjí 5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "ico": "00511226",
+ "datovaSchranka": "h4mbgcp",
+ "vydavatel": "Obec Vystrkov, Kraj Vysočina (ID DS: h4mbgcp, IČO: 00511226)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/h4mbgcp",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2025",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4IDJZSL7JKBRY",
+   "ucinnostOd": "2026-01-01",
+   "zverejneno": "2025-05-23",
+   "platnost": "Platné",
+   "soubor": "ozv-mistni-koeficient.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_c": 2,
+     "po_e": 2,
+     "st_b": 1.5,
+     "st_c": 2,
+     "st_e": 2,
+     "st_f": 2
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

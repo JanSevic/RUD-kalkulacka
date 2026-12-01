@@ -1,0 +1,58 @@
+{
+ "ico": "00248738",
+ "datovaSchranka": "hxjbcc7",
+ "vydavatel": "Městys Nový Rychnov, Kraj Vysočina (ID DS: hxjbcc7, IČO: 00248738)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/hxjbcc7",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2011",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí u staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPP6MK4PL5FVBB52",
+   "ucinnostOd": "2011-11-01",
+   "zverejneno": "2024-05-07",
+   "platnost": "Zrušeno k 31.12.2024",
+   "soubor": "2011-01-koeficient-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 3,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2022",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPGNTB3JZ2ZEBLW",
+   "ucinnostOd": "2022-09-01",
+   "zverejneno": "2022-06-29",
+   "platnost": "Zrušeno k 31.12.2024",
+   "soubor": "2022-zmena-mistniho-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2011"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

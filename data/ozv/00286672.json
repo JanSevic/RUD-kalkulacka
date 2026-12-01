@@ -1,0 +1,53 @@
+{
+ "ico": "00286672",
+ "datovaSchranka": "gpyjd58",
+ "vydavatel": "Obec Střítež, Kraj Vysočina (PSČ 58811, ID DS: gpyjd58, IČO: 00286672)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/gpyjd58",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPIQZM2GADH5OR2",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-17",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2024-rekreacni-budovy-koeficient.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2026",
+   "nazev": "Obecně závazná vyhláška obce Střítež o stanovení koeficientů pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP2NZXW5ZBS45ZS",
+   "ucinnostOd": "2027-01-01",
+   "zverejneno": "2026-06-25",
+   "platnost": "Platné",
+   "soubor": "stritez-ozv-o-stanoveni-koeficientu.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_e": 2.3,
+     "st_f": 2.3
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

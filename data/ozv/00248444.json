@@ -1,0 +1,34 @@
+{
+ "ico": "00248444",
+ "datovaSchranka": "h5hbdje",
+ "vydavatel": "Obec Košetice, Kraj Vysočina (ID DS: h5hbdje, IČO: 00248444)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/h5hbdje",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "21/2002",
+   "nazev": "OZV č.21 o použití koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPZDQBLNGVQBV32",
+   "ucinnostOd": "2003-01-01",
+   "zverejneno": "2022-06-21",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-21.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

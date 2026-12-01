@@ -395,13 +395,25 @@ export interface FsKoeficienty {
 /** Skupiny, na které se koeficient pro obec / k. ú. nevztahuje: do 2024 pozemky § 5 odst. 1 (zemědělské, lesy), od 2025 § 12ab odst. 6. */
 const bezKoeficientuObce = (rok: number) => (rok <= 2024 ? ['po_a', 'po_b', 'po_c'] : BEZ_KOEFICIENTU_OBCE);
 
+/**
+ * Hodnota pro hlavní k. ú. obce v registru Finanční správy (registr uvádí k. ú. jen jako výjimky z hodnoty
+ * pro obec): stejné jméno, „<obec>-Město“ nebo „<obec> u/nad/pod/v/na …“. Jinak undefined.
+ */
+export function kuHlavni(ku: Record<string, number> | undefined, nazevObce?: string): number | undefined {
+  if (!ku || !nazevObce) return undefined;
+  const n = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s*-\s*/g, '-').trim();
+  const o = n(nazevObce);
+  const hit = Object.entries(ku).find(([k]) => { const x = n(k); return x === o || x === o + '-mesto' || new RegExp(`^${o.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} (?:u|nad|pod|v|ve|na|pri) `).test(x); });
+  return hit?.[1];
+}
+
 /** Koeficient skupiny podle registru Finanční správy v roce (mimo jeho roky nejbližší rok). */
 function fsKoef(fs: FsKoeficienty, rok: number, id: string, nazevObce?: string): number {
   const y = Math.max(fs.od, Math.min(fs.do, rok));
   const x = fs.roky[String(y)];
   let k = 1;
   if (x?.sk?.[id] != null) k = x.sk[id];
-  else if (!bezKoeficientuObce(y).includes(id)) k = x?.o ?? (x?.ku ? koeficientKu(x.ku, nazevObce) ?? 1 : 1);
+  else if (!bezKoeficientuObce(y).includes(id)) k = kuHlavni(x?.ku, nazevObce) ?? x?.o ?? 1;
   return x?.k15?.includes(id) ? k * 1.5 : k;
 }
 

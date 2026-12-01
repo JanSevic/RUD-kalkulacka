@@ -1,0 +1,66 @@
+{
+ "ico": "00249505",
+ "datovaSchranka": "9sibubc",
+ "vydavatel": "Město Žirovnice, Kraj Vysočina (ID DS: 9sibubc, IČO: 00249505)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/9sibubc",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "OBECNĚ ZÁVAZNÁ VYHLÁŠKA č. 1/2008 O STANOVENÍ KOEFICIENTU PRO VÝPOČET DANĚ Z NEMOVITOSTI",
+   "url": "https://sbirkapp.gov.cz/detail/SPPD72FGWLCHDT26",
+   "ucinnostOd": "2008-12-31",
+   "zverejneno": "2022-01-11",
+   "platnost": "Zrušeno k 02.10.2024",
+   "soubor": "vyhlaska-o-dani-z-nemovitosti-schv-1-2008.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Různé koeficienty pro katastrální území (Žirovnice 1,6, Cholunná 1, Stranná u Žirovnice 1, Litkovice 1, Štítné 1, Vlčetín 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Žirovnice": 1.6,
+     "Cholunná": 1,
+     "Stranná u Žirovnice": 1,
+     "Litkovice": 1,
+     "Štítné": 1,
+     "Vlčetín": 1
+    }
+   },
+   "text": null,
+   "varovani": [
+    "Různé koeficienty pro katastrální území (Žirovnice 1,6, Cholunná 1, Stranná u Žirovnice 1, Litkovice 1, Štítné 1, Vlčetín 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška města Žirovnice, kterou se zrušuje obecně závazná vyhláška č. 1/2008, o stanovení koeficientu pro výpočet daně z nemovitosti ze dne 31. prosince 2008",
+   "url": "https://sbirkapp.gov.cz/detail/SPPNYVB3V72J43FS",
+   "ucinnostOd": "2024-10-02",
+   "zverejneno": "2024-09-17",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-mesta-zirovnice-kterou-se-zrusuje-obecne-zavazna-vyhlaska-c.-12008-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

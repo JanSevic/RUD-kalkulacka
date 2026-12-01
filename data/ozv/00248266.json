@@ -1,0 +1,78 @@
+{
+ "ico": "00248266",
+ "datovaSchranka": "6gfbdxd",
+ "vydavatel": "Město Humpolec, Kraj Vysočina (ID DS: 6gfbdxd, IČO: 00248266)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6gfbdxd",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2008",
+   "nazev": "kterou se mění obecně závazná vyhláška č. 1/2008/ZM o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPILN3CEPQH4TCA",
+   "ucinnostOd": "2008-12-09",
+   "zverejneno": "2023-02-15",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhlaska-2-2008.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2008",
+   "nazev": "o použití koeficientů pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPPUFQPB2UBATWW",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2023-02-15",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhlaska-1-2008.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2009",
+   "nazev": "kterou se mění Obecně závazná vyhláška města Humpolce č.1/2008/ZM o použití koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPL73MFOPB4XSLQ",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2023-02-15",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhlaska-1-2009.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

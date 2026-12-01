@@ -1,0 +1,49 @@
+{
+ "ico": "00580147",
+ "datovaSchranka": "fj5anxz",
+ "vydavatel": "Obec Zvěstovice, Kraj Vysočina (ID DS: fj5anxz, IČO: 00580147)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/fj5anxz",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Zvěstovice o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP7VKSN55EYBVJU",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-12",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci-2.9.2024.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_a": 0.7,
+     "po_b": 0.7,
+     "po_c": 0.7,
+     "po_d": 0.7,
+     "po_e": 0.7,
+     "po_f": 0.7,
+     "po_g": 0.7,
+     "po_h": 0.7,
+     "po_i": 0.7,
+     "po_j": 0.7,
+     "st_a": 0.7,
+     "st_b": 0.7,
+     "st_c": 0.7,
+     "st_d": 0.7,
+     "st_e": 0.7,
+     "st_f": 0.7,
+     "st_g": 0.7,
+     "st_h": 0.7
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

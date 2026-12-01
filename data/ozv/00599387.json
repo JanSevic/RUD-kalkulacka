@@ -1,0 +1,32 @@
+{
+ "ico": "00599387",
+ "datovaSchranka": "ea9aybf",
+ "vydavatel": "Obec Heřmanov, Kraj Vysočina (PSČ 59458, ID DS: ea9aybf, IČO: 00599387)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ea9aybf",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "3/2024",
+   "nazev": "OZV o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP3WGRDKKWOHI5S",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-13",
+   "platnost": "Platné",
+   "soubor": "ozv-12024-dan-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 4
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

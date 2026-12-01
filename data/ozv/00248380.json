@@ -1,0 +1,63 @@
+{
+ "ico": "00248380",
+ "datovaSchranka": "735bwgv",
+ "vydavatel": "Město Kamenice nad Lipou, Kraj Vysočina (ID DS: 735bwgv, IČO: 00248380)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/735bwgv",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2009",
+   "nazev": "o stanovení koeficientů pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPEZVS2SBQ7GNIW",
+   "ucinnostOd": "2009-12-01",
+   "zverejneno": "2022-02-08",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-c-2-2009.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2009"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška města Kamenice nad Lipou, kterou se zvyšuje koeficient, jímž se násobí sazba daně u skupiny stavebních pozemků, obytných budov a ostatních zdanitelných jednotek a o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCRFQ6VYKVEEXM",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-11",
+   "platnost": "Platné",
+   "soubor": "ozv-zvyseni-koeficientu-pro-skupiny-pozemku-a-obytnych-budov.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
+    "zrusuje": [
+     "2/2009"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

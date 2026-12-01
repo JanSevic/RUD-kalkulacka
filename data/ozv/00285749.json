@@ -1,0 +1,30 @@
+{
+ "ico": "00285749",
+ "datovaSchranka": "ip4bqsv",
+ "vydavatel": "Obec Dobronín, Kraj Vysočina (ID DS: ip4bqsv, IČO: 00285749)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ip4bqsv",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "01/2009",
+   "nazev": "o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQEZM7ELLGNOTK",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2024-12-30",
+   "platnost": "Platné",
+   "soubor": "ozv-01-2009-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

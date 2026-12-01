@@ -1,0 +1,36 @@
+{
+ "ico": "00268097",
+ "datovaSchranka": "gw6bqx4",
+ "vydavatel": "Město Přibyslav, Kraj Vysočina (PSČ 58222, ID DS: gw6bqx4, IČO: 00268097)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/gw6bqx4",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení koeficientu daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPISKCJ2KBJBMAK",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-10-02",
+   "platnost": "Platné",
+   "soubor": "ozv-koeficienty-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "po_f": 0.7,
+     "st_a": 0.7,
+     "st_h": 0.7
+    },
+    "zrusuje": [
+     "1/2009"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

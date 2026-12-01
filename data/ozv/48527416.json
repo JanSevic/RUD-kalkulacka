@@ -1,0 +1,93 @@
+{
+ "ico": "48527416",
+ "datovaSchranka": "sf7bvtt",
+ "vydavatel": "Obec Kožichovice, Kraj Vysočina (ID DS: sf7bvtt, IČO: 48527416)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/sf7bvtt",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2022",
+   "nazev": "Obecně závazná vyhláška obce Kožichovice, o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTBKOJWPBTMJP4",
+   "ucinnostOd": "2023-01-01",
+   "zverejneno": "2022-08-29",
+   "platnost": "Zrušeno k 01.01.2024",
+   "soubor": "ozv-c.-1-2022-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 5,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Koeficient 5 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 5 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
+   ]
+  },
+  {
+   "cislo": "2/2023",
+   "nazev": "Obecně závazná vyhláška obce Kožichovice, o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPS3KF43JT4B5VW",
+   "ucinnostOd": "2024-01-01",
+   "zverejneno": "2023-09-29",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 5,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "Koeficient 5 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 5 pro katastrální území – u obce s více k. ú. zkontrolujte ručně; použit jako koeficient pro obec."
+   ]
+  },
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP722XHFORPM7KU",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-13",
+   "platnost": "Platné",
+   "soubor": "obecne-zavazna-vyhlaska-obce-kozichovice-o-stanoveni-mistnich-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.9,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 1,
+     "po_d": 1.9,
+     "po_e": 3,
+     "po_f": 1.9,
+     "po_g": 1.5,
+     "po_h": 1.9,
+     "po_i": 1.9,
+     "po_j": 3,
+     "st_a": 1.9,
+     "st_b": 1.9,
+     "st_c": 1.9,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3,
+     "st_g": 1.9,
+     "st_h": 1.9
+    },
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

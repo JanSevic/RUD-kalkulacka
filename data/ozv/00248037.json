@@ -1,0 +1,49 @@
+{
+ "ico": "00248037",
+ "datovaSchranka": "yb5be4u",
+ "vydavatel": "Město Černovice, Kraj Vysočina (PSČ 39494, ID DS: yb5be4u, IČO: 00248037)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/yb5be4u",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2021",
+   "nazev": "Obecně závazná vyhláška č. 2/2021, o stanovení koeficientu pro výpočet daně z nemovitostí a o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP4UM4LYGBPHDQM",
+   "ucinnostOd": "2022-01-01",
+   "zverejneno": "2023-08-09",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhlaska-2-2021-dan-z-nemovitosti.pdf",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "kterou se zvyšuje koeficient, jímž se násobí sazba daně u skupiny stavebních pozemků, u vybraných skupin staveb a jednotek a o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPP66KHMY7L742U6",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-27",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-dan-z-nemovitosti-2024-final.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_b": 2.5
+    },
+    "zrusuje": [
+     "2/2021"
+    ],
+    "varovani": [],
+    "velikostOKategorii": true
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

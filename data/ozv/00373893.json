@@ -1,0 +1,30 @@
+{
+ "ico": "00373893",
+ "datovaSchranka": "tddavbt",
+ "vydavatel": "Obec Plandry, Kraj Vysočina (ID DS: tddavbt, IČO: 00373893)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/tddavbt",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2009",
+   "nazev": "Obecně závazná vyhláška o stanovení místního koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPQLGGCJ7DLHK4O",
+   "ucinnostOd": "2010-01-01",
+   "zverejneno": "2023-05-24",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-1-2009-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

@@ -137,6 +137,8 @@ export interface DnvSkupina {
   podil: number; // podíl na dani výchozího roku
   koefVychozi: number; // místní koeficient ve výchozím roce
   koef: Record<string, number>; // místní koeficient podle roku (chybějící rok = předchozí)
+  /** Koeficient velikosti obce podle roku (§ 11 odst. 4 / § 6 odst. 3; jen obytné budovy, byty, stavební pozemky; jen když se mění). */
+  velikost?: Record<string, number>;
   poznamka?: string;
 }
 

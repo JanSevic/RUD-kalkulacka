@@ -1,0 +1,55 @@
+{
+ "ico": "00285765",
+ "datovaSchranka": "edkbnzr",
+ "vydavatel": "Městys Dolní Cerekev, Kraj Vysočina (ID DS: edkbnzr, IČO: 00285765)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/edkbnzr",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPTPAZYKPCVGMJG",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-12-16",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2024-stanoveni-mistnich-koeficientu-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "po_a": 1,
+     "po_b": 1,
+     "po_c": 2,
+     "po_d": 2,
+     "po_e": 2,
+     "po_f": 1,
+     "po_g": 1,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 2,
+     "st_a": 1,
+     "st_b": 1.5,
+     "st_c": 2,
+     "st_d": 1,
+     "st_e": 2,
+     "st_f": 2,
+     "st_g": 2,
+     "st_h": 2
+    },
+    "zrusuje": [
+     "1/2012"
+    ],
+    "varovani": [
+     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

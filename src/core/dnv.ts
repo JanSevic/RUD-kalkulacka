@@ -94,6 +94,15 @@ export function koefSkupiny(dnv: DnvObec, id: string, y: number, v: Pick<Vstupy,
   return k;
 }
 
+/** Poměr koeficientu velikosti obce v roce k výchozímu roku (chybějící rok = předchozí). */
+export function velikostPomer(dnv: DnvObec, id: string, y: number): number {
+  const v = dnv.skupiny.find((x) => x.id === id)?.velikost;
+  if (!v) return 1;
+  const roky = Object.keys(v).map(Number).sort((a, b) => a - b);
+  const k = (r: number) => { let x = v[roky[0]]; for (const t of roky) if (t <= r) x = v[t]; return x; };
+  return k(y) / k(dnv.vychoziRok);
+}
+
 export function vypocetDnv(args: {
   dnv: DnvObec;
   monitor: MonitorObec;
@@ -130,7 +139,7 @@ export function vypocetDnv(args: {
     for (const s of dnv.skupiny) {
       const k = koefSkupiny(dnv, s.id, y, v);
       const inf = s.zemedelsky ? 1 : infY / inf0;
-      const f = (s.podil / s.koefVychozi) * k * inf;
+      const f = (s.podil / s.koefVychozi) * k * inf * velikostPomer(dnv, s.id, y);
       faktor += f;
       skupiny.push({ id: s.id, koef: k, inf, castka: zaklad * f });
     }
