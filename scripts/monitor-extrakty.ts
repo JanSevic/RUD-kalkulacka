@@ -43,15 +43,38 @@ export function sadaFinM(rok: number, mesic: number): Sada {
   return { druh: 'FinM', rok, mesic, iri: url, url };
 }
 
-/** Datové sady z katalogu otevřených dat Monitoru (FIN 2-12 M a rozvaha po obdobích). */
+/** Datové sady FIN 2-12 M a rozvahy po obdobích: z katalogu, a když ho katalog nevypisuje
+ * (od 30. 11. 2026), podle pevných adres souborů ověřených dotazem HEAD. */
 export async function sady(): Promise<Sada[]> {
-  const kat = await fetchJson<{ 'datová_sada': string[] }>(KATALOG, { cacheHours: 12 });
+  const kat = await fetchJson<{ 'datová_sada': string[] }>(KATALOG, { cacheHours: 12 }).catch(() => ({ 'datová_sada': [] as string[] }));
   const out: Sada[] = [];
   for (const iri of kat['datová_sada']) {
     let m = iri.match(/\/FinM(?:_\d{4})?\/(\d{4})_(\d{2})_Data_CSUIS_FINM\w*$/);
     if (m) out.push({ druh: 'FinM', rok: +m[1], mesic: +m[2], iri });
     m = iri.match(/\/Rozvaha\/(\d{4})_(\d{2})_Data_CSUIS_ROZV$/);
     if (m) out.push({ druh: 'Rozvaha', rok: +m[1], mesic: +m[2], iri });
+  }
+  if (out.some((s) => s.druh === 'FinM')) return out;
+  const existuje = async (url: string) => {
+    await new Promise((ok) => setTimeout(ok, 200));
+    const r = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(60_000) }).catch(() => null);
+    return !!r?.ok;
+  };
+  const letos = new Date().getFullYear();
+  for (let rok = PRVNI_ROK; rok <= letos; rok++) {
+    for (let mesic = 1; mesic <= 12; mesic++) {
+      const s = sadaFinM(rok, mesic);
+      if (await existuje(s.url!)) out.push(s);
+    }
+    for (const url of [
+      `https://monitor.statnipokladna.gov.cz/data/extrakty/csv/Rozvaha/${rok}_12_Data_CSUIS_ROZV.zip`,
+      `https://monitor.statnipokladna.gov.cz/data/extrakty/csv/Rozvaha${rok}/${rok}_12_Data_CSUIS_ROZV${rok}.zip`,
+    ]) {
+      if (await existuje(url)) {
+        out.push({ druh: 'Rozvaha', rok, mesic: 12, iri: url, url });
+        break;
+      }
+    }
   }
   return out;
 }
@@ -175,6 +198,7 @@ export function porovnej(ext: MonitorObec, api: MonitorObec, jenUzavrene = false
   for (const [k, a] of Object.entries(api.obdobi)) {
     const e = ext.obdobi[k];
     if (!k.endsWith('-12') && (jenUzavrene || !e)) continue;
+    if (Number(k.slice(0, 4)) < PRVNI_ROK) continue; // starší roky hromadné zpracování nedělá
     if (!e) { out.push(`${k}: chybí v extraktu`); continue; }
     for (const cast of ['p', 'v', 'f'] as const) {
       const kody = new Set([...Object.keys(a[cast]), ...Object.keys(e[cast])]);
