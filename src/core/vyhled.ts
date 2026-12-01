@@ -3,6 +3,7 @@
 import { vypocetDnv, type DnvVysledek } from './dnv';
 import { CERPANI, SPLATKY_VSE, vypocetRozpoctu, type RozpocetVysledek } from './rozpocet';
 import { sdileneSkutecnost, vypocetRud, type RudVysledek } from './rud';
+import { indexPrevodu, pravidloMesta, type PravidloMesta } from './mc';
 import { posunDnv, prvniRokVyhledu, rozsahHorizontu } from './roky';
 import { vychoziVstupy } from './vstupy';
 import type { DnvObec, ObecData, SpolecnaData, Vstupy } from './types';
@@ -55,7 +56,9 @@ export interface Vysledek {
   /** Datum použité predikce celostátních daní MF (zdroj). */
   predikceDatum: string | null;
   /** Městská část: převody od města (4137) po letech výhledu a index sdílených daní města. */
-  prevodyMesta: { rok: number; castka: number; index: number }[] | null;
+  prevodyMesta: { rok: number; castka: number; index: number; prepsano: boolean }[] | null;
+  /** Městská část: pravidlo dělení příjmů podle statutu města. */
+  pravidloMesta: PravidloMesta | null;
 }
 
 export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek {
@@ -70,19 +73,21 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
   const B = rud.vychoziRok;
   const domy = (y: number) => rud.roky.find((r) => r.rok === y)?.domyKumul ?? 0;
   const sdileneMesta = (y: number) => rud.roky.find((r) => r.rok === y)?.celkem ?? (mc && mc.mestoMonitor.obdobi[`${y}-12`] ? sdileneSkutecnost(mc.mestoMonitor.obdobi[`${y}-12`]) : 0);
+  const pravidlo = mc ? pravidloMesta(mc.mesto) ?? null : null;
   const indexPolozek = mc
     ? (() => {
         const roky = Object.keys(obec.monitor.obdobi).sort();
         const posl = roky.filter((k) => k.endsWith('-12')).pop()!;
         const letos = roky.filter((k) => !k.endsWith('-12') && k > posl).pop();
-        const zaklad = sdileneMesta(Number((letos ?? posl).slice(0, 4)));
-        const ix = (y: number) => (zaklad > 0 ? sdileneMesta(y) / zaklad : 1);
-        return { '4137': ix };
+        return { '4137': indexPrevodu(pravidlo ?? undefined, sdileneMesta, Number((letos ?? posl).slice(0, 4))) };
       })()
     : undefined;
-  const rozpocet = vypocetRozpoctu({ monitor: obec.monitor, makro: sp.makro, vstupy: v, indexPolozek });
+  const prepisPolozek = mc ? { '4137': (y: number) => input(v.prevodyPrepis, y) } : undefined;
+  const rozpocet = vypocetRozpoctu({ monitor: obec.monitor, makro: sp.makro, vstupy: v, indexPolozek, prepisPolozek });
   // Daň z nemovitostí vychází z výnosu posledního celého roku v Monitoru.
-  const dnvObec = obec.dnv ? posunDnv(obec.dnv, rozpocet.posledniRok) : null;
+  // Části, kterým statut daň z nemovitých věcí nepřiznává (nebo ji má ve společném základu převodů), ji nepočítají.
+  const dnvCasti = !pravidlo || pravidlo.dnv.druh === 'vlastni' || pravidlo.dnv.druh === 'cast';
+  const dnvObec = obec.dnv && dnvCasti ? posunDnv(obec.dnv, rozpocet.posledniRok) : null;
   const dnv = dnvObec
     ? vypocetDnv({ dnv: dnvObec, monitor: obec.monitor, zakon: sp.zakon, makro: sp.makro, vstupy: v, od: P, domyKumul: domy })
     : null;
@@ -253,11 +258,18 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
   const prevodyMesta = mc && indexPolozek
     ? range(P, v.horizont).map((y) => {
         const index = y > rozpocet.rokZakladu ? indexPolozek['4137'](y) : 1;
-        const castka = p4137 ? (rozpocet.letos && y === rozpocet.letos.rok ? p4137.ocekavano! : p4137.zaklad * index) : 0;
-        return { rok: y, castka, index };
+        const prepis = input(v.prevodyPrepis, y);
+        const castka = prepis ?? (p4137 ? (rozpocet.letos && y === rozpocet.letos.rok ? p4137.ocekavano! : p4137.zaklad * index) : 0);
+        return { rok: y, castka, index, prepsano: prepis != null };
       })
     : null;
-  return { rud, dnv, rozpocet, bilance, skutecnost, prubezna, srovnaniSchvaleny, upozorneni, prvniRok: P, rokRozpoctu: P + 1, dnvVstup: dnvObec, predikceDatum: sp.predikce.zdroj[0]?.datum ?? null, prevodyMesta };
+  if (mc && pravidlo?.prevody.rozhodnuti && !range(P + 1, v.horizont).every((y) => input(v.prevodyPrepis, y) != null)) {
+    upozorneni.push({
+      uroven: 'info',
+      text: `Převody od města (4137): ${pravidlo.prevody.popis} Známé částky (např. z návrhu rozpočtu nebo střednědobého výhledu města) zadejte v rozbalených přijatých transferech.`,
+    });
+  }
+  return { rud, dnv, rozpocet, bilance, skutecnost, prubezna, srovnaniSchvaleny, upozorneni, prvniRok: P, rokRozpoctu: P + 1, dnvVstup: dnvObec, predikceDatum: sp.predikce.zdroj[0]?.datum ?? null, prevodyMesta, pravidloMesta: pravidlo };
 }
 
 /**

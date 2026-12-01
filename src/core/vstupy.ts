@@ -67,6 +67,7 @@ export function vychoziVstupy(obec: ObecData): Vstupy {
     dotace: [],
     splatkyPrepis: {},
     noveUvery: {},
+    prevodyPrepis: {},
     zmenaStavuUctu: {},
     komentar: '',
     schvalenyRozpocet: {},

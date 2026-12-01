@@ -79,11 +79,11 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
         </p>
         <p class="muted" style="margin-top:8px;font-size:14px">
           {obec.mc
-            ? `Městská část sdílené daně nedostává přímo; převody od města ${obec.mc.mestoNazev} (položka 4137) rostou se sdílenými daněmi města podle predikce Ministerstva financí (${datum(sp.predikce.zdroj[0].datum)}) a vyhlášky MF č. ${obec.vychoziVyhlaska.cislo} Sb.`
+            ? `Městská část sdílené daně nedostává přímo (dostává je město, zákon č. 243/2000 Sb., § 4). Převody od města ${obec.mc.mestoNazev} (položka 4137) se odvozují od sdílených daní města${r.pravidloMesta?.prevody.zpozdeni ? ` roku t − ${r.pravidloMesta.prevody.zpozdeni}` : ''} podle predikce Ministerstva financí (${datum(sp.predikce.zdroj[0].datum)}) a vyhlášky MF č. ${obec.vychoziVyhlaska.cislo} Sb.${r.pravidloMesta ? ` ${r.pravidloMesta.prevody.popis}` : ''}${r.prevodyMesta?.some((x) => x.prepsano) ? ` Převody v letech ${r.prevodyMesta.filter((x) => x.prepsano).map((x) => x.rok).join(', ')} jsou zadané ručně.` : ''}`
             : <>Sdílené daně vycházejí z predikce Ministerstva financí ({datum(sp.predikce.zdroj[0].datum)}) a z procenta obce podle vyhlášky MF č. {obec.vychoziVyhlaska.cislo} Sb.
               {bt.length > 0 && ` Model se za roky ${bt[0].rok}–${bt[bt.length - 1].rok} od skutečnosti liší nejvýš o ${num(Math.max(...bt.map((x) => Math.abs(1 - x.pomer))) * 100, 1)} %.`}</>}
           {' '}Ostatní příjmy a výdaje vycházejí {r.rozpocet.letos ? `z očekávané skutečnosti ${r.rozpocet.letos.rok} (leden–${r.rozpocet.letos.mesic}. měsíc podle Monitoru a obvyklý zbytek roku)` : `ze skutečnosti ${r.rozpocet.posledniRok}`}, u mimořádných položek z mediánu předchozích let; běžné výdaje dál rostou s inflací a mzdami podle predikce MF.
-          {obec.dnv && (obec.mc ? ` Daň z nemovitých věcí odpovídá koeficientům podle registru Finanční správy a vyhlášek města ${obec.mc.mestoNazev}.` : ' Daň z nemovitých věcí odpovídá platným vyhláškám obce o koeficientech.')}
+          {r.dnv && (obec.mc ? ` Daň z nemovitých věcí odpovídá koeficientům podle registru Finanční správy a vyhlášek města ${obec.mc.mestoNazev}.` : ' Daň z nemovitých věcí odpovídá platným vyhláškám obce o koeficientech.')}
         </p>
 
         <h2>2. Rekapitulace ({J.zkratka})</h2>

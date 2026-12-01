@@ -92,6 +92,8 @@ export function vypocetRozpoctu(args: {
    * u městské části převody od města (4137) se sdílenými daněmi města.
    */
   indexPolozek?: Record<string, (rok: number) => number>;
+  /** Přepis položky po letech (např. převody od města 4137 zadané městskou částí); null = podle modelu. */
+  prepisPolozek?: Record<string, (rok: number) => number | null | undefined>;
 }): RozpocetVysledek {
   const { monitor, makro, vstupy: v } = args;
   const keys = Object.keys(monitor.obdobi).sort();
@@ -198,8 +200,12 @@ export function vypocetRozpoctu(args: {
   }
   /** Součet za třídu: v roce výchozího bodu očekávaná skutečnost, dál základ výhledu. */
   const ix = (kod: string, y: number) => (y > rokZakladu ? args.indexPolozek?.[kod]?.(y) ?? 1 : 1);
+  const prepis = (kod: string, y: number) => args.prepisPolozek?.[kod]?.(y) ?? null;
   const soucet = (filtr: (p: Polozka) => boolean, y: number) =>
-    sum(polozky.filter(filtr).map((p) => (letos && y === letos.rok ? p.ocekavano! : p.zaklad * ix(p.kod, y))));
+    sum(polozky.filter(filtr).map((p) => prepis(p.kod, y) ?? (letos && y === letos.rok ? p.ocekavano! : p.zaklad * ix(p.kod, y))));
+  // Přepsané položky, které v historii nejsou (např. převody od města zadané nově).
+  const prepisNove = (t: string, y: number) =>
+    sum(Object.keys(args.prepisPolozek ?? {}).filter((k) => tridaPolozky(k) === t && !polozky.some((p) => p.kod === k)).map((k) => prepis(k, y) ?? 0));
 
   // Příjmy: konstantní na základu, přepis uživatele po letech.
   const prijmy = { '1o': {}, '2': {}, '3': {}, '4': {} } as RozpocetVysledek['prijmy'];
@@ -207,7 +213,7 @@ export function vypocetRozpoctu(args: {
     for (const y of roky) {
       // Zadané dotace se přičtou k přijatým transferům (pokud třídu 4 uživatel nepřepsal).
       const dotace = t === '4' ? soucetRoku(v.dotace, y) : 0;
-      prijmy[t][y] = input(v.prijmyPrepis[t], y) ?? soucet((p) => p.trida === t, y) + dotace;
+      prijmy[t][y] = input(v.prijmyPrepis[t], y) ?? soucet((p) => p.trida === t, y) + prepisNove(t, y) + dotace;
     }
   }
 

@@ -287,6 +287,8 @@ export interface Vstupy {
   dotace: PolozkaSeznamu[];
   splatkyPrepis: RokMapa;
   noveUvery: RokMapa;
+  /** Městská část: převody od města (pol. 4137) po letech, např. z návrhu rozpočtu města. Prázdné = podle statutu. */
+  prevodyPrepis?: RokMapa;
   /** Přepis 8115 (změna stavu prostředků na účtech): + zapojení zůstatku, − uložení. Prázdné = dopočítá se. */
   zmenaStavuUctu: RokMapa;
   komentar: string;

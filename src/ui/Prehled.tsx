@@ -34,7 +34,14 @@ export function CoVite(props: { obec: ObecData; v: Vstupy; set: Nastav; r: Vysle
       {obec.mc && (
         <div class="blok">
           <h3>Městská část</h3>
-          <p class="small" style="margin:0">{obec.nazev} je část statutárního města {obec.mc.mestoNazev}. Sdílené daně nedostává přímo – převody od města (položka 4137) rostou se sdílenými daněmi města podle zákona o rozpočtovém určení daní a predikce MF.</p>
+          <p class="small" style="margin:0">{obec.nazev} je část statutárního města {obec.mc.mestoNazev}. Sdílené daně dostává město (zákon č. 243/2000 Sb., § 4); části patří jen příjmy, které jí přizná statut města.</p>
+          {r.pravidloMesta && (
+            <>
+              <p class="small"><b>Převody od města (4137):</b> {r.pravidloMesta.prevody.popis}</p>
+              <p class="small"><b>Daň z nemovitých věcí:</b> {r.pravidloMesta.dnv.popis}</p>
+              <p class="pozn">Zdroj: {r.pravidloMesta.statut}.</p>
+            </>
+          )}
         </div>
       )}
       {!obec.mc && <div class="blok">
@@ -179,7 +186,7 @@ export function Prehled(props: Props) {
 
   const rozbalitelne: Partial<Record<KlicRadku, () => ComponentChildren>> = {
     sdilene: () => obec.mc ? (
-      <Text>Městská část sdílené daně nedostává přímo. Převody od města {obec.mc.mestoNazev} (položka 4137) jsou v přijatých transferech a rostou se sdílenými daněmi města.</Text>
+      <Text>Městská část sdílené daně nedostává přímo. Převody od města {obec.mc.mestoNazev} (položka 4137) jsou v přijatých transferech a odvozují se od sdílených daní města{r.pravidloMesta?.prevody.zpozdeni ? ` roku t − ${r.pravidloMesta.prevody.zpozdeni}` : ''} podle statutu.</Text>
     ) : (
       <>
         <Det label="DPFO (1111–1113)" f={(s) => (s.hist ? sumPol(obec, s.rok, ['1111', '1112', '1113']) : rudRok(r, s.rok)?.dpfo)} />
@@ -203,7 +210,9 @@ export function Prehled(props: Props) {
         {r.prevodyMesta && (
           <>
             <Det label={`převody od města ${obec.mc?.mestoNazev ?? ''} (4137)`} f={(s) => (s.hist ? sumPol(obec, s.rok, ['4137']) : v.prijmyPrepis['4']?.[s.rok] != null ? null : r.prevodyMesta!.find((x) => x.rok === s.rok)?.castka)} />
-            <Det label="index sdílených daní města" f={(s) => (s.hist ? null : r.prevodyMesta!.find((x) => x.rok === s.rok)?.index)} fmt={(x) => num(x, 3)} />
+            <Det label={`index sdílených daní města${r.pravidloMesta?.prevody.zpozdeni ? ` (t − ${r.pravidloMesta.prevody.zpozdeni})` : ''}`} f={(s) => (s.hist ? null : r.prevodyMesta!.find((x) => x.rok === s.rok)?.index)} fmt={(x) => num(x, 3)} />
+            <Vstup label="převody od města – známé částky (návrh rozpočtu města)" mapa={v.prevodyPrepis ?? {}} onChange={(m) => set('prevodyPrepis', m)} />
+            {r.pravidloMesta && <Text>{r.pravidloMesta.prevody.popis}</Text>}
           </>
         )}
         <Det label="zadané dotace" f={(s) => (s.hist || v.prijmyPrepis['4']?.[s.rok] != null ? null : soucetRoku(v.dotace, s.rok))} />
