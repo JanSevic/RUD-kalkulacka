@@ -1,0 +1,65 @@
+{
+ "ico": "00267953",
+ "datovaSchranka": "cvzbpk7",
+ "vydavatel": "Obec Okrouhlice, Kraj Vysočina (ID DS: cvzbpk7, IČO: 00267953)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/cvzbpk7",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "Obecně závazná vyhláška č. 1/2008 o stanovení koeficientu pro výpočet daně z nemovitostí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPI7XMESIRWPQIA",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2024-01-09",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "ozv-obce-okrouhlice-c.-1-2008-o-stanoveni-koeficientu-pro-vypocet-z-dane-nemovitosti.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Okrouhlice o stanovení koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPLBGLSGZRTUDPQ",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-09-26",
+   "platnost": "Platné",
+   "soubor": "ozv-obce-okrouhlice-o-stanoveni-koeficientu-dane-z-nemovitych-veci.odt",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {
+     "st_b": 1.6,
+     "st_c": 1.6
+    },
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [
+     "Koeficient 1 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+     "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "Koeficient 1 pro katastrální území, které se nepodařilo určit – nepoužit, zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",
+    "Nerozpoznaný koeficient 1 – zkontrolujte ručně."
+   ]
+  }
+ ]
+}

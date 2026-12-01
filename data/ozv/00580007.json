@@ -1,0 +1,40 @@
+{
+ "ico": "00580007",
+ "datovaSchranka": "fbjav3k",
+ "vydavatel": "Obec Ostrov, Kraj Vysočina (PSČ 58401, ID DS: fbjav3k, IČO: 00580007)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/fbjav3k",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2023",
+   "nazev": "Obecně závazná vyhláška obce Ostrov o stanovení koeficientu pro výpočet daně z nemovitých věcí u zdanitelných staveb",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOQUQRWDZABB3Q",
+   "ucinnostOd": "2023-03-18",
+   "zverejneno": "2023-03-03",
+   "platnost": "Zrušeno k 01.01.2025",
+   "soubor": "vyhlaska-dan-z-nemovitosti.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2024",
+   "nazev": "Obecně závazná vyhláška obce Ostrov o stanovení místního koeficientu pro jednotlívé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPH4LX6D2DXIABW",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-05-16",
+   "platnost": "Platné",
+   "soubor": "vyhlaska-stnoveni-koeficientu.doc",
+   "koeficienty": null,
+   "text": null,
+   "varovani": [
+    "Text přílohy nelze přečíst (sken?) – koeficienty zadejte ručně."
+   ]
+  }
+ ]
+}

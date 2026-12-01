@@ -1,0 +1,60 @@
+{
+ "ico": "00267805",
+ "datovaSchranka": "fi9arqb",
+ "vydavatel": "Obec Lípa, Kraj Vysočina (PSČ 58257, ID DS: fi9arqb, IČO: 00267805)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/fi9arqb",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2008",
+   "nazev": "Obecně závazná vyhláška č. 1/2008, o stanovení koeficientu pro výpočet daně z nemovitosti",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCRIWJ6WUY624U",
+   "ucinnostOd": "2009-01-01",
+   "zverejneno": "2024-12-13",
+   "platnost": "Zrušeno k 27.08.2025",
+   "soubor": "koeficient.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2003"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  },
+  {
+   "cislo": "1/2025",
+   "nazev": "Obecně závazná vyhláška obce Lípa, kterou se zrušuje obecně závazná vyhláška č. 1/2008, o stanovení koeficientu pro výpočet daně z nemovitosti, ze dne 24.6.2008",
+   "url": "https://sbirkapp.gov.cz/detail/SPPCU6YLC2CFVRDI",
+   "ucinnostOd": "2025-08-27",
+   "zverejneno": "2025-08-12",
+   "platnost": "Platné",
+   "soubor": "zrusovaci-vyhlaska.pdf",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2008"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

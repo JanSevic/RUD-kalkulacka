@@ -1,0 +1,41 @@
+{
+ "ico": "00267813",
+ "datovaSchranka": "bhwbc3g",
+ "vydavatel": "Město Lipnice nad Sázavou, Kraj Vysočina (ID DS: bhwbc3g, IČO: 00267813)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/bhwbc3g",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení místních koeficientů daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPF6HMBU2MUMKDC",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-04-16",
+   "platnost": "Platné",
+   "soubor": "ozv-1-2024-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 2,
+    "skupiny": {
+     "st_a": 1,
+     "st_b": 3,
+     "st_c": 1,
+     "st_d": 1,
+     "st_e": 1,
+     "st_f": 1,
+     "st_g": 1,
+     "st_h": 1
+    },
+    "zrusuje": [
+     "1/2011"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}

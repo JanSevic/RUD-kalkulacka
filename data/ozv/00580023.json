@@ -1,0 +1,32 @@
+{
+ "ico": "00580023",
+ "datovaSchranka": "ptkaja7",
+ "vydavatel": "Obec Podmoklany, Kraj Vysočina (ID DS: ptkaja7, IČO: 00580023)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/ptkaja7",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2024",
+   "nazev": "OZV o stanovení místního koeficientu daně z nemovitých věcí pro obec",
+   "url": "https://sbirkapp.gov.cz/detail/SPPVKJXLJKZEGAAA",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-06-23",
+   "platnost": "Platné",
+   "soubor": "ozv-obce-podmoklany-stanovujici-koeficient-dane-z-nemovitych-veci.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": 1.5,
+    "skupiny": {},
+    "zrusuje": [
+     "2/1995"
+    ],
+    "varovani": []
+   },
+   "text": null,
+   "varovani": []
+  }
+ ]
+}
