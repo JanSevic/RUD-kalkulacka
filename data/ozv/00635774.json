@@ -1,0 +1,36 @@
+{
+ "ico": "00635774",
+ "datovaSchranka": "3n4bspj",
+ "vydavatel": "Obec Valašská Senice, Zlínský kraj (ID DS: 3n4bspj, IČO: 00635774)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/3n4bspj",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "2/2024",
+   "nazev": "o stanovení místního koeficientu pro jednotlivé skupiny nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPOBY7WN3J6DWXE",
+   "ucinnostOd": "2025-01-01",
+   "zverejneno": "2024-05-03",
+   "platnost": "Platné",
+   "soubor": "ozv-dan-z-nemovitosti.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [
+     "1/2009"
+    ],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}

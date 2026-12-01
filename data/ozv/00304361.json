@@ -1,0 +1,34 @@
+{
+ "ico": "00304361",
+ "datovaSchranka": "6ivbsar",
+ "vydavatel": "Obec Valašská Polanka, Zlínský kraj (ID DS: 6ivbsar, IČO: 00304361)",
+ "zdroj": {
+  "nazev": "Sbírka právních předpisů územních samosprávných celků (MV ČR)",
+  "url": "https://sbirkapp.gov.cz/vydavatel/6ivbsar",
+  "datum": "2026-12-01"
+ },
+ "predpisy": [
+  {
+   "cislo": "1/2015",
+   "nazev": "o stanovení místního koeficientu pro výpočet daně z nemovitých věcí",
+   "url": "https://sbirkapp.gov.cz/detail/SPPSL2XRLZUHBL7A",
+   "ucinnostOd": "2016-01-01",
+   "zverejneno": "2024-12-11",
+   "platnost": "Platné",
+   "soubor": "ozv-c.-01-2015.docx",
+   "koeficienty": {
+    "koefVelikosti": null,
+    "obec": null,
+    "skupiny": {},
+    "zrusuje": [],
+    "varovani": [
+     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    ]
+   },
+   "text": null,
+   "varovani": [
+    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+   ]
+  }
+ ]
+}
