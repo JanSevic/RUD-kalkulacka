@@ -17,7 +17,7 @@
    "soubor": "obecne-zavazna-vyhlaska-mesta-bystrice-1-2020-koeficiety-dan-z-nemovitosti.docx",
    "koeficienty": {
     "koefVelikosti": 1.4,
-    "obec": null,
+    "obec": 2,
     "skupiny": {},
     "zrusuje": [
      "1/2009"
@@ -25,16 +25,14 @@
     "varovani": [
      "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
      "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
-     "Koeficient 2 pro stavby podle § 11 odst. 1 písm. b)–d) ve znění zákona před 2024 – pro výhled se nepoužije."
+     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně."
     ]
    },
    "text": null,
    "varovani": [
     "Nerozpoznaný koeficient 1,4 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně.",
-    "Koeficient 2 pro stavby podle § 11 odst. 1 písm. b)–d) ve znění zákona před 2024 – pro výhled se nepoužije."
+    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně."
    ]
   },
   {

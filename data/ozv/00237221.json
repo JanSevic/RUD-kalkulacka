@@ -31,18 +31,18 @@
    "koeficienty": {
     "koefVelikosti": null,
     "obec": null,
-    "skupiny": {},
+    "skupiny": {
+     "po_j": 1.6,
+     "st_a": 1.6,
+     "st_b": 1.6
+    },
     "zrusuje": [
      "3/2015"
     ],
-    "varovani": [
-     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+   "varovani": []
   }
  ]
 }

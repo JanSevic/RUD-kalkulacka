@@ -18,16 +18,26 @@
    "koeficienty": {
     "koefVelikosti": null,
     "obec": null,
-    "skupiny": {},
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_c": 5,
+     "po_e": 5,
+     "po_f": 5,
+     "po_h": 5,
+     "po_i": 5,
+     "po_j": 5,
+     "st_a": 5,
+     "st_b": 5,
+     "st_c": 5,
+     "st_g": 5,
+     "st_h": 5
+    },
     "zrusuje": [],
-    "varovani": [
-     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+   "varovani": []
   },
   {
    "cislo": "2/2025",

@@ -18,16 +18,14 @@
    "koeficienty": {
     "koefVelikosti": null,
     "obec": null,
-    "skupiny": {},
+    "skupiny": {
+     "st_b": 2
+    },
     "zrusuje": [],
-    "varovani": [
-     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+   "varovani": []
   },
   {
    "cislo": "1/2026",

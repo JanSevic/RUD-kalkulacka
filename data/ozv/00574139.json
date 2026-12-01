@@ -17,13 +17,10 @@
    "soubor": "obec-borovno-1.pdf",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 2,
     "skupiny": {},
     "zrusuje": [],
-    "varovani": [],
-    "katastralniUzemi": {
-     "obce stanoví": 2
-    }
+    "varovani": []
    },
    "text": null,
    "varovani": []

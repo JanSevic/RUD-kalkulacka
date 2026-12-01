@@ -18,18 +18,18 @@
    "koeficienty": {
     "koefVelikosti": null,
     "obec": null,
-    "skupiny": {},
+    "skupiny": {
+     "po_f": 0.7,
+     "st_a": 0.7,
+     "st_h": 0.7
+    },
     "zrusuje": [
      "3/2009"
     ],
-    "varovani": [
-     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+   "varovani": []
   }
  ]
 }

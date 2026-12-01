@@ -17,19 +17,15 @@
    "soubor": "ozv-8-2012-bezno-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.odt",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 2,
     "skupiny": {},
     "zrusuje": [
      "1/2009"
     ],
-    "varovani": [
-     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-   ]
+   "varovani": []
   }
  ]
 }

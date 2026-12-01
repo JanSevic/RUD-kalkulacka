@@ -18,17 +18,27 @@
    "koeficienty": {
     "koefVelikosti": null,
     "obec": null,
-    "skupiny": {},
+    "skupiny": {
+     "st_b": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5
+    },
     "zrusuje": [
      "1/2009"
     ],
     "varovani": [
-     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-    ]
+     "Různé koeficienty pro katastrální území (Kladruby u Stříbra 1, Pozorka u Kladrub 1, Vrbice u Stříbra 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Kladruby u Stříbra": 1,
+     "Pozorka u Kladrub": 1,
+     "Vrbice u Stříbra": 1
+    }
    },
    "text": null,
    "varovani": [
-    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    "Různé koeficienty pro katastrální území (Kladruby u Stříbra 1, Pozorka u Kladrub 1, Vrbice u Stříbra 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
    ]
   }
  ]

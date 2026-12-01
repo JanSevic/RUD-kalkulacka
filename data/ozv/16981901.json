@@ -18,10 +18,7 @@
    "koeficienty": {
     "koefVelikosti": null,
     "obec": null,
-    "skupiny": {
-     "po_f": 1,
-     "st_c": 1
-    },
+    "skupiny": {},
     "zrusuje": [],
     "varovani": [
      "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",

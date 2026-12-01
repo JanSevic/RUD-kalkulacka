@@ -17,15 +17,12 @@
    "soubor": "ozv-2-2023-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci-k-vyveseni.odt",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 2,
     "skupiny": {},
     "zrusuje": [
      "1/2023"
     ],
-    "varovani": [],
-    "katastralniUzemi": {
-     "obce Nevřeň stanoví": 2
-    }
+    "varovani": []
    },
    "text": null,
    "varovani": []
@@ -39,13 +36,10 @@
    "soubor": "ozv-1-2023-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.odt",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 3,
     "skupiny": {},
     "zrusuje": [],
-    "varovani": [],
-    "katastralniUzemi": {
-     "obce Nevřeň stanoví": 3
-    }
+    "varovani": []
    },
    "text": null,
    "varovani": []

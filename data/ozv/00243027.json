@@ -41,7 +41,8 @@
     "obec": null,
     "skupiny": {
      "po_a": 0.8,
-     "po_b": 0.8
+     "po_b": 0.8,
+     "st_b": 2
     },
     "zrusuje": [
      "02/2000"

@@ -18,22 +18,14 @@
    "koeficienty": {
     "koefVelikosti": null,
     "obec": null,
-    "skupiny": {
-     "po_f": 1
-    },
+    "skupiny": {},
     "zrusuje": [
      "5/2008"
     ],
-    "varovani": [
-     "Nerozpoznaný koeficient 0,6 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 0,6 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
-   ]
+   "varovani": []
   },
   {
    "cislo": "1/2009",

@@ -37,9 +37,7 @@
    "koeficienty": {
     "koefVelikosti": null,
     "obec": null,
-    "skupiny": {
-     "po_f": 1
-    },
+    "skupiny": {},
     "zrusuje": [],
     "varovani": [
      "Nerozpoznaný koeficient 1 – zkontrolujte ručně.",

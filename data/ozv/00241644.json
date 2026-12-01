@@ -30,15 +30,10 @@
    "soubor": "obecne-zavazna-vyhlaska-obce-ritka-o-stanoveni-koeficientu-pro-vypocet-dane-z-nemovitych-veci-a-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
    "koeficienty": {
     "koefVelikosti": 1.6,
-    "obec": null,
-    "skupiny": {
-     "po_f": 1.6
-    },
+    "obec": 3,
+    "skupiny": {},
     "zrusuje": [],
-    "varovani": [],
-    "katastralniUzemi": {
-     "obce Řitka stanoví": 3
-    }
+    "varovani": []
    },
    "text": null,
    "varovani": []

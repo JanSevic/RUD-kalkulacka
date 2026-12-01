@@ -18,17 +18,31 @@
    "koeficienty": {
     "koefVelikosti": null,
     "obec": null,
-    "skupiny": {},
+    "skupiny": {
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 1.5,
+     "st_e": 1.5,
+     "st_f": 1.5,
+     "st_g": 1.5,
+     "st_h": 1.5
+    },
     "zrusuje": [
      "1/2008"
     ],
     "varovani": [
-     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-    ]
+     "Různé koeficienty pro katastrální území (Černětice 0,8, Račí u Nišovic 0,8, Zechovice 0,8, Starov 0,8) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Černětice": 0.8,
+     "Račí u Nišovic": 0.8,
+     "Zechovice": 0.8,
+     "Starov": 0.8
+    }
    },
    "text": null,
    "varovani": [
-    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    "Různé koeficienty pro katastrální území (Černětice 0,8, Račí u Nišovic 0,8, Zechovice 0,8, Starov 0,8) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
    ]
   }
  ]

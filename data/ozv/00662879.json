@@ -18,16 +18,31 @@
    "koeficienty": {
     "koefVelikosti": null,
     "obec": null,
-    "skupiny": {},
+    "skupiny": {
+     "po_a": 1.5,
+     "po_b": 1.5,
+     "po_c": 1.5,
+     "po_d": 3,
+     "po_e": 3,
+     "po_f": 1,
+     "po_g": 1.5,
+     "po_h": 2,
+     "po_i": 2,
+     "po_j": 1.5,
+     "st_a": 1.5,
+     "st_b": 1.5,
+     "st_c": 1.5,
+     "st_d": 3,
+     "st_e": 3,
+     "st_f": 3,
+     "st_g": 3,
+     "st_h": 3
+    },
     "zrusuje": [],
-    "varovani": [
-     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+   "varovani": []
   }
  ]
 }

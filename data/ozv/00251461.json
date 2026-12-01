@@ -51,15 +51,12 @@
    "soubor": "ozv-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 2,
     "skupiny": {},
     "zrusuje": [
      "5/2004"
     ],
-    "varovani": [],
-    "katastralniUzemi": {
-     "obce stanoví": 2
-    }
+    "varovani": []
    },
    "text": null,
    "varovani": []

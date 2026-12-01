@@ -18,9 +18,7 @@
    "koeficienty": {
     "koefVelikosti": 1.4,
     "obec": null,
-    "skupiny": {
-     "po_f": 1.4
-    },
+    "skupiny": {},
     "zrusuje": [],
     "varovani": []
    },
@@ -36,13 +34,10 @@
    "soubor": "o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 3.5,
     "skupiny": {},
     "zrusuje": [],
-    "varovani": [],
-    "katastralniUzemi": {
-     "obce Benešovice stanoví": 3.5
-    }
+    "varovani": []
    },
    "text": null,
    "varovani": []

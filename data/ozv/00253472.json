@@ -17,15 +17,12 @@
    "soubor": "ozv-02-2021-o-stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.pdf",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 1.2,
     "skupiny": {},
     "zrusuje": [
      "3/2009"
     ],
-    "varovani": [],
-    "katastralniUzemi": {
-     "městyse stanoví": 1.2
-    }
+    "varovani": []
    },
    "text": null,
    "varovani": []
@@ -39,15 +36,12 @@
    "soubor": "stanoveni-mistniho-koeficientu-pro-vypocet-dane-z-nemovitych-veci.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 2,
     "skupiny": {},
     "zrusuje": [
      "2/2021"
     ],
-    "varovani": [],
-    "katastralniUzemi": {
-     "městyse stanoví": 2
-    }
+    "varovani": []
    },
    "text": null,
    "varovani": []

@@ -45,18 +45,31 @@
    "koeficienty": {
     "koefVelikosti": null,
     "obec": null,
-    "skupiny": {},
+    "skupiny": {
+     "po_c": 2.5,
+     "po_d": 2.5,
+     "po_e": 2.5,
+     "po_f": 2.3,
+     "po_g": 1.5,
+     "po_h": 2.5,
+     "po_i": 2.5,
+     "po_j": 2.5,
+     "st_a": 2.3,
+     "st_b": 2.7,
+     "st_c": 2.3,
+     "st_d": 2.3,
+     "st_e": 2.3,
+     "st_f": 2.5,
+     "st_g": 2.5,
+     "st_h": 2.5
+    },
     "zrusuje": [
      "2/2022"
     ],
-    "varovani": [
-     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+   "varovani": []
   }
  ]
 }

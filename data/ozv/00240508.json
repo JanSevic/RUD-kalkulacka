@@ -18,7 +18,16 @@
    "koeficienty": {
     "koefVelikosti": null,
     "obec": 3,
-    "skupiny": {},
+    "skupiny": {
+     "st_a": 3,
+     "st_b": 4.5,
+     "st_c": 3,
+     "st_d": 3,
+     "st_e": 4.5,
+     "st_f": 4.5,
+     "st_g": 3,
+     "st_h": 3
+    },
     "zrusuje": [
      "7/1994"
     ],

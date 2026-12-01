@@ -20,14 +20,10 @@
     "obec": null,
     "skupiny": {},
     "zrusuje": [],
-    "varovani": [
-     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
-   ]
+   "varovani": []
   },
   {
    "cislo": "5/2024",

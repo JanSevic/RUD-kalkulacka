@@ -80,7 +80,7 @@ export function parseOzv(text: string): OzvKoeficienty {
   if (/zvyšuje\s+o\s+jednu\s+kategorii[^§]{0,200}§\s*11\s+odst\.\s*4/i.test(t)) res.velikostOKategorii = true;
 
   // Hodnota: „ve výši 1,5“ i „koeficient 1,5“ (vzory MV).
-  const matches = [...t.matchAll(/(?:ve\s+výši|koeficient(?:em)?)\s+(\d+(?:[,.]\d+)?)(?![\d,.]*\s*(?:%|Kč|obyvatel))/g)];
+  const matches = [...t.matchAll(/(?:ve\s+výši|koeficient(?:em)?)\s+(?:(?:…|\.{2,})\s*)?(\d+(?:[,.]\d+|,\s\d(?=\s*[.;]))?)(?![\d,.]*\s*(?:%|Kč|obyvatel))/g)];
   if (!matches.length && !res.velikostOKategorii) res.varovani.push('V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně.');
   let from = 0;
   for (const [mi, m] of matches.entries()) {
@@ -98,11 +98,11 @@ export function parseOzv(text: string): OzvKoeficienty {
     // Zbytek věty za hodnotou – nejvýš po další koeficient (výčty „a) … koeficient 4,2 b) … koeficient 4,2“).
     const za = (() => {
       const r = t.slice(from, Math.min(matches[mi + 1]?.index ?? Infinity, from + 600));
-      const e = r.search(/;|\.\s+(?=[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ(])/); // konec věty i před „(2)“
+      const e = r.search(/;|\.\s+(?=[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ(])|\s(?=Čl\.\s*\d)|\s(?=\(\d+\)\s)/); // konec věty, článku, odstavce
       return e >= 0 ? r.slice(0, e) : r;
     })();
     const veta = `${bl} ${za}`;
-    const zakladni = /násobí\s+základní\s+sazb/i.test(bl);
+    const zakladni = /násobí\s+základní\s+sazb|základní\s+sazb\S*\s+daně[^;]{0,200}násobí|jímž\s+se\s+násobí\s+sazba/i.test(veta) && !/místní koeficient/i.test(bl);
     if (!/místní koeficient/i.test(bl)) {
       if (/§\s*11\s+odst\.\s*[45]\b|o\s+jednu\s+kategorii/i.test(veta) || (zakladni && /§\s*11\s+odst\.\s*1\s+písm\.\s*a\)/i.test(veta))) {
         res.koefVelikosti = k;
@@ -146,6 +146,11 @@ export function parseOzv(text: string): OzvKoeficienty {
       (/násobí\s+základní\s+sazba/i.test(okno) && /§\s*11\s+odst\.\s*1\s+písm\.\s*a\)/i.test(okno)); // znění před 2024 (§ 11 odst. 3)
     if (velikost && !/místní koeficient pro obec/i.test(okno) && !/místní koeficient/i.test(bl)) {
       res.koefVelikosti = k;
+      continue;
+    }
+    // Koeficient pro celou obec i ve tvaru „pro celé katastrální území obce X“ / „na celém území obce“.
+    if (/místní koeficient/i.test(bl) && /pro\s+obec\b|pro\s+celé\s+katastrální\s+území\s+(?:obce|města|městyse)|na\s+celém\s+území\s+(?:obce|města|městyse)/i.test(bl)) {
+      res.obec = k;
       continue;
     }
     // (až po koeficientu velikosti – ten může být také uveden „pro katastrální území …“)
@@ -194,10 +199,14 @@ export function parseOzv(text: string): OzvKoeficienty {
  * ve vyhlášce není (koeficient jen pro okrajová k. ú.), na celou obec se nepoužije (null).
  */
 export function koeficientKu(ku: Record<string, number>, nazevObce?: string): number | null {
-  const n = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  if (!nazevObce) return Object.keys(ku).length === 1 ? Object.values(ku)[0] : null;
+  const n = (s: string) =>
+    s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^(?:c\.\s*\d+\s*)?(?:obce|mesta|mestyse)\s+/, '').trim();
+  const hodnoty = [...new Set(Object.values(ku))];
+  if (!nazevObce) return Object.keys(ku).length === 1 || hodnoty.length === 1 ? hodnoty[0] : null;
   const hlavni = Object.entries(ku).find(([nazev]) => n(nazev) === n(nazevObce) || n(nazev).startsWith(n(nazevObce) + ' '));
-  return hlavni ? hlavni[1] : null;
+  if (hlavni) return hlavni[1];
+  // Hlavní k. ú. není jmenované, ale všechna uvedená mají stejný koeficient (např. „č. 791504 města Zbiroh“).
+  return Object.keys(ku).some((x) => n(x).includes(n(nazevObce))) && hodnoty.length === 1 ? hodnoty[0] : null;
 }
 
 export interface OzvPredpis {
@@ -212,6 +221,22 @@ export interface OzvPredpis {
 }
 
 /** Vyhlášky platné k 1. 1. daného roku (účinné a nezrušené pozdější účinnou vyhláškou). */
+/**
+ * První rok, pro který se koeficienty vyhlášky použijí: s účinností k 1. 1. téhož roku, jinak od 1. 1.
+ * následujícího roku, nabyla-li účinnosti nejpozději 1. 10.; později až od roku po něm (§ 16b zákona
+ * č. 338/1992 Sb.).
+ */
+export function odRoku(p: Pick<OzvPredpis, 'ucinnostOd'>): number {
+  const r = Number(p.ucinnostOd.slice(0, 4));
+  const md = p.ucinnostOd.slice(5);
+  return md === '01-01' ? r : md <= '10-01' ? r + 1 : r + 2;
+}
+
+/** Vyhláška o koeficientech DNV, která v daném roce platí, ale nejde přečíst (koeficienty neznámé). */
+function necitelnaVRoce(predpisy: OzvPredpis[], rok: number): boolean {
+  return predpisy.some((p) => p.koeficienty == null && odRoku(p) === rok);
+}
+
 export function platneKRoku(predpisy: OzvPredpis[], rok: number): OzvPredpis[] {
   const den = `${rok}-01-01`;
   // Zrušená podle Sbírky („Zrušeno k DD.MM.RRRR“) neplatí od data zrušení (i když ji ruší nečitelná vyhláška).
@@ -219,13 +244,15 @@ export function platneKRoku(predpisy: OzvPredpis[], rok: number): OzvPredpis[] {
     const m = /^zrušeno k (\d{2})\.(\d{2})\.(\d{4})/i.exec(p.platnost ?? '');
     return m ? `${m[3]}-${m[2]}-${m[1]}` <= den : false;
   };
-  const ucinne = predpisy.filter((p) => p.ucinnostOd <= den && p.koeficienty && !zruseno(p));
+  const ucinne = predpisy.filter((p) => odRoku(p) <= rok && p.koeficienty && !zruseno(p));
   const zrusene = new Set(ucinne.flatMap((p) => p.koeficienty!.zrusuje));
   return ucinne.filter((p) => !zrusene.has(p.cislo));
 }
 
 /** Místní koeficient skupiny v roce podle platných vyhlášek (výchozí 1,0). */
 export function koeficientSkupiny(predpisy: OzvPredpis[], rok: number, id: string, nazevObce?: string): number {
+  // Od roku, kdy začne platit nečitelná vyhláška, se drží koeficienty předchozího roku (jako bez vyhlášek).
+  if (necitelnaVRoce(predpisy, rok) && rok > 2000) return koeficientSkupiny(predpisy, rok - 1, id, nazevObce);
   const platne = platneKRoku(predpisy, rok).sort((a, b) => a.ucinnostOd.localeCompare(b.ucinnostOd));
   let skupina: number | null = null;
   let obec: number | null = null;
@@ -247,7 +274,8 @@ export function koeficientVelikosti(predpisy: OzvPredpis[], rok: number, zakonny
   let k: number | null = null;
   for (const p of platneKRoku(predpisy, rok).sort((a, b) => a.ucinnostOd.localeCompare(b.ucinnostOd))) {
     // Jen platné kategorie (§ 11 odst. 4); jiná hodnota je chyba čtení (např. 1,5 z § 11 odst. 1 písm. b–d).
-    if (p.koeficienty!.koefVelikosti != null && KATEGORIE_VELIKOSTI.includes(p.koeficienty!.koefVelikosti)) k = p.koeficienty!.koefVelikosti;
+    const kv = p.koeficienty!.koefVelikosti;
+    if (kv != null && KATEGORIE_VELIKOSTI.includes(kv) && (zakonny == null || kv >= zakonny)) k = kv;
     else if (p.koeficienty!.velikostOKategorii && zakonny != null) {
       const i = KATEGORIE_VELIKOSTI.indexOf(zakonny);
       k = i >= 0 && i < KATEGORIE_VELIKOSTI.length - 1 ? KATEGORIE_VELIKOSTI[i + 1] : zakonny;

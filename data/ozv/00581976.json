@@ -18,9 +18,7 @@
    "koeficienty": {
     "koefVelikosti": null,
     "obec": null,
-    "skupiny": {
-     "po_f": 1.4
-    },
+    "skupiny": {},
     "zrusuje": [
      "1/2010"
     ],
@@ -39,18 +37,17 @@
    "koeficienty": {
     "koefVelikosti": null,
     "obec": null,
-    "skupiny": {},
+    "skupiny": {
+     "po_f": 1.4,
+     "st_b": 4
+    },
     "zrusuje": [
      "1/2022"
     ],
-    "varovani": [
-     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-   ]
+   "varovani": []
   }
  ]
 }

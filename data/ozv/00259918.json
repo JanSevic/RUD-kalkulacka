@@ -23,7 +23,6 @@
      "03/2008"
     ],
     "varovani": [
-     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
      "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
      "Různé koeficienty pro katastrální území (Konstantinovy Lázně 1,4, Okrouhlé Hradiště 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
     ],
@@ -34,7 +33,6 @@
    },
    "text": null,
    "varovani": [
-    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
     "Nerozpoznaný koeficient 2 – zkontrolujte ručně.",
     "Různé koeficienty pro katastrální území (Konstantinovy Lázně 1,4, Okrouhlé Hradiště 1) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
    ]

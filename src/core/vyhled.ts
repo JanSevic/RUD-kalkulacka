@@ -94,6 +94,20 @@ export function vypocet(sp: SpolecnaData, obec: ObecData, v0: Vstupy): Vysledek 
       text: 'Daň z nemovitých věcí: vyhlášky obce o koeficientech zatím nejsou načtené – počítá se s místním koeficientem 1,0 a koeficientem velikosti podle zákona. Zkontrolujte ve Sbírce právních předpisů ÚSC (případně zadejte koeficienty v rozbalené dani z nemovitých věcí).',
     });
   }
+  // Kontrola koeficientů podle letošní skutečnosti: daň se platí v květnu a listopadu, leden–M proti loňsku
+  // ukáže, zda koeficienty (vyhlášky obce) odpovídají. Velký rozdíl = nejspíš chybně přečtená vyhláška.
+  const L0 = rozpocet.letos;
+  const dnvLetos = L0 && dnv?.ytd && dnv.ytd.mesic >= 6 ? dnv.roky.find((x) => x.rok === L0.rok) : undefined;
+  if (dnv?.ytd && dnvLetos && dnv.vynosVychozi > 0) {
+    const podleSkutecnosti = dnv.vynosVychozi * dnv.ytd.pomer;
+    const rozdil = dnvLetos.celkem / podleSkutecnosti - 1;
+    if (Math.abs(rozdil) > 0.3 && Math.abs(dnvLetos.celkem - podleSkutecnosti) > 50000) {
+      upozorneni.push({
+        uroven: 'varovani',
+        text: `Daň z nemovitých věcí ${L0!.rok}: výpočet podle koeficientů (${Math.round(dnvLetos.celkem).toLocaleString('cs-CZ')} Kč) se o ${Math.round(Math.abs(rozdil) * 100)} % liší od letošní skutečnosti (leden–${dnv.ytd.mesic}. měsíc ${dnv.ytd.pomer >= 1 ? '+' : ''}${Math.round((dnv.ytd.pomer - 1) * 100)} % proti loňsku). Zkontrolujte koeficienty z vyhlášek obce (rozbalte Daň z nemovitých věcí).`,
+      });
+    }
+  }
   if (obec.dnv?.varovani?.length) {
     upozorneni.push({
       uroven: 'info',

@@ -17,17 +17,13 @@
    "soubor": "ozv-obce-hlincova-hora-c.-1-2012.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 3,
     "skupiny": {},
     "zrusuje": [],
-    "varovani": [
-     "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
-   ]
+   "varovani": []
   },
   {
    "cislo": "1/2024",

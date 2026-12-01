@@ -31,7 +31,13 @@
    "koeficienty": {
     "koefVelikosti": null,
     "obec": 3,
-    "skupiny": {},
+    "skupiny": {
+     "st_b": 4.5,
+     "st_c": 4.5,
+     "st_d": 4.5,
+     "st_e": 4.5,
+     "st_f": 4.5
+    },
     "zrusuje": [],
     "varovani": []
    },

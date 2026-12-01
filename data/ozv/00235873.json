@@ -17,17 +17,13 @@
    "soubor": "vo-vyhlaska-c.1-2011-jh-27.10.2011.pdf",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 3,
     "skupiny": {},
     "zrusuje": [],
-    "varovani": [
-     "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 3 – zkontrolujte ručně."
-   ]
+   "varovani": []
   }
  ]
 }

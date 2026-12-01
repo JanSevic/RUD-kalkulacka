@@ -17,17 +17,13 @@
    "soubor": "stanoveni-koeficientu-pro-vypocet-dane-z-nemovitosti.pdf",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 1.5,
     "skupiny": {},
     "zrusuje": [],
-    "varovani": [
-     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
-   ]
+   "varovani": []
   }
  ]
 }

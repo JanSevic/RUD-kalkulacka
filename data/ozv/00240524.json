@@ -18,9 +18,7 @@
    "koeficienty": {
     "koefVelikosti": 1.6,
     "obec": null,
-    "skupiny": {
-     "po_f": 1.6
-    },
+    "skupiny": {},
     "zrusuje": [],
     "varovani": []
    },

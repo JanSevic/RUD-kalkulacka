@@ -17,13 +17,10 @@
    "soubor": "ozv-1-2023-dan-z-nemovitych-veci.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 2,
     "skupiny": {},
     "zrusuje": [],
-    "varovani": [],
-    "katastralniUzemi": {
-     "obce stanoví": 2
-    }
+    "varovani": []
    },
    "text": null,
    "varovani": []

@@ -42,18 +42,14 @@
    "platnost": "Zrušeno k 01.01.2026",
    "soubor": "2022-ozv-dan-z-nemovitosti.odt",
    "koeficienty": {
-    "koefVelikosti": null,
-    "obec": null,
-    "skupiny": {
-     "po_f": 2.5,
-     "st_h": 2.5
-    },
+    "koefVelikosti": 2.5,
+    "obec": 2,
+    "skupiny": {},
     "zrusuje": [
      "3/2012"
     ],
     "varovani": [
-     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
-     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+     "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
     ],
     "katastralniUzemi": {
      "města Nymburka a katastrální území části Drahelice": 1.6
@@ -61,8 +57,7 @@
    },
    "text": null,
    "varovani": [
-    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně.",
-    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
+    "Nerozpoznaný koeficient 1,5 – zkontrolujte ručně."
    ]
   },
   {

@@ -17,17 +17,13 @@
    "soubor": "ozv-2016-5-koeficient-redigovano.pdf",
    "koeficienty": {
     "koefVelikosti": 1.6,
-    "obec": null,
+    "obec": 2,
     "skupiny": {},
     "zrusuje": [],
-    "varovani": [
-     "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 2 – zkontrolujte ručně."
-   ]
+   "varovani": []
   }
  ]
 }

@@ -41,14 +41,10 @@
     "obec": null,
     "skupiny": {},
     "zrusuje": [],
-    "varovani": [
-     "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně."
-    ]
+    "varovani": []
    },
    "text": null,
-   "varovani": [
-    "Nerozpoznaný koeficient 1,0 – zkontrolujte ručně."
-   ]
+   "varovani": []
   },
   {
    "cislo": "6/2022",

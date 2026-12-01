@@ -36,12 +36,19 @@
      "3/1993"
     ],
     "varovani": [
-     "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
-    ]
+     "Různé koeficienty pro katastrální území (Neratovice 2,5, Lobkovice 2,5, Byškovice 2,5, Mlékojedy 2,5, Korycany 2,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
+    ],
+    "katastralniUzemi": {
+     "Neratovice": 2.5,
+     "Lobkovice": 2.5,
+     "Byškovice": 2.5,
+     "Mlékojedy": 2.5,
+     "Korycany": 2.5
+    }
    },
    "text": null,
    "varovani": [
-    "V textu není žádný koeficient („ve výši …“ / „koeficient …“) – zadejte ručně."
+    "Různé koeficienty pro katastrální území (Neratovice 2,5, Lobkovice 2,5, Byškovice 2,5, Mlékojedy 2,5, Korycany 2,5) – použit koeficient k. ú. se jménem obce (není-li uvedeno, žádný); zkontrolujte."
    ]
   }
  ]

@@ -17,13 +17,10 @@
    "soubor": "23-06-ozv1l2023-obce-kytin-koef-danem-3.docx",
    "koeficienty": {
     "koefVelikosti": null,
-    "obec": null,
+    "obec": 3,
     "skupiny": {},
     "zrusuje": [],
-    "varovani": [],
-    "katastralniUzemi": {
-     "obce Kytín stanoví": 3
-    }
+    "varovani": []
    },
    "text": null,
    "varovani": []
