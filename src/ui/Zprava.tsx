@@ -1,6 +1,5 @@
 import { druhCasti, dluhNezadan, mestaGen, mestoNom, popisZdroje } from '../core/mc';
 import { useState } from 'preact/hooks';
-import { KrizeTabulka, popisKrizi, useKrize } from './Krize';
 import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
 import type { Vysledek } from '../core/vyhled';
 import { JEDNOTKY, POZNAMKA_SKLADBA, RADKY_VYKAZU, zaokrouhlenyVykaz, type Jednotka, type KlicRadku } from '../core/vykaz';
@@ -30,7 +29,6 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
   const vyhlaskyDnv = `vyhlášek ${koho}`;
   const f = r.rozpocet.financovani;
   const posl = r.bilance[r.bilance.length - 1];
-  const krize = useKrize(sp, obec, v, r);
 
   const ulozPrepis = (k: KlicRadku, rok: number, x: number | null) => {
     const kc_ = x == null ? null : x * J.delitel;
@@ -143,15 +141,7 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
           {posl.stavUctu != null && ` Prostředky na účtech k 31. 12. ${v.horizont}: ${kc(posl.stavUctu)} Kč.`}
         </p>
 
-        {krize.length > 0 && (
-          <>
-            <h2>4. Krizový test</h2>
-            <p class="muted" style="font-size:14px">{popisKrizi(krize, !!obec.mc)}</p>
-            <KrizeTabulka vys={krize} trida="vykaz" />
-          </>
-        )}
-
-        <h2>{krize.length > 0 ? 5 : 4}. Komentář</h2>
+        <h2>4. Komentář</h2>
         <label for="z-kom" class="sr">Komentář pro zastupitele</label>
         <textarea id="z-kom" class={`in${v.komentar.trim() ? '' : ' noprint'}`} rows={4} placeholder="Volný text obce: priority, rizika, plánované akce…" value={v.komentar} onInput={(e) => set('komentar', (e.target as HTMLTextAreaElement).value)} />
 

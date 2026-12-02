@@ -2,7 +2,6 @@ import { druhCasti, dluhNezadan, mestaGen, popisZdroje, RUCNI_RADKY } from '../c
 import { parametryDomu } from '../core/dnv';
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { KrizeTabulka, popisKrizi, useKrize } from './Krize';
 import type { ObecData, PolozkaSeznamu, RokMapa, SpolecnaData, Vstupy } from '../core/types';
 import type { BilanceRok, Vysledek } from '../core/vyhled';
 import { hodnotyVykazu, POZNAMKA_SKLADBA, RADKY_VYKAZU, type KlicRadku } from '../core/vykaz';
@@ -346,7 +345,6 @@ export function Prehled(props: Props) {
           <button type="button" class="btn link" aria-expanded={kontrola} onClick={() => setKontrola(!kontrola)}>rozpis</button>
         </p>}
         {kontrola && !obec.mc && <Kontrola r={r} v={v} set={set} />}
-        <KrizovyTest {...props} />
         <details style="margin-top:10px">
           <summary class="small" style="cursor:pointer">Porovnat se schváleným rozpočtem {v.schvalenyRozpocetRok ?? P + 1}</summary>
           <table class="mini" style="margin-top:6px">
@@ -374,19 +372,6 @@ export function Prehled(props: Props) {
         </details>
         <p class="pozn">{POZNAMKA_SKLADBA} Řádky s ▸ se rozbalí do položek, výpočtu a polí k přepsání.</p>
       </main>
-    </div>
-  );
-}
-
-/** Krizový test po letech (core/krize.ts, ui/Krize.tsx). */
-function KrizovyTest(props: Props) {
-  const vys = useKrize(props.sp, props.obec, props.v, props.r);
-  if (!vys.length) return null;
-  return (
-    <div class="krize">
-      <h3>Krizový test</h3>
-      <KrizeTabulka vys={vys} />
-      <p class="pozn">{popisKrizi(vys, !!props.obec.mc)}</p>
     </div>
   );
 }
