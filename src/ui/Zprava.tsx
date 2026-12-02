@@ -1,10 +1,11 @@
 import { druhCasti, dluhNezadan, mestaGen, mestoNom, popisZdroje } from '../core/mc';
-import { useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
+import { KRIZE, krizovyTest, type VysledekKrize } from '../core/krize';
 import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
 import type { Vysledek } from '../core/vyhled';
 import { JEDNOTKY, POZNAMKA_SKLADBA, RADKY_VYKAZU, zaokrouhlenyVykaz, type Jednotka, type KlicRadku } from '../core/vykaz';
 import { NumIn } from './components';
-import { datum, kc, num, odLedna } from './format';
+import { datum, kc, num, odLedna, pct } from './format';
 import type { Nastav } from './Prehled';
 
 const EDITOVATELNE: Partial<Record<KlicRadku, 'prijmy3' | 'prijmy4' | 'kapitalove'>> = { trida3: 'prijmy3', trida4: 'prijmy4', kapitalove: 'kapitalove' };
@@ -29,6 +30,7 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
   const vyhlaskyDnv = `vyhlášek ${koho}`;
   const f = r.rozpocet.financovani;
   const posl = r.bilance[r.bilance.length - 1];
+  const krize = useMemo(() => KRIZE.map((k) => krizovyTest(sp, obec, v, r, k)).filter((x): x is VysledekKrize => !!x), [sp, obec, v, r]);
 
   const ulozPrepis = (k: KlicRadku, rok: number, x: number | null) => {
     const kc_ = x == null ? null : x * J.delitel;
@@ -141,7 +143,24 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
           {posl.stavUctu != null && ` Prostředky na účtech k 31. 12. ${v.horizont}: ${kc(posl.stavUctu)} Kč.`}
         </p>
 
-        <h2>4. Komentář</h2>
+        {krize.length > 0 && (
+          <>
+            <h2>4. Krizový test</h2>
+            <p>
+              {krize.map((x, i) => (
+                <span key={x.krize.id}>
+                  {i === 0
+                    ? `Kdyby sdílené daně${obec.mc ? ' města' : ''} v roce ${x.rok} propadly ${x.krize.nazev} (o ${pct(x.krize.propad)}) a dál rostly podle predikce MF z nižší úrovně, byly by příjmy za roky ${B}–${v.horizont} nižší o ${kc(x.vypadek)} Kč`
+                    : ` Při propadu ${x.krize.nazev} (o ${pct(x.krize.propad)}) by byly nižší o ${kc(x.vypadek)} Kč`}
+                  {x.stavKonec != null && ` a prostředky na účtech k 31. 12. ${v.horizont} by činily ${kc(x.stavKonec)} Kč`}
+                  {x.chybi > 0.5 ? `; chybělo by ${kc(x.chybi)} Kč (${x.rokyChybi.join(', ')}).` : '.'}
+                </span>
+              ))}
+            </p>
+          </>
+        )}
+
+        <h2>{krize.length > 0 ? 5 : 4}. Komentář</h2>
         <label for="z-kom" class="sr">Komentář pro zastupitele</label>
         <textarea id="z-kom" class={`in${v.komentar.trim() ? '' : ' noprint'}`} rows={4} placeholder="Volný text obce: priority, rizika, plánované akce…" value={v.komentar} onInput={(e) => set('komentar', (e.target as HTMLTextAreaElement).value)} />
 

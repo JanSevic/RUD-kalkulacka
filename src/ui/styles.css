@@ -260,3 +260,10 @@ footer.paticka .autor b { font-family: var(--font-head); font-weight: 600; font-
 }
 
 .dalsi-upozorneni summary { cursor: pointer; font-size: 14px; color: var(--muted); padding: 4px 0; }
+
+/* Krizový test pod výkazem */
+.krize { margin-top: 18px; display: grid; gap: 6px; }
+.krize h3 { margin: 0; font-size: 15px; }
+.krize .pozn { margin: 0; }
+.krize td.neg { color: var(--neg); font-weight: 600; }
+.krize td, .krize th { white-space: nowrap; }

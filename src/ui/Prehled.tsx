@@ -1,7 +1,8 @@
 import { druhCasti, dluhNezadan, mestaGen, popisZdroje, RUCNI_RADKY } from '../core/mc';
 import { parametryDomu } from '../core/dnv';
 import type { ComponentChildren } from 'preact';
-import { useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
+import { KRIZE, krizovyTest, type VysledekKrize } from '../core/krize';
 import type { ObecData, PolozkaSeznamu, RokMapa, SpolecnaData, Vstupy } from '../core/types';
 import type { BilanceRok, Vysledek } from '../core/vyhled';
 import { hodnotyVykazu, POZNAMKA_SKLADBA, RADKY_VYKAZU, type KlicRadku } from '../core/vykaz';
@@ -345,6 +346,7 @@ export function Prehled(props: Props) {
           <button type="button" class="btn link" aria-expanded={kontrola} onClick={() => setKontrola(!kontrola)}>rozpis</button>
         </p>}
         {kontrola && !obec.mc && <Kontrola r={r} v={v} set={set} />}
+        <KrizovyTest {...props} />
         <details style="margin-top:10px">
           <summary class="small" style="cursor:pointer">Porovnat se schváleným rozpočtem {v.schvalenyRozpocetRok ?? P + 1}</summary>
           <table class="mini" style="margin-top:6px">
@@ -372,6 +374,37 @@ export function Prehled(props: Props) {
         </details>
         <p class="pozn">{POZNAMKA_SKLADBA} Řádky s ▸ se rozbalí do položek, výpočtu a polí k přepsání.</p>
       </main>
+    </div>
+  );
+}
+
+/** Krizový test: propad sdílených daní jako v minulých krizích (core/krize.ts). */
+function KrizovyTest(props: Props) {
+  const { sp, obec, v, r } = props;
+  const vys = useMemo(() => KRIZE.map((k) => krizovyTest(sp, obec, v, r, k)).filter((x): x is VysledekKrize => !!x), [sp, obec, v, r]);
+  if (!vys.length) return null;
+  const H = v.horizont;
+  return (
+    <div class="krize">
+      <h3>Krizový test</h3>
+      <p class="pozn">Sdílené daně{obec.mc ? ' města' : ''} v roce {vys[0].rok} meziročně propadnou jako v minulé krizi a dál rostou podle predikce MF z nižší úrovně. Výdaje beze změny.</p>
+      <div class="scroll">
+        <table class="mini">
+          <thead><tr><th>Propad jako v roce</th><th>Nižší příjmy {r.prvniRok}–{H}</th><th>Prostředky na účtech k 31. 12. {H}</th><th>Nejníž</th><th>Chybí</th></tr></thead>
+          <tbody>
+            {vys.map((x) => (
+              <tr key={x.krize.id}>
+                <td title={x.krize.zdroj}>{x.krize.id} (−{pct(x.krize.propad)})</td>
+                <td>{kc(x.vypadek)}</td>
+                <td>{x.stavKonec == null ? '–' : kc(x.stavKonec)}</td>
+                <td>{x.stavMin == null ? '–' : `${kc(x.stavMin)} (${x.rokMin})`}</td>
+                <td class={x.chybi > 0.5 ? 'neg' : ''}>{x.chybi > 0.5 ? `${kc(x.chybi)} (${x.rokyChybi.join(', ')})` : '–'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="pozn">Propad: {vys.map((x) => `${x.krize.id} – ${x.krize.zdroj}`).join('; ')}.</p>
     </div>
   );
 }
