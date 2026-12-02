@@ -106,7 +106,7 @@ Monitor ani e-Sbírka nepovolují čtení z cizí domény (CORS). Prohlížeč p
 | Co | Skript |
 |---|---|
 | Monitor (skutečnost obce, nové měsíce; znovu se stahují jen poslední 4 měsíce a do dubna loňský prosinec, s `--force` i prosince posledních 3 let; co API nevrátí, doplní otevřený extrakt) | `npm run data:monitor -- <IČO>` |
-| nová vyhláška MF o podílu obcí (e-Sbírka: projde nová čísla předpisů, pozná vyhlášku podle názvu, zářijovou od lednové podle účinnosti, a rovnou ji zpracuje; kontroluje součty sloupců 9 a 11 i obyvatel) | `npm run data:vyhlasky-nove` |
+| nová vyhláška MF o podílu obcí (e-Sbírka: projde nová čísla předpisů, pozná vyhlášku podle názvu, zářijovou od lednové podle účinnosti, a rovnou ji zpracuje; kontroluje součty sloupců 9 a 11 i obyvatel); zároveň z aktuálního znění NV č. 427/2025 Sb. přečte, do kdy platí zvýšení +10 dětí a žáků, a upraví `zaci.posledniVyhlaskaSeZvysenim`; nové nařízení o koeficientech dětí úlohu zastaví k prověření) | `npm run data:vyhlasky-nove` |
 | predikce MF – daňová (Tabulka II Příjmy) i makroekonomická (Tabulka I Makro) z podkladů pro Výbor pro rozpočtové prognózy (PDF, `pdftotext`); nová daňová verze se propíše do `mf-predikce.json` | `npm run data:predikce` |
 | plná makroekonomická predikce MF (leden, duben, srpen, listopad): růst CPI a nominální průměrné mzdy včetně let výhledu z tabulek „Tabulky a grafy“ (xlsx, tab. 3.2.1 a 3.3.1) | `npm run data:makro` |
 | index cen za květen; z něj inflační koeficient DNV na příští rok (§ 11f: květen / květen 2023, dolů na desetiny) do `zakon.json → dnv.inflacniKoef.znamy`. Sdělení MF o koeficientu (jen při zvýšení) zachytí `data:vyhlasky-nove` a má přednost. | `npm run data:cpi` |
@@ -121,7 +121,6 @@ Monitor ani e-Sbírka nepovolují čtení z cizí domény (CORS). Prohlížeč p
 
 | Kdy | Co | Postup |
 |---|---|---|
-| po vyhlášce za rok 2027 | zvýšení +10 dětí a žáků | Ověřte, že `zaci.posledniVyhlaskaSeZvysenim` v `data/zakon.json` stále platí (nové NV?). |
 | průběžně (vyhláška obce účinná od 1. 1.) | místní koeficienty DNV | `npm run data:ozv -- <IČO>` (PDF potřebuje `pdftotext` z balíku poppler-utils). Skript najde obec ve Sbírce právních předpisů ÚSC podle IČO, vybere vyhlášky o dani z nemovitých věcí, přečte jejich text a vyčte koeficient velikosti obce (§ 11 odst. 5), koeficient pro obec a koeficienty skupin (§ 10a, § 5a), včetně toho, kterou dřívější vyhlášku ruší. Co nerozpozná, vypíše jako varování. Výsledek je v `data/ozv/<IČO>.json` i s textem vyhlášky ke kontrole. |
 | změna zákona | podíl obcí, váhy, sazby DNV | Upravte `data/zakon.json` (podíl obcí po letech, váhy, postupné přechody, sazby, `indexZmenyZakona`). Přidejte test a doplňte zdroj. |
 

@@ -32,7 +32,31 @@ export function zarazeni(cislo: string, meta: Meta): Polozka | null {
 // Novela vyhlášky („kterou se mění…“) není nová vyhláška o podílu.
 export const jeVyhlaskaOPodilu = (m: Meta) => /^Vyhláška/i.test(m.zkracenaCitace ?? '') && NAZEV.test(m.nazev ?? '') && !/kterou se mění/i.test(m.nazev ?? '');
 
+/**
+ * Zvýšení +10 dětí a žáků pro malé obce (§ 2 NV č. 427/2025 Sb.): z aktuálního znění nařízení přečte, do kdy
+ * platí, a podle toho upraví zakon.json → zaci.posledniVyhlaskaSeZvysenim. Když větu o konci platnosti
+ * nenajde (nařízení změněno jinak nebo zrušeno), skončí chybou k ručnímu prověření.
+ */
+export function konecZvyseni(text: string): number | null {
+  const m = text.replace(/\s+/g, ' ').match(/§ 2 pozbývá platnosti uplynutím dne 31\. prosince (\d{4})/);
+  return m ? Number(m[1]) : null;
+}
+async function overZvyseni() {
+  const NV = '/sb/2025/427';
+  const meta = await fetchJson<Meta & { datumUcinnostiDo?: string | null }>(API + encodeURIComponent(NV), { cacheHours: 12, retries: 2 });
+  const { frags } = await fragments(meta.staleUrl ?? NV);
+  const rok = konecZvyseni(frags.map((f) => stripTags(f.xhtml ?? '')).join(' '));
+  if (!rok || meta.datumUcinnostiDo) throw new Error('NV č. 427/2025 Sb.: konec zvýšení +10 dětí a žáků (§ 3 odst. 2) nenalezen nebo je nařízení zrušené – prověřte a upravte data/zakon.json (zaci).');
+  const zakon = readFileSync('data/zakon.json', 'utf8');
+  const dosud = Number(zakon.match(/"posledniVyhlaskaSeZvysenim": (\d+)/)?.[1]);
+  if (dosud !== rok) {
+    writeFileSync('data/zakon.json', zakon.replace(/("posledniVyhlaskaSeZvysenim": )\d+/, `$1${rok}`));
+    console.log(`Zvýšení +10 dětí a žáků platí do 31. 12. ${rok} (dosud ${dosud}) – upraveno v data/zakon.json.`);
+  } else console.log(`Zvýšení +10 dětí a žáků: platí do 31. 12. ${rok} (beze změny).`);
+}
+
 async function main() {
+  await overZvyseni();
   const data = JSON.parse(readFileSync(SEZNAM, 'utf8')) as { popis: string; prohledano?: Record<string, number>; vyhlasky: Polozka[] };
   const prohledano = (data.prohledano ??= {});
   const letos = new Date().getFullYear();
@@ -62,6 +86,10 @@ async function main() {
           zapisKoeficienty({ ...znamy, [s.rok]: s.koef });
           console.log(`${meta.zkracenaCitace}: inflační koeficient ${s.rok} = ${s.koef}${znamy[s.rok] != null ? ` (dopočteno bylo ${znamy[s.rok]})` : ''}`);
         }
+      }
+      // Nové nařízení vlády o koeficientech dětí a žáků (náhrada NV č. 427/2025 Sb.): k ručnímu prověření.
+      if (/^Nařízení vlády/i.test(meta.zkracenaCitace ?? '') && /koeficientech, kterými se násobí počty dětí/i.test(meta.nazev ?? '') && !/427\/2025/.test(meta.zkracenaCitace ?? '')) {
+        throw new Error(`${meta.zkracenaCitace}: nové nařízení o koeficientech dětí a žáků – prověřte data/zakon.json (zaci) a váhy.`);
       }
       if (jeVyhlaskaOPodilu(meta) && !data.vyhlasky.some((v) => v.cislo === `${n}/${rok}`)) {
         const p = zarazeni(`${n}/${rok}`, meta);

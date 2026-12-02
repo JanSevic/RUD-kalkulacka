@@ -14,3 +14,12 @@ describe('inflační koeficient (§ 11f)', () => {
     expect(Object.keys(zakonKDatu(z, '2026-06-30').dnv.inflacniKoef.znamy)).toEqual(['2025', '2026', '2027']);
   });
 });
+
+describe('zvýšení +10 dětí a žáků (NV č. 427/2025 Sb.)', () => {
+  it('konec platnosti § 2 z textu nařízení', async () => {
+    const { konecZvyseni } = await import('../scripts/hledej-vyhlasky');
+    expect(konecZvyseni('(2) Ustanovení § 2 pozbývá platnosti uplynutím dne 31. prosince 2026.')).toBe(2026);
+    expect(konecZvyseni('(2) Ustanovení § 2 pozbývá platnosti uplynutím dne 31.  prosince 2027.')).toBe(2027);
+    expect(konecZvyseni('Toto nařízení nabývá účinnosti dnem 1. ledna 2026.')).toBeNull();
+  });
+});
