@@ -1,11 +1,11 @@
 import { druhCasti, dluhNezadan, mestaGen, mestoNom, popisZdroje } from '../core/mc';
 import { useMemo, useState } from 'preact/hooks';
-import { KRIZE, krizovyTest, type VysledekKrize } from '../core/krize';
+import { KRIZE, krizovyTest, popisPrubehu, type VysledekKrize } from '../core/krize';
 import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
 import type { Vysledek } from '../core/vyhled';
 import { JEDNOTKY, POZNAMKA_SKLADBA, RADKY_VYKAZU, zaokrouhlenyVykaz, type Jednotka, type KlicRadku } from '../core/vykaz';
 import { NumIn } from './components';
-import { datum, kc, num, odLedna, pct } from './format';
+import { datum, kc, num, odLedna } from './format';
 import type { Nastav } from './Prehled';
 
 const EDITOVATELNE: Partial<Record<KlicRadku, 'prijmy3' | 'prijmy4' | 'kapitalove'>> = { trida3: 'prijmy3', trida4: 'prijmy4', kapitalove: 'kapitalove' };
@@ -150,8 +150,8 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
               {krize.map((x, i) => (
                 <span key={x.krize.id}>
                   {i === 0
-                    ? `Kdyby sdílené daně${obec.mc ? ' města' : ''} v roce ${x.rok} propadly ${x.krize.nazev} (o ${pct(x.krize.propad)}) a dál rostly podle predikce MF z nižší úrovně, byly by příjmy za roky ${B}–${v.horizont} nižší o ${kc(x.vypadek)} Kč`
-                    : ` Při propadu ${x.krize.nazev} (o ${pct(x.krize.propad)}) by byly nižší o ${kc(x.vypadek)} Kč`}
+                    ? `Kdyby se sdílené daně${obec.mc ? ' města' : ''} od roku ${x.rok} vyvíjely ${x.krize.nazev} (${popisPrubehu(x.krize)}), byly by příjmy za roky ${B}–${v.horizont} nižší o ${kc(x.vypadek)} Kč`
+                    : ` Při krizi ${x.krize.nazev} (${popisPrubehu(x.krize)}) by byly nižší o ${kc(x.vypadek)} Kč`}
                   {x.stavKonec != null && ` a prostředky na účtech k 31. 12. ${v.horizont} by činily ${kc(x.stavKonec)} Kč`}
                   {x.chybi > 0.5 ? `; chybělo by ${kc(x.chybi)} Kč (${x.rokyChybi.join(', ')}).` : '.'}
                 </span>

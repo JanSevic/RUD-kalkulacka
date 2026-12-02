@@ -2,7 +2,7 @@ import { druhCasti, dluhNezadan, mestaGen, popisZdroje, RUCNI_RADKY } from '../c
 import { parametryDomu } from '../core/dnv';
 import type { ComponentChildren } from 'preact';
 import { useMemo, useState } from 'preact/hooks';
-import { KRIZE, krizovyTest, type VysledekKrize } from '../core/krize';
+import { KRIZE, krizovyTest, popisPrubehu, type VysledekKrize } from '../core/krize';
 import type { ObecData, PolozkaSeznamu, RokMapa, SpolecnaData, Vstupy } from '../core/types';
 import type { BilanceRok, Vysledek } from '../core/vyhled';
 import { hodnotyVykazu, POZNAMKA_SKLADBA, RADKY_VYKAZU, type KlicRadku } from '../core/vykaz';
@@ -387,14 +387,14 @@ function KrizovyTest(props: Props) {
   return (
     <div class="krize">
       <h3>Krizový test</h3>
-      <p class="pozn">Sdílené daně{obec.mc ? ' města' : ''} v roce {vys[0].rok} meziročně propadnou jako v minulé krizi a dál rostou podle predikce MF z nižší úrovně. Výdaje beze změny.</p>
+      <p class="pozn">Sdílené daně{obec.mc ? ' města' : ''} se od roku {vys[0].rok} vyvíjejí jako v minulé krizi; výdaje beze změny.</p>
       <div class="scroll">
         <table class="mini">
-          <thead><tr><th>Propad jako v roce</th><th>Nižší příjmy {r.prvniRok}–{H}</th><th>Prostředky na účtech k 31. 12. {H}</th><th>Nejníž</th><th>Chybí</th></tr></thead>
+          <thead><tr><th>Krize jako v roce</th><th>Nižší příjmy {r.prvniRok}–{H}</th><th>Prostředky na účtech k 31. 12. {H}</th><th>Nejníž</th><th>Chybí</th></tr></thead>
           <tbody>
             {vys.map((x) => (
               <tr key={x.krize.id}>
-                <td title={x.krize.zdroj}>{x.krize.id} (−{pct(x.krize.propad)})</td>
+                <td title={x.krize.zdroj}>{x.krize.id}: {popisPrubehu(x.krize)}</td>
                 <td>{kc(x.vypadek)}</td>
                 <td>{x.stavKonec == null ? '–' : kc(x.stavKonec)}</td>
                 <td>{x.stavMin == null ? '–' : `${kc(x.stavMin)} (${x.rokMin})`}</td>
@@ -404,7 +404,7 @@ function KrizovyTest(props: Props) {
           </tbody>
         </table>
       </div>
-      <p class="pozn">Propad: {vys.map((x) => `${x.krize.id} – ${x.krize.zdroj}`).join('; ')}.</p>
+      <p class="pozn">Zdroj: {vys.map((x) => x.krize.zdroj).join('; ')}.</p>
     </div>
   );
 }
