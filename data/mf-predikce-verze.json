@@ -2,6 +2,51 @@
   "popis": "Verze predikce celostátních daní MF (hotovostní metodika, mld. Kč) podle data zveřejnění. Výhled k dřívějšímu datu použije poslední verzi zveřejněnou do toho data.",
   "verze": [
     {
+      "datum": "2023-04-18",
+      "url": "https://mf.gov.cz/assets/attachments/2023-04-18_VRP-Tabulka-II-Prijmy.pdf",
+      "roky": {
+        "2022": { "dph": 536.2, "dpfo": 195.5, "dppo": 235.3 },
+        "2023": { "dph": 582.1, "dpfo": 216.8, "dppo": 255.1 },
+        "2024": { "dph": 613.8, "dpfo": 231.9, "dppo": 304.8 },
+        "2025": { "dph": 649.2, "dpfo": 242.7, "dppo": 319.8 },
+        "2026": { "dph": 680.7, "dpfo": 255.5, "dppo": 332.4 }
+      }
+    },
+    {
+      "datum": "2023-08-31",
+      "url": "https://mf.gov.cz/assets/attachments/2023-08-31_VRP-Tabulka-II-Prijmy.pdf",
+      "roky": {
+        "2022": { "dph": 536.2, "dpfo": 195.5, "dppo": 235.3 },
+        "2023": { "dph": 570, "dpfo": 230, "dppo": 305 },
+        "2024": { "dph": 600.8, "dpfo": 243.4, "dppo": 306.9 },
+        "2025": { "dph": 635.3, "dpfo": 258.8, "dppo": 339 },
+        "2026": { "dph": 664.4, "dpfo": 269.5, "dppo": 343.5 }
+      }
+    },
+    {
+      "datum": "2023-09-29",
+      "url": "https://mf.gov.cz/assets/attachments/2023-09-29_VRP-Tabulka-Prijmy.pdf",
+      "roky": {
+        "2022": { "dph": 536.2, "dpfo": 195.5, "dppo": 235.3 },
+        "2023": { "dph": 570, "dpfo": 231.7, "dppo": 305 },
+        "2024": { "dph": 600.8, "dpfo": 245.2, "dppo": 306.9 },
+        "2025": { "dph": 635.3, "dpfo": 260.7, "dppo": 339 },
+        "2026": { "dph": 664.4, "dpfo": 271.5, "dppo": 343.5 }
+      }
+    },
+    {
+      "datum": "2024-04-16",
+      "url": "https://mf.gov.cz/assets/attachments/2024-04-16_VRP-Tabulka-Prijmy.pdf",
+      "roky": {
+        "2022": { "dph": 536.2, "dpfo": 195.5, "dppo": 235.3 },
+        "2023": { "dph": 567.2, "dpfo": 235.3, "dppo": 352.4 },
+        "2024": { "dph": 595, "dpfo": 250.1, "dppo": 330.8 },
+        "2025": { "dph": 629.4, "dpfo": 267.4, "dppo": 330.4 },
+        "2026": { "dph": 657.2, "dpfo": 282.4, "dppo": 325.4 },
+        "2027": { "dph": 679.9, "dpfo": 298.1, "dppo": 332.9 }
+      }
+    },
+    {
       "datum": "2024-08-29",
       "url": "https://mf.gov.cz/assets/attachments/2024-08-29_VRP-Tabulka-II-Prijmy.pdf",
       "roky": {

@@ -14,7 +14,7 @@ import { join } from 'node:path';
 
 const URL0 = 'https://mf.gov.cz/assets/attachments';
 const DANE = { soubor: 'data/mf-predikce-verze.json', nazvy: ['VRP-Tabulka-II-Prijmy', 'VRP-Tabulka-Prijmy'] };
-const MAKRO = { soubor: 'data/mf-makro-verze.json', nazvy: ['VRP-Tabulka-I-Makro', 'VRP-Tabulka-makro'] };
+const MAKRO = { soubor: 'data/mf-makro-verze.json', nazvy: ['VRP-Tabulka-I-Makro', 'VRP-Tabulka-makro', 'Tabulka-makro'] };
 const AKTUALNI = 'data/mf-predikce.json';
 
 export interface VerzeDani { datum: string; url: string; roky: Record<string, { dph: number; dpfo: number; dppo: number }> }

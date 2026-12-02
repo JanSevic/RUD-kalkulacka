@@ -2,6 +2,24 @@
   "popis": "Verze makroekonomické predikce MF (podklad pro Výbor pro rozpočtové prognózy): inflace (CPI) a růst průměrné mzdy odvozený jako růst objemu mezd a platů / růst zaměstnanosti. Výhled k dřívějšímu datu použije poslední verzi zveřejněnou do toho data; aktuální predikce je v mf-makro.json.",
   "verze": [
     {
+      "datum": "2023-04-18",
+      "url": "https://mf.gov.cz/assets/attachments/2023-04-18_Tabulka-makro.pdf",
+      "cpi": { "2022": 0.151, "2023": 0.109, "2024": 0.024, "2025": 0.022, "2026": 0.02 },
+      "mzdy": { "2022": 0.0998, "2023": 0.0772, "2024": 0.0517, "2025": 0.0419, "2026": 0.0429 }
+    },
+    {
+      "datum": "2023-08-31",
+      "url": "https://mf.gov.cz/assets/attachments/2023-08-31_Tabulka-makro.pdf",
+      "cpi": { "2022": 0.151, "2023": 0.109, "2024": 0.028, "2025": 0.023, "2026": 0.02 },
+      "mzdy": { "2022": 0.1018, "2023": 0.0733, "2024": 0.0536, "2025": 0.0409, "2026": 0.043 }
+    },
+    {
+      "datum": "2024-04-16",
+      "url": "https://mf.gov.cz/assets/attachments/2024-04-16_VRP-Tabulka-makro.pdf",
+      "cpi": { "2023": 0.107, "2024": 0.027, "2025": 0.024, "2026": 0.02, "2027": 0.02 },
+      "mzdy": { "2023": 0.0704, "2024": 0.0637, "2025": 0.0529, "2026": 0.046, "2027": 0.0481 }
+    },
+    {
       "datum": "2024-08-29",
       "url": "https://mf.gov.cz/assets/attachments/2024-08-29_VRP-Tabulka-makro.pdf",
       "cpi": { "2023": 0.107, "2024": 0.024, "2025": 0.023, "2026": 0.021, "2027": 0.02 },

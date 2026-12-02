@@ -22,7 +22,8 @@ import { downloadFile, fetchJson } from './http.ts';
 import type { MonitorHodnota, MonitorObdobi, MonitorObec } from '../src/core/types.ts';
 
 const KATALOG = 'https://monitor.statnipokladna.gov.cz/api/opendata/monitor';
-const PRVNI_ROK = 2022;
+// MONITOR_PRVNI_ROK: starší roky jen pro zpětné testy (např. 2020 s MONITOR_OUT=.tmp/monitor2020).
+const PRVNI_ROK = Number(process.env.MONITOR_PRVNI_ROK ?? 2022);
 /** Položky vyřazené konsolidací (převody mezi vlastními účty, fondy a městskými obvody). */
 export const KONSOLIDACE = new Set(['4133', '4134', '4137', '4138', '4139', '4251', '5342', '5344', '5345', '5347', '5348', '5349', '6363']);
 /** Ukazatel „dluh“ (rozvaha): úvěry, dluhopisy, půjčky, směnky, dlouhodobé závazky. */
