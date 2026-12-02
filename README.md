@@ -1,4 +1,4 @@
-# Kalkulačka RUD – výhled rozpočtu obce
+# Střednědobý výhled obce
 
 Webová kalkulačka, která pro obec připraví podklad pro **střednědobý výhled rozpočtu**:
 

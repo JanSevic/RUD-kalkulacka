@@ -78,7 +78,7 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
   return (
     <>
       <header class="top">
-        <span class="brand">Kalkulačka RUD</span>
+        <span class="brand">Střednědobý výhled obce</span>
         <div class="obec-vyber">
           <button type="button" class="obec" aria-expanded={hledat} onClick={() => setHledat(!hledat)} title="Změnit obec">
             {obec.nazev} <span class="muted small">{obec.mc ? `${druhCasti(obec.mc.mesto)} · ${obec.mc.mesto === '554782' ? 'hl. m. Praha' : obec.mc.mestoNazev}` : `okres ${obec.okres}`}{dvojice.has(obec.kod) && ` · kód ${obec.kod}`}</span> <span aria-hidden="true" class="sipka-dolu">▾</span>
@@ -140,7 +140,7 @@ export function App(props: { sp: SpolecnaData; obec: ObecData; zmeny: Partial<Vs
 
       <footer class="paticka">
         <p class="autor">
-          <b>Kalkulačka RUD</b> · vytvořil <a href={AUTOR_WEB} target="_blank" rel="noopener">Ing. Jan Ševic</a>
+          <b>Střednědobý výhled obce</b> · vytvořil <a href={AUTOR_WEB} target="_blank" rel="noopener">Ing. Jan Ševic</a>
         </p>
         Data: vyhlášky MF (e-Sbírka), predikce MF, Monitor státní pokladny – zdroj dat MF ČR (<a href="https://monitor.statnipokladna.gov.cz/datovy-katalog/licence" target="_blank" rel="noopener">podmínky užití</a>, staženo {datum((obec.mc?.mestoMonitor ?? obec.monitor).zdroj.datum)}), ČSÚ, Sbírka právních předpisů ÚSC{obec.mc?.rucni?.zdroj ? `, ${popisZdroje(obec.mc.rucni)}` : ''}.
         Ministerstvo financí kalkulačku nevydává ani nepodporuje. Výpočet je odhad, nenahrazuje rozpočtovou odpovědnost obce.

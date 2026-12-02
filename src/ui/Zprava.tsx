@@ -147,7 +147,7 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
 
         <p class="pozn" style="margin-top:28px;border-top:1px solid var(--line);padding-top:10px">
           Zdroje: vyhláška MF č. {obec.vychoziVyhlaska.cislo} Sb.; predikce MF ({datum(sp.predikce.zdroj[0].datum)}, makro {datum(sp.makro.zdroj[0].datum)});
-          Monitor státní pokladny – zdroj dat MF ČR ({datum((obec.mc?.mestoMonitor ?? obec.monitor).zdroj.datum)}){obec.mc?.rucni ? `; výchozí rozpočet ${obec.mc.rucni.rok}: ${popisZdroje(obec.mc.rucni)}` : ''}; vyhlášky {koho} o dani z nemovitých věcí. Zpracováno kalkulačkou RUD; MF ji nevydává ani nepodporuje.
+          Monitor státní pokladny – zdroj dat MF ČR ({datum((obec.mc?.mestoMonitor ?? obec.monitor).zdroj.datum)}){obec.mc?.rucni ? `; výchozí rozpočet ${obec.mc.rucni.rok}: ${popisZdroje(obec.mc.rucni)}` : ''}; vyhlášky {koho} o dani z nemovitých věcí. Zpracováno na webu „Střednědobý výhled obce“; MF ho nevydává ani nepodporuje.
         </p>
       </article>
     </div>

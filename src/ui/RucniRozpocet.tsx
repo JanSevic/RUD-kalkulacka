@@ -65,7 +65,7 @@ export function RucniRozpocetForm(props: { obec: ObecData; puvodni: RucniRozpoce
   };
   return (
     <>
-      <header class="top"><span class="brand">Kalkulačka RUD</span></header>
+      <header class="top"><span class="brand">Střednědobý výhled obce</span></header>
       <main class="uvod rucni">
         <h1 class="uvod-popis">{obec.nazev}</h1>
         <p class="small">

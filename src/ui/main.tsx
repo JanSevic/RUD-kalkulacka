@@ -123,7 +123,7 @@ class Pojistka extends Component<{ fallback: (chyba: string) => ComponentChildre
 function Uvod(props: { index: IndexObci; onVyber: (kod: string) => void }) {
   return (
     <>
-      <header class="top"><span class="brand">Kalkulačka RUD</span></header>
+      <header class="top"><span class="brand">Střednědobý výhled obce</span></header>
       <main class="uvod">
         <label for="uvod-obec" class="uvod-popis">Obec</label>
         <HledaniObce id="uvod-obec" index={props.index} onVyber={props.onVyber} autoFocus />

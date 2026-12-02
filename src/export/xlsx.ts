@@ -54,7 +54,7 @@ class Builder {
   wb = new ExcelJS.Workbook();
   ocekavane: Record<string, number | string> = {};
   constructor(private cacheHodnoty: boolean) {
-    this.wb.creator = 'Kalkulačka RUD';
+    this.wb.creator = 'Střednědobý výhled obce';
     this.wb.calcProperties.fullCalcOnLoad = true;
   }
   sheet(name: string, widths: Record<string, number>) {
@@ -145,8 +145,8 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
 
   // =================================================================== Návod
   const wsN = b.sheet('Navod', { A: 3, B: 118 });
-  b.put(wsN, 'B1', `Kalkulačka daňových příjmů obce (RUD) – střednědobý výhled: ${obec.nazev}`, { font: fTitle });
-  b.put(wsN, 'B2', `Vytvořeno ${new Date().toLocaleDateString('cs-CZ')} webovou kalkulačkou. Vzorce odpovídají výpočtu na webu.`, { font: fNote });
+  b.put(wsN, 'B1', `Střednědobý výhled obce: ${obec.nazev}`, { font: fTitle });
+  b.put(wsN, 'B2', `Vytvořeno ${new Date().toLocaleDateString('cs-CZ')} na webu „Střednědobý výhled obce“. Vzorce odpovídají výpočtu na webu.`, { font: fNote });
   const lines: [string, string][] = [
     ['h', 'Jak sešit používat'],
     ['in', 'Žluté buňky (list Vstupy, DNV_detail, Polozky) může obec měnit – vše ostatní se přepočítá.'],
@@ -1026,7 +1026,7 @@ function vyhledList(b: Builder, ws: ExcelJS.Worksheet, obec: ObecData, v: Vstupy
   if (vol.jednotka !== 'Kc') b.put(ws, `A${n++}`, `Každý řádek je zaokrouhlen samostatně; součty jsou součty zaokrouhlených řádků a změna stavu na účtech (8115) je dopočtena tak, aby rozdíl byl 0.`, { font: fNote });
   if (vol.zdroje) {
     b.put(ws, `A${n++}`, `Zdroje: sdílené daně podle predikce MF (${sp_datum(r)}) a vyhlášky MF č. ${obec.vychoziVyhlaska.cislo} Sb.; ${obec.mc?.rucni ? `výchozí rozpočet ${obec.mc.rucni.rok}: ${popisZdroje(obec.mc.rucni)}` : `skutečnost a stav účtů z Monitoru státní pokladny – zdroj dat MF ČR (${datumCz(obec.monitor.zdroj.datum)})`}; daň z nemovitých věcí podle vyhlášek ${obec.mc ? mestaGen(obec.mc.mesto, obec.mc.mestoNazev) : 'obce'}.`, { font: fNote });
-    b.put(ws, `A${n++}`, 'Zpracováno kalkulačkou RUD; MF ji nevydává ani nepodporuje.', { font: fNote });
+    b.put(ws, `A${n++}`, 'Zpracováno na webu „Střednědobý výhled obce“; MF ho nevydává ani nepodporuje.', { font: fNote });
   }
   ws.pageSetup = { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 1 } as any;
   ws.views = [{ state: 'frozen', xSplit: 2, ySplit: 4 }];
