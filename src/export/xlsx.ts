@@ -159,7 +159,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     ['t', 'Zářijová vyhláška MF se uplatní zpětně od 1. 1., proto určuje příjem celého roku. Zvýšení +10 dětí (NV 427/2025 § 2) končí vyhláškou 2026.'],
     ['t', 'Daň z nemovitých věcí: výnos výchozího roku × změna místních koeficientů a inflačního koeficientu (§ 11f) po skupinách + nové domy.'],
     ['t', 'Inflační koeficient: index cen za květen předchozího roku / květen 2023, dolů na 0,1; zemědělské pozemky vždy 1,0.'],
-    ['t', 'Ostatní příjmy a výdaje: hodnota posledního roku, u vybraných položek medián; ostatní daňové a nedaňové příjmy a běžné výdaje rostou s inflací (platy s mzdami), kapitálové příjmy a transfery zůstávají.'],
+    ['t', 'Ostatní příjmy a výdaje: hodnota posledního roku, u vybraných položek medián; ostatní daňové a nedaňové příjmy a běžné výdaje rostou s inflací (platy s mzdami), běžné výdaje navíc o korekci (Vstupy C27), kapitálové příjmy a transfery zůstávají.'],
     ['t', 'Splátky úvěrů: vyšší z mediánu splátek posledních 3 let a 5 % úvěrů na začátku roku; jiné dlouhodobé závazky z rozvahy se nesplácejí.'],
     ['t', 'Změna stavu prostředků na účtech (8115) vyrovnává výkaz: přebytek se uloží, schodek se kryje ze zůstatku nejvýš do jeho výše. Rozdíl má být 0.'],
     ['t', '' + POZNAMKA_SKLADBA + ''],
@@ -353,6 +353,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     [24, 'DNV: inflační koeficient z predikce cen', '', ano(v.dnvInflacniKoef), undefined, 'ANO,NE'],
     [25, 'U zaškrtnutých položek medián (list Polozky)', '', ano(v.bezJednorazovych), undefined, 'ANO,NE'],
     [26, 'DNV: dolní odhad podle letošního vývoje', '', ano(v.dnvDolniOdhad), undefined, 'ANO,NE'],
+    [27, 'Korekce růstu běžných výdajů (ročně navíc k inflaci a mzdám)', '%', v.korekceVydaju ?? 0, '0.0%', undefined],
   ];
   for (const [row, t, u, x, fmt, lst] of vin) {
     b.put(wsV, `A${row}`, t);
@@ -766,7 +767,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
   const rzLabels: [number, string, any?][] = [
     [rr.t1, 'Daňové příjmy (třída 1)', fBold], [rr.sdil, '  sdílené daně'], [rr.dnv, '  daň z nemovitých věcí'], [rr.o1, '  ostatní daňové příjmy'],
     [rr.t2, 'Nedaňové příjmy (třída 2)'], [rr.t3, 'Kapitálové příjmy (třída 3)'], [rr.t4, 'Přijaté transfery (třída 4)'], [rr.prijmy, 'Příjmy celkem', fBold],
-    [rr.bezne, 'Běžné výdaje (třída 5)'], [rr.platy, '  platy (seskupení 50) × index mezd'], [rr.ostatni, '  ostatní × index cen'], [rr.im, '  index mezd'], [rr.ic, '  index cen'],
+    [rr.bezne, 'Běžné výdaje (třída 5)'], [rr.platy, '  platy (seskupení 50) × index mezd × korekce'], [rr.ostatni, '  ostatní × index cen × korekce'], [rr.im, '  index mezd'], [rr.ic, '  index cen'],
     [rr.kap, 'Kapitálové výdaje (třída 6)'], [rr.vydaje, 'Výdaje celkem', fBold], [rr.saldo, 'Saldo příjmů a výdajů', fBold],
     [rr.dluhZ, 'Dluh na začátku roku'], [rr.splPrav, '  splátka podle pravidla'], [rr.spl, 'Splátky jistin úvěrů (8124)'], [rr.nove, 'Nové úvěry (8123)'],
     [rr.zap, 'Změna stavu prostředků na účtech (8115): − uložení, + zapojení'], [rr.dluhK, 'Dluh na konci roku'], [rr.fin, 'Financování celkem (třída 8)', fBold],
@@ -851,8 +852,10 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     const idx = (radek: number, g: number) => (y <= rokZakladu ? '=1' : y === PR ? `=1+${Z}!${zc}${g}` : `=${pc}${radek}*(1+${Z}!${zc}${g})`);
     b.put(wsRZ, `${c}${rr.im}`, { f: idx(rr.im, 44), v: r.rozpocet.indexMzdy[y] }, { fmt: '0.0000' });
     b.put(wsRZ, `${c}${rr.ic}`, { f: idx(rr.ic, 43), v: r.rozpocet.indexCeny[y] }, { fmt: '0.0000' });
-    b.put(wsRZ, `${c}${rr.platy}`, { f: `=${zakladPlatyF(y)}*${c}${rr.im}`, v: r.rozpocet.beznePlaty[y] }, { fmt: KC });
-    b.put(wsRZ, `${c}${rr.ostatni}`, { f: `=${zakladOstatniF(y)}*${c}${rr.ic}`, v: r.rozpocet.bezneOstatni[y] }, { fmt: KC });
+    // Korekce růstu běžných výdajů (Vstupy C27) od roku po výchozím bodu.
+    const kor = y > rokZakladu ? `*(1+N(${V}!$C$27))^${y - rokZakladu}` : '';
+    b.put(wsRZ, `${c}${rr.platy}`, { f: `=${zakladPlatyF(y)}*${c}${rr.im}${kor}`, v: r.rozpocet.beznePlaty[y] }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.ostatni}`, { f: `=${zakladOstatniF(y)}*${c}${rr.ic}${kor}`, v: r.rozpocet.bezneOstatni[y] }, { fmt: KC });
     b.put(wsRZ, `${c}${rr.bezne}`, { f: `=IF(${V}!${c}35="",${c}${rr.platy}+${c}${rr.ostatni}+N(${V}!${c}34),${V}!${c}35)`, v: bl.bezne }, { fmt: KC });
     const kapLetos = L && y === L.rok ? `${sumifs('6', y)}+` : '';
     b.put(wsRZ, `${c}${rr.kap}`, { f: `=IF(${V}!${c}33="",${kapLetos}SUMIFS(${akceRng('D')},${akceRng('C')},${y}),${V}!${c}33)`, v: bl.kapitalove }, { fmt: KC });

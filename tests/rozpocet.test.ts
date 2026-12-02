@@ -100,8 +100,9 @@ describe('rozpočtový výhled Dřínova', () => {
     expect(r.bilance[0].zmenaStavuUctu).toBeCloseTo(-4113149, 0);
     // Stav účtů obce bez příspěvkových organizací: k 31. 12. 2025 = 1 242 517,93 Kč (231 + 261 z rozvahy).
     expect(f.stavUctuPocatek).toBeCloseTo(1242517.93, 2);
-    // Bez dobíhající daně z hazardu 1381; ostatní daňové a nedaňové příjmy rostou s inflací.
-    expect(r.bilance.at(-1)!.stavUctu).toBeCloseTo(13979612, 0);
+    // Bez dobíhající daně z hazardu 1381; ostatní daňové a nedaňové příjmy rostou s inflací, běžné výdaje
+    // navíc o korekci 3 % ročně.
+    expect(r.bilance.at(-1)!.stavUctu).toBeCloseTo(10126215, 0);
   });
 
   it('schodek se kryje ze zůstatku jen do jeho výše, zbytek ukáže rozdíl (chybí)', () => {
@@ -128,8 +129,8 @@ describe('rozpočtový výhled Dřínova', () => {
       expect(z.financovani).toBe(z.noveUvery! + z.splatky! + z.zmenaStavuUctu!);
       for (const k of ['trida1', 'bezne', 'splatky'] as const) expect(Math.abs(z[k]! % 100)).toBe(0);
     }
-    // 2027: saldo ze zaokrouhlených řádků (daňové příjmy = součet podřádků) 2 300 − 1 000 splátky
-    expect(zaokrouhlenyVykaz(r.bilance[1], '100tis').zmenaStavuUctu).toBe(-1300);
+    // 2027: saldo ze zaokrouhlených řádků (daňové příjmy = součet podřádků) 1 900 − 1 000 splátky
+    expect(zaokrouhlenyVykaz(r.bilance[1], '100tis').zmenaStavuUctu).toBe(-900);
     for (const b of r.bilance) {
       const z = zaokrouhlenyVykaz(b, '100tis');
       expect(z.trida1).toBe(z.sdilene! + z.dnv! + z.ostatniDanove!);

@@ -5,6 +5,7 @@ import { vypocet, type Vysledek } from '../core/vyhled';
 import { rozsahHorizontu } from '../core/roky';
 import { JEDNOTKY, type Jednotka } from '../core/vykaz';
 import { dluhNezadan } from '../core/mc';
+import { KOREKCE_VYDAJU } from '../core/vstupy';
 import { range } from '../core/util';
 import { RokyVstup, SeznamEditor, type Nastav } from './Prehled';
 import { Check, Krokovac, NumIn, Pole } from './components';
@@ -56,6 +57,8 @@ export function Nastaveni(props: { sp: SpolecnaData; v: Vstupy; set: Nastav; r: 
         <p class="pozn" style="margin-top:-8px">Zákon č. 250/2000 Sb., § 3: zpravidla 2 až 5 let po rozpočtovém roce.</p>
         {!r.prevodyMesta && <Check checked={v.kalibrace} onChange={(x) => set('kalibrace', x)}>Zpřesnit sdílené daně podle skutečnosti minulých let (koeficient {num(r.rud.backtest.koeficient, 4)})</Check>}
         {!r.prevodyMesta && r.rud.vychoziRok <= props.sp.zakon.zaci.posledniVyhlaskaSeZvysenim && props.sp.zakon.zaci.posledniVyhlaskaSeZvysenim < v.horizont && <Check checked={v.prepocetSumyZaku} onChange={(x) => set('prepocetSumyZaku', x)}>Konec zvýšení +10 dětí promítnout i do celostátního součtu (od {props.sp.zakon.zaci.posledniVyhlaskaSeZvysenim + 1})</Check>}
+        <Pole label="Korekce růstu běžných výdajů (% ročně)" id="n-kor"><NumIn id="n-kor" label="Korekce růstu běžných výdajů" decimals={1} value={(v.korekceVydaju ?? 0) * 100} onChange={(x) => set('korekceVydaju', (x ?? 0) / 100)} /></Pole>
+        <p class="pozn" style="margin-top:-8px">Běžné výdaje obcí rostou typicky rychleji než inflace a mzdy; ve zpětném testu na všech obcích o {num(KOREKCE_VYDAJU * 100, 0)} % ročně.</p>
         <Check checked={v.bezJednorazovych} onChange={(x) => set('bezJednorazovych', x)}>Mimořádné položky počítat mediánem</Check>
         <Check checked={v.dnvInflacniKoef} onChange={(x) => set('dnvInflacniKoef', x)}>Daň z nemovitých věcí: inflační koeficient podle predikce cen (§ 11f)</Check>
         <p class="pozn">Další přepisy (splátky, změna stavu účtů, třídy příjmů a výdajů, koeficienty daně z nemovitých věcí) jsou v rozbalených řádcích výkazu.</p>

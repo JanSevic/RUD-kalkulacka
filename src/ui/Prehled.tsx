@@ -240,12 +240,12 @@ export function Prehled(props: Props) {
     ),
     bezne: () => (
       <>
-        <Det label="platy (seskupení 50) × růst mezd" f={(s) => (s.hist ? null : r.rozpocet.beznePlaty[s.rok])} />
-        <Det label="ostatní × růst cen" f={(s) => (s.hist ? null : r.rozpocet.bezneOstatni[s.rok])} />
+        <Det label="platy (seskupení 50) × růst mezd a korekce" f={(s) => (s.hist ? null : r.rozpocet.beznePlaty[s.rok])} />
+        <Det label="ostatní × růst cen a korekce" f={(s) => (s.hist ? null : r.rozpocet.bezneOstatni[s.rok])} />
         <Vstup label="známé změny (+/−)" mapa={v.bezneZmeny} onChange={(m) => set('bezneZmeny', m)} />
         <Vstup label="přepsat celkem" mapa={v.beznePrepis} onChange={(m) => set('beznePrepis', m)} />
         <Polozky {...props} trida="5" Vstup={Vstup} Text={Text} bezPrepisu />
-        <Text>Růst mezd a cen podle predikce MF, za jejím horizontem 2 % + reálný růst mezd.{r.rozpocet.rustHistoricky != null && ` Běžné výdaje rostly v letech ${Math.min(...Object.keys(r.rozpocet.historieTrid).map(Number))}–${r.rozpocet.posledniRok} v průměru o ${pct(r.rozpocet.rustHistoricky)} ročně.`}</Text>
+        <Text>Růst mezd a cen podle predikce MF, za jejím horizontem 2 % + reálný růst mezd; navíc korekce {num((v.korekceVydaju ?? 0) * 100, 1)} % ročně (Nastavení výpočtu).{r.rozpocet.rustHistoricky != null && ` Běžné výdaje rostly v letech ${Math.min(...Object.keys(r.rozpocet.historieTrid).map(Number))}–${r.rozpocet.posledniRok} v průměru o ${pct(r.rozpocet.rustHistoricky)} ročně.`}</Text>
       </>
     ),
     kapitalove: () => (

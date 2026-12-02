@@ -70,6 +70,7 @@ Monitor ani e-Sbírka nepovolují čtení z cizí domény (CORS). Prohlížeč p
 - **Výdaje:**
   - Platy (seskupení 50) rostou s průměrnou mzdou, ostatní s CPI (predikce MF).
   - Za horizontem predikce: 2 % (cíl ČNB) + reálný růst mezd.
+  - Korekce růstu běžných výdajů: navíc 3 % ročně, jeden koeficient pro všechny obce (Nastavení výpočtu). Medián potřebné korekce ve zpětném testu (všechny obce, stavy dat 11/2023–2/2025, horizont 1 a 2 roky) je 3,0 % a v jednotlivých stavech 1,1–3,8 %. Systematická odchylka běžných výdajů klesla z −3,6 % na −0,7 % (2/2025 → 2025), vážená chyba ze 7,0 % na 5,4 %. Vyšší korekce (asymetrická ztráta 2 : 1 by vedla k 6–7 %) by typickou obec přeceňovala.
 - **Použít medián (mimořádné položky):** automaticky jen u kapitálových příjmů (třída 3) a přijatých transferů (třída 4): výchozí bod víc než 1,5× nad mediánem celých let, bez prahu v Kč. U ostatních tříd zpětný test ukázal, že automatické vyřazování výhled zhoršuje (vyřadí i běžné kolísání). Obec může u kterékoli položky zaškrtnout nebo odškrtnout „použít medián“; do výhledu pak jde medián celých let místo posledního roku.
   - Zpětný test 2017–2024 (výhled na rozpočtový rok, data do září): příjmy 11,3 % (pravidlo pro všechny třídy s prahem 11,8 %, bez prahu 12,8 %), saldo 21,5 % (22,1 %, 22,0 %).
 - **Stav účtů a dluh (rozvaha):** stav = účty 231, 236, 241, 244, 261, 262 a 068 (bez příspěvkových organizací), dluh = 281, 282, 283, 289, 322, 326, 451, 452, 453, 456, 459 – shodné s ukazateli Monitoru.
