@@ -38,8 +38,9 @@ export interface VysledekKrize {
   krize: Krize;
   /** Rok propadu (rozpočtový rok výhledu). */
   rok: number;
-  /** Výpadek příjmů proti výhledu za roky výhledu celkem. */
+  /** O kolik by byly příjmy nižší než ve výhledu: sečteno za roky výhledu a v samotném roce krize. */
   vypadek: number;
+  vypadekRokKrize: number;
   stavKonec: number | null;
   stavMin: number | null;
   rokMin: number | null;
@@ -73,6 +74,7 @@ export function krizovyTest(sp: SpolecnaData, obec: ObecData, v: Vstupy, r: Vysl
     krize: k,
     rok,
     vypadek: r.bilance.reduce((s, b) => s + b.prijmy, 0) - bilance.reduce((s, b) => s + b.prijmy, 0),
+    vypadekRokKrize: (r.bilance.find((b) => b.rok === rok)?.prijmy ?? 0) - (bilance.find((b) => b.rok === rok)?.prijmy ?? 0),
     stavKonec: bilance[bilance.length - 1]?.stavUctu ?? null,
     stavMin: min?.stavUctu ?? null,
     rokMin: min?.rok ?? null,
