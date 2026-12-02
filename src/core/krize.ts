@@ -38,7 +38,7 @@ export interface VysledekKrize {
   krize: Krize;
   /** Rok propadu (rozpočtový rok výhledu). */
   rok: number;
-  /** O kolik by byly příjmy nižší než ve výhledu: sečteno za roky výhledu a v samotném roce krize. */
+  /** O kolik by byly příjmy nižší než ve výhledu: sečteno od roku krize do konce výhledu (dřív se nic nemění) a v samotném roce krize. */
   vypadek: number;
   vypadekRokKrize: number;
   stavKonec: number | null;

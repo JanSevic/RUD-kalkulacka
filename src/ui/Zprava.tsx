@@ -150,7 +150,7 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
               {krize.map((x, i) => (
                 <span key={x.krize.id}>
                   {i === 0
-                    ? `Kdyby se sdílené daně${obec.mc ? ' města' : ''} od roku ${x.rok} vyvíjely ${x.krize.nazev} (${popisPrubehu(x.krize)}), byly by příjmy za roky ${B}–${v.horizont} nižší o ${kc(x.vypadek)} Kč`
+                    ? `Kdyby se sdílené daně${obec.mc ? ' města' : ''} od roku ${x.rok} vyvíjely ${x.krize.nazev} (${popisPrubehu(x.krize)}), byly by příjmy za roky ${x.rok}–${v.horizont} nižší o ${kc(x.vypadek)} Kč`
                     : ` Při krizi ${x.krize.nazev} (${popisPrubehu(x.krize)}) by byly nižší o ${kc(x.vypadek)} Kč`}
                   {x.stavKonec != null && ` a prostředky na účtech k 31. 12. ${v.horizont} by činily ${kc(x.stavKonec)} Kč`}
                   {x.chybi > 0.5 ? `; chybělo by ${kc(x.chybi)} Kč (${x.rokyChybi.join(', ')}).` : '.'}

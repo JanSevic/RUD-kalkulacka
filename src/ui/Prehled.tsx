@@ -390,7 +390,7 @@ function KrizovyTest(props: Props) {
       <p class="pozn">Sdílené daně{obec.mc ? ' města' : ''} se od roku {vys[0].rok} vyvíjejí jako v minulé krizi; výdaje beze změny. Příjmy nižší = o kolik méně než ve výhledu.</p>
       <div class="scroll">
         <table class="mini">
-          <thead><tr><th>Krize jako v roce</th><th>Příjmy nižší v roce {vys[0].rok}</th><th>Příjmy nižší celkem {r.prvniRok}–{H}</th><th>Prostředky na účtech k 31. 12. {H}</th><th>Nejníž</th><th>Chybí</th></tr></thead>
+          <thead><tr><th>Krize jako v roce</th><th>Příjmy nižší v roce {vys[0].rok}</th><th>Příjmy nižší celkem {vys[0].rok}–{H}</th><th>Prostředky na účtech k 31. 12. {H}</th><th>Nejníž</th><th>Chybí</th></tr></thead>
           <tbody>
             {vys.map((x) => (
               <tr key={x.krize.id}>
