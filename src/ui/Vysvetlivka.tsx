@@ -13,12 +13,12 @@ const VYPOCET: Record<string, string> = {
   '1121': 'Daň z neočekávaných zisků, kterou firmy platí spolu s daní z příjmů právnických osob, připadá jen státu – do výnosu pro obce se nepočítá.',
   '1511':
     'Daň z nemovitých věcí je celá příjmem obce. Výhled = výnos posledního roku přepočtený o změny místních koeficientů (vyhlášky obce) a inflačního koeficientu po skupinách nemovitostí, plus daň z nových rodinných domů.',
-  '13': 'Ve výhledu hodnota posledního roku (u vybraných položek medián).',
+  '13': 'Ve výhledu hodnota posledního roku (u vybraných položek medián), dál roste s inflací.',
   '8115':
     'Ve výkazu vyrovnává rozpočet: přebytek se uloží na účet (záporné číslo), schodek se kryje z prostředků na účtech (kladné číslo), nejvýš do jejich výše.',
   '8123': 'Kalkulačka nové úvěry neodhaduje – čerpání zadejte sami.',
   '8124': 'Záporné číslo. Ve výhledu vyšší z mediánu splátek za poslední 3 roky a 5 % úvěrů na začátku roku.',
-  '2': 'Ve výhledu hodnota posledního roku (u vybraných položek medián).',
+  '2': 'Ve výhledu hodnota posledního roku (u vybraných položek medián), dál roste s inflací.',
   '3': 'Ve výhledu hodnota posledního roku, u mimořádných prodejů majetku medián.',
   '4': 'Ve výhledu hodnota posledního roku, u mimořádných dotací medián, plus zadané dotace.',
   '5': 'Ve výhledu hodnota posledního roku (u vybraných položek medián); platy (seskupení 50) rostou s průměrnou mzdou, ostatní s inflací (predikce MF).',

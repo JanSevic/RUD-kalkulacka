@@ -100,7 +100,8 @@ describe('rozpočtový výhled Dřínova', () => {
     expect(r.bilance[0].zmenaStavuUctu).toBeCloseTo(-4113149, 0);
     // Stav účtů obce bez příspěvkových organizací: k 31. 12. 2025 = 1 242 517,93 Kč (231 + 261 z rozvahy).
     expect(f.stavUctuPocatek).toBeCloseTo(1242517.93, 2);
-    expect(r.bilance.at(-1)!.stavUctu).toBeCloseTo(13654980, 0); // bez dobíhající daně z hazardu 1381 (5 × 6,9 tis.)
+    // Bez dobíhající daně z hazardu 1381; ostatní daňové a nedaňové příjmy rostou s inflací.
+    expect(r.bilance.at(-1)!.stavUctu).toBeCloseTo(13979612, 0);
   });
 
   it('schodek se kryje ze zůstatku jen do jeho výše, zbytek ukáže rozdíl (chybí)', () => {

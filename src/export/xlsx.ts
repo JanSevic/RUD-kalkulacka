@@ -159,7 +159,7 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     ['t', 'Zářijová vyhláška MF se uplatní zpětně od 1. 1., proto určuje příjem celého roku. Zvýšení +10 dětí (NV 427/2025 § 2) končí vyhláškou 2026.'],
     ['t', 'Daň z nemovitých věcí: výnos výchozího roku × změna místních koeficientů a inflačního koeficientu (§ 11f) po skupinách + nové domy.'],
     ['t', 'Inflační koeficient: index cen za květen předchozího roku / květen 2023, dolů na 0,1; zemědělské pozemky vždy 1,0.'],
-    ['t', 'Ostatní příjmy a výdaje: hodnota posledního roku, u vybraných položek medián; platy rostou s mzdami, ostatní běžné výdaje s inflací.'],
+    ['t', 'Ostatní příjmy a výdaje: hodnota posledního roku, u vybraných položek medián; ostatní daňové a nedaňové příjmy a běžné výdaje rostou s inflací (platy s mzdami), kapitálové příjmy a transfery zůstávají.'],
     ['t', 'Splátky úvěrů: vyšší z mediánu splátek posledních 3 let a 5 % úvěrů na začátku roku; jiné dlouhodobé závazky z rozvahy se nesplácejí.'],
     ['t', 'Změna stavu prostředků na účtech (8115) vyrovnává výkaz: přebytek se uloží, schodek se kryje ze zůstatku nejvýš do jeho výše. Rozdíl má být 0.'],
     ['t', '' + POZNAMKA_SKLADBA + ''],
@@ -838,9 +838,10 @@ export async function vytvorExcel(sp: SpolecnaData, obec: ObecData, v: Vstupy, r
     if (mc) b.dat(wsRZ, `${c}${rr.sdil}`, 0, KC);
     else b.put(wsRZ, `${c}${rr.sdil}`, { f: `=${R}!${c}10`, v: bl.sdilene }, { font: fLink, fmt: KC });
     b.put(wsRZ, `${c}${rr.dnv}`, { f: `=${R}!${c}11`, v: bl.dnv }, { font: fLink, fmt: KC });
-    b.put(wsRZ, `${c}${rr.o1}`, { f: `=IF(${V}!${c}36="",${sumifs('1o', y)},${V}!${c}36)`, v: bl.ostatniDanove }, { fmt: KC });
+    // Ostatní daňové a nedaňové příjmy rostou s cenami (index cen roku, ve výchozím bodě 1).
+    b.put(wsRZ, `${c}${rr.o1}`, { f: `=IF(${V}!${c}36="",(${sumifs('1o', y)})*${c}${rr.ic},${V}!${c}36)`, v: bl.ostatniDanove }, { fmt: KC });
     b.put(wsRZ, `${c}${rr.t1}`, { f: `=${c}${rr.sdil}+${c}${rr.dnv}+${c}${rr.o1}`, v: bl.trida1 }, { font: fBold, fmt: KC });
-    b.put(wsRZ, `${c}${rr.t2}`, { f: `=IF(${V}!${c}37="",${sumifs('2', y)},${V}!${c}37)`, v: bl.trida2 }, { fmt: KC });
+    b.put(wsRZ, `${c}${rr.t2}`, { f: `=IF(${V}!${c}37="",(${sumifs('2', y)})*${c}${rr.ic},${V}!${c}37)`, v: bl.trida2 }, { fmt: KC });
     b.put(wsRZ, `${c}${rr.t3}`, { f: `=IF(${V}!${c}38="",${sumifs('3', y)},${V}!${c}38)`, v: bl.trida3 }, { fmt: KC });
     // Městská část: převody od města (4137) = základ × index sdílených daní města, nebo zadaná částka (řádek 51).
     const t4 = mc ? `${sumifs('4', y)}-${zaklad4137(y)}+${c}${MC_R.prevody}` : sumifs('4', y);

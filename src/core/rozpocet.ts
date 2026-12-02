@@ -223,40 +223,48 @@ export function vypocetRozpoctu(args: {
   const prepisNove = (t: string, y: number) =>
     sum(Object.keys(args.prepisPolozek ?? {}).filter((k) => tridaPolozky(k) === t && !polozky.some((p) => p.kod === k)).map((k) => prepis(k, y) ?? 0));
 
-  // Příjmy: konstantní na základu, přepis uživatele po letech.
+  // Růst cen a mezd od roku výchozího bodu (predikce MF; za jejím horizontem 2 % + reálný růst mezd).
+  const lastMakro = Math.max(...Object.keys(makro.mzdy).map(Number));
+  const realMzdy = (1 + makro.mzdy[lastMakro]) / (1 + makro.cpi[lastMakro]) - 1;
+  const gCeny = (y: number) => makro.cpi[y] ?? makro.cpiZaHorizontem;
+  const gMzdy = (y: number) => makro.mzdy[y] ?? (1 + makro.cpiZaHorizontem) * (1 + realMzdy) - 1;
+  const indexMzdy: RadekRoky = {};
+  const indexCeny: RadekRoky = {};
+  {
+    let im = 1;
+    let ic = 1;
+    for (const y of roky) {
+      if (y > rokZakladu) {
+        im *= 1 + gMzdy(y);
+        ic *= 1 + gCeny(y);
+      }
+      indexMzdy[y] = im;
+      indexCeny[y] = ic;
+    }
+  }
+
+  // Příjmy: ostatní daňové (poplatky, hazard) a nedaňové rostou s cenami; kapitálové a přijaté transfery
+  // (prodeje majetku, dotace) zůstávají na základu. Přepis uživatele po letech má přednost.
+  const sCenami = new Set(['1o', '2']);
   const prijmy = { '1o': {}, '2': {}, '3': {}, '4': {} } as RozpocetVysledek['prijmy'];
   for (const t of ['1o', '2', '3', '4'] as const) {
     for (const y of roky) {
       // Zadané dotace se přičtou k přijatým transferům (pokud třídu 4 uživatel nepřepsal).
       const dotace = t === '4' ? soucetRoku(v.dotace, y) : 0;
-      prijmy[t][y] = input(v.prijmyPrepis[t], y) ?? soucet((p) => p.trida === t, y) + prepisNove(t, y) + dotace;
+      const k = sCenami.has(t) ? indexCeny[y] : 1;
+      prijmy[t][y] = input(v.prijmyPrepis[t], y) ?? soucet((p) => p.trida === t, y) * k + prepisNove(t, y) + dotace;
     }
   }
 
-  // Běžné výdaje: platy (seskupení 50) × růst mezd, ostatní × CPI (predikce MF; za horizontem 2 % + reálný růst mezd).
-  const lastMakro = Math.max(...Object.keys(makro.mzdy).map(Number));
-  const realMzdy = (1 + makro.mzdy[lastMakro]) / (1 + makro.cpi[lastMakro]) - 1;
-  const gCeny = (y: number) => makro.cpi[y] ?? makro.cpiZaHorizontem;
-  const gMzdy = (y: number) => makro.mzdy[y] ?? (1 + makro.cpiZaHorizontem) * (1 + realMzdy) - 1;
+  // Běžné výdaje: platy (seskupení 50) × růst mezd, ostatní × CPI.
   const platy = (p: Polozka) => p.trida === '5' && p.kod.startsWith('50');
   const ostatni = (p: Polozka) => p.trida === '5' && !p.kod.startsWith('50');
-  const indexMzdy: RadekRoky = {};
-  const indexCeny: RadekRoky = {};
   const beznePlaty: RadekRoky = {};
   const bezneOstatni: RadekRoky = {};
   const bezne: RadekRoky = {};
-  let im = 1;
-  let ic = 1;
   for (const y of roky) {
-    // Růst od roku výchozího bodu (v něm je index 1).
-    if (y > rokZakladu) {
-      im *= 1 + gMzdy(y);
-      ic *= 1 + gCeny(y);
-    }
-    indexMzdy[y] = im;
-    indexCeny[y] = ic;
-    beznePlaty[y] = soucet(platy, y) * im;
-    bezneOstatni[y] = soucet(ostatni, y) * ic;
+    beznePlaty[y] = soucet(platy, y) * indexMzdy[y];
+    bezneOstatni[y] = soucet(ostatni, y) * indexCeny[y];
     bezne[y] = input(v.beznePrepis, y) ?? beznePlaty[y] + bezneOstatni[y] + (input(v.bezneZmeny, y) ?? 0);
   }
   const first = Math.min(...full);

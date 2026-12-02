@@ -431,7 +431,7 @@ function Polozky(props: Props & { trida: string; Vstup: any; Text: any; bezPrepi
             </table>
           </div>
           <p class="pozn">
-            Do výhledu jde {L ? `očekávaná skutečnost ${L.rok}` : `skutečnost ${r.rozpocet.posledniRok}`}{hist.length > 1 && `, se zaškrtnutím medián let ${hist[0]}–${hist[hist.length - 1]}`}.
+            Do výhledu jde {L ? `očekávaná skutečnost ${L.rok}` : `skutečnost ${r.rozpocet.posledniRok}`}{hist.length > 1 && `, se zaškrtnutím medián let ${hist[0]}–${hist[hist.length - 1]}`}{(trida === '1o' || trida === '2') && '; dál roste s inflací'}.
             {hist.length > 1 && (trida === '3' || trida === '4') && ' Zaškrtne se samo, když je poslední rok víc než 1,5× nad mediánem.'}
           </p>
         </details>

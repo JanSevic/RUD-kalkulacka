@@ -65,6 +65,8 @@ Monitor ani e-Sbírka nepovolují čtení z cizí domény (CORS). Prohlížeč p
   - Koeficient velikosti obce: podle počtu obyvatel, statutární a lázeňská města 3,5, Praha 4,5 (§ 11 odst. 4); zvýšení vyhláškou obce (§ 11 odst. 5) se čte z vyhlášek.
 - **Výchozí bod (třídy 2–6 a ostatní daňové):** očekávaná skutečnost letoška po položkách = skutečnost leden–M (Monitor) + zbytek roku, tj. medián „(celý rok − leden–M) × růst třídy od toho roku“ z předchozích 4 let (medián nepřenese mimořádnost jednoho roku, růst přepočte starší roky na dnešní úroveň). Bez letošních dat poslední celý rok.
   - Zpětný test 2017–2025 (2 086 obcí, data do září): chyba odhadu celého letoška – medián 3,5 % příjmů a běžných výdajů obce (dříve 9,5 %), saldo 8,5 % (dříve 21,5 %); výhled na rozpočtový rok – běžné výdaje 8,8 % (dříve 9,3 %), saldo 22,1 % (dříve 22,8 %).
+- **Příjmy:** ostatní daňové (poplatky, hazard) a nedaňové rostou s CPI (predikce MF); kapitálové příjmy a přijaté transfery zůstávají na výchozím bodu (prodeje majetku a dotace nesouvisí s cenami; dotace zadá obec).
+  - Zpětný test (všechny obce, predikce 2025): ze stavu 2/2024 se medián chyby příjmů celkem zlepšil z 15,2 % na 14,6 % (nedaňové: systematická odchylka −11,2 % → −6,6 %), ze stavu 2/2025 z 10,1 % na 9,8 %.
 - **Výdaje:**
   - Platy (seskupení 50) rostou s průměrnou mzdou, ostatní s CPI (predikce MF).
   - Za horizontem predikce: 2 % (cíl ČNB) + reálný růst mezd.
