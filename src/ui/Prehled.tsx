@@ -1,8 +1,8 @@
 import { druhCasti, dluhNezadan, mestaGen, popisZdroje, RUCNI_RADKY } from '../core/mc';
 import { parametryDomu } from '../core/dnv';
 import type { ComponentChildren } from 'preact';
-import { useMemo, useState } from 'preact/hooks';
-import { KRIZE, krizovyTest, popisPrubehu, type VysledekKrize } from '../core/krize';
+import { useState } from 'preact/hooks';
+import { KrizeTabulka, popisKrizi, useKrize } from './Krize';
 import type { ObecData, PolozkaSeznamu, RokMapa, SpolecnaData, Vstupy } from '../core/types';
 import type { BilanceRok, Vysledek } from '../core/vyhled';
 import { hodnotyVykazu, POZNAMKA_SKLADBA, RADKY_VYKAZU, type KlicRadku } from '../core/vykaz';
@@ -378,34 +378,15 @@ export function Prehled(props: Props) {
   );
 }
 
-/** Krizový test: propad sdílených daní jako v minulých krizích (core/krize.ts). */
+/** Krizový test po letech (core/krize.ts, ui/Krize.tsx). */
 function KrizovyTest(props: Props) {
-  const { sp, obec, v, r } = props;
-  const vys = useMemo(() => KRIZE.map((k) => krizovyTest(sp, obec, v, r, k)).filter((x): x is VysledekKrize => !!x), [sp, obec, v, r]);
+  const vys = useKrize(props.sp, props.obec, props.v, props.r);
   if (!vys.length) return null;
-  const H = v.horizont;
   return (
     <div class="krize">
       <h3>Krizový test</h3>
-      <p class="pozn">Sdílené daně{obec.mc ? ' města' : ''} se od roku {vys[0].rok} vyvíjejí jako v minulé krizi; výdaje beze změny. Příjmy nižší = o kolik méně než ve výhledu.</p>
-      <div class="scroll">
-        <table class="mini">
-          <thead><tr><th>Krize jako v roce</th><th>Příjmy nižší v roce {vys[0].rok}</th><th>Příjmy nižší celkem {vys[0].rok}–{H}</th><th>Prostředky na účtech k 31. 12. {H}</th><th>Nejníž</th><th>Chybí</th></tr></thead>
-          <tbody>
-            {vys.map((x) => (
-              <tr key={x.krize.id}>
-                <td title={x.krize.zdroj}>{x.krize.id}: {popisPrubehu(x.krize)}</td>
-                <td>{kc(x.vypadekRokKrize)}</td>
-                <td>{kc(x.vypadek)}</td>
-                <td>{x.stavKonec == null ? '–' : kc(x.stavKonec)}</td>
-                <td>{x.stavMin == null ? '–' : `${kc(x.stavMin)} (${x.rokMin})`}</td>
-                <td class={x.chybi > 0.5 ? 'neg' : ''}>{x.chybi > 0.5 ? `${kc(x.chybi)} (${x.rokyChybi.join(', ')})` : '–'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class="pozn">Zdroj: {vys.map((x) => x.krize.zdroj).join('; ')}.</p>
+      <KrizeTabulka vys={vys} />
+      <p class="pozn">{popisKrizi(vys, !!props.obec.mc)}</p>
     </div>
   );
 }

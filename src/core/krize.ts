@@ -34,19 +34,22 @@ export function popisPrubehu(k: Krize): string {
   return `${p(k.prubeh[0])}${dal.length ? `, pak ${dal.join(' a ')}` : ''}, ${k.navrat ? 'další rok zpět na predikci MF' : 'dál růst podle predikce MF z nižší úrovně'}`;
 }
 
+export interface RokKrize {
+  rok: number;
+  /** O kolik méně příjmů než ve výhledu. */
+  pokles: number;
+  /** Příjmy − výdaje v krizi. */
+  saldo: number;
+  /** Prostředky na účtech k 31. 12.; záporné = kolik by chybělo (nutný úvěr). Null bez údaje o účtech. */
+  stav: number | null;
+}
+
 export interface VysledekKrize {
   krize: Krize;
-  /** Rok propadu (rozpočtový rok výhledu). */
+  /** Rok krize (rozpočtový rok výhledu). */
   rok: number;
-  /** O kolik by byly příjmy nižší než ve výhledu: sečteno od roku krize do konce výhledu (dřív se nic nemění) a v samotném roce krize. */
-  vypadek: number;
-  vypadekRokKrize: number;
-  stavKonec: number | null;
-  stavMin: number | null;
-  rokMin: number | null;
-  /** Co by chybělo (prostředky na účtech nestačí), celkem a po letech. */
-  chybi: number;
-  rokyChybi: number[];
+  /** Roky od krize do konce výhledu. */
+  roky: RokKrize[];
 }
 
 export function krizovyTest(sp: SpolecnaData, obec: ObecData, v: Vstupy, r: Vysledek, k: Krize): VysledekKrize | null {
@@ -63,22 +66,17 @@ export function krizovyTest(sp: SpolecnaData, obec: ObecData, v: Vstupy, r: Vysl
     else uroven = k.navrat ? suma(y)! : uroven * (suma(y)! / suma(y - 1)!);
     pomer[y] = uroven / suma(y)!;
   }
-  const roky = Object.fromEntries(Object.entries(p).map(([y, x]) => [y, pomer[Number(y)] != null ? { ...x, dph: x.dph * pomer[Number(y)], dpfo: x.dpfo * pomer[Number(y)], dppo: x.dppo * pomer[Number(y)] } : x]));
+  const predikce = Object.fromEntries(Object.entries(p).map(([y, x]) => [y, pomer[Number(y)] != null ? { ...x, dph: x.dph * pomer[Number(y)], dpfo: x.dpfo * pomer[Number(y)], dppo: x.dppo * pomer[Number(y)] } : x]));
   const windfall = Object.fromEntries(Object.entries(sp.predikce.windfall).map(([y, x]) => [y, pomer[Number(y)] != null ? x * pomer[Number(y)] : x]));
-  const rk = vypocet({ ...sp, predikce: { ...sp.predikce, roky, windfall } }, obec, v);
-  const bilance = rk.bilance;
-  const sStavem = bilance.filter((b) => b.stavUctu != null);
-  const min = sStavem.length ? sStavem.reduce((a, b) => (b.stavUctu! < a.stavUctu! ? b : a)) : null;
-  const chybi = bilance.filter((b) => b.rozdil < -0.5);
-  return {
-    krize: k,
-    rok,
-    vypadek: r.bilance.reduce((s, b) => s + b.prijmy, 0) - bilance.reduce((s, b) => s + b.prijmy, 0),
-    vypadekRokKrize: (r.bilance.find((b) => b.rok === rok)?.prijmy ?? 0) - (bilance.find((b) => b.rok === rok)?.prijmy ?? 0),
-    stavKonec: bilance[bilance.length - 1]?.stavUctu ?? null,
-    stavMin: min?.stavUctu ?? null,
-    rokMin: min?.rok ?? null,
-    chybi: chybi.reduce((s, b) => s - b.rozdil, 0),
-    rokyChybi: chybi.map((b) => b.rok),
-  };
+  const rk = vypocet({ ...sp, predikce: { ...sp.predikce, roky: predikce, windfall } }, obec, v);
+  // Stav účtů: dokud stačí, jako ve výpočtu; schodek nad zůstatek se odečte (záporný stav = chybí).
+  let chybi = 0;
+  const roky: RokKrize[] = [];
+  for (const b of rk.bilance) {
+    if (b.rozdil < -0.5) chybi -= b.rozdil;
+    if (b.rok < rok) continue;
+    const zakl = r.bilance.find((x) => x.rok === b.rok);
+    roky.push({ rok: b.rok, pokles: (zakl?.prijmy ?? b.prijmy) - b.prijmy, saldo: b.saldo, stav: b.stavUctu == null ? null : b.stavUctu - chybi });
+  }
+  return { krize: k, rok, roky };
 }

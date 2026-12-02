@@ -267,3 +267,6 @@ footer.paticka .autor b { font-family: var(--font-head); font-weight: 600; font-
 .krize .pozn { margin: 0; }
 .krize td.neg { color: var(--neg); font-weight: 600; }
 .krize td, .krize th { white-space: nowrap; }
+.krize-nadpis th { text-align: left; font-weight: 600; padding-top: 10px; color: var(--text); }
+.krize-tab td:first-child { text-align: left; }
+.dokument .krize-nadpis th { text-transform: none; }

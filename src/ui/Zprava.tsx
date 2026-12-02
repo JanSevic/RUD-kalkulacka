@@ -1,6 +1,6 @@
 import { druhCasti, dluhNezadan, mestaGen, mestoNom, popisZdroje } from '../core/mc';
-import { useMemo, useState } from 'preact/hooks';
-import { KRIZE, krizovyTest, popisPrubehu, type VysledekKrize } from '../core/krize';
+import { useState } from 'preact/hooks';
+import { KrizeTabulka, popisKrizi, useKrize } from './Krize';
 import type { ObecData, SpolecnaData, Vstupy } from '../core/types';
 import type { Vysledek } from '../core/vyhled';
 import { JEDNOTKY, POZNAMKA_SKLADBA, RADKY_VYKAZU, zaokrouhlenyVykaz, type Jednotka, type KlicRadku } from '../core/vykaz';
@@ -30,7 +30,7 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
   const vyhlaskyDnv = `vyhlášek ${koho}`;
   const f = r.rozpocet.financovani;
   const posl = r.bilance[r.bilance.length - 1];
-  const krize = useMemo(() => KRIZE.map((k) => krizovyTest(sp, obec, v, r, k)).filter((x): x is VysledekKrize => !!x), [sp, obec, v, r]);
+  const krize = useKrize(sp, obec, v, r);
 
   const ulozPrepis = (k: KlicRadku, rok: number, x: number | null) => {
     const kc_ = x == null ? null : x * J.delitel;
@@ -146,17 +146,8 @@ export function Zprava(props: { sp: SpolecnaData; obec: ObecData; v: Vstupy; set
         {krize.length > 0 && (
           <>
             <h2>4. Krizový test</h2>
-            <p>
-              {krize.map((x, i) => (
-                <span key={x.krize.id}>
-                  {i === 0
-                    ? `Kdyby se sdílené daně${obec.mc ? ' města' : ''} od roku ${x.rok} vyvíjely ${x.krize.nazev} (${popisPrubehu(x.krize)}), byly by příjmy za roky ${x.rok}–${v.horizont} nižší o ${kc(x.vypadek)} Kč`
-                    : ` Při krizi ${x.krize.nazev} (${popisPrubehu(x.krize)}) by byly nižší o ${kc(x.vypadek)} Kč`}
-                  {x.stavKonec != null && ` a prostředky na účtech k 31. 12. ${v.horizont} by činily ${kc(x.stavKonec)} Kč`}
-                  {x.chybi > 0.5 ? `; chybělo by ${kc(x.chybi)} Kč (${x.rokyChybi.join(', ')}).` : '.'}
-                </span>
-              ))}
-            </p>
+            <p class="muted" style="font-size:14px">{popisKrizi(krize, !!obec.mc)}</p>
+            <KrizeTabulka vys={krize} trida="vykaz" />
           </>
         )}
 
