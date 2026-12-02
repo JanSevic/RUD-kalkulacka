@@ -2,13 +2,6 @@ import { prvniRokVyhledu, rozsahHorizontu } from './roky';
 import type { ObecData, Vstupy } from './types';
 
 /**
- * Výchozí korekce růstu běžných výdajů (ročně). Zpětný test 2023–2025 (všechny obce, horizont 1 a 2 roky):
- * medián potřebné korekce 3 %; podhodnocení výdajů je dvakrát horší než přecenění (schodek proti přebytku)
- * a s touto vahou vychází nejlépe 5 %.
- */
-export const KOREKCE_VYDAJU = 0.05;
-
-/**
  * Výchozí počet dětí v MŠ odvozený z přepočteného počtu ve vyhlášce (obec s MŠ a bez ZŠ):
  * (Ž − 10) / 1,2 při zvýšení +10, jinak Ž / 1,2. Obec ho může přepsat.
  */
@@ -75,7 +68,6 @@ export function vychoziVstupy(obec: ObecData): Vstupy {
     dnvKoef: {},
     dnvDum: {},
     bezJednorazovych: true,
-    korekceVydaju: KOREKCE_VYDAJU,
     jednorazoveVypnute: [],
     jednorazovePridane: [],
     prijmyPrepis: {},

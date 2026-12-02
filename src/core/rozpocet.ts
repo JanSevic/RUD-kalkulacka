@@ -259,15 +259,12 @@ export function vypocetRozpoctu(args: {
   // Běžné výdaje: platy (seskupení 50) × růst mezd, ostatní × CPI.
   const platy = (p: Polozka) => p.trida === '5' && p.kod.startsWith('50');
   const ostatni = (p: Polozka) => p.trida === '5' && !p.kod.startsWith('50');
-  // Korekce: běžné výdaje rostou ve skutečnosti typicky rychleji než inflace a mzdy (nové služby, úkoly).
-  const korekce = v.korekceVydaju ?? 0;
-  const indexKorekce: RadekRoky = Object.fromEntries(roky.map((y) => [y, (1 + korekce) ** Math.max(0, y - rokZakladu)]));
   const beznePlaty: RadekRoky = {};
   const bezneOstatni: RadekRoky = {};
   const bezne: RadekRoky = {};
   for (const y of roky) {
-    beznePlaty[y] = soucet(platy, y) * indexMzdy[y] * indexKorekce[y];
-    bezneOstatni[y] = soucet(ostatni, y) * indexCeny[y] * indexKorekce[y];
+    beznePlaty[y] = soucet(platy, y) * indexMzdy[y];
+    bezneOstatni[y] = soucet(ostatni, y) * indexCeny[y];
     bezne[y] = input(v.beznePrepis, y) ?? beznePlaty[y] + bezneOstatni[y] + (input(v.bezneZmeny, y) ?? 0);
   }
   const first = Math.min(...full);

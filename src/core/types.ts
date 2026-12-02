@@ -290,8 +290,6 @@ export interface Vstupy {
   dnvDum: Partial<DnvObec['dum']>;
   /** Rozpočet */
   bezJednorazovych: boolean;
-  /** Korekce růstu běžných výdajů: ročně navíc k inflaci a mzdám (výchozí 5 %, viz KOREKCE_VYDAJU). */
-  korekceVydaju: number;
   jednorazoveVypnute: string[]; // položky, které uživatel z jednorázových vyřadil
   /** Položky, které obec sama označila jako jednorázové (do výhledu jde medián celých let). */
   jednorazovePridane?: string[];

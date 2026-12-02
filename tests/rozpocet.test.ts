@@ -100,9 +100,9 @@ describe('rozpočtový výhled Dřínova', () => {
     expect(r.bilance[0].zmenaStavuUctu).toBeCloseTo(-4113149, 0);
     // Stav účtů obce bez příspěvkových organizací: k 31. 12. 2025 = 1 242 517,93 Kč (231 + 261 z rozvahy).
     expect(f.stavUctuPocatek).toBeCloseTo(1242517.93, 2);
-    // Bez dobíhající daně z hazardu 1381; ostatní daňové a nedaňové příjmy rostou s inflací, běžné výdaje
-    // navíc o korekci 5 % ročně.
-    expect(r.bilance.at(-1)!.stavUctu).toBeCloseTo(7425539, 0);
+    // Bez dobíhající daně z hazardu 1381; ostatní daňové a nedaňové příjmy a běžné výdaje rostou s inflací
+    // (platy s mzdami).
+    expect(r.bilance.at(-1)!.stavUctu).toBeCloseTo(13979612, 0);
   });
 
   it('schodek se kryje ze zůstatku jen do jeho výše, zbytek ukáže rozdíl (chybí)', () => {
@@ -116,8 +116,8 @@ describe('rozpočtový výhled Dřínova', () => {
     expect(b27.rozdil).toBeLessThan(0);
     expect(b27.rozdil).toBeCloseTo(b27.saldo - b27.splatky + b27.zmenaStavuUctu, 6);
     expect(s.upozorneni.some((u) => u.text.startsWith('Prostředky na účtech nestačí') && u.text.includes('2027: '))).toBe(true);
-    // Úvěr 6 mil. schodek pokryje
-    const u = vypocet(spolecna, drinov, { ...v, akce: [{ nazev: 'Chodník', rok: 2027, castka: 12_000_000 }], dotace: [{ nazev: 'Chodník', rok: 2027, castka: 1_000_000 }], noveUvery: { 2027: 6_000_000 } });
+    // Úvěr 5 mil. schodek pokryje
+    const u = vypocet(spolecna, drinov, { ...v, akce: [{ nazev: 'Chodník', rok: 2027, castka: 12_000_000 }], dotace: [{ nazev: 'Chodník', rok: 2027, castka: 1_000_000 }], noveUvery: { 2027: 5_000_000 } });
     expect(u.bilance.find((b) => b.rok === 2027)!.rozdil).toBeCloseTo(0, 6);
   });
 
@@ -129,8 +129,8 @@ describe('rozpočtový výhled Dřínova', () => {
       expect(z.financovani).toBe(z.noveUvery! + z.splatky! + z.zmenaStavuUctu!);
       for (const k of ['trida1', 'bezne', 'splatky'] as const) expect(Math.abs(z[k]! % 100)).toBe(0);
     }
-    // 2027: saldo ze zaokrouhlených řádků (daňové příjmy = součet podřádků) 1 700 − 1 000 splátky
-    expect(zaokrouhlenyVykaz(r.bilance[1], '100tis').zmenaStavuUctu).toBe(-700);
+    // 2027: saldo ze zaokrouhlených řádků (daňové příjmy = součet podřádků) 2 300 − 1 000 splátky
+    expect(zaokrouhlenyVykaz(r.bilance[1], '100tis').zmenaStavuUctu).toBe(-1300);
     for (const b of r.bilance) {
       const z = zaokrouhlenyVykaz(b, '100tis');
       expect(z.trida1).toBe(z.sdilene! + z.dnv! + z.ostatniDanove!);
