@@ -67,7 +67,7 @@ async function main() {
   if (!p) throw new Error('Na webu MF nenalezena žádná makroekonomická predikce s tabulkami (xlsx).');
   const m = JSON.parse(readFileSync(SOUBOR, 'utf8'));
   if (p.datum <= (m.zdroj?.[0]?.datum ?? '')) return console.log(`Makroekonomická predikce ${p.datum} už je v datech.`);
-  const res = await fetch(p.xlsx, { signal: AbortSignal.timeout(120_000), headers: { 'User-Agent': 'rud-kalkulacka (open-source data job)' } });
+  const res = await fetch(p.xlsx, { signal: AbortSignal.timeout(120_000), headers: { 'User-Agent': 'strednedoby-vyhled (open-source data job)' } });
   if (!res.ok) throw new Error(`HTTP ${res.status} ${p.xlsx}`);
   const wb = new ExcelJS.Workbook();
   await wb.xlsx.load(Buffer.from(await res.arrayBuffer()) as any);

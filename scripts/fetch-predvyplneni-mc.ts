@@ -85,7 +85,7 @@ async function plzen(): Promise<Record<string, Predvyplneni>> {
       try {
         const r = await fetch(`${WEB}/struktura`, {
           method: 'POST',
-          headers: { 'Next-Action': akce!, Accept: 'text/x-component', 'Content-Type': 'text/plain;charset=UTF-8', 'User-Agent': 'rud-kalkulacka (open-source data job)' },
+          headers: { 'Next-Action': akce!, Accept: 'text/x-component', 'Content-Type': 'text/plain;charset=UTF-8', 'User-Agent': 'strednedoby-vyhled (open-source data job)' },
           body: JSON.stringify([n, org, String(rok)]),
           signal: AbortSignal.timeout(60e3),
         });

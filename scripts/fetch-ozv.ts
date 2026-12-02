@@ -61,7 +61,7 @@ async function textPrilohy(id: string): Promise<{ soubor: string; text: string |
 async function textPrilohyStahnout(id: string): Promise<{ soubor: string; text: string | null; docasnaChyba?: boolean }> {
   let res: Response | undefined;
   for (let i = 0; i < 3; i++) {
-    res = await fetch(`${BASE}/detail/${id}/text`, { headers: { 'User-Agent': 'rud-kalkulacka (open-source data job)' }, signal: AbortSignal.timeout(120e3) }).catch(() => undefined);
+    res = await fetch(`${BASE}/detail/${id}/text`, { headers: { 'User-Agent': 'strednedoby-vyhled (open-source data job)' }, signal: AbortSignal.timeout(120e3) }).catch(() => undefined);
     if (res && res.status !== 429 && res.status < 500) break;
     await new Promise((r) => setTimeout(r, 2000 * 2 ** i));
   }

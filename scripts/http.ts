@@ -40,7 +40,7 @@ export async function fetchText(url: string, opts: FetchOpts = {}): Promise<stri
     try {
       // Monitor API u starších období vrací 500, když Accept-Language není „en“ (Node posílá „*“).
       const res = await fetch(url, {
-        headers: { 'User-Agent': 'rud-kalkulacka (open-source data job)', ...(url.includes('monitor.statnipokladna.gov.cz') ? { 'Accept-Language': 'en' } : {}) },
+        headers: { 'User-Agent': 'strednedoby-vyhled (open-source data job)', ...(url.includes('monitor.statnipokladna.gov.cz') ? { 'Accept-Language': 'en' } : {}) },
         signal: AbortSignal.timeout(120e3),
       });
       if (res.status === 404) throw Object.assign(new Error(`404 ${url}`), { fatal: true });
@@ -74,7 +74,7 @@ export async function downloadFile(url: string, opts: FetchOpts = {}): Promise<s
     last = Date.now();
     try {
       // Časový limit: zaseknuté spojení jinak hromadné stahování zastaví (zkusí se znovu).
-      const res = await fetch(url, { headers: { 'User-Agent': 'rud-kalkulacka (open-source data job)' }, signal: AbortSignal.timeout(15 * 60e3) });
+      const res = await fetch(url, { headers: { 'User-Agent': 'strednedoby-vyhled (open-source data job)' }, signal: AbortSignal.timeout(15 * 60e3) });
       if (res.status === 404) throw Object.assign(new Error(`404 ${url}`), { fatal: true });
       if (!res.ok || !res.body) throw new Error(`HTTP ${res.status} ${url}`);
       await pipeline(Readable.fromWeb(res.body as any), createWriteStream(file + '.part'));
