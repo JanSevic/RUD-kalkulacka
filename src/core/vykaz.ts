@@ -44,7 +44,7 @@ export const RADKY_VYKAZU: RadekVykazu[] = [
   { klic: 'splatky', nazev: 'Splátky úvěrů', kod: '8124', oddil: 'financovani', uroven: 0 },
   { klic: 'zmenaStavuUctu', nazev: 'Změna stavu prostředků na účtech', kod: '8115', oddil: 'financovani', uroven: 0 },
   { klic: 'financovani', nazev: 'Financování celkem', kod: 'třída 8', oddil: 'financovani', uroven: 0, soucet: true },
-  { klic: 'rozdil', nazev: 'Nevyrovnáno (má být 0)', oddil: 'rozdil', uroven: 0, soucet: true },
+  { klic: 'rozdil', nazev: 'Kontrola: saldo + financování', oddil: 'rozdil', uroven: 0, soucet: true },
   { klic: 'stavUctu', nazev: 'Prostředky na účtech k 31. 12.', oddil: 'stav', uroven: 0 },
   { klic: 'dluh', nazev: 'Dluh k 31. 12.', oddil: 'stav', uroven: 0 },
 ];

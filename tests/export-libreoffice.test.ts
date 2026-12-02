@@ -232,7 +232,7 @@ describe.skipIf(!soffice)('export do Excelu – přepočet v LibreOffice = výpo
     expect(wb.worksheets.length).toBe(1);
     const ws = wb.worksheets[0];
     const radek = (nazev: string) => { let n = 0; ws.eachRow((row, i) => { if (String(row.getCell(1).value).trim().startsWith(nazev)) n = i; }); return n; };
-    const rozdil = ws.getRow(radek('Nevyrovnáno'));
+    const rozdil = ws.getRow(radek('Kontrola: saldo'));
     for (let c = 3; c <= 7; c++) expect(rozdil.getCell(c).value).toBe(0);
     // 2027 (výchozí bod = očekávaná skutečnost 2026); součet zaokrouhlených řádků (daňové = sdílené + DNV + ostatní)
     expect(ws.getRow(radek('Příjmy celkem')).getCell(4).value).toBe(13900);
