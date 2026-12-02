@@ -23,7 +23,7 @@ export function loadSpolecna(): SpolecnaData {
   spolecnaCache = {
     zakon,
     predikce: read('mf-predikce.json'),
-    // Nejnovější makro predikce: ručně opsaná plná, nebo novější verze z podkladů pro výbor.
+    // Nejnovější makro predikce: plná (data:makro), nebo novější verze z podkladů pro výbor.
     makro: makroKDatu(read('mf-makro.json'), verze('mf-makro-verze.json'), new Date().toISOString().slice(0, 10)),
     polozky,
     vyhlasky: loadVyhlasky()

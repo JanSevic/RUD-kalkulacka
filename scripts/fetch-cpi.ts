@@ -2,7 +2,9 @@
 // a zapíše ho do data/mf-makro.json (cpiKveten). Slouží k výpočtu inflačního koeficientu daně
 // z nemovitých věcí (§ 11f zákona 338/1992 Sb.: květen předchozího roku / květen 2023).
 import { readFileSync, writeFileSync } from 'node:fs';
+import { inflacniKoeficienty } from '../src/core/dnv.ts';
 import { fetchText } from './http.ts';
+import { zapisKoeficienty } from './inflacni-koef.ts';
 
 const URL = 'https://data.csu.gov.cz/opendata/sady/WCEN01/distribuce/csv';
 const csv = await fetchText(URL, { cacheHours: 24 });
@@ -18,6 +20,21 @@ for (const l of baze) {
 if (!kveten[2023]) throw new Error('Chybí květen 2023 (základ inflačního koeficientu).');
 const file = 'data/mf-makro.json';
 const m = JSON.parse(readFileSync(file, 'utf8'));
+// Inflační koeficient (§ 11f) je určený indexem za květen předchozího roku: s novým květnem je známý
+// koeficient na příští rok. Hodnota ze sdělení MF (data:vyhlasky-nove) se nepřepisuje.
+const zakon = JSON.parse(readFileSync('data/zakon.json', 'utf8'));
+const znamy = zakon.dnv.inflacniKoef.znamy as Record<string, number>;
+const posledniKveten = Math.max(...Object.keys(kveten).map(Number));
+let zakonZmena = false;
+for (let y = 2025; y <= posledniKveten + 1; y++) {
+  if (znamy[y] != null) continue;
+  const k = inflacniKoeficienty({ ...m, cpiKveten: kveten }, zakon, y, y)[y];
+  if (k.odhadIndexu) continue;
+  znamy[y] = k.koef;
+  zakonZmena = true;
+  console.log(`Inflační koeficient ${y}: ${k.koef.toFixed(1)} (květen ${y - 1} / květen 2023 = ${k.relativne.toFixed(4)})`);
+}
+if (zakonZmena) zapisKoeficienty(znamy);
 if (JSON.stringify(m.cpiKveten) === JSON.stringify(kveten)) {
   console.log('Index cen za květen beze změny.');
   process.exit(0);

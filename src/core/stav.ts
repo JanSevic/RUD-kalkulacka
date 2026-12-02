@@ -78,7 +78,7 @@ function predikceKDatu(sp: SpolecnaData, D: string): MfPredikce {
 }
 
 /**
- * Nejnovější makroekonomická predikce MF zveřejněná do data D: ručně opsaná plná predikce
+ * Nejnovější makroekonomická predikce MF zveřejněná do data D: plná predikce
  * (mf-makro.json) nebo novější verze z podkladů pro Výbor pro rozpočtové prognózy.
  * Index cen za květen jen za roky, kdy už byl zveřejněný (v červnu).
  */
@@ -103,7 +103,9 @@ export function makroKDatu(makro: MfMakro, verze: SpolecnaData['makroVerze'], D:
 
 /** Zákon tak, jak byl znám k datu D: nevyhlášená změna (nové váhy, přepočet žáků, podíl obcí) se neuplatní. */
 export function zakonKDatu(z: Zakon, D: string): Zakon {
-  let out = z;
+  // Inflační koeficient roku Y je známý od zveřejnění indexu cen za květen Y − 1 (sdělení MF do 30. 6.).
+  const znamy = Object.fromEntries(Object.entries(z.dnv.inflacniKoef.znamy).filter(([y]) => `${Number(y) - 1}-06-15` <= D));
+  let out: Zakon = { ...z, dnv: { ...z.dnv, inflacniKoef: { ...z.dnv.inflacniKoef, znamy } } };
   for (const zm of z.zmenyZakona ?? []) {
     if (zm.znamaOd <= D) continue;
     const drive = (z.vahyDrive ?? []).find((x) => x.doVyhlasky === zm.odRoku - 1);

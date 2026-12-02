@@ -108,7 +108,8 @@ Monitor ani e-Sbírka nepovolují čtení z cizí domény (CORS). Prohlížeč p
 | Monitor (skutečnost obce, nové měsíce; znovu se stahují jen poslední 4 měsíce a do dubna loňský prosinec, s `--force` i prosince posledních 3 let; co API nevrátí, doplní otevřený extrakt) | `npm run data:monitor -- <IČO>` |
 | nová vyhláška MF o podílu obcí (e-Sbírka: projde nová čísla předpisů, pozná vyhlášku podle názvu, zářijovou od lednové podle účinnosti, a rovnou ji zpracuje; kontroluje součty sloupců 9 a 11 i obyvatel) | `npm run data:vyhlasky-nove` |
 | predikce MF – daňová (Tabulka II Příjmy) i makroekonomická (Tabulka I Makro) z podkladů pro Výbor pro rozpočtové prognózy (PDF, `pdftotext`); nová daňová verze se propíše do `mf-predikce.json` | `npm run data:predikce` |
-| index cen za květen (inflační koeficient DNV) | `npm run data:cpi` |
+| plná makroekonomická predikce MF (leden, duben, srpen, listopad): růst CPI a nominální průměrné mzdy včetně let výhledu z tabulek „Tabulky a grafy“ (xlsx, tab. 3.2.1 a 3.3.1) | `npm run data:makro` |
+| index cen za květen; z něj inflační koeficient DNV na příští rok (§ 11f: květen / květen 2023, dolů na desetiny) do `zakon.json → dnv.inflacniKoef.znamy`. Sdělení MF o koeficientu (jen při zvýšení) zachytí `data:vyhlasky-nove` a má přednost. | `npm run data:cpi` |
 | Monitor ostatních obcí – při každém nasazení (ci-deploy.yml) | `npm run data:monitor-hromadne` stáhne otevřené extrakty FIN 2-12 M a rozvahu (~250 MB, mezipaměť) a připraví data všech obcí do `.tmp/monitor` (necommituje se). Konsolidace a ukazatele jsou ověřené proti API Monitoru (`-- --overit` porovná s `data/monitor/`). |
 | první pondělí v měsíci: číselník obcí, vyhlášky obcí o DNV | `npm run data:ciselnik`, `npm run data:ozv -- --all` (navazuje, obce starší než 30 dní, rozloženo do více běhů) |
 | leden, duben, červenec, říjen: podíly skupin DNV | `npm run data:ruian-dnv` – RÚIAN po obcích (~1,5 GB, soubory se průběžně mažou) |
@@ -120,9 +121,7 @@ Monitor ani e-Sbírka nepovolují čtení z cizí domény (CORS). Prohlížeč p
 
 | Kdy | Co | Postup |
 |---|---|---|
-| leden, duben, srpen, listopad | plná makro predikce MF (průměrná mzda) | Do `data/mf-makro.json` opište růst CPI (tab. 3.2.1) a průměrné nominální mzdy (tab. 3.3.1). Při dalším běhu `data:predikce` se archivuje jako verze. |
 | po vyhlášce za rok 2027 | zvýšení +10 dětí a žáků | Ověřte, že `zaci.posledniVyhlaskaSeZvysenim` v `data/zakon.json` stále platí (nové NV?). |
-| sdělení MF | inflační koeficient DNV | Zapište do `zakon.json → dnv.inflacniKoef.znamy`. |
 | průběžně (vyhláška obce účinná od 1. 1.) | místní koeficienty DNV | `npm run data:ozv -- <IČO>` (PDF potřebuje `pdftotext` z balíku poppler-utils). Skript najde obec ve Sbírce právních předpisů ÚSC podle IČO, vybere vyhlášky o dani z nemovitých věcí, přečte jejich text a vyčte koeficient velikosti obce (§ 11 odst. 5), koeficient pro obec a koeficienty skupin (§ 10a, § 5a), včetně toho, kterou dřívější vyhlášku ruší. Co nerozpozná, vypíše jako varování. Výsledek je v `data/ozv/<IČO>.json` i s textem vyhlášky ke kontrole. |
 | změna zákona | podíl obcí, váhy, sazby DNV | Upravte `data/zakon.json` (podíl obcí po letech, váhy, postupné přechody, sazby, `indexZmenyZakona`). Přidejte test a doplňte zdroj. |
 

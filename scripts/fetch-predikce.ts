@@ -134,7 +134,7 @@ async function main() {
       }
     }
   }
-  // Ručně aktualizovaná plná makroekonomická predikce (mf-makro.json) se archivuje jako další verze.
+  // Plná makroekonomická predikce (mf-makro.json, data:makro) se archivuje jako další verze.
   const m = JSON.parse(readFileSync('data/mf-makro.json', 'utf8'));
   const z = m.zdroj?.[0];
   if (z?.datum && !makro.verze.some((v) => v.datum === z.datum)) {

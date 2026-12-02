@@ -5,7 +5,9 @@
 //   npm run data:vyhlasky-nove -- --jen-hledat
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { fetchJson } from './http.ts';
+import { fetchJson, stripTags } from './http.ts';
+import { fragments } from './esbirka.ts';
+import { parsujSdeleni, zapisKoeficienty, znameKoeficienty } from './inflacni-koef.ts';
 
 const API = 'https://e-sbirka.gov.cz/sbr-cache/dokumenty-sbirky/';
 const SEZNAM = 'data/vyhlasky/seznam.json';
@@ -50,6 +52,17 @@ async function main() {
       if (!meta?.zkracenaCitace) { chybi++; continue; }
       chybi = 0;
       posledniExistujici = n;
+      // Sdělení MF o inflačním koeficientu daně z nemovitých věcí (vychází jen při jeho zvýšení, do 30. 6.).
+      if (/^Sdělení Ministerstva financí/i.test(meta.zkracenaCitace ?? '') && /inflační\w* koeficient/i.test(meta.nazev ?? '')) {
+        const { frags } = await fragments(meta.staleUrl ?? `/sb/${rok}/${n}`);
+        const s = parsujSdeleni([meta.nazev ?? '', ...frags.map((f) => stripTags(f.xhtml ?? ''))].join(' '));
+        if (!s) throw new Error(`${meta.zkracenaCitace}: inflační koeficient se nepodařilo přečíst – doplňte ho do data/zakon.json ručně`);
+        const znamy = znameKoeficienty();
+        if (znamy[s.rok] !== s.koef) {
+          zapisKoeficienty({ ...znamy, [s.rok]: s.koef });
+          console.log(`${meta.zkracenaCitace}: inflační koeficient ${s.rok} = ${s.koef}${znamy[s.rok] != null ? ` (dopočteno bylo ${znamy[s.rok]})` : ''}`);
+        }
+      }
       if (jeVyhlaskaOPodilu(meta) && !data.vyhlasky.some((v) => v.cislo === `${n}/${rok}`)) {
         const p = zarazeni(`${n}/${rok}`, meta);
         if (!p) {

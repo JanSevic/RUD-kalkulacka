@@ -14,6 +14,7 @@
     "data:skoly": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-skoly.ts",
     "data:mc-predvyplneni": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-predvyplneni-mc.ts",
     "data:kontrola": "tsx scripts/kontrola-aktualnosti.ts",
+    "data:makro": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-makro.ts",
     "data:ozv": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-ozv.ts",
     "data:cpi": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-cpi.ts",
     "build": "npm run data:build && tsc --noEmit && vite build",
